@@ -18,7 +18,7 @@ af41e28ef0fe5304a6f5545fa57a5526a30d2cf6a74745916bbece004a17c772  ./docs/AGENTS.
 c0b523d4a4c1b769e49032dc9b1609d50cd3bb8457fde0b55867f5bed8d3560e  ./docs/CITATION_AUDIT.md
 e9603dc4b994293f8f48b9dab79e989aca6c83b03f5dcc13cc969dfcd4717a46  ./docs/FORMALIZATION_MAP.md
 2bcec11dd26de213f4988790bdd5403da6a2fdae77bd9a0422ff2c3b564e2d2a  ./docs/PREMISES.md
-72bf972466fa5d87c8447376cf0b7d7fe84bc557b699812dce196ccd02feb0d4  ./docs/README.md
+58cd13a3c9341f91f6e81ff2f54ec9b685d3a79dae951b112a20cb1b18708274  ./docs/README.md
 6f1e03ed21168e56c2617ef49a2f4d582f1f1e90e8c8df84eb15cb4c3c47564b  ./docs/manuscript/00_abstract.md
 8966a3d94fe093537eb218df1eefe1f60b59c527e8633d47d7a7434082cdbd5e  ./docs/manuscript/01_introduction.md
 d26accecfa0c02d2f4a418ad23a666718d3dda48eef0a450f8454c254c020cab  ./docs/manuscript/02_architecture.md
