@@ -14,7 +14,13 @@
 
 The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rather than written by hand. On this release it lists {{ledger.entries}} Layer-4 entries: {{ledger.theorems}} authored theorems and the one registered axiom. Structure-field projections and elaborator-generated lemmas are audited by the gate but omitted from the ledger. The only axioms outside Lean's foundational three are `fiat_creation`, used by the axiom itself and by {{ledger.fiat_theorems.words}} theorems, and `sorryAx`, used by exactly one declaration. CI regenerates the ledger and the formalization map and fails on any difference.
 
-**Gate 4** realizes the brief's autoformalization loop [@jana2026proofbridge; @sathish2026pramana] with the kernel as the only judge. A language model, or a person, may propose a Lean rendering of a commentary, a legal derivation or a debate. The gate elaborates the proposal against the built library and appends `#print axioms` for every declared theorem. It rejects the proposal if elaboration fails, if any theorem uses `sorry`, or if any theorem depends on an axiom outside the standard three and an explicit allowance. Four fixtures exercise the gate:
+**Gate 4** realizes the brief's autoformalization loop [@jana2026proofbridge; @sathish2026pramana] with the kernel as the only judge. A language model, or a person, may propose a Lean rendering of a commentary, a legal derivation or a debate. The gate elaborates the proposal against the built library and appends `#print axioms` for every declared theorem.
+
+::: {.definition #def:gate4 title="Gate 4 acceptance"}
+A candidate with claimed layer $\ell$ is *accepted* when it elaborates against the built library, declares at least one theorem, and every declared theorem $d$ satisfies $\mathrm{axioms}(d) \subseteq \mathcal{F} \cup A_\ell$, where $\mathcal{F}$ is Lean's foundational three and $A_\ell$ the allowance of layer $\ell$ (registered premises at Layer 4, nothing below), so `sorryAx` and every unregistered axiom are excluded. In the logged runs a candidate must also import only modules of layer at most $\ell$ and quote each cited passage exactly as it occurs at the cited locus of the pinned corpora.
+:::
+
+Four fixtures exercise the gate of Definition [@def:gate4]:
 
 - a correct sandhi derivation (*rāma + īśa → rāmeśa*) is accepted;
 - a hidden `sorry` is rejected;

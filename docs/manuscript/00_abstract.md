@@ -1,6 +1,6 @@
 # Abstract {#sec:abstract}
 
-We describe **Lean_Scripture**, a Lean 4 library [@demoura2021lean4] that formalizes load-bearing structures of eight scriptural and philosophical-logical traditions: Biblical, Talmudic, Islamic, Vedic (Pāṇinian and Mīmāṃsā), Navya-Nyāya, Buddhist, Jain and Chinese, together with one oral-combinatorial corpus (Ifá). The library is organized as a strict five-layer dependency graph:
+We describe **Lean_Scripture**, a Lean 4 library [@demoura2021lean4] that formalizes load-bearing structures of scriptural and philosophical-logical traditions: Biblical (Hebrew, Greek and Latin), Talmudic and Mishnaic, Islamic (Qurʾānic recitation, ḥadīth transmission, fiqh and Qurʾānic inheritance), Vedic (Pāṇinian grammar, Mīmāṃsā and the Upaniṣads), Navya-Nyāya, Buddhist (Pāli, Madhyamaka and Dignāga's logic), Jain, Chinese (Mohist, Yijing and the Confucian classics), Stoic logic as inherited by Patristic authors, Sikh (the Japji Sahib) and Latter-day Saint (the Book of Mormon) scripture, together with one oral-combinatorial corpus (Ifá). The library is organized as a strict five-layer dependency graph:
 
 - **L0**: canon-parametric corpora;
 - **L1**: grammars and recitation;
@@ -17,12 +17,13 @@ The release contains {{lean.lines}} lines of Mathlib-free Lean, with {{lean.theo
 - termination and normal forms for a rule-ordered fragment of Pāṇinian sandhi, and a tripādī fragment of {{sutras.tripadi_all.n}} sūtras with retroflexion, contact assimilation, optional rules and accent;
 - a weak Menger duality showing that a shared narrator caps the corroboration of a ḥadīth at one, however many chains are counted, and a verified cut checker that makes such bounds exact, run on a real isnād dataset;
 - kernel-counted agreement of five printed editions with the SBL Greek New Testament over all {{apparatus.john.units}} apparatus units of John;
-- order independence and finite-automaton collapse for Horn-clause legal chapters;
+- order independence and finite-automaton collapse for Horn-clause legal chapters, and exact Qurʾānic inheritance shares with proportional *ʿawl* and *radd*;
 - unique resolution of time-stamped Talmudic disputes, against none for odd loops and two for even loops, and CF2 semantics, which resolves every three-argument dispute;
 - the modes of acquisition of Mishnah Kiddushin, with its dispute located exactly;
 - a consistent dyadic model of the Mīmāṃsā *śyena* controversy where Standard Deontic Logic is inconsistent, and basic Mīmāṃsā deontic logic as a deep embedding, with a sound, complete and decidable cut-free sequent calculus;
 - Scott's ontological argument in KB with modal collapse, Anderson's emendation, which avoids collapse, an axiom-free proof that Gödel's original axioms are inconsistent, and a port of a {{notes.modules}}-theory ontological dataset in which all {{notes.axioms}} axioms become explicit hypotheses;
-- Belnap–Dunn emptiness whose own emptiness is satisfiable;
+- Belnap–Dunn emptiness whose own emptiness is satisfiable, and Dignāga's wheel of reasons decided cell by cell;
+- a complete census of the categorical syllogism under and without existential import, and Chrysippus's five indemonstrables with his first *thema*;
 - a proof that Jain sevenfold predication is not truth-functional;
 - Navya-Nyāya delimited absence kept outside proof-irrelevant `Prop`, with a Cubical Agda bridge in which identity of structure is not a proposition, and a port of a published cubical treatment that finds six of its fifteen theorems false as stated;
 - Mohist *móu* inference as monotonicity.
