@@ -14,7 +14,7 @@ internally disjoint chains and a cut of the same size, checked by `decide`, so
 
 * 2 hadith bundles (reports with several chains, virtual collector `0`);
 * 31 narrator bundles (chain prefixes ending at the narrator);
-* the corpus graph, if within the elaboration bound of 60 vertices.
+* not certified here: `corpus` (106 vertices, 231 edges) exceeds the kernel budget of 30 vertices; its value (13) is computed in Python only (`data/stats/menger.json`).
 
 6 narrators reached by several chains are adjacent to the Prophet in some chain
 (they heard directly), so no interior cut exists for them and they are omitted.
@@ -557,5 +557,12 @@ def narrator_30007 : ExactCert 12 narrator_30007_E 0 11 where
 
 /-- The certified corroboration numbers, in the order above. -/
 theorem corroboration_numbers : [hadith_abudawud_4101.family.length, hadith_bukhari_427.family.length, narrator_18.family.length, narrator_244.family.length, narrator_4109.family.length, narrator_10511.family.length, narrator_10526.family.length, narrator_10530.family.length, narrator_10535.family.length, narrator_10567.family.length, narrator_10644.family.length, narrator_10737.family.length, narrator_11011.family.length, narrator_11013.family.length, narrator_11014.family.length, narrator_11015.family.length, narrator_11016.family.length, narrator_11019.family.length, narrator_11035.family.length, narrator_11039.family.length, narrator_11044.family.length, narrator_11065.family.length, narrator_11107.family.length, narrator_11394.family.length, narrator_11455.family.length, narrator_11457.family.length, narrator_11811.family.length, narrator_11818.family.length, narrator_18400.family.length, narrator_20001.family.length, narrator_20012.family.length, narrator_20022.family.length, narrator_30007.family.length] = [1, 1, 2, 2, 2, 4, 2, 1, 2, 3, 2, 2, 3, 4, 4, 1, 1, 3, 1, 3, 4, 3, 6, 2, 3, 3, 3, 2, 2, 6, 5, 1, 2] := rfl
+
+/-- Exactness for the largest certified bundle: no interior-disjoint family of valid
+chains from the Prophet to the target is larger than 6. -/
+theorem narrator_20001_exact (fam : List Chain)
+    (hval : ∀ c ∈ fam, ∃ c', c = 0 :: c' ∧ Valid narrator_20001_E c ∧ c'.getLast? = some 26)
+    (hd : DisjointFamily fam) : fam.length ≤ 6 :=
+  narrator_20001.maximal fam hval hd
 
 end Scripture.Islamic.Generated.IsnadCerts
