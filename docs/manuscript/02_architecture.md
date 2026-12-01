@@ -31,7 +31,7 @@ Let $\ell(M)\in\{0,\dots,4\}$ be the layer that `Scripture/Audit/Layers.lean` as
 Let $\mathcal{F} = \{$`propext`, `Quot.sound`, `Classical.choice`$\}$, let $\mathcal{R}$ be the registered confessional axioms and $s$ the one declaration allowed to use `sorryAx`. A declaration $d$ in layer $\ell$ satisfies *premise discipline* when $\mathrm{axioms}(d) \subseteq \mathcal{F}$ for $\ell \le 3$, and $\mathrm{axioms}(d) \subseteq \mathcal{F} \cup \mathcal{R} \cup \{\mathtt{sorryAx} \mid d = s\}$ for $\ell = 4$; moreover $s$ must still use `sorryAx`, so the open goal cannot be closed or moved without updating the ledger. `#scripture_axiom_gate` computes $\mathrm{axioms}(d)$ with `Lean.collectAxioms` for every declaration of every registered module.
 :::
 
-Both gates run on every build (Definitions [@def:layer-discipline] and [@def:axiom-gate]); anything else fails it.
+Both gates run on every build ([@def:layer-discipline] and [@def:axiom-gate]); anything else fails it.
 
 On the release described here, the gates report:
 

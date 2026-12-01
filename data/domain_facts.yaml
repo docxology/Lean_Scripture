@@ -65,3 +65,9 @@ facts:
   - {statement: "Dignaga's wheel of reasons has nine cells", values: [9], lean: Scripture.Buddhist.Hetucakra.wheel_counts}
   - {statement: "Chrysippus's five indemonstrables (the fourth needs exclusive disjunction)", values: [5, 4], lean: Scripture.Stoic.Indemonstrables.ind4}
   - {statement: "Five layers L0-L4; Layers 0-3 admit only the foundational axioms", values: [0, 4, 3, 2], lean: Scripture.Audit.layers}
+  - {statement: "Num 12:14: 7 days by the rule, 14 without dayyo", values: [12, 14, 7], lean: Scripture.Talmudic.Middot.miriam_dayyo}
+  - {statement: "Lev 1:2 (kelal u-ferat)", values: [1, 2], lean: Scripture.Talmudic.Middot.lev_1_2}
+  - {statement: "Exod 22:9 Hebrew numbering (perat u-khelal)", values: [22, 9], lean: Scripture.Talmudic.Middot.exod_22_9}
+  - {statement: "Sefer Yetzirah: 22 letters = 3 mothers + 7 doubles + 12 simples", values: [22, 3, 7, 12], lean: Scripture.Judaic.SeferYetzirah.partition_counts}
+  - {statement: "Sefer Yetzirah: 231 gates", values: [231], lean: Scripture.Judaic.SeferYetzirah.gates_231}
+  - {statement: "Sefer Yetzirah: 14 articulations of the doubles; 14 qualities", values: [14], lean: Scripture.Judaic.SeferYetzirah.articulations_14}

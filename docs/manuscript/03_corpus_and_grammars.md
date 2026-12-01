@@ -47,7 +47,7 @@ For every byte array $b$, if `Blob.verify` accepts $b$ then the index uids of $b
 \end{equation}
 :::
 
-CI fetches the pinned upstreams, rebuilds every shard byte for byte and runs the compiled checker of Theorem [@thm:verify-sound] over all of them. Each shard keeps its upstream licence, recorded in a notice next to the blobs. The Ṛgveda is CC BY-NC-SA, so that shard is non-commercial; its accent marks are dropped, as in GRETIL's own plain text. GRETIL and CText themselves are unreachable from the build environment, so the Ṛgveda comes from a GitHub mirror of GRETIL's TEI files. The Kanseki Repository's classical Chinese texts were not sharded, because none of their repositories states a licence; the Lunyu stands in for CText.
+CI fetches the pinned upstreams, rebuilds every shard byte for byte and runs the compiled checker of [@thm:verify-sound] over all of them. Each shard keeps its upstream licence, recorded in a notice next to the blobs. The Ṛgveda is CC BY-NC-SA, so that shard is non-commercial; its accent marks are dropped, as in GRETIL's own plain text. GRETIL and CText themselves are unreachable from the build environment, so the Ṛgveda comes from a GitHub mirror of GRETIL's TEI files. The Kanseki Repository's classical Chinese texts were not sharded, because none of their repositories states a licence; the Lunyu stands in for CText.
 
 `Blob.lookup` shows the `@[implemented_by]` pattern. The kernel sees a linear-scan specification, while compiled code runs a binary search. Because `implemented_by` is a trusted compiler pragma, we do not claim it is verified. The `verify` executable re-checks the sample instead.
 
@@ -86,9 +86,11 @@ For every well-formed analysis $m$, parsing its printed code returns $m$ (`parse
 
 ::: {.corollary #cor:print-injective title="Codes are unambiguous"}
 Distinct well-formed analyses never share a code (`print_injective`).
-::: The proof is compositional. Each one-character field code has a proven inverse, each segment parses from the front of the stream (`parseSeg_toChars`), and a fuel argument handles `/`-separated sequences. The abstract syntax covers the full OSHB tag set: all 27 Hebrew and 26 Aramaic stems (`Stem.ofCode_code`), every verb-form letter, nouns, proper names, adjectives, pronouns, particles, prepositions with and without the article, and the suffix types. Optional fields absent from a code are typed `none` and printed as OSHB's placeholder.
+:::
 
-Coverage is measured, not asserted, and Theorem [@thm:parse-print] is what makes the measurement meaningful. `Reports/Export.lean` runs the verified parser over every distinct morphology code in the committed `oshb` shard. All {{dom.oshb.codes}} codes ({{dom.oshb.hebrew_codes}} Hebrew, {{dom.oshb.aramaic_codes}} Aramaic), covering all {{dom.oshb.tokens}} tagged words of the codex, parse, print back to the identical string, and pass the well-formedness check. The same run counts {{dom.oshb.verb_tokens}} verbal forms in {{dom.oshb.stems_attested}} attested stems, of which the qal accounts for {{dom.oshb.stems.hebrew_qal}} (see *Statistics and visualizations*).
+The proof is compositional. Each one-character field code has a proven inverse, each segment parses from the front of the stream (`parseSeg_toChars`), and a fuel argument handles `/`-separated sequences. The abstract syntax covers the full OSHB tag set: all 27 Hebrew and 26 Aramaic stems (`Stem.ofCode_code`), every verb-form letter, nouns, proper names, adjectives, pronouns, particles, prepositions with and without the article, and the suffix types. Optional fields absent from a code are typed `none` and printed as OSHB's placeholder.
+
+Coverage is measured, not asserted, and [@thm:parse-print] is what makes the measurement meaningful. `Reports/Export.lean` runs the verified parser over every distinct morphology code in the committed `oshb` shard. All {{dom.oshb.codes}} codes ({{dom.oshb.hebrew_codes}} Hebrew, {{dom.oshb.aramaic_codes}} Aramaic), covering all {{dom.oshb.tokens}} tagged words of the codex, parse, print back to the identical string, and pass the well-formedness check. The same run counts {{dom.oshb.verb_tokens}} verbal forms in {{dom.oshb.stems_attested}} attested stems, of which the qal accounts for {{dom.oshb.stems.hebrew_qal}} (see *Statistics and visualizations*).
 
 ## Pāṇinian vowel sandhi: total, terminating and priority-ordered
 
@@ -104,7 +106,7 @@ Five sūtras of *Aṣṭādhyāyī* 6.1 are applied with Pāṇini's exception-f
 Let $w(v)=2$ for a simple vowel and $3$ for a diphthong. Then (i) every vowel junction has a rewrite (`rewrite_total`); (ii) every sūtra step strictly lowers the weight of the junction, checked over all 144 junctions (`step_decreases`); and (iii) every derivation ends in a hiatus-free normal form (`derive_normal`).
 :::
 
-The termination argument of Theorem [@thm:sandhi] is therefore a finite, auditable computation. The following derivations are checked by `decide`:
+The termination argument of [@thm:sandhi] is therefore a finite, auditable computation. The following derivations are checked by `decide`:
 
 - *deva + indra → devendra*;
 - *mahā + ṛṣi → maharṣi*;
@@ -145,7 +147,9 @@ Optional rules return *sets* of forms: *tat śivaḥ* yields both *tac śivaḥ*
 
 ::: {.theorem #thm:optional title="Optional rules extend, never replace, the obligatory derivation"}
 For every rule list and every input: not applying an optional rule is always one of its outcomes (`mem_optScan_self`), and the form produced by the obligatory rules alone is always among the derived forms (`obligatory_mem_derive`). Outside names, the 8.4.3-aware ṇatva coincides with that of 8.4.1–2 (`natvaC_nonsamjna`).
-::: The vārttika that makes 8.4.45 obligatory before nasal suffixes (*ṣaṇṇām*) is not modelled. All three modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
+:::
+
+The vārttika that makes 8.4.45 obligatory before nasal suffixes (*ṣaṇṇām*) is not modelled. All three modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
 
 ## Tajwīd: a decidable partition for *nūn sākinah* and *tanwīn*
 
@@ -158,7 +162,9 @@ The four treatments of an unvowelled *nūn* are decidable predicates over Arabic
 
 ::: {.proposition #prop:tajwid title="The nūn sākinah partition"}
 The four classes have sizes 6 + 6 + 1 + 15 (`class_sizes`), are pairwise disjoint, and together are a permutation of the 28 consonants (`partition_exact`).
-::: A stream scanner classifies junctions in vocalized text, as in *min rabbihim*, *min baʿdi* and *anʿamta*.
+:::
+
+A stream scanner classifies junctions in vocalized text, as in *min rabbihim*, *min baʿdi* and *anʿamta*.
 
 ## Yijing and Ifá as binary hypercubes
 
@@ -169,3 +175,24 @@ Over all 64 hexagrams: complement and reversal are commuting involutions; exactl
 :::
 
 Ifá's 256 *odù* are ℤ₂⁸. Exactly 16 are principal (*méjì*) and 240 are combinations, and the indexing is a bijection onto `Fin 256`. We deliberately fix no lineage-specific seniority order.
+
+## Sefer Yetzirah: the alphabet's classes and its 231 gates
+
+`Scripture.Judaic.SeferYetzirah` checks the combinatorics of *Sefer Yetzirah*, not its cosmology.
+
+::: {.proposition #prop:yetzirah-classes title="Mothers, doubles and simples"}
+The 22 letters split into 3 mothers (א מ ש), 7 doubles (ב ג ד כ פ ר ת) and 12 simples, and each letter lies in exactly one class (`partition_counts`, `class_unique`).
+:::
+
+The "231 gates" are the unordered pairs of letters, and their count is an instance of a general theorem.
+
+::: {.theorem #thm:gates title="The gates"}
+For every list of $n$ elements, twice the number of its unordered pairs is $n(n-1)$ (`pairs_length_mul`), and for a list without repeats every pair joins two distinct elements (`pairs_distinct`). Hence the alphabet has 231 gates, each joining two distinct letters (`gates_231`, `gates_distinct`).
+:::
+
+::: {.proposition #prop:yetzirah-involutions title="Doubles, contraries and mothers"}
+Switching a double between its hard and soft articulation is an involution without fixed points, giving 14 articulations (`toggle_involutive`, `articulations_14`); the book's seven contrary pairs, from wisdom and folly to grace and ugliness, form the same structure on 14 qualities (`contrary_involutive`, `contrary_ne`); and the three mothers correspond one-to-one to air, water and fire (`mother_element_bijective`).
+:::
+
+Which double carries which contrary pair differs between recensions and is not modelled.
+
