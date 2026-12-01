@@ -53,8 +53,8 @@ DPI = 200
 
 PROFILE_ORDER = ["no axioms", "propext only", "propext + Quot.sound", "uses Classical.choice",
                  "registered premise", "tracked sorry"]
-# ordinal ramp for the four foundational profiles (ordinal steps 250…700), accents for the two others
-PROFILE_COLORS = {"no axioms": "#9dc8f7", "propext only": "#519ced", "propext + Quot.sound": "#2370cd",
+# ordinal ramp for the four foundational profiles (steps 250/350/500/650, validated --ordinal), accents for the two others
+PROFILE_COLORS = {"no axioms": "#84b9f3", "propext only": "#519ced", "propext + Quot.sound": "#2370cd",
                   "uses Classical.choice": "#0f4a96", "registered premise": SERIES[1], "tracked sorry": SERIES[7]}
 PROFILE_SHORT = {"no axioms": "no axioms", "propext only": "propext", "propext + Quot.sound": "+ Quot.sound",
                  "uses Classical.choice": "+ choice", "registered premise": "premise", "tracked sorry": "sorry"}

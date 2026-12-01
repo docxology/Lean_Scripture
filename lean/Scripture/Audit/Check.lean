@@ -26,6 +26,7 @@ import Scripture.Core.Logic.Argumentation
 import Scripture.Core.Logic.CF2
 import Scripture.Core.Logic.Deontic
 import Scripture.Islamic.Fiqh
+import Scripture.Islamic.Faraid
 import Scripture.Biblical.Levitical
 import Scripture.Talmudic.Sugya
 import Scripture.Talmudic.Kinyan
@@ -36,6 +37,9 @@ import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
 import Scripture.Core.Logic.Syadvada
 import Scripture.Core.Logic.Intensional
+import Scripture.Core.Logic.Syllogistic
+import Scripture.Buddhist.Hetucakra
+import Scripture.Stoic.Indemonstrables
 import Scripture.Buddhist.Catuskoti
 import Scripture.Jain.Saptabhangi
 import Scripture.NavyaNyaya.Padartha

@@ -33,3 +33,42 @@ def test_build_all(root: Path, tmp_path: Path) -> None:
     assert referenced == set(registry)
     for label, entry in registry.items():
         assert entry["metadata"]["alt_text"] and entry["label"] == label
+    assert (tmp_path / "cover.png").stat().st_size > 50_000
+    assert {entry["section"] for entry in registry.values()} == {"Graphical abstract", "Statistics and visualizations"}
+
+
+def test_frontmatter_pages_and_cover_are_wired(root: Path) -> None:
+    import yaml
+
+    config = yaml.safe_load((root / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+    pages = config["paper"]["frontmatter"]
+    assert len(pages) == 3 and config["paper"]["cover"]["alt"].strip()
+    labels = {label for label, *_ in fg.FIGURES}
+    page_re = re.compile(r"\A# [^\n]+\n\s*\n!\[.+\]\([^\s)]+\)\{#(fig:[A-Za-z0-9:_-]+)[^}\n]*\}\s*\Z", re.S)
+    for name in pages:
+        text = (root / "docs/manuscript" / name).read_text(encoding="utf-8")
+        m = page_re.fullmatch(text)
+        assert m and text.count("![") == 1 and "\n#" not in text and m.group(1) in labels
+    assert 0 < config["rendering"]["front_matter_figure_height_fraction"] <= 1
+
+
+def test_tradition_and_profile_helpers() -> None:
+    assert fg.tradition_of("Scripture.Biblical.Theology.Notes.ScottVariantHOML") == "Biblical"
+    assert fg.tradition_order({"Zoroastrian", "Biblical", "Core"}) == ["Core", "Biblical", "Zoroastrian"]
+    assert fg.profile_of([]) == "no axioms" and fg.profile_of(["propext", "sorryAx"]) == "tracked sorry"
+    assert fg.label_ink(fg.PROFILE_COLORS["no axioms"]) == "#0b0b0b"
+
+
+def test_script_shaping_and_fitting() -> None:
+    arr = fg.script_image("בראשית ברא", 6.0)
+    assert arr is None or (arr.ndim == 3 and arr.shape[2] == 4 and arr[..., 3].max() > 0)
+    latin = fg.fit_words("one two three four five six seven", 6.0, 40)
+    assert latin.endswith("…") and latin.startswith("one")
+    cjk = fg.fit_words("道可道非常道名可名非常名", 6.0, 20)
+    assert cjk.endswith("…") and len(cjk) < 14
+    assert fg.fit_words("short", 6.0, 500) == "short"
+
+
+def test_corpus_openings_read_from_shards(root: Path) -> None:
+    refs = dict(fg.corpus_openings(root))
+    assert refs["Gen 1:1"].startswith("בְּ") and refs["Q 1:1"] and "Lunyu 1.1" in refs
