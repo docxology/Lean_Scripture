@@ -1,10 +1,10 @@
 # Scope, corrections and future work {#sec:limits}
 
-## What is not claimed
+## What the theorems do not claim
 
 - **Truth.** No theorem certifies a historical, metaphysical or theological claim. Layer 4 certifies $\Gamma \vdash \varphi$ for the stated Γ, and in places the satisfiability of Γ.
 - **Coverage.** Every tradition module is a *fragment* chosen because it carries structural weight:
-  - fourteen sūtras, not the *Aṣṭādhyāyī*;
+  - {{sutras.total.words}} sūtras, not the *Aṣṭādhyāyī*;
   - one nūn-sākinah rule family, not all of tajwīd;
   - two witness-level variation units and the SBLGNT's own apparatus, not NA28;
   - one prayer chapter and one purity automaton, not fiqh.
@@ -14,28 +14,28 @@
 - **Trusted base.** Besides Lean's kernel, the trusted base includes the compiler for the `@[implemented_by]` lookup (re-checked at run time on the sample), for `#guard_msgs` evaluations of the SHA-256 test vectors, and for the shard checker. `verify_sound` is a kernel theorem about the checker, but running it over megabytes of data is compiled evaluation. The Agda bridge adds Agda's own checker, and its correspondence to the Lean definitions is written by hand, not translated mechanically.
 - **Navya-Nyāya.** Keeping intensional structure in `Type` blocks proof-irrelevant collapse. The Cubical Agda bridge supplies univalent transport and a non-propositional identity of frames, but it restates our structures; it does not port the signature theorems of @panday2026cubical.
 
-## Corrections to the design brief
+## Corrections the citation audit made to the design brief
 
-The brief behind this project is itself a sacred-text-adjacent artefact, so it got the same provenance treatment as everything else. We checked all 28 of its citations (`docs/CITATION_AUDIT.md`; Supplement S02):
+The brief behind this project is itself a sacred-text-adjacent artefact, so it got the same provenance treatment as everything else. We checked all {{citations.items}} of its citations (`docs/CITATION_AUDIT.md`; Supplement S02):
 
-- **All 28 sources exist.** 18 are cited correctly and 10 have an error: a wrong title, year, venue, author list or editor role, or two sources merged into one.
+- **All {{citations.items}} sources exist.** {{citations.verified}} are cited correctly and {{citations.partial}} have an error: a wrong title, year, venue, author list or editor role, or two sources merged into one.
 - **Mislabelled citation.** The arXiv paper cited for "quantum-contextual Syādvāda" is a Bohr-complementarity paper that is only inspired by Jain logic. The directly relevant paper is @ghose2025saptabhangi.
 - **Wrong attributions.** The Mīmāṃsā papers have author lists different from those the brief gives [@vanberkel2023deontic; @ciabattoni2025betternot]. Schang's paper is from 2013, not 2022 [@schang2013onevalued].
 - **Substantive error.** The brief states that Priest's fifth value "maps onto an existing corner". That holds at the designation level only and fails for the consequence relation (see *Non-classical logics and doctrinal kernels*).
 - **Rhetorical overreach.** The brief speaks of making the premise set "mathematically impossible to hide". What the library delivers is narrower and checkable: hiding a premise fails the build or the candidate gate.
 
-## Roadmap
+## Roadmap status: what is delivered, and what access still blocks
 
 The design brief's roadmap has now been worked through twice. What remains is blocked by access, not by design.
 
 | Item | Delivered | Not delivered, and why |
 |---|---|---|
 | Corpora | Eight pinned, lock-verified shards: OSHB, SBLGNT, Tanzil (verbatim), the Dhammapada, Mishnah Berakhot and Kiddushin, the Ṛgveda (GRETIL, via a mirror) and the Lunyu; CI rebuilds them byte for byte; `verify_sound` | The Kanseki Repository's texts state no licence; GRETIL and CText themselves are unreachable |
-| Grammar | 22 tripādī sūtras including compound ṇatva and optional rules; all 27 Hebrew and 26 Aramaic stems, round-tripping every code of the codex | Pāṇinian internal sandhi beyond book 8; the vārttika on 8.4.45 |
-| Transmission | The exact Menger cut checker; 33 kernel-checked certificates on a real isnād dataset; the SBLGNT apparatus of John, with its citation rule now sourced | Multi-IsnadSet: the dataset could not be downloaded from the build environment, so it has a loader but no result |
+| Grammar | {{sutras.tripadi_all.n}} tripādī sūtras including compound ṇatva and optional rules; all 27 Hebrew and 26 Aramaic stems, round-tripping every code of the codex | Pāṇinian internal sandhi beyond book 8; the vārttika on 8.4.45 |
+| Transmission | The exact Menger cut checker; {{menger.certificates}} kernel-checked certificates on a real isnād dataset; the SBLGNT apparatus of John, with its citation rule now sourced | Multi-IsnadSet: the dataset could not be downloaded from the build environment, so it has a loader but no result |
 | Law | CF2 with an exhaustive census; kinyan; bMDL as a deep embedding; GbMDL with soundness, completeness, cut admissibility, the finite model property and decidability | Syntactic cut elimination and the EXPTIME bound; LKu and LPr, whose paper could not be read from the build environment |
-| Doctrine | Gödel's original inconsistency, axiom-free; the 30-theory dataset of @benzmuller2026lean with every premise a hypothesis; the Cubical Agda bridge and the Panday–Ghosh port | Standpoint-indexed connectives for compound *bhaṅga*s; the soundness and faithfulness theorems of @panday2026cubical, which refer to undefined semantics |
-| Gate 4 | A hand-written log of 14 candidates and a blind run of 10 language-model proposals, both CI-checked | Iterated proposal loops, in which the model sees the gate's verdicts and revises |
+| Doctrine | Gödel's original inconsistency, axiom-free; the {{notes.modules}}-theory dataset of @benzmuller2026lean with every premise a hypothesis; the Cubical Agda bridge and the Panday–Ghosh port | Standpoint-indexed connectives for compound *bhaṅga*s; the soundness and faithfulness theorems of @panday2026cubical, which refer to undefined semantics |
+| Gate 4 | A hand-written log of {{gate4.candidates.n}} candidates and a blind run of {{llm.candidates.n}} language-model proposals, both CI-checked | Iterated proposal loops, in which the model sees the gate's verdicts and revises |
 
 : Roadmap status.
 

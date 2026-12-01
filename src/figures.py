@@ -1,51 +1,90 @@
-"""Publication figures drawn from the Lean exports (``data/stats/``).
+"""Publication figures, cover and graphical abstracts drawn from the Lean exports.
 
-Every figure is computed from data the Lean side printed — declaration
-statistics (``Reports/Stats.lean``) or evaluations of the formal definitions
-(``Reports/Export.lean``) — so the pictures and the theorems share one source.
+Every figure is computed from data the project generates — declaration
+statistics (``Reports/Stats.lean``), evaluations of the formal definitions
+(``Reports/Export.lean``), the evidence registry, the corpus shards and the
+generated summaries under ``data/`` — so the pictures and the theorems share one
+source, and no count is typed by hand.
 
-Colour follows the validated reference palette (categorical slots in fixed
-order; one-hue sequential ramp; recessive ink and grid).  Light categorical
-slots fall below 3:1 contrast on white, so every figure carries direct labels or
-a legend: colour never carries identity alone.
+One visual system runs through every figure:
+
+* a left-aligned bold title with a secondary-ink subtitle computed from the data;
+* recessive chrome: hairline grids, no top/right spines, secondary-ink ticks;
+* layers keep one categorical slot each (L0…L4 = slots 1…5) everywhere;
+* axiom strength is *ordinal* (no axioms → ``Classical.choice``) and uses one blue
+  ramp, light to dark; the two non-foundational profiles (a registered premise,
+  the tracked ``sorry``) take the orange and red accents;
+* direct labels carry identity wherever a mark is large enough, so colour never
+  carries meaning alone (the light categorical slots sit below 3:1 on white).
+
+Scripts that matplotlib cannot shape (Hebrew, Arabic, Devanagari, CJK) are set
+with Pillow's RAQM layout engine and placed as images; without RAQM or the font
+the line is skipped rather than drawn wrongly.
 """
 
 from __future__ import annotations
 
 import json
-from collections import defaultdict
+import math
+import textwrap
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, PathPatch, Rectangle  # noqa: E402
+from matplotlib.path import Path as MplPath  # noqa: E402
 
 from premises import IMPORT_RE, module_of, registry_from_lean  # noqa: E402
 
+# ---------------------------------------------------------------- palette (validated reference instance)
+
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
-SURFACE, INK, INK2, GRID, NEUTRAL = "#ffffff", "#191919", "#666666", "#e6e6e6", "#efefef"
+SURFACE, INK, INK2, GRID, NEUTRAL = "#ffffff", "#191919", "#666666", "#e7e7e7", "#efefef"
+BASELINE, PAGE = "#c2c2c2", "#f9f9f9"
 LAYER_NAMES = ["L0 corpora", "L1 grammars", "L2 transmission", "L3 law", "L4 doctrine"]
+LAYER_SHORT = ["L0", "L1", "L2", "L3", "L4"]
 DPI = 200
 
+PROFILE_ORDER = ["no axioms", "propext only", "propext + Quot.sound", "uses Classical.choice",
+                 "registered premise", "tracked sorry"]
+# ordinal ramp for the four foundational profiles (ordinal steps 250…700), accents for the two others
+PROFILE_COLORS = {"no axioms": "#9dc8f7", "propext only": "#519ced", "propext + Quot.sound": "#2370cd",
+                  "uses Classical.choice": "#0f4a96", "registered premise": SERIES[1], "tracked sorry": SERIES[7]}
+PROFILE_SHORT = {"no axioms": "no axioms", "propext only": "propext", "propext + Quot.sound": "+ Quot.sound",
+                 "uses Classical.choice": "+ choice", "registered premise": "premise", "tracked sorry": "sorry"}
+
+TRADITIONS = [("Core", "Core engines"), ("Biblical", "Biblical"), ("Talmudic", "Talmudic"),
+              ("Islamic", "Islamic"), ("Vedic", "Vedic"), ("NavyaNyaya", "Navya-Nyāya"),
+              ("Buddhist", "Buddhist"), ("Jain", "Jain"), ("Chinese", "Chinese"), ("Oral", "Ifá (oral)")]
+TRADITION_LABEL = dict(TRADITIONS)
+NOTES_PREFIX = "Scripture.Biblical.Theology.Notes."
+
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
-    "xtick.color": INK2, "ytick.color": INK2, "axes.titlesize": 10, "axes.titleweight": "bold",
-    "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": SURFACE,
-    "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE, "text.color": INK,
+    "font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": BASELINE, "axes.labelcolor": INK2,
+    "axes.labelsize": 7.5, "xtick.color": INK2, "ytick.color": INK2, "xtick.labelsize": 7,
+    "ytick.labelsize": 7, "axes.titlesize": 9, "axes.titleweight": "bold", "axes.titlecolor": INK,
+    "axes.titlepad": 6, "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": SURFACE,
+    "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE, "text.color": INK, "legend.fontsize": 7,
+    "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+    "axes.linewidth": 0.6,
 })
 
 
 def label_ink(fill: str) -> str:
-    """White label on a categorical fill, near-black on yellow."""
-    return "#0b0b0b" if fill.lower() in ("#f2a600", "#fbb315", "#cce3fd", "#9dc8f7") else "#ffffff"
+    """White label on a categorical fill, near-black on yellow and the light ramp steps."""
+    return "#0b0b0b" if fill.lower() in ("#f2a600", "#fbb315", "#cce3fd", "#9dc8f7", "#84b9f3", "#efefef", "#519ced",
+                                         "#ee7fac", "#00b894") else "#ffffff"
 
 
-def _save(fig, out: Path) -> Path:
+def _save(fig, out: Path, dpi: int = DPI) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, dpi=DPI, bbox_inches="tight", metadata={"Software": None})
+    fig.savefig(out, dpi=dpi, bbox_inches="tight", pad_inches=0.06, metadata={"Software": None})
     plt.close(fig)
     return out
 
@@ -55,7 +94,32 @@ def _grid(ax, axis: str = "y") -> None:
     ax.set_axisbelow(True)
 
 
-# ---------------------------------------------------------------- architecture
+def _bare(ax) -> None:
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.tick_params(length=0)
+
+
+def _headline(fig, title: str, subtitle: str = "", y: float = 1.0) -> None:
+    """Left-aligned figure title and a secondary-ink subtitle."""
+    fig.text(0.0, y, title, ha="left", va="bottom", fontsize=10, fontweight="bold", color=INK,
+             transform=fig.transFigure)
+    if subtitle:
+        fig.text(0.0, y - 0.005, subtitle, ha="left", va="top", fontsize=7.5, color=INK2,
+                 transform=fig.transFigure)
+
+
+def _panel_title(ax, title: str, subtitle: str = "") -> None:
+    ax.set_title(title, loc="left", fontsize=8.5, pad=14 if subtitle else 6)
+    if subtitle:
+        ax.text(0, 1.015, subtitle, transform=ax.transAxes, fontsize=6.8, color=INK2, va="bottom", ha="left")
+
+
+def _fmt(n: float) -> str:
+    return f"{n:,.0f}" if float(n).is_integer() else f"{n:,}"
+
+
+# ---------------------------------------------------------------- modules and traditions
 
 def module_graph(lean_root: Path) -> tuple[dict[str, int], list[tuple[str, str]]]:
     """Registered modules with layers, and Scripture-internal import edges."""
@@ -75,47 +139,560 @@ def short(mod: str) -> str:
     return mod.removeprefix("Scripture.").replace("Core.", "Core·").replace("Biblical.Theology.", "Theology.")
 
 
+def tradition_of(mod: str) -> str:
+    parts = mod.split(".")
+    return parts[1] if len(parts) > 1 else mod
+
+
+def tradition_order(keys) -> list[str]:
+    known = [k for k, _ in TRADITIONS if k in keys]
+    return known + sorted(k for k in keys if k not in TRADITION_LABEL)
+
+
+def theorem_table(decls: list[dict]) -> dict[str, list[dict]]:
+    """Authored theorems per module."""
+    out: dict[str, list[dict]] = defaultdict(list)
+    for d in decls:
+        if d["kind"] == "theorem" and not d.get("generated"):
+            out[d["module"]].append(d)
+    return out
+
+
+def profile_of(axioms: list[str]) -> str:
+    from stats import axiom_profile
+
+    return axiom_profile(axioms)
+
+
+# ---------------------------------------------------------------- script text as images (RAQM shaping)
+
+_RTL = ((0x0590, 0x08FF),)
+_CJK = ((0x2E80, 0x9FFF), (0xF900, 0xFAFF), (0xFF00, 0xFFEF))
+
+
+def _in(ranges, text: str) -> bool:
+    return any(lo <= ord(ch) <= hi for ch in text for lo, hi in ranges)
+
+
+def _font_path(text: str) -> Path:
+    if _in(_CJK, text):
+        candidates = [Path("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"),
+                      Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")]
+    else:
+        candidates = [Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")]
+    candidates.append(Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans.ttf")
+    return next(p for p in candidates if p.is_file())
+
+
+def script_image(text: str, points: float, color: str = INK, scale: float = 6.0):
+    """Shaped text rendered to an RGBA array (``None`` if it cannot be shaped here)."""
+    from PIL import Image, ImageDraw, ImageFont, features
+
+    raqm = features.check("raqm")
+    if _in(_RTL, text) and not raqm:
+        return None
+    engine = ImageFont.Layout.RAQM if raqm else ImageFont.Layout.BASIC
+    font = ImageFont.truetype(str(_font_path(text)), max(8, int(points * scale)), layout_engine=engine)
+    probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    left, top, right, bottom = probe.textbbox((0, 0), text, font=font)
+    pad = int(points * scale * 0.15)
+    img = Image.new("RGBA", (right - left + 2 * pad, bottom - top + 2 * pad), (255, 255, 255, 0))
+    ImageDraw.Draw(img).text((pad - left, pad - top), text, font=font, fill=color)
+    return np.asarray(img)
+
+
+def place_text_image(ax, arr, x: float, y: float, scale: float = 6.0, align=(0.0, 0.5), zorder: int = 5):
+    box = AnnotationBbox(OffsetImage(arr, zoom=1.0 / scale, dpi_cor=True), (x, y), xycoords=ax.transAxes,
+                         frameon=False, box_alignment=align, pad=0, zorder=zorder)
+    ax.add_artist(box)
+    return box
+
+
+def fit_words(text: str, points: float, width_pt: float, scale: float = 6.0) -> str:
+    """The longest prefix of ``text`` (by words, or by characters for unspaced scripts) that fits ``width_pt``."""
+    units = text.split() if " " in text.strip() else list(text)
+    joiner = " " if " " in text.strip() else ""
+    for k in range(len(units), 0, -1):
+        candidate = joiner.join(units[:k]) + ("" if k == len(units) else " …")
+        arr = script_image(candidate, points, scale=scale)
+        if arr is None or arr.shape[1] / scale <= width_pt:
+            return candidate
+    return units[0] if units else ""
+
+
+def corpus_openings(root: Path) -> list[tuple[str, str]]:
+    """(reference, text) of the opening unit of each tradition, read from the committed corpora."""
+    import sys
+
+    sys.path.insert(0, str(root / "src"))
+    from corpus_ingest import unpack_blob
+
+    shard_dir = root / "data" / "corpus" / "shards"
+    wanted = [("oshb", "Gen.1.1", "Gen 1:1"), ("sblgnt", "John 1:1", "John 1:1"), ("quran", "Q 1:1", "Q 1:1"),
+              ("mishnah_berakhot", "Mishnah Berakhot 1:1", "m. Berakhot 1:1"), ("rigveda", "RV 1.1.1", "RV 1.1.1"),
+              ("dhp", "Dhp 1", "Dhp 1"), ("lunyu", "Lunyu 1.1", "Lunyu 1.1")]
+    out = []
+    for shard, ref, label in wanted:
+        loci, blob = shard_dir / f"{shard}.loci", shard_dir / f"{shard}.bin"
+        if not (loci.is_file() and blob.is_file()):
+            continue
+        uid = next((int(line.split("\t")[1], 16) for line in loci.read_text(encoding="utf-8").splitlines()
+                    if line.split("\t")[-1] == ref), None)
+        texts = dict(unpack_blob(blob.read_bytes()))
+        if uid in texts:
+            out.append((label, " ".join(texts[uid].split())))
+    sample = json.loads((root / "data" / "upstream" / "sample_corpus.json").read_text(encoding="utf-8"))["units"]
+    for unit in sample:
+        if unit["tradition"].startswith(("jain/", "chinese/daodejing", "chinese/yijing")):
+            ref = unit["ref"].split(" (")[0]
+            out.append((" ".join(ref.split()[:2]) if len(ref) > 16 else ref, unit["text"]))
+    return out
+
+
+# ---------------------------------------------------------------- cover
+
+def _mosaic_geometry(sizes: list[int], width: float, height: float, gap: float, min_w: list[float]):
+    """Rows per column and square cell size (inches) that best fill a band."""
+    best = (0.0, 1)
+    for rows in range(4, 80):
+        cols = [math.ceil(n / rows) for n in sizes]
+        cell = min(height / rows, (width - gap * (len(sizes) - 1)) / max(sum(cols), 1))
+        used = sum(max(c * cell, m) for c, m in zip(cols, min_w)) + gap * (len(sizes) - 1)
+        if used <= width and cell > best[0]:
+            best = (cell, rows)
+    return best
+
+
+def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out: Path) -> Path:
+    """Every authored theorem as one mark, by tradition and layer, under the openings of the corpora."""
+    thms = theorem_table(decls)
+    by_trad: dict[str, list[tuple[int, int, str]]] = defaultdict(list)
+    for mod, rows in thms.items():
+        for d in rows:
+            by_trad[tradition_of(mod)].append((d["layer"], PROFILE_ORDER.index(profile_of(d["axioms"])), d["name"]))
+    order = tradition_order(by_trad)
+    W, H = 7.2, 5.3
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+
+    # --- band 1: the opening unit of each corpus, in its own script (read from the committed shards)
+    openings = corpus_openings(root)
+    cols = 2
+    col_w = (W - 0.1) / cols
+    rows_n = math.ceil(len(openings) / cols)
+    top, line_h = H - 0.08, 0.205
+    for i, (ref, text) in enumerate(openings):
+        c, r = i % cols, i // cols
+        x0, y = 0.05 + c * col_w, top - (r + 0.5) * line_h
+        ax.text(x0, y, ref, fontsize=4.5, color=INK2, ha="left", va="center", fontweight="bold")
+        fitted = fit_words(text, 5.8, (col_w - 0.95) * 72)
+        arr = script_image(fitted, 5.8, color="#2b2b2b")
+        if arr is not None:
+            box = AnnotationBbox(OffsetImage(arr, zoom=1 / 6.0), (x0 + 0.86, y), xycoords="data", frameon=False,
+                                 box_alignment=(0.0, 0.5), pad=0)
+            ax.add_artist(box)
+    sep = top - rows_n * line_h - 0.06
+    ax.plot([0.05, W - 0.05], [sep, sep], color=BASELINE, linewidth=0.5)
+
+    # --- band 2: the theorem mosaic, one square per authored theorem, filled to the band
+    base, band_top = 0.62, sep - 0.14
+    gap = 0.16
+    labels = [TRADITION_LABEL.get(t, t) for t in order]
+    min_w = [0.068 * len(lab) * 0.62 + 0.05 for lab in labels]
+    cell, rows_per_col = _mosaic_geometry([len(by_trad[t]) for t in order], W - 0.1, band_top - base, gap, min_w)
+    widths = [math.ceil(len(by_trad[t]) / rows_per_col) * cell for t in order]
+    slots = [max(w, m) for w, m in zip(widths, min_w)]
+    x = (W - (sum(slots) + gap * (len(order) - 1))) / 2
+    for t, bw, slot, lab in zip(order, widths, slots, labels):
+        items = sorted(by_trad[t])
+        bx = x + (slot - bw) / 2
+        for k, (layer, prof, _) in enumerate(items):
+            cx, cy = bx + (k // rows_per_col) * cell, base + (k % rows_per_col) * cell
+            ax.add_patch(Rectangle((cx, cy), cell * 0.82, cell * 0.82, facecolor=PROFILE_COLORS[PROFILE_ORDER[prof]],
+                                   edgecolor="none"))
+        runs: list[list[int]] = []
+        for k, (layer, _, _) in enumerate(items):
+            colk = k // rows_per_col
+            if not runs or runs[-1][0] != layer:
+                runs.append([layer, colk, colk])
+            runs[-1][2] = colk
+        for layer, c0, c1 in runs:
+            ax.plot([bx + c0 * cell, bx + (c1 + 1) * cell - cell * 0.18], [base - 0.05] * 2, color=SERIES[layer],
+                    linewidth=1.5, solid_capstyle="butt")
+        ax.text(x + slot / 2, base - 0.11, lab, ha="center", va="top", fontsize=5.3, color=INK, fontweight="bold")
+        ax.text(x + slot / 2, base - 0.24, f"{len(items):,}", ha="center", va="top", fontsize=5, color=INK2)
+        x += slot + gap
+
+    # --- band 3: keys and totals, all computed
+    ly = 0.2
+    lx = 0.05
+    for name in PROFILE_ORDER:
+        n = sum(1 for t in order for it in by_trad[t] if PROFILE_ORDER[it[1]] == name)
+        if not n:
+            continue
+        ax.add_patch(Rectangle((lx, ly - 0.035), 0.07, 0.07, facecolor=PROFILE_COLORS[name], edgecolor="none"))
+        label = f"{PROFILE_SHORT[name]} {n:,}"
+        ax.text(lx + 0.1, ly, label, fontsize=4.8, color=INK2, va="center")
+        lx += 0.2 + 0.042 * len(label)
+    lx += 0.1
+    for layer in range(5):
+        ax.plot([lx, lx + 0.14], [ly] * 2, color=SERIES[layer], linewidth=1.5, solid_capstyle="butt")
+        ax.text(lx + 0.17, ly, LAYER_NAMES[layer], fontsize=4.8, color=INK2, va="center")
+        lx += 0.24 + 0.042 * len(LAYER_NAMES[layer])
+    m = evidence["measured"]
+    ax.text(0.05, 0.06, f"one square per authored theorem ({sum(len(v) for v in by_trad.values()):,}), coloured by "
+            f"the strongest axiom it uses, grouped by tradition and layer · {m['gates']['declarations_audited']:,} "
+            f"declarations audited · {m['lean']['registered_modules']} modules · "
+            f"{m['shards']['total_units']:,} content addresses in {len(m['shards']['by_shard'])} pinned corpora",
+            fontsize=4.6, color=INK2, va="center")
+    return _save(fig, out, dpi=300)
+
+
+# ---------------------------------------------------------------- graphical abstract 1: the map
+
+def _claims_by_cell(lean_root: Path, layers: dict[str, int]) -> dict[tuple[str, int], list[str]]:
+    from formalization_map import CLAIMS
+
+    mods = sorted(layers, key=len, reverse=True)
+    out: dict[tuple[str, int], list[str]] = defaultdict(list)
+    for layer, _, claim, name in CLAIMS:
+        mod = next((m for m in mods if name.startswith(m + ".")), None)
+        if mod is not None:
+            out[(tradition_of(mod), int(layer[1]))].append(claim)
+    return out
+
+
+def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
+    """Traditions × layers: modules, theorems and one certified result per cell."""
+    layers, _ = module_graph(lean_root)
+    thms = theorem_table(decls)
+    claims = _claims_by_cell(lean_root, layers)
+    cells: dict[tuple[str, int], dict] = defaultdict(lambda: {"modules": 0, "theorems": 0})
+    for mod, layer in layers.items():
+        c = cells[(tradition_of(mod), layer)]
+        c["modules"] += 1
+        c["theorems"] += len(thms.get(mod, []))
+    trads = tradition_order({t for t, _ in cells})
+    fig = plt.figure(figsize=(7.3, 7.6))
+    ax = fig.add_axes([0.0, 0.0, 1.0, 0.93])
+    nrow, ncol = len(trads), 5
+    left = 1.35
+    ax.set_xlim(0, left + ncol)
+    ax.set_ylim(-0.25, nrow + 0.75)
+    ax.axis("off")
+    max_t = max(c["theorems"] for c in cells.values()) or 1
+    for j in range(ncol):
+        tot_t = sum(c["theorems"] for (t, l), c in cells.items() if l == j)
+        tot_m = sum(c["modules"] for (t, l), c in cells.items() if l == j)
+        ax.add_patch(Rectangle((left + j + 0.03, nrow + 0.08), 0.94, 0.55, facecolor=SERIES[j], edgecolor="none"))
+        ax.text(left + j + 0.5, nrow + 0.44, LAYER_NAMES[j], ha="center", va="center", fontsize=7.4,
+                fontweight="bold", color=label_ink(SERIES[j]))
+        ax.text(left + j + 0.5, nrow + 0.2, f"{tot_m} modules · {tot_t} thm", ha="center", va="center",
+                fontsize=5.6, color=label_ink(SERIES[j]))
+    for i, t in enumerate(trads):
+        y = nrow - 1 - i
+        tot = sum(c["theorems"] for (tt, l), c in cells.items() if tt == t)
+        mods = sum(c["modules"] for (tt, l), c in cells.items() if tt == t)
+        ax.text(0.02, y + 0.62, TRADITION_LABEL.get(t, t), fontsize=8, fontweight="bold", color=INK, va="center")
+        ax.text(0.02, y + 0.38, f"{mods} module{'s' * (mods != 1)}\n{tot} theorem{'s' * (tot != 1)}", fontsize=6,
+                color=INK2, va="center", linespacing=1.25)
+        ax.plot([0, left + ncol], [y, y], color=GRID, linewidth=0.6)
+        for j in range(ncol):
+            c = cells.get((t, j))
+            x0 = left + j
+            if not c:
+                ax.text(x0 + 0.5, y + 0.5, "·", ha="center", va="center", color=BASELINE, fontsize=10)
+                continue
+            ax.add_patch(FancyBboxPatch((x0 + 0.04, y + 0.05), 0.92, 0.9, boxstyle="round,pad=0,rounding_size=0.05",
+                                        facecolor=SERIES[j] + "1a", edgecolor=SERIES[j] + "66", linewidth=0.6))
+            frac = math.sqrt(c["theorems"] / max_t)
+            ax.add_patch(Rectangle((x0 + 0.08, y + 0.11), 0.05, 0.78 * max(frac, 0.02), facecolor=SERIES[j],
+                                   edgecolor="none"))
+            ax.text(x0 + 0.17, y + 0.83, f"{c['theorems']}", fontsize=8.5, fontweight="bold", color=INK, va="center")
+            ax.text(x0 + 0.17 + 0.075 * len(str(c["theorems"])) + 0.03, y + 0.825,
+                    "theorem" + ("" if c["theorems"] == 1 else "s") + f" · {c['modules']} mod.",
+                    fontsize=5.2, color=INK2, va="center")
+            claim = (claims.get((t, j)) or [""])[0]
+            if claim:
+                ax.text(x0 + 0.17, y + 0.66, textwrap.fill(claim, 24, max_lines=4, placeholder=" …"),
+                        fontsize=5.0, color=INK, va="top", linespacing=1.18)
+    ax.plot([0, left + ncol], [nrow, nrow], color=BASELINE, linewidth=0.6)
+    _headline(fig, "The library at a glance: traditions × layers",
+              "Each cell: authored theorems (bar height ∝ √count), modules, and one certified result from the "
+              "formalization map", y=0.985)
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- graphical abstract 2: the flow
+
+def _ribbon(ax, x0, y0a, y0b, x1, y1a, y1b, color, alpha=0.38):
+    xm = (x0 + x1) / 2
+    verts = [(x0, y0a), (xm, y0a), (xm, y1a), (x1, y1a), (x1, y1b), (xm, y1b), (xm, y0b), (x0, y0b), (x0, y0a)]
+    codes = [MplPath.MOVETO, MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4, MplPath.LINETO,
+             MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4, MplPath.CLOSEPOLY]
+    ax.add_patch(PathPatch(MplPath(verts, codes), facecolor=color, edgecolor="none", alpha=alpha))
+
+
+def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out: Path) -> Path:
+    """From pinned text to audited theorem: the pipeline, and how theorems flow into axiom profiles."""
+    m = evidence["measured"]
+    by = summary["declarations"]["by_layer"]
+    fig = plt.figure(figsize=(7.3, 7.6))
+    # --- pipeline strip
+    ax = fig.add_axes([0.0, 0.69, 1.0, 0.235])
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 2.3)
+    ax.axis("off")
+    shards = m["shards"]["by_shard"]
+    hand, llm = gate4["verdicts"], gate4_llm["verdicts"]
+    stages = [
+        ("Pinned corpora", f"{len(shards)} shards", f"{m['shards']['total_units']:,} content addresses",
+         "SHA-256 · verify_sound"),
+        ("Five layers", f"{m['lean']['registered_modules']} modules", f"{m['lean']['theorems']:,} theorems",
+         f"{m['lean']['lean_lines']:,} lines of Lean"),
+        ("Gates 0, 2, 3", f"{m['gates']['declarations_audited']:,}", "declarations audited",
+         "in every lake build"),
+        ("Premise ledger", f"{m['ledger']['layer4_theorems']} L4 entries",
+         f"{sum(1 for k in m['ledger']['axiom_usage'] if k not in ('propext', 'Quot.sound', 'Classical.choice', 'sorryAx'))} registered premise",
+         f"{m['ledger']['axiom_usage'].get('sorryAx', 0)} tracked sorry"),
+        ("Gate 4", f"{hand['accepted'] + llm['accepted']} of {gate4['candidates'] + gate4_llm['candidates']} accepted",
+         f"hand-written {hand['accepted']}/{gate4['candidates']}", f"blind model {llm['accepted']}/{gate4_llm['candidates']}"),
+    ]
+    w = 1.78
+    for i, (title, big, mid, small) in enumerate(stages):
+        x0 = 0.05 + i * 1.99
+        ax.add_patch(FancyBboxPatch((x0, 0.15), w, 1.75, boxstyle="round,pad=0,rounding_size=0.08",
+                                    facecolor=PAGE, edgecolor=BASELINE, linewidth=0.6))
+        ax.add_patch(Rectangle((x0, 1.68), w, 0.22, facecolor=SERIES[0] if i < 4 else SERIES[2], edgecolor="none"))
+        ax.text(x0 + w / 2, 1.79, title, ha="center", va="center", fontsize=7, fontweight="bold", color="#ffffff")
+        ax.text(x0 + w / 2, 1.3, big, ha="center", va="center", fontsize=8.6, fontweight="bold", color=INK)
+        ax.text(x0 + w / 2, 0.86, mid, ha="center", va="center", fontsize=6.3, color=INK)
+        ax.text(x0 + w / 2, 0.46, small, ha="center", va="center", fontsize=5.8, color=INK2)
+        if i < len(stages) - 1:
+            ax.annotate("", xy=(x0 + w + 0.2, 1.02), xytext=(x0 + w + 0.01, 1.02),
+                        arrowprops=dict(arrowstyle="-|>", color=INK2, lw=0.8, mutation_scale=7))
+    ax.text(0.05, 2.12, "From pinned text to audited theorem", fontsize=10, fontweight="bold", color=INK)
+
+    # --- Sankey: layers → axiom profiles (same unit on both sides: authored theorems)
+    sx = fig.add_axes([0.0, 0.0, 1.0, 0.64])
+    sx.set_xlim(0, 10)
+    total = sum(by[str(l)]["theorems"] for l in range(5))
+    gap = 0.012 * total
+    sx.set_ylim(-0.02 * total, total + 6 * gap + 0.08 * total)
+    sx.axis("off")
+    prof_tot = {p: sum(by[str(l)]["axiom_profile"].get(p, 0) for l in range(5)) for p in PROFILE_ORDER}
+    profiles = [p for p in PROFILE_ORDER if prof_tot[p]]
+    xl, xr, nodew = 2.0, 7.2, 0.22
+    yl, yr = {}, {}
+    y = total + 4 * gap
+    for l in reversed(range(5)):
+        h = by[str(l)]["theorems"]
+        yl[l] = [y - h, y]
+        y -= h + gap
+    y = total + 5 * gap
+    for p in profiles:
+        h = prof_tot[p]
+        yr[p] = [y - h, y]
+        y -= h + gap
+    cur_l = {l: yl[l][1] for l in range(5)}
+    cur_r = {p: yr[p][1] for p in profiles}
+    for l in reversed(range(5)):
+        for p in profiles:
+            n = by[str(l)]["axiom_profile"].get(p, 0)
+            if not n:
+                continue
+            _ribbon(sx, xl + nodew, cur_l[l], cur_l[l] - n, xr, cur_r[p], cur_r[p] - n, SERIES[l])
+            cur_l[l] -= n
+            cur_r[p] -= n
+    for l in range(5):
+        a, b = yl[l]
+        sx.add_patch(Rectangle((xl, a), nodew, b - a, facecolor=SERIES[l], edgecolor="none"))
+        sx.text(xl - 0.08, (a + b) / 2, f"{LAYER_NAMES[l]}\n{b - a:,} theorems", ha="right", va="center",
+                fontsize=6.8, color=INK, linespacing=1.2)
+    for p in profiles:
+        a, b = yr[p]
+        sx.add_patch(Rectangle((xr, a), nodew, max(b - a, total * 0.003), facecolor=PROFILE_COLORS[p], edgecolor="none"))
+        share = 100 * (b - a) / total
+        sx.text(xr + nodew + 0.08, (a + b) / 2, f"{p}\n{b - a:,} theorems · {share:.1f}%", ha="left", va="center",
+                fontsize=6.8, color=INK, linespacing=1.2)
+    sx.text(0.05, total + 6 * gap + 0.05 * total, "Where each layer's theorems land on the axiom ledger",
+            fontsize=10, fontweight="bold", color=INK, va="bottom")
+    sx.text(0.05, total + 6 * gap + 0.012 * total,
+            "Ribbons carry authored theorems from their layer to the strongest axiom they use "
+            "(Lean.collectAxioms); width ∝ count", fontsize=7, color=INK2, va="bottom")
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- graphical abstract 3: the atlas
+
+def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gate4: dict, gate4_llm: dict,
+                 notes: dict, out: Path) -> Path:
+    """Six results, six small multiples, each with a computed headline."""
+    fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.95, "wspace": 0.42})
+    (a1, a2), (a3, a4), (a5, a6) = axes
+
+    census = summary["domain"]["af_census"]
+    ks = [0, 1, 2, 3]
+    st = [sum(census["stable_counts"][g].get(str(k), 0) for g in census["stable_counts"]) for k in ks]
+    cf = [sum(census["cf2_counts"][g].get(str(k), 0) for g in census["cf2_counts"]) for k in ks]
+    for s, (vals, name, color) in enumerate([(st, "stable", SERIES[1]), (cf, "CF2", SERIES[0])]):
+        xs = [k + (s - 0.5) * 0.38 for k in ks]
+        a1.bar(xs, vals, width=0.36, color=color, edgecolor=SURFACE, linewidth=1.5, label=name)
+    a1.set_xticks(ks)
+    a1.set_xlabel("extensions per framework")
+    a1.legend(frameon=False, loc="upper right")
+    _grid(a1)
+    _panel_title(a1, "Argumentation", f"{census['no_stable']} of {census['frameworks']} frameworks lack a stable "
+                 f"extension; {census['no_cf2']} lack a CF2 one")
+
+    eds = sorted(apparatus["agree_percent"], key=lambda e: -apparatus["agree_percent"][e])
+    vals = [apparatus["agree_percent"][e] for e in eds]
+    a2.hlines(range(len(eds)), 0, vals, color=GRID, linewidth=2)
+    a2.scatter(vals, range(len(eds)), s=36, color=SERIES[0], zorder=3, edgecolor=SURFACE, linewidth=1)
+    for i, v in enumerate(vals):
+        a2.text(v + 2, i, f"{v:g}%", va="center", fontsize=6.5, color=INK)
+    a2.set_yticks(range(len(eds)), eds)
+    a2.invert_yaxis()
+    a2.set_xlim(0, 112)
+    a2.set_xlabel("apparatus units where the edition prints the SBLGNT reading")
+    _grid(a2, "x")
+    _panel_title(a2, "Greek New Testament apparatus", f"{apparatus['units']:,} variation units across 27 books")
+
+    certs = [c for c in menger["certificates"] if c["in_lean"]]
+    pts = Counter((c["chains"], c["corroboration"]) for c in certs)
+    top = max(c["chains"] for c in certs) + 1
+    a3.plot([0, top], [0, top], color=GRID, linewidth=1)
+    for (x, y), n in pts.items():
+        a3.scatter([x], [y], s=14 + 16 * n, color=SERIES[2], alpha=0.9, edgecolor=SURFACE, linewidth=0.8, zorder=3)
+    a3.set_xlim(0, top)
+    a3.set_ylim(0, max(c["corroboration"] for c in certs) + 1)
+    a3.set_xlabel("chains counted")
+    a3.set_ylabel("certified corroboration")
+    _grid(a3, "both")
+    _panel_title(a3, "Isnād corroboration (exact)", f"{menger['narrator_chains_total']} chains → "
+                 f"{menger['narrator_corroboration_total']} independent routes, {len(certs)} certificates")
+
+    stems = sorted((r for r in domain["oshb_coverage"]["stem_tokens"] if r["lang"] == "hebrew"),
+                   key=lambda r: -r["tokens"])[:7][::-1]
+    a4.barh(range(len(stems)), [r["tokens"] for r in stems], color=SERIES[0], height=0.66)
+    a4.set_yticks(range(len(stems)), [r["stem"] for r in stems])
+    a4.set_xscale("log")
+    a4.set_xlabel("verbal forms (log scale)")
+    _grid(a4, "x")
+    cov = domain["oshb_coverage"]
+    _panel_title(a4, "Hebrew verbal stems", f"all {cov['codes']:,} morphology codes round-trip; "
+                 f"{cov['tokens']:,} tagged words")
+
+    sets = [("hand-written", gate4), ("blind model", gate4_llm)]
+    for i, (name, s) in enumerate(sets):
+        acc, rej = s["verdicts"]["accepted"], s["verdicts"]["rejected"]
+        a5.barh(i, acc, color=SERIES[2], height=0.55, edgecolor=SURFACE, linewidth=1.5)
+        a5.barh(i, rej, left=acc, color=SERIES[7], height=0.55, edgecolor=SURFACE, linewidth=1.5)
+        a5.text(acc / 2, i, f"{acc} accepted", ha="center", va="center", fontsize=6.3, color=label_ink(SERIES[2]))
+        a5.text(acc + rej / 2, i, f"{rej} rejected", ha="center", va="center", fontsize=6.3, color="#ffffff")
+    a5.set_yticks(range(len(sets)), [n for n, _ in sets])
+    a5.invert_yaxis()
+    a5.set_xlabel("candidate formalizations")
+    _grid(a5, "x")
+    cats = Counter(c for s in (gate4, gate4_llm) for c, n in s["rejection_categories"].items() for _ in range(n))
+    _panel_title(a5, "Gate 4 verdicts", f"{len(cats)} distinct rejection causes across both runs")
+
+    fams: dict[str, list[int]] = defaultdict(list)
+    for name, r in notes["per_module"].items():
+        fam = ("Gödel variants" if name.startswith("Goedel") else "Scott variants" if name.startswith("Scott")
+               else "embedding tests" if name.startswith("Tests") else "embeddings" if name.startswith(("HOML", "Modal"))
+               else "corollaries")
+        fams[fam].append(r["theorems"])
+    order = sorted(fams, key=lambda f: -sum(fams[f]))
+    a6.barh(range(len(order)), [sum(fams[f]) for f in order], color=SERIES[4], height=0.6)
+    for i, f in enumerate(order):
+        a6.text(sum(fams[f]) + 2, i, f"{len(fams[f])} modules", va="center", fontsize=6.2, color=INK2)
+    a6.set_yticks(range(len(order)), order)
+    a6.invert_yaxis()
+    a6.set_xlim(0, max(sum(v) for v in fams.values()) * 1.35)
+    a6.set_xlabel("theorems ported")
+    _grid(a6, "x")
+    _panel_title(a6, "Ontological arguments, premises explicit",
+                 f"{notes['axioms_original']} axioms → hypotheses; {notes['theorems_ported']} theorems ported")
+    fig.text(0.0, 0.985, "Six results at a glance", fontsize=10, fontweight="bold", color=INK, va="bottom")
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- architecture (swimlanes)
+
 def fig_architecture(lean_root: Path, summary: dict, out: Path) -> Path:
     layers, edges = module_graph(lean_root)
-    theorems = defaultdict(int)
-    for row in summary.get("_decls", []):
-        if row["kind"] == "theorem":
-            theorems[row["module"]] += 1
-    cols: dict[int, list[str]] = defaultdict(list)
-    for mod, layer in layers.items():
-        cols[layer].append(mod)
-    pos = {}
-    height = max(len(v) for v in cols.values())
-    for layer, mods in cols.items():
-        mods.sort(key=lambda m: (not m.startswith("Scripture.Core"), m))
-        offset = (height - len(mods)) / 2
-        for i, m in enumerate(mods):
-            pos[m] = (layer * 3.2, height - (offset + i))
-    fig, ax = plt.subplots(figsize=(11, 7.2))
+    thms = theorem_table(summary.get("_decls", []))
+    notes = sorted(m for m in layers if m.startswith(NOTES_PREFIX))
+    cluster = "⟨Notes⟩"
+    rep = {m: cluster for m in notes}
+    nodes = {rep.get(m, m): layers[m] for m in layers}
+    node_thm: dict[str, int] = defaultdict(int)
+    for m in layers:
+        node_thm[rep.get(m, m)] += len(thms.get(m, []))
+    trads = tradition_order({tradition_of(m) for m in layers})
+    cells: dict[tuple[str, int], list[str]] = defaultdict(list)
+    for n, l in nodes.items():
+        trad = "Biblical" if n == cluster else tradition_of(n)
+        cells[(trad, l)].append(n)
+    slot = 0.34
+    row_h = {t: max(max((len(cells[(t, l)]) + (2 if cluster in cells[(t, l)] else 0)) for l in range(5)), 1)
+             for t in trads}
+    total_h = sum(row_h[t] * slot + 0.3 for t in trads)
+    colw = 2.25
+    pos: dict[str, tuple[float, float]] = {}
+    fig, ax = plt.subplots(figsize=(10.4, 0.42 * total_h / slot * slot * 2.4 + 1.2))
+    y = total_h
+    for t in trads:
+        h = row_h[t] * slot + 0.3
+        ax.add_patch(Rectangle((-1.75, y - h), 1.6, h - 0.06, facecolor=PAGE, edgecolor="none"))
+        ax.text(-1.68, y - 0.18, TRADITION_LABEL.get(t, t), fontsize=7.6, fontweight="bold", va="top", color=INK)
+        n_mod = sum(1 for m in layers if tradition_of(m) == t)
+        n_thm = sum(len(thms.get(m, [])) for m in layers if tradition_of(m) == t)
+        ax.text(-1.68, y - 0.45, f"{n_mod} modules · {n_thm} thm", fontsize=6, va="top", color=INK2)
+        for l in range(5):
+            members = sorted(cells[(t, l)], key=lambda n: (n == cluster, n))
+            for k, n in enumerate(members):
+                pos[n] = (l * colw, y - 0.3 - (k + 0.5) * slot)
+        ax.plot([-1.75, 5 * colw - 0.1], [y - h + 0.0, y - h + 0.0], color=GRID, linewidth=0.5)
+        y -= h
+    for l in range(5):
+        ax.text(l * colw - 0.1, total_h + 0.22, LAYER_NAMES[l], fontsize=8, fontweight="bold", color=INK, va="bottom")
+        ax.plot([l * colw - 0.1, l * colw + 0.5], [total_h + 0.16] * 2, color=SERIES[l], linewidth=2.4,
+                solid_capstyle="butt")
+    seen = set()
     for a, b in edges:
+        a, b = rep.get(a, a), rep.get(b, b)
+        if a == b or (a, b) in seen:
+            continue
+        seen.add((a, b))
         (x1, y1), (x2, y2) = pos[a], pos[b]
-        if x1 == x2:  # same layer: arc on the left of the column, away from the labels
-            rad = -0.35 if y2 < y1 else 0.35
-            ax.annotate("", xy=(x2 - 0.12, y2), xytext=(x1 - 0.12, y1),
-                        arrowprops=dict(arrowstyle="-", color="#b8b8b8", lw=0.6,
-                                        connectionstyle=f"arc3,rad={rad}"))
-        else:
-            ax.annotate("", xy=(x2 - 0.12, y2), xytext=(x1 + 0.12, y1),
-                        arrowprops=dict(arrowstyle="-", color="#b8b8b8", lw=0.6))
-    for mod, (x, y) in pos.items():
-        layer = layers[mod]
-        size = 30 + 9 * theorems.get(mod, 0)
-        ax.scatter([x], [y], s=size, color=SERIES[layer], edgecolor=SURFACE, linewidth=1.5, zorder=3)
-        ax.text(x + 0.22, y, short(mod), va="center", ha="left", fontsize=6.6, color=INK, zorder=4)
-    for layer in range(5):
-        ax.text(layer * 3.2, height + 1.1, LAYER_NAMES[layer], ha="left", va="bottom",
-                fontsize=9, fontweight="bold", color=INK)
-        ax.scatter([layer * 3.2 - 0.25], [height + 1.3], s=40, color=SERIES[layer])
-    ax.set_xlim(-1.6, 4 * 3.2 + 2.9)
-    ax.set_ylim(0, height + 2.2)
+        rad = 0.25 if x1 == x2 else 0.08
+        ax.annotate("", xy=(x2 - 0.06, y2), xytext=(x1 + 0.06, y1),
+                    arrowprops=dict(arrowstyle="-", color="#c9c9c9", lw=0.45, alpha=0.9,
+                                    connectionstyle=f"arc3,rad={rad}"), zorder=1)
+    for n, (x, yy) in pos.items():
+        l = nodes[n]
+        if n == cluster:
+            for k in range(len(notes)):
+                ax.scatter([x + (k % 10) * 0.075], [yy - (k // 10) * 0.12 + 0.12], s=7, color=SERIES[l],
+                           edgecolor="none", zorder=3)
+            ax.text(x + 0.8, yy + 0.12, f"Benzmüller (2026) port", fontsize=6.2, va="center", color=INK, zorder=4)
+            ax.text(x + 0.8, yy - 0.06, f"{len(notes)} modules · {node_thm[n]} thm", fontsize=5.6, va="center",
+                    color=INK2, zorder=4)
+            continue
+        size = 10 + 3.2 * node_thm[n]
+        ax.scatter([x], [yy], s=min(size, 260), color=SERIES[l], edgecolor=SURFACE, linewidth=1, zorder=3)
+        ax.text(x + 0.12, yy, n.split(".")[-1], fontsize=6.1, va="center", color=INK, zorder=4)
+    ax.set_xlim(-1.8, 5 * colw)
+    ax.set_ylim(-0.1, total_h + 0.5)
     ax.axis("off")
-    ax.text(0, -0.2, "Edges: imports between registered modules (always to the same or a higher layer). "
-            "Marker area grows with the module's authored theorems.", fontsize=7, color=INK2)
+    _headline(fig, "The module graph, by tradition and layer",
+              f"{len(layers)} registered modules; marker area ∝ authored theorems; grey arcs are imports, "
+              "which never climb to a lower layer", y=1.0)
     return _save(fig, out)
 
 
@@ -127,80 +704,89 @@ def fig_layer_profile(summary: dict, evidence: dict, out: Path) -> Path:
     panels = [("Modules", [per[str(l)]["modules"] for l in range(5)]),
               ("Authored theorems", [by[str(l)]["theorems"] for l in range(5)]),
               ("Lines of Lean", [per[str(l)]["lines"] for l in range(5)])]
-    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.2))
+    fig, axes = plt.subplots(1, 3, figsize=(10, 2.9), gridspec_kw={"wspace": 0.35})
     for ax, (title, vals) in zip(axes, panels):
-        bars = ax.bar(range(5), vals, color=SERIES[:5], width=0.66, edgecolor=SURFACE, linewidth=2)
-        for b, v in zip(bars, vals):
-            ax.text(b.get_x() + b.get_width() / 2, v, f"{v:,}", ha="center", va="bottom", fontsize=8, color=INK)
-        ax.set_xticks(range(5), [f"L{l}" for l in range(5)])
-        ax.set_title(title, loc="left")
-        ax.set_ylim(0, max(vals) * 1.18)
-        _grid(ax)
+        ax.barh(range(5), vals, color=SERIES[:5], height=0.62)
+        for i, v in enumerate(vals):
+            ax.text(v + max(vals) * 0.02, i, f"{v:,}", va="center", fontsize=7, color=INK)
+        ax.set_yticks(range(5), LAYER_NAMES)
+        ax.invert_yaxis()
+        ax.set_xlim(0, max(vals) * 1.2)
+        share = max(range(5), key=lambda i: vals[i])
+        _panel_title(ax, title, f"{sum(vals):,} in all · largest: {LAYER_SHORT[share]} "
+                     f"({100 * vals[share] / sum(vals):.0f}%)")
+        _grid(ax, "x")
+    for ax in axes[1:]:
+        ax.set_yticklabels([])
     return _save(fig, out)
 
 
 # ---------------------------------------------------------------- axiom profile
 
-PROFILE_ORDER = ["no axioms", "propext only", "propext + Quot.sound", "uses Classical.choice",
-                 "registered premise", "tracked sorry"]
-
-
 def fig_axiom_profile(summary: dict, out: Path) -> Path:
     by = summary["declarations"]["by_layer"]
-    fig, ax = plt.subplots(figsize=(10, 3.4))
+    fig, ax = plt.subplots(figsize=(10, 3.3))
     for row, layer in enumerate(range(5)):
         prof = by[str(layer)]["axiom_profile"]
         total = sum(prof.values())
         left = 0.0
-        narrow = []
-        for k, name in enumerate(PROFILE_ORDER):
+        y = 4 - row
+        for name in PROFILE_ORDER:
             n = prof.get(name, 0)
             if not n:
                 continue
             w = n / total
-            color = SERIES[k]
-            ax.barh(4 - row, w, left=left, color=color, edgecolor=SURFACE, linewidth=2, height=0.62)
-            if w > 0.06:
-                ax.text(left + w / 2, 4 - row, str(n), ha="center", va="center", fontsize=8,
-                        color=label_ink(color))
-            else:  # too narrow for an inside label
-                narrow.append(f"{name} {n}")
+            color = PROFILE_COLORS[name]
+            ax.barh(y, w, left=left, color=color, edgecolor=SURFACE, linewidth=1.5, height=0.66)
+            if w > 0.055:
+                ax.text(left + w / 2, y, f"{n}", ha="center", va="center", fontsize=7, color=label_ink(color))
             left += w
-        if narrow:
-            ax.text(1.0, 4 - row + 0.43, " · ".join(narrow), ha="right", va="center", fontsize=7,
-                    color=INK)
-        ax.text(1.01, 4 - row, f"n = {total}", va="center", fontsize=8, color=INK2)
+        ax.text(1.012, y, f"n = {total}", va="center", fontsize=7, color=INK2)
+        ax.text(1.09, y, f"{by[str(layer)]['axiom_free_percent']:.0f}% axiom-free", va="center", fontsize=7,
+                color=INK)
     ax.set_yticks(range(5), [LAYER_NAMES[l] for l in reversed(range(5))])
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     _grid(ax, "x")
-    handles = [Rectangle((0, 0), 1, 1, color=SERIES[k]) for k in range(len(PROFILE_ORDER))]
-    ax.legend(handles, PROFILE_ORDER, ncol=3, frameon=False, fontsize=8, loc="upper center",
-              bbox_to_anchor=(0.5, -0.16))
-    ax.set_xlabel("Share of authored theorems by axiom profile (Lean.collectAxioms)")
+    ax.tick_params(axis="y", length=0)
+    handles = [Rectangle((0, 0), 1, 1, color=PROFILE_COLORS[p]) for p in PROFILE_ORDER]
+    ax.legend(handles, PROFILE_ORDER, ncol=6, frameon=False, fontsize=7, loc="upper left",
+              bbox_to_anchor=(0.0, -0.13), handlelength=1.2, columnspacing=1.2)
+    tot = summary["declarations"]["axiom_profile"]
+    n = sum(tot.values())
+    _headline(fig, "How much logic each layer assumes",
+              f"Share of {n:,} authored theorems by the strongest axiom they depend on "
+              f"(ordinal blue ramp; orange = registered premise, red = tracked sorry)", y=1.02)
     return _save(fig, out)
 
 
 # ---------------------------------------------------------------- proof sizes
 
 def fig_proof_sizes(decls: list[dict], summary: dict, out: Path) -> Path:
-    fig, ax = plt.subplots(figsize=(10, 3.6))
+    fig, ax = plt.subplots(figsize=(10, 3.7))
+    thms = [d for d in decls if d["kind"] == "theorem" and d["value_size"] > 0]
     for layer in range(5):
-        ys = sorted(d["value_size"] for d in decls if d["kind"] == "theorem" and d["layer"] == layer)
-        n = len(ys)
-        xs = [layer + ((i * 0.6180339887) % 1 - 0.5) * 0.5 for i in range(n)]
-        ax.scatter(xs, ys, s=10, color=SERIES[layer], alpha=0.75, edgecolor="none", zorder=3)
+        ys = sorted(d["value_size"] for d in thms if d["layer"] == layer)
+        xs = [layer + ((i * 0.6180339887) % 1 - 0.5) * 0.56 for i in range(len(ys))]
+        ax.scatter(xs, ys, s=7, color=SERIES[layer], alpha=0.55, edgecolor="none", zorder=3)
         q = summary["declarations"]["by_layer"][str(layer)]["proof_size"]
-        ax.add_patch(Rectangle((layer - 0.33, q["q1"]), 0.66, q["q3"] - q["q1"], fill=False,
-                               edgecolor=INK, linewidth=1.0, zorder=4))
-        ax.plot([layer - 0.33, layer + 0.33], [q["median"]] * 2, color=INK, linewidth=2, zorder=5)
-        ax.text(layer, q["q3"] * 1.12, f"median {q['median']:g}", fontsize=7, color=INK, ha="center",
-                va="bottom", bbox=dict(boxstyle="round,pad=0.15", facecolor=SURFACE, edgecolor="none"),
-                zorder=6)
+        ax.add_patch(Rectangle((layer - 0.33, q["q1"]), 0.66, q["q3"] - q["q1"], fill=False, edgecolor=INK,
+                               linewidth=0.9, zorder=4))
+        ax.plot([layer - 0.33, layer + 0.33], [q["median"]] * 2, color=INK, linewidth=1.8, zorder=5)
+        ax.text(layer + 0.37, q["median"], f"{q['median']:g}", fontsize=6.6, color=INK, va="center", zorder=6)
+    for d in sorted(thms, key=lambda d: -d["value_size"])[:4]:
+        ax.annotate(d["name"].split(".")[-1], (d["layer"], d["value_size"]), xytext=(d["layer"] - 0.45, d["value_size"]),
+                    fontsize=6, color=INK2, ha="right", va="center",
+                    arrowprops=dict(arrowstyle="-", color=BASELINE, lw=0.5))
     ax.set_yscale("log")
     ax.set_xticks(range(5), LAYER_NAMES)
-    ax.set_ylabel("Proof-term size\n(distinct sub-expressions)")
+    ax.set_xlim(-0.9, 4.6)
+    ax.set_ylabel("distinct sub-expressions (log)")
     _grid(ax)
+    s = summary["declarations"]
+    _headline(fig, "Proof-term sizes per layer",
+              f"{len(thms):,} theorems; box = interquartile range, bar = median (labelled); "
+              f"Spearman ρ(statement, proof) = {s['spearman_statement_vs_proof']}", y=1.02)
     return _save(fig, out)
 
 
@@ -211,26 +797,28 @@ LOGICS = [("CL", "CL"), ("K3", "K3"), ("LP", "LP"), ("FDE", "FDE"), ("FDEe", "FD
 
 def fig_logic_profile(domain: dict, out: Path) -> Path:
     rows = domain["logic_profile"]
-    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    fig, ax = plt.subplots(figsize=(6.6, 4.3))
+    n = len(rows)
     for i, r in enumerate(rows):
         for j, (key, _) in enumerate(LOGICS):
             ok = r[key]
-            ax.add_patch(FancyBboxPatch((j + 0.06, len(rows) - 1 - i + 0.08), 0.88, 0.84,
-                                        boxstyle="round,pad=0,rounding_size=0.06",
-                                        color=SEQ[4] if ok else NEUTRAL, linewidth=0))
-            ax.text(j + 0.5, len(rows) - 1 - i + 0.5, "valid" if ok else "fails", ha="center",
-                    va="center", fontsize=8, color="#ffffff" if ok else INK2)
+            y = n - 1 - i
+            ax.add_patch(FancyBboxPatch((j + 0.07, y + 0.1), 0.86, 0.8, boxstyle="round,pad=0,rounding_size=0.08",
+                                        facecolor=SEQ[4] if ok else NEUTRAL, linewidth=0))
+            ax.text(j + 0.5, y + 0.5, "✓ valid" if ok else "✗ fails", ha="center", va="center", fontsize=7,
+                    color="#ffffff" if ok else INK2)
     ax.set_xlim(0, len(LOGICS))
-    ax.set_ylim(0, len(rows))
+    ax.set_ylim(-0.7, n)
     ax.set_xticks([j + 0.5 for j in range(len(LOGICS))], [lab for _, lab in LOGICS])
     ax.xaxis.tick_top()
-    ax.set_yticks([len(rows) - 1 - i + 0.5 for i in range(len(rows))], [r["law"] for r in rows])
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    totals = [sum(1 for r in rows if r[k]) for k, _ in LOGICS]
-    for j, t in enumerate(totals):
-        ax.text(j + 0.5, -0.35, f"{t}/{len(rows)}", ha="center", fontsize=8, color=INK2)
+    ax.set_yticks([n - 1 - i + 0.5 for i in range(n)], [r["law"] for r in rows])
+    _bare(ax)
+    for j, (k, _) in enumerate(LOGICS):
+        t = sum(1 for r in rows if r[k])
+        ax.text(j + 0.5, -0.35, f"{t} / {n}", ha="center", fontsize=7.5, color=INK, fontweight="bold")
+    ax.text(-0.08, -0.35, "valid forms", ha="right", fontsize=7, color=INK2)
+    _headline(fig, "Ten inference forms in five logics",
+              "Decided by exhausting the valuations of two atoms; FDEₑ adds Priest's fifth value", y=1.04)
     return _save(fig, out)
 
 
@@ -238,24 +826,26 @@ def fig_logic_profile(domain: dict, out: Path) -> Path:
 
 def fig_af_census(summary: dict, out: Path) -> Path:
     census = summary["domain"]["af_census"]
-    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.2), sharey=True, gridspec_kw={"wspace": 0.12})
+    ks = [0, 1, 2, 3]
     for ax, key, title in [(axes[0], "stable_counts", "Stable semantics"), (axes[1], "cf2_counts", "CF2 semantics")]:
         sc = census[key]
-        ks = [0, 1, 2, 3]
-        for s, (name, color) in enumerate([("acyclic", SERIES[0]), ("cyclic", SERIES[1])]):
+        bottoms = [0] * len(ks)
+        for name, color in [("acyclic", SERIES[0]), ("cyclic", SERIES[1])]:
             vals = [sc.get(name, {}).get(str(k), 0) for k in ks]
-            xs = [k + (s - 0.5) * 0.36 for k in ks]
-            bars = ax.bar(xs, vals, width=0.34, color=color, edgecolor=SURFACE, linewidth=2,
-                          label=f"{name} ({sum(vals)} relations)")
-            for b, v in zip(bars, vals):
-                if v:
-                    ax.text(b.get_x() + b.get_width() / 2, v, str(v), ha="center", va="bottom", fontsize=8)
-        ax.set_xticks(ks)
-        ax.set_xlabel("Number of extensions")
-        ax.set_title(title, loc="left")
+            ax.bar(ks, vals, bottom=bottoms, width=0.62, color=color, edgecolor=SURFACE, linewidth=1.5,
+                   label=f"{name} ({sum(vals)})")
+            bottoms = [b + v for b, v in zip(bottoms, vals)]
+        for k, b in zip(ks, bottoms):
+            ax.text(k, b + 6, f"{b}", ha="center", va="bottom", fontsize=7.5, color=INK, fontweight="bold")
+        ax.set_xticks(ks, [f"{k} ext." for k in ks])
+        _panel_title(ax, title)
         _grid(ax)
-    axes[0].set_ylabel("Attack relations on 3 arguments")
-    axes[0].legend(frameon=False, fontsize=8)
+    axes[0].set_ylabel("attack relations on 3 arguments")
+    axes[0].legend(frameon=False, fontsize=7, loc="upper right")
+    _headline(fig, f"All {census['frameworks']} attack relations on three arguments",
+              f"{census['no_stable']} have no stable extension; {census['no_cf2']} have no CF2 extension; "
+              f"{census['cf2_exceeds_stable']} have more CF2 than stable extensions", y=1.04)
     return _save(fig, out)
 
 
@@ -263,44 +853,58 @@ def fig_af_census(summary: dict, out: Path) -> Path:
 
 def fig_stems(domain: dict, out: Path) -> Path:
     rows = domain["oshb_coverage"]["stem_tokens"]
-    fig, axes = plt.subplots(1, 2, figsize=(8.4, 4.2), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.0), gridspec_kw={"width_ratios": [1.1, 1], "wspace": 0.45})
     for ax, lang, color in [(axes[0], "hebrew", SERIES[0]), (axes[1], "aramaic", SERIES[1])]:
-        sel = sorted((r for r in rows if r["lang"] == lang), key=lambda r: -r["tokens"])[:12][::-1]
-        ys = range(len(sel))
-        ax.barh(list(ys), [r["tokens"] for r in sel], color=color, height=0.7)
+        all_rows = sorted((r for r in rows if r["lang"] == lang), key=lambda r: -r["tokens"])
+        sel = all_rows[:12][::-1]
+        total = sum(r["tokens"] for r in all_rows)
+        ax.barh(range(len(sel)), [r["tokens"] for r in sel], color=color, height=0.68)
         ax.set_xscale("log")
-        ax.set_yticks(list(ys), [r["stem"] for r in sel])
-        for y, r in zip(ys, sel):
-            ax.text(r["tokens"] * 1.08, y, f"{r['tokens']:,}", va="center", fontsize=7.5, color=INK2)
-        total = sum(r["tokens"] for r in rows if r["lang"] == lang)
-        n = sum(1 for r in rows if r["lang"] == lang)
-        ax.set_title(f"{lang.capitalize()}: {n} stems attested, {total:,} verb tokens", loc="left")
-        ax.set_xlabel("Verbal tokens (log scale)")
-        ax.set_xlim(right=max(r["tokens"] for r in sel) * 4)
+        ax.set_yticks(range(len(sel)), [r["stem"] for r in sel])
+        for y, r in enumerate(sel):
+            ax.text(r["tokens"] * 1.12, y, f"{r['tokens']:,}  ({100 * r['tokens'] / total:.1f}%)", va="center",
+                    fontsize=6.4, color=INK2)
+        ax.set_xlim(right=max(r["tokens"] for r in sel) * 9)
+        ax.set_xlabel("verbal forms (log scale)")
+        _panel_title(ax, lang.capitalize(), f"{len(all_rows)} stems attested · {total:,} verbal forms"
+                     + ("" if len(all_rows) <= 12 else " · top 12 shown"))
         _grid(ax, "x")
+    cov = domain["oshb_coverage"]
+    _headline(fig, "Verbal stems over the Westminster Leningrad Codex",
+              f"Counted by the verified parser over all {cov['codes']:,} morphology codes "
+              f"({cov['tokens']:,} tagged words)", y=1.04)
     return _save(fig, out)
 
 
 # ---------------------------------------------------------------- corpus shards
 
 def fig_shards(evidence: dict, out: Path) -> Path:
-    shards = evidence["measured"]["shards"]["by_shard"]
+    sh = evidence["measured"]["shards"]
+    shards = sh["by_shard"]
     names = sorted(shards, key=lambda k: shards[k]["source_units"])
-    fig, ax = plt.subplots(figsize=(7.4, 2.9))
+    fig, ax = plt.subplots(figsize=(8.2, 0.36 * len(names) + 1.0))
     for y, name in enumerate(names):
         row = shards[name]
         ax.barh(y, row["units"], color=SERIES[0], height=0.62)
         if row["duplicate_texts"]:
             ax.barh(y, row["duplicate_texts"], left=row["units"], color=SERIES[3], height=0.62)
-        note = f"{row['units']:,} addresses"
+        note = f"{row['units']:,}"
         if row["duplicate_texts"]:
-            note += f" + {row['duplicate_texts']} repeated texts"
-        ax.text(row["source_units"] * 1.06, y, note, va="center", fontsize=8, color=INK)
+            note += f"  + {row['duplicate_texts']} repeats"
+        if row.get("nfc_changes"):
+            note += f"  · NFC alters {row['nfc_changes']:,}"
+        ax.text(row["source_units"] * 1.08, y, note, va="center", fontsize=6.8, color=INK)
     ax.set_xscale("log")
     ax.set_yticks(range(len(names)), [n.replace("_", " ") for n in names])
-    ax.set_xlim(right=max(shards[n]["source_units"] for n in names) * 9)
-    ax.set_xlabel("Source units (log scale); repeated texts share one content address")
+    ax.set_xlim(right=max(shards[n]["source_units"] for n in names) * 40)
+    ax.set_xlabel("source units (log scale)")
     _grid(ax, "x")
+    handles = [Rectangle((0, 0), 1, 1, color=SERIES[0]), Rectangle((0, 0), 1, 1, color=SERIES[3])]
+    ax.legend(handles, ["distinct content address", "repeated text (shares an address)"], frameon=False,
+              loc="lower right", fontsize=7)
+    _headline(fig, f"{len(names)} pinned-upstream corpus shards",
+              f"{sh['total_units']:,} content addresses for {sh['total_source_units']:,} source units; "
+              "each shard rebuilt byte for byte in CI", y=1.04)
     return _save(fig, out)
 
 
@@ -311,28 +915,32 @@ APP_EDITIONS = ["NA28", "NIV", "WH", "Treg", "RP"]
 
 def fig_apparatus(app: dict, out: Path) -> Path:
     books = app["book_order"]
-    fig, ax = plt.subplots(figsize=(7.2, 8.2))
+    eds = [e for e in APP_EDITIONS if e in app["agree_rate"]]
+    fig, ax = plt.subplots(figsize=(6.4, 8.4))
+    n = len(books)
     for i, book in enumerate(books):
         row = app["books"][book]
-        for j, ed in enumerate(APP_EDITIONS):
+        for j, ed in enumerate(eds):
             rate = row["agree"][ed] / row["units"] if row["units"] else 0.0
             color = SEQ[min(int(rate * len(SEQ)), len(SEQ) - 1)]
-            ax.add_patch(Rectangle((j, i), 1, 1, facecolor=color, edgecolor=SURFACE, linewidth=1.5))
-            ax.text(j + 0.5, i + 0.5, f"{100 * rate:.0f}", ha="center", va="center", fontsize=7,
-                    color=label_ink(color) if color in ("#cce3fd", "#9dc8f7") else "#ffffff")
-        ax.text(len(APP_EDITIONS) + 0.12, i + 0.5, f"{row['units']}", va="center", fontsize=7, color=INK2)
-    ax.set_xlim(0, len(APP_EDITIONS) + 0.9)
-    ax.set_ylim(len(books), 0)
-    ax.set_xticks([j + 0.5 for j in range(len(APP_EDITIONS))] + [len(APP_EDITIONS) + 0.4],
-                  APP_EDITIONS + ["units"])
+            ax.add_patch(Rectangle((j, n - 1 - i), 1, 1, facecolor=color, edgecolor=SURFACE, linewidth=1.2))
+            ax.text(j + 0.5, n - 1 - i + 0.5, f"{100 * rate:.0f}", ha="center", va="center", fontsize=6.4,
+                    color=label_ink(color))
+        ax.barh(n - 1 - i + 0.5, row["units"] / max(app["books"][b]["units"] for b in books) * 1.3,
+                left=len(eds) + 0.15, height=0.6, color=NEUTRAL)
+        ax.text(len(eds) + 0.2, n - 1 - i + 0.5, f"{row['units']}", va="center", fontsize=6, color=INK2)
+    for j, ed in enumerate(eds):
+        ax.text(j + 0.5, -0.55, f"{app['agree_percent'][ed]:g}%", ha="center", fontsize=7, color=INK,
+                fontweight="bold")
+    ax.text(-0.1, -0.55, "all books", ha="right", fontsize=6.6, color=INK2)
+    ax.set_xlim(0, len(eds) + 1.55)
+    ax.set_ylim(-1, n)
+    ax.set_xticks([j + 0.5 for j in range(len(eds))] + [len(eds) + 0.8], eds + ["units"])
     ax.xaxis.tick_top()
-    ax.set_yticks([i + 0.5 for i in range(len(books))], books)
-    ax.tick_params(length=0)
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    total = app["agree_rate"]
-    ax.set_xlabel("  ".join(f"{ed} {100 * total[ed]:.1f}%" for ed in APP_EDITIONS) + "  (all books)",
-                  fontsize=8, color=INK2)
+    ax.set_yticks([n - 1 - i + 0.5 for i in range(n)], books)
+    _bare(ax)
+    _headline(fig, "Agreement with the SBLGNT reading, by book and edition",
+              f"Percent of each book's apparatus units; {app['units']:,} units in all", y=1.025)
     return _save(fig, out)
 
 
@@ -340,21 +948,33 @@ def fig_apparatus(app: dict, out: Path) -> Path:
 
 def fig_gate4(log: list[dict], out: Path) -> Path:
     rows = sorted(log, key=lambda r: (r["verdict"] != "accepted", r["claimed_layer"], r["id"]))
-    fig, ax = plt.subplots(figsize=(7.6, 0.36 * len(rows) + 0.9))
+    fig, ax = plt.subplots(figsize=(7.6, 0.3 * len(rows) + 0.9))
     for y, r in enumerate(rows):
         ok = r["verdict"] == "accepted"
         color = SERIES[2] if ok else SERIES[7]
-        ax.add_patch(FancyBboxPatch((0.02, y + 0.15), 0.96, 0.7, boxstyle="round,pad=0,rounding_size=0.08",
+        ax.add_patch(FancyBboxPatch((0.02, y + 0.17), 0.9, 0.66, boxstyle="round,pad=0,rounding_size=0.08",
                                     facecolor=color, edgecolor="none"))
-        ax.text(0.5, y + 0.5, "accepted" if ok else "rejected", ha="center", va="center", fontsize=7.5,
-                color="#ffffff")
+        ax.text(0.47, y + 0.5, "✓ accepted" if ok else "✗ rejected", ha="center", va="center", fontsize=6.8,
+                color=label_ink(color) if ok else "#ffffff")
         why = ", ".join(r["categories"]) if r["categories"] else (
-            "registered premise" if r["registered_premises_used"] else "kernel-clean")
-        ax.text(1.15, y + 0.5, f"{r['id']}  (L{r['claimed_layer']}, {r['tradition']})", va="center", fontsize=8)
-        ax.text(5.1, y + 0.5, why, va="center", fontsize=8, color=INK2)
-    ax.set_xlim(0, 7.6)
-    ax.set_ylim(len(rows), 0)
+            "uses the registered premise" if r["registered_premises_used"] else "kernel-clean")
+        ax.add_patch(Rectangle((1.05, y + 0.25), 0.36, 0.5, facecolor=SERIES[min(r["claimed_layer"], 4)],
+                               edgecolor="none"))
+        ax.text(1.23, y + 0.5, f"L{r['claimed_layer']}", ha="center", va="center", fontsize=6.4,
+                color=label_ink(SERIES[min(r["claimed_layer"], 4)]))
+        ax.text(1.55, y + 0.5, r["id"], va="center", fontsize=7, color=INK)
+        ax.text(5.0, y + 0.5, r["tradition"], va="center", fontsize=6.8, color=INK2)
+        ax.text(6.25, y + 0.5, why, va="center", fontsize=6.8, color=INK if not ok else INK2)
+        if y:
+            ax.plot([0, 8.6], [y, y], color=NEUTRAL, linewidth=0.5)
+    for x, h in [(0.02, "verdict"), (1.05, "layer"), (1.55, "candidate"), (5.0, "tradition"), (6.25, "reason")]:
+        ax.text(x, -0.25, h, fontsize=6.6, color=INK2, va="bottom", fontweight="bold")
+    ax.set_xlim(0, 8.6)
+    ax.set_ylim(len(rows), -0.6)
     ax.axis("off")
+    acc = sum(r["verdict"] == "accepted" for r in rows)
+    fig.text(0.0, 1.0, f"{acc} accepted, {len(rows) - acc} rejected", fontsize=9, fontweight="bold", color=INK,
+             va="bottom")
     return _save(fig, out)
 
 
@@ -365,37 +985,54 @@ def fig_menger(menger: dict, out: Path) -> Path:
     counts: dict[tuple[int, int], int] = defaultdict(int)
     for c in certs:
         counts[(c["chains"], c["corroboration"])] += 1
-    fig, ax = plt.subplots(figsize=(6.8, 4.0))
+    fig, ax = plt.subplots(figsize=(6.6, 3.9))
     top = max(c["chains"] for c in certs) + 1
-    ax.plot([0, top], [0, top], color=GRID, linewidth=1.2, zorder=0)
-    ax.text(4.6, 5.6, "diagonal: every counted\nchain independent", fontsize=7.5, color=INK2, ha="right")
+    ax.fill_between([0, top], [0, top], [top, top], color=PAGE, zorder=0)
+    ax.plot([0, top], [0, top], color=BASELINE, linewidth=1, zorder=1)
+    ax.text(2.3, 5.9, "above the diagonal is impossible:\ncorroboration ≤ chains", fontsize=6.6, color=INK2)
     for (x, y), n in sorted(counts.items()):
-        ax.scatter([x], [y], s=60 + 45 * n, color=SERIES[0], alpha=0.85, edgecolor=SURFACE, linewidth=1, zorder=2)
+        ax.scatter([x], [y], s=40 + 40 * n, color=SERIES[2], alpha=0.92, edgecolor=SURFACE, linewidth=1, zorder=2)
         if n > 1:
-            ax.text(x, y, str(n), ha="center", va="center", fontsize=7, color="#ffffff", zorder=3)
+            ax.text(x, y, str(n), ha="center", va="center", fontsize=6.5, color=label_ink(SERIES[2]), zorder=3)
+    big = max(certs, key=lambda c: (c["chains"], c["corroboration"]))
+    ax.annotate(f"{big['name']}: {big['chains']} chains,\n{big['corroboration']} independent routes",
+                (big["chains"], big["corroboration"]), xytext=(big["chains"] - 4.2, big["corroboration"] + 0.9),
+                fontsize=6.4, color=INK, arrowprops=dict(arrowstyle="-", color=BASELINE, lw=0.6))
     ax.set_xlim(0, top)
-    ax.set_ylim(0, max(c["corroboration"] for c in certs) + 1.5)
-    ax.set_xlabel("Chains counted in the bundle")
-    ax.set_ylabel("Certified corroboration (exact)")
-    ax.set_title(f"{len(certs)} kernel-checked certificates; numbers in markers count coincident bundles",
-                 loc="left", fontsize=9)
+    ax.set_ylim(0, max(c["corroboration"] for c in certs) + 1.6)
+    ax.set_xlabel("chains counted in the bundle")
+    ax.set_ylabel("certified corroboration (exact)")
     _grid(ax, "both")
+    _headline(fig, "Counting chains overstates corroboration",
+              f"{len(certs)} kernel-checked certificates; {menger['narrator_chains_total']} chains carry "
+              f"{menger['narrator_corroboration_total']} independent routes; numbers count coincident bundles", y=1.03)
     return _save(fig, out)
 
 
 # ---------------------------------------------------------------- Benzmüller (2026) port
 
 def fig_notes(notes: dict, out: Path) -> Path:
-    rows = sorted(notes["per_module"].items(), key=lambda kv: (kv[1]["theorems"], kv[0]))
-    fig, ax = plt.subplots(figsize=(7.4, 0.26 * len(rows) + 1.0))
+    rows = sorted(notes["per_module"].items(), key=lambda kv: (-kv[1]["theorems"], kv[0]))
+    fig, ax = plt.subplots(figsize=(7.4, 0.2 * len(rows) + 1.1))
     for y, (name, r) in enumerate(rows):
-        ax.barh(y, r["theorems"], color=SERIES[0], height=0.7)
-        note = f"{r['premises']} premises" if r["theorems"] else f"definitions only, {r['premises']} premises"
-        ax.text(r["theorems"] + 0.4, y, note, va="center", fontsize=7, color=INK2)
-    ax.set_yticks(range(len(rows)), [n for n, _ in rows], fontsize=7)
-    ax.set_xlim(0, max(r["theorems"] for _, r in rows) * 1.35)
-    ax.set_xlabel("Theorems ported (premises are hypotheses; no axioms)")
+        ax.barh(y, r["theorems"], color=SERIES[0], height=0.62)
+        ax.scatter([-1.2], [y], s=6 + 9 * r["premises"], color=SERIES[1] if r["premises"] else NEUTRAL,
+                   edgecolor="none", clip_on=False)
+        note = f"{r['theorems']}" if r["theorems"] else "definitions only"
+        if r["statements_only"]:
+            note += f"  · {r['statements_only']} stated, not proved"
+        ax.text(r["theorems"] + 0.5, y, note, va="center", fontsize=6.2, color=INK2)
+    ax.set_yticks(range(len(rows)), [n for n, _ in rows], fontsize=6.4)
+    ax.invert_yaxis()
+    ax.set_xlim(-2.2, max(r["theorems"] for _, r in rows) * 1.45)
+    ax.set_xlabel("theorems ported")
+    ax.text(-1.2, -1.1, "premises", ha="center", fontsize=6, color=INK2)
     _grid(ax, "x")
+    _headline(fig, "Benzmüller (2026), every premise a hypothesis",
+              f"{notes['theorems_ported']} theorems across {notes['modules']} modules; "
+              f"{notes['axioms_original']} axioms became {notes['axioms_as_premise_classes']} premise classes, "
+              f"{notes['axioms_as_signature_classes']} signatures and {notes['axioms_as_instance_binders']} "
+              "non-emptiness binders (orange dot area ∝ premises)", y=1.02)
     return _save(fig, out)
 
 
@@ -416,28 +1053,30 @@ def _draw_hexagram(ax, x: float, y: float, lines: list[int], w: float = 0.62, h:
 def fig_yijing(domain: dict, out: Path) -> Path:
     order = list(range(7, -1, -1))  # Fu Xi: Qian … Kun
     names = ["Qian", "Dui", "Li", "Zhen", "Xun", "Kan", "Gen", "Kun"]
-    colors = {63: SERIES[0], 0: SERIES[1], 42: SERIES[2], 21: SERIES[3]}
-    fig, ax = plt.subplots(figsize=(7.4, 7.6))
+    basins = Counter(h["nuclear2"] for h in domain["yijing"])
+    colors = {k: SERIES[i] for i, k in enumerate(sorted(basins, key=lambda k: (k not in (63, 0), -k)))}
+    fig, ax = plt.subplots(figsize=(6.8, 7.1))
     for h in domain["yijing"]:
         r, c = order.index(h["lower"]), order.index(h["upper"])
         x, y = c, 7 - r
         basin = h["nuclear2"]
         ax.add_patch(FancyBboxPatch((x + 0.05, y + 0.05), 0.9, 0.9, boxstyle="round,pad=0,rounding_size=0.08",
-                                    facecolor=colors[basin] + "40", edgecolor=colors[basin], linewidth=1.2))
+                                    facecolor=colors[basin] + "33", edgecolor=colors[basin], linewidth=1.0))
         _draw_hexagram(ax, x, y, h["lines"])
     ax.set_xlim(0, 8)
     ax.set_ylim(0, 8)
     ax.set_xticks([c + 0.5 for c in range(8)], names)
     ax.set_yticks([7 - r + 0.5 for r in range(8)], names)
-    ax.set_xlabel("Upper trigram (Fu Xi order)")
-    ax.set_ylabel("Lower trigram (Fu Xi order)")
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    handles = [Rectangle((0, 0), 1, 1, facecolor=colors[k] + "40", edgecolor=colors[k]) for k in (63, 0, 42, 21)]
-    labels = ["Qian (fixed point)", "Kun (fixed point)", "Jiji (2-cycle)", "Weiji (2-cycle)"]
-    ax.legend(handles, labels, ncol=4, frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.07))
-    ax.set_title("Second nuclear iterate of every hexagram", loc="left")
+    ax.set_xlabel("upper trigram (Fu Xi order)")
+    ax.set_ylabel("lower trigram (Fu Xi order)")
+    _bare(ax)
+    label = {63: "Qian (fixed point)", 0: "Kun (fixed point)"}
+    handles = [Rectangle((0, 0), 1, 1, facecolor=colors[k] + "33", edgecolor=colors[k]) for k in colors]
+    labels = [f"{label.get(k, f'2-cycle member {k}')} · {basins[k]}" for k in colors]
+    ax.legend(handles, labels, ncol=2, frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.07))
+    _headline(fig, "Every hexagram reaches an attractor in two nuclear steps",
+              f"{len(domain['yijing'])} hexagrams in {len(basins)} basins, tinted by the attractor of the second "
+              "nuclear iterate", y=1.03)
     return _save(fig, out)
 
 
@@ -454,27 +1093,29 @@ def fig_sandhi(domain: dict, out: Path) -> Path:
     for r in rows:
         if r["left"] not in vowels:
             vowels.append(r["left"])
-    fig, ax = plt.subplots(figsize=(8.6, 8.2))
+    fired = Counter(r["sutra"] for r in rows)
+    fig, ax = plt.subplots(figsize=(7.8, 7.7))
+    nv = len(vowels)
     for r in rows:
         i, j = vowels.index(r["left"]), vowels.index(r["right"])
         color = SERIES[SUTRA_ORDER.index(r["sutra"])]
-        ax.add_patch(Rectangle((j, len(vowels) - 1 - i), 1, 1, facecolor=color, edgecolor=SURFACE, linewidth=2))
-        ax.text(j + 0.5, len(vowels) - 1 - i + 0.5, r["output"], ha="center", va="center",
-                fontsize=7.5, color=label_ink(color))
-    ax.set_xlim(0, len(vowels))
-    ax.set_ylim(0, len(vowels))
-    ax.set_xticks([j + 0.5 for j in range(len(vowels))], vowels)
-    ax.set_yticks([len(vowels) - 1 - i + 0.5 for i in range(len(vowels))], vowels)
+        ax.add_patch(Rectangle((j, nv - 1 - i), 1, 1, facecolor=color, edgecolor=SURFACE, linewidth=1.5))
+        ax.text(j + 0.5, nv - 1 - i + 0.5, r["output"], ha="center", va="center", fontsize=7,
+                color=label_ink(color))
+    ax.set_xlim(0, nv)
+    ax.set_ylim(0, nv)
+    ax.set_xticks([j + 0.5 for j in range(nv)], vowels)
+    ax.set_yticks([nv - 1 - i + 0.5 for i in range(nv)], vowels)
     ax.xaxis.tick_top()
-    ax.set_xlabel("Initial vowel of the second word")
+    ax.set_xlabel("initial vowel of the second word")
     ax.xaxis.set_label_position("top")
-    ax.set_ylabel("Final vowel of the first word")
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
+    ax.set_ylabel("final vowel of the first word")
+    _bare(ax)
     handles = [Rectangle((0, 0), 1, 1, color=SERIES[k]) for k in range(len(SUTRA_ORDER))]
-    ax.legend(handles, [SUTRA_NAMES[s] for s in SUTRA_ORDER], ncol=5, frameon=False, fontsize=8,
-              loc="upper center", bbox_to_anchor=(0.5, -0.02))
+    ax.legend(handles, [f"{SUTRA_NAMES[s]} · {fired[s]}" for s in SUTRA_ORDER], ncol=5, frameon=False, fontsize=7,
+              loc="upper center", bbox_to_anchor=(0.5, -0.01), handlelength=1.1, columnspacing=1.0)
+    _headline(fig, f"The {len(rows)} vowel junctions of Pāṇinian sandhi",
+              "Cell = output; colour = the sūtra that fires under apavāda priority", y=1.06)
     return _save(fig, out)
 
 
@@ -484,12 +1125,12 @@ def fig_psalms(domain: dict, out: Path) -> Path:
     rows = domain["psalms"]
     bands = {0: ("same number", 2, SERIES[0]), -1: ("LXX = MT − 1", 1, SERIES[1]),
              None: ("refused (merge or split)", 0, SERIES[7])}
-    fig, ax = plt.subplots(figsize=(10, 2.6))
+    count = Counter(None if r["lxx"] is None else r["lxx"] - r["mt"] for r in rows)
+    fig, ax = plt.subplots(figsize=(10, 2.4))
     for r in rows:
         key = None if r["lxx"] is None else r["lxx"] - r["mt"]
         _, y, color = bands[key]
-        ax.add_patch(Rectangle((r["mt"] - 0.5, y - 0.32), 1, 0.64, facecolor=color,
-                               edgecolor=SURFACE, linewidth=0.6))
+        ax.add_patch(Rectangle((r["mt"] - 0.5, y - 0.3), 1, 0.6, facecolor=color, edgecolor=SURFACE, linewidth=0.4))
     refused = [r["mt"] for r in rows if r["lxx"] is None]
     runs: list[list[int]] = []
     for n in refused:
@@ -499,14 +1140,17 @@ def fig_psalms(domain: dict, out: Path) -> Path:
             runs.append([n])
     for run in runs:
         text = str(run[0]) if len(run) == 1 else f"{run[0]}–{run[-1]}"
-        ax.text((run[0] + run[-1]) / 2, -0.55, text, ha="center", va="top", fontsize=7.5, color=INK)
-    ax.set_yticks([v[1] for v in bands.values()], [v[0] for v in bands.values()])
-    ax.set_xlim(0.5, 150.5)
-    ax.set_ylim(-1.1, 2.5)
-    ax.set_xticks([1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150])
+        ax.text((run[0] + run[-1]) / 2, -0.5, text, ha="center", va="top", fontsize=7, color=INK)
+    ax.set_yticks([v[1] for v in bands.values()], [f"{v[0]} · {count[k]}" for k, v in bands.items()])
+    ax.set_xlim(0.5, len(rows) + 0.5)
+    ax.set_ylim(-1.05, 2.45)
+    ax.set_xticks([1] + list(range(10, len(rows) + 1, 10)))
     ax.set_xlabel("Masoretic psalm number")
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
+    aligned = len(rows) - count[None]
+    _headline(fig, f"{aligned} of {len(rows)} psalms align one-to-one with the Septuagint",
+              "The certified partial bijection refuses the merges and splits instead of guessing", y=1.06)
     return _save(fig, out)
 
 
@@ -520,76 +1164,92 @@ def fig_syadvada(domain: dict, out: Path) -> Path:
     for r in domain["syadvada"]:
         outcomes[(r["p"], r["q"])].add(r["conj"])
     present = [b for b in BHANGA_ORDER if any(b in k for k in outcomes)]
-    fig, ax = plt.subplots(figsize=(8, 6.4))
+    fig, ax = plt.subplots(figsize=(7.2, 6.0))
+    multi_n = 0
     for i, bp in enumerate(present):
         for j, bq in enumerate(present):
             res = sorted(outcomes.get((bp, bq), set()))
             if not res:
                 continue
             multi = len(res) > 1
-            ax.add_patch(Rectangle((j, len(present) - 1 - i), 1, 1, facecolor=SEQ[4] if multi else SEQ[0],
-                                   edgecolor=SURFACE, linewidth=2))
-            ax.text(j + 0.5, len(present) - 1 - i + 0.5, "\n".join(res), ha="center", va="center",
-                    fontsize=6.4, color="#ffffff" if multi else INK)
+            multi_n += multi
+            color = SEQ[4] if multi else SEQ[0]
+            ax.add_patch(Rectangle((j, len(present) - 1 - i), 1, 1, facecolor=color, edgecolor=SURFACE, linewidth=1.5))
+            ax.text(j + 0.5, len(present) - 1 - i + 0.5, "\n".join(res), ha="center", va="center", fontsize=6.2,
+                    color="#ffffff" if multi else INK)
     ax.set_xlim(0, len(present))
     ax.set_ylim(0, len(present))
-    ax.set_xticks([j + 0.5 for j in range(len(present))], present, rotation=30, ha="left")
+    ax.set_xticks([j + 0.5 for j in range(len(present))], present, rotation=25, ha="left")
     ax.set_yticks([len(present) - 1 - i + 0.5 for i in range(len(present))], present)
     ax.xaxis.tick_top()
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
+    _bare(ax)
     handles = [Rectangle((0, 0), 1, 1, color=SEQ[0]), Rectangle((0, 0), 1, 1, color=SEQ[4])]
     ax.legend(handles, ["conjunction determined", "not determined (two outcomes)"], ncol=2, frameon=False,
-              fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.02))
+              fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.02))
     ax.set_ylabel("bhaṅga of p")
     ax.set_xlabel("bhaṅga of q")
     ax.xaxis.set_label_position("top")
+    _headline(fig, "Sevenfold predication is not truth-functional",
+              f"{multi_n} component pairs leave the conjunction's bhaṅga undetermined", y=1.1)
     return _save(fig, out)
 
 
 # ---------------------------------------------------------------- registry
 
 FIGURES = [
+    ("fig:ga-architecture", "ga_architecture.png", "The library at a glance: traditions by layers",
+     "Grid of traditions against the five layers; each occupied cell shows its authored theorems, modules and one certified result taken from the formalization map.", "Graphical abstract"),
+    ("fig:ga-flow", "ga_flow.png", "From pinned text to audited theorem",
+     "A five-stage pipeline from pinned corpora through the five layers, the kernel gates and the premise ledger to Gate 4, above a flow diagram carrying each layer's theorems to the strongest axiom they use.", "Graphical abstract"),
+    ("fig:ga-atlas", "ga_atlas.png", "Six results at a glance",
+     "Six small multiples: argumentation census, Greek New Testament apparatus agreement, exact isnād corroboration, Hebrew verbal stems, Gate 4 verdicts and the ported ontological dataset.", "Graphical abstract"),
     ("fig:architecture", "architecture.png", "Module dependency graph of the five layers",
-     "Registered modules in five columns L0 to L4; lines are imports, which only point to the same or a higher layer; marker area grows with authored theorems."),
+     "Swimlane graph of registered modules by tradition (rows) and layer (columns); arcs are imports, marker area grows with authored theorems, and the thirty ported Benzmüller modules are drawn as one cluster."),
     ("fig:layer-profile", "layer_profile.png", "Modules, authored theorems and lines of Lean per layer",
-     "Three bar charts, one per measure, comparing layers L0 to L4."),
+     "Three horizontal bar charts, one per measure, comparing layers L0 to L4, each value labelled."),
     ("fig:axiom-profile", "axiom_profile.png", "Axiom profile of authored theorems per layer",
-     "Stacked horizontal bars per layer showing the share of theorems using no axioms, propext only, propext with Quot.sound, Classical.choice, a registered premise, or the tracked sorry."),
+     "Stacked horizontal bars per layer showing the share of theorems by the strongest axiom they use, on an ordinal blue ramp from no axioms to Classical.choice, with the registered premise and the tracked sorry as accents."),
     ("fig:proof-sizes", "proof_sizes.png", "Proof-term sizes per layer",
-     "Strip plot on a logarithmic scale of the number of distinct sub-expressions in each theorem's proof term, with median and interquartile box per layer."),
+     "Strip plot on a logarithmic scale of each theorem's proof-term size, with median and interquartile box per layer and the four largest proofs named."),
     ("fig:logic-profile", "logic_profile.png", "Validity of ten inference forms in five logics",
-     "Grid of ten inference forms by five logics (classical, K3, LP, FDE, FDE with Priest's fifth value); each cell says whether the form is valid."),
+     "Grid of ten inference forms by five logics (classical, K3, LP, FDE, FDE with Priest's fifth value); each cell says whether the form is valid, with column totals."),
     ("fig:af-census", "af_census.png", "Stable and CF2 extensions of all attack relations on three arguments",
-     "Two panels of grouped bars: the number of attack relations with zero to three stable extensions, and with one to three CF2 extensions, each split into acyclic and cyclic relations."),
+     "Two panels of stacked bars counting attack relations by number of stable and of CF2 extensions, split into acyclic and cyclic relations."),
     ("fig:stems", "stems.png", "Verbal stems over the Westminster Leningrad Codex",
-     "Two horizontal bar charts on a logarithmic scale of verb tokens per stem, Hebrew and Aramaic, computed by the verified OSHB parser over every morphology code of the committed shard."),
+     "Two horizontal bar charts on a logarithmic scale of verbal forms per stem, Hebrew and Aramaic, with counts and shares, computed by the verified OSHB parser."),
     ("fig:shards", "shards.png", "Pinned-upstream corpus shards",
-     "Horizontal bars on a logarithmic scale of source units per shard, split into distinct content addresses and repeated texts that share an address."),
+     "Horizontal bars on a logarithmic scale of source units per shard, split into distinct content addresses and repeated texts, annotated with normalization changes."),
     ("fig:apparatus", "apparatus.png", "Agreement of five editions with the SBLGNT across its apparatus",
-     "Heat map of the 27 New Testament books against NA28, NIV, Westcott-Hort, Tregelles and Robinson-Pierpont; each cell gives the percentage of the book's apparatus units where that edition prints the SBLGNT reading."),
+     "Heat map of the 27 New Testament books against five editions; each cell gives the percentage of the book's apparatus units where the edition prints the SBLGNT reading, with unit counts per book and overall percentages."),
     ("fig:gate4", "gate4.png", "Gate 4 proposal-verification log",
-     "One row per candidate formalization with its verdict, claimed layer, tradition and the reason for rejection, or kernel-clean for accepted candidates."),
+     "One row per hand-written candidate with its verdict, claimed layer, tradition and the reason for rejection, or kernel-clean for accepted candidates."),
     ("fig:gate4-llm", "gate4_llm.png", "Gate 4 on blind language-model proposals",
      "One row per single-shot model proposal with the gate's verdict, the claimed layer, the tradition and the reason for rejection, or kernel-clean for accepted proposals."),
     ("fig:menger", "menger.png", "Exact corroboration on a real isnād dataset",
-     "Scatter of chains counted against the certified corroboration number for each kernel-checked certificate, with the diagonal where every chain would be independent; marker size and the number inside count coincident bundles."),
+     "Scatter of chains counted against the certified corroboration number for each kernel-checked certificate; the region above the diagonal is impossible; marker size and numbers count coincident bundles; the largest bundle is labelled."),
     ("fig:notes", "notes.png", "The Benzmüller (2026) dataset with explicit premises",
-     "Horizontal bars of the number of theorems ported per module, each labelled with the number of premise classes that replace the module's axioms."),
+     "Horizontal bars of theorems ported per module, with a dot whose area grows with the module's premise classes and a note of statements stated but not proved."),
     ("fig:yijing", "yijing.png", "Nuclear-hexagram dynamics",
      "Eight by eight grid of hexagrams by lower and upper trigram, each tinted by the attractor reached after two nuclear steps."),
     ("fig:sandhi", "sandhi.png", "The 144 vowel junctions of Pāṇinian sandhi",
      "Twelve by twelve grid of first-word final vowel against second-word initial vowel, coloured by the sūtra that fires and labelled with the output."),
     ("fig:psalms", "psalms.png", "Masoretic to Septuagint psalm numbering",
-     "Strip over psalms 1 to 150 showing where the Greek number equals the Hebrew, is one less, or where the certified alignment refuses a merge or split."),
+     "Strip over the psalms showing where the Greek number equals the Hebrew, is one less, or where the certified alignment refuses a merge or split."),
     ("fig:syadvada", "syadvada.png", "Non-compositionality of sevenfold predication",
      "Grid of the bhaṅga of p against the bhaṅga of q listing the possible bhaṅgas of their conjunction; darker cells admit two outcomes."),
 ]
 
 
+def _jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
 def build_all(root: Path, out_dir: Path) -> list[Path]:
-    """Render every figure and write ``figure_registry.json``."""
+    """Render the cover, every registered figure, and write ``figure_registry.json``.
+
+    Returns the registered figures' paths (the cover is not a manuscript figure; it is
+    referenced from ``config.yaml`` and written to ``out_dir / "cover.png"``).
+    """
     from stats import load_declarations, load_domain
 
     stats_dir = root / "data" / "stats"
@@ -597,8 +1257,17 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
     decls = load_declarations(stats_dir / "declarations.jsonl")
     domain = load_domain(stats_dir / "domain.jsonl")
     evidence = json.loads((root / "data" / "evidence.json").read_text(encoding="utf-8"))
+    apparatus = json.loads((stats_dir / "apparatus.json").read_text(encoding="utf-8"))
+    menger = json.loads((stats_dir / "menger.json").read_text(encoding="utf-8"))
+    notes = json.loads((stats_dir / "notes_port.json").read_text(encoding="utf-8"))
+    g4 = json.loads((root / "data/gate4/summary.json").read_text(encoding="utf-8"))
+    g4l = json.loads((root / "data/gate4/llm/summary.json").read_text(encoding="utf-8"))
     summary["_decls"] = decls
+    fig_cover(root, summary, decls, evidence, out_dir / "cover.png")
     paths = [
+        fig_ga_architecture(root / "lean", decls, out_dir / "ga_architecture.png"),
+        fig_ga_flow(summary, evidence, g4, g4l, out_dir / "ga_flow.png"),
+        fig_ga_atlas(summary, domain, apparatus, menger, g4, g4l, notes, out_dir / "ga_atlas.png"),
         fig_architecture(root / "lean", summary, out_dir / "architecture.png"),
         fig_layer_profile(summary, evidence, out_dir / "layer_profile.png"),
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),
@@ -607,26 +1276,24 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_af_census(summary, out_dir / "af_census.png"),
         fig_stems(domain, out_dir / "stems.png"),
         fig_shards(evidence, out_dir / "shards.png"),
-        fig_apparatus(json.loads((root / "data/stats/apparatus.json").read_text(encoding="utf-8")),
-                      out_dir / "apparatus.png"),
-        fig_gate4([json.loads(line) for line in (root / "data/gate4/log.jsonl").read_text(encoding="utf-8").splitlines()
-                   if line.strip()], out_dir / "gate4.png"),
-        fig_gate4([json.loads(line) for line in (root / "data/gate4/llm/log.jsonl").read_text(encoding="utf-8").splitlines()
-                   if line.strip()], out_dir / "gate4_llm.png"),
-        fig_menger(json.loads((root / "data/stats/menger.json").read_text(encoding="utf-8")), out_dir / "menger.png"),
-        fig_notes(json.loads((root / "data/stats/notes_port.json").read_text(encoding="utf-8")), out_dir / "notes.png"),
+        fig_apparatus(apparatus, out_dir / "apparatus.png"),
+        fig_gate4(_jsonl(root / "data/gate4/log.jsonl"), out_dir / "gate4.png"),
+        fig_gate4(_jsonl(root / "data/gate4/llm/log.jsonl"), out_dir / "gate4_llm.png"),
+        fig_menger(menger, out_dir / "menger.png"),
+        fig_notes(notes, out_dir / "notes.png"),
         fig_yijing(domain, out_dir / "yijing.png"),
         fig_sandhi(domain, out_dir / "sandhi.png"),
         fig_psalms(domain, out_dir / "psalms.png"),
         fig_syadvada(domain, out_dir / "syadvada.png"),
     ]
-    registry = {
-        label: {"figure_id": f"figure_{i:03d}", "filename": fname, "caption": caption, "label": label,
-                "section": "Statistics and visualizations", "width": "0.95\\textwidth", "placement": "h",
-                "generated_by": "scripts/figures.py",
-                "metadata": {"alt_text": alt, "source": "Lean reports (Reports/Stats.lean, Reports/Export.lean)"}}
-        for i, (label, fname, caption, alt) in enumerate(FIGURES)
-    }
+    registry = {}
+    for i, entry in enumerate(FIGURES):
+        label, fname, caption, alt = entry[:4]
+        section = entry[4] if len(entry) > 4 else "Statistics and visualizations"
+        registry[label] = {
+            "figure_id": f"figure_{i:03d}", "filename": fname, "caption": caption, "label": label,
+            "section": section, "width": "0.95\\textwidth", "placement": "h", "generated_by": "scripts/figures.py",
+            "metadata": {"alt_text": alt, "source": "Lean reports and generated summaries under data/"}}
     (out_dir / "figure_registry.json").write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n",
                                                   encoding="utf-8")
     return paths
