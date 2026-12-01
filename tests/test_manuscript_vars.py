@@ -140,6 +140,22 @@ def test_domain_constants_include_registered_values() -> None:
     assert {"144", "150", "1970"} <= constants
 
 
+def test_inject_writes_resolved_tree(tmp_path: Path, flat: dict[str, str]) -> None:
+    out, count = mv.inject(ROOT, tmp_path / "manuscript")
+    assert out == tmp_path / "manuscript" and count > 100
+    written = {p.name for p in out.iterdir()}
+    assert {"00_abstract.md", "config.yaml", "references.bib", "manuscript_vars.yaml"} <= written
+    assert not written & mv.EXCLUDED
+    for md in out.glob("*.md"):
+        text = md.read_text(encoding="utf-8")
+        assert not [k for k in mv.placeholders(text) if k in flat], md.name
+        assert "](../../output/" not in text
+    stale = out / "stale.md"
+    stale.write_text("old", encoding="utf-8")
+    mv.inject(ROOT, out)
+    assert not stale.exists()
+
+
 def test_script_check_and_usage() -> None:
     script = ROOT / "scripts" / "manuscript_vars.py"
     ok = subprocess.run([sys.executable, str(script), "--check"], capture_output=True, text=True, check=False)

@@ -394,3 +394,38 @@ def manuscript_files(root: Path) -> list[Path]:
     md = root / "docs" / "manuscript"
     return sorted(p for p in md.glob("*.md")
                   if re.match(r"(\d\d|S\d\d)_", p.name) and not p.name.startswith("99_"))
+
+
+# ---------------------------------------------------------------- injected tree
+
+#: Developer documentation in the manuscript directory, never rendered (as in the template).
+EXCLUDED = frozenset({"AGENTS.md", "README.md", "SYNTAX.md", "MANUSCRIPT_STATUS.md"})
+_SOURCE_OUTPUT_LINK_RE = re.compile(r"(?P<open>\]\()\.\./\.\./output/")
+
+
+def inject(root: Path, out_dir: Path | None = None) -> tuple[Path, int]:
+    """Write a fully resolved copy of ``docs/manuscript`` to ``output/manuscript``.
+
+    The template renders from ``output/manuscript/`` whenever it holds Markdown,
+    and its HTML writer — unlike the PDF writer — does not apply
+    ``manuscript_vars.yaml``.  Injecting first gives both writers resolved text.
+    Links into ``output/`` are re-expressed for the copy's depth.  Returns the
+    directory and the number of placeholders substituted.
+    """
+    src = root / "docs" / "manuscript"
+    out = out_dir or root / "output" / "manuscript"
+    out.mkdir(parents=True, exist_ok=True)
+    for stale in list(out.glob("*.md")) + list(out.glob("*.bib")) + list(out.glob("*.yaml")):
+        stale.unlink()
+    flat = flatten(build(root))
+    count = 0
+    for path in sorted(src.glob("*.md")):
+        if path.name in EXCLUDED:
+            continue
+        text = path.read_text(encoding="utf-8")
+        count += sum(1 for k in placeholders(text) if k in flat)
+        text = _SOURCE_OUTPUT_LINK_RE.sub(r"\g<open>../", substitute(text, flat))
+        (out / path.name).write_text(text, encoding="utf-8")
+    for aux in sorted(src.glob("*.bib")) + sorted(src.glob("*.yaml")):
+        (out / aux.name).write_bytes(aux.read_bytes())
+    return out, count

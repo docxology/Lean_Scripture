@@ -4,6 +4,9 @@
     uv run --locked python scripts/manuscript_vars.py          # write the YAML
     uv run --locked python scripts/manuscript_vars.py --check  # fail on drift, unresolved
                                                                 # placeholders or stray measured literals
+    uv run --locked python scripts/manuscript_vars.py --inject # also write a resolved copy to
+                                                                # output/manuscript/ (both PDF and HTML
+                                                                # writers then render resolved text)
 """
 
 from __future__ import annotations
@@ -18,7 +21,7 @@ import manuscript_vars as mv  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
-    if argv not in ([], ["--check"]):
+    if argv not in ([], ["--check"], ["--inject"]):
         print(__doc__)
         return 2
     text = mv.render(mv.build(ROOT))
@@ -36,6 +39,9 @@ def main(argv: list[str]) -> int:
         return 1 if problems else 0
     target.write_text(text, encoding="utf-8")
     print(f"wrote {mv.TARGET} ({len(mv.flatten(mv.build(ROOT)))} variables)")
+    if argv == ["--inject"]:
+        out, count = mv.inject(ROOT)
+        print(f"wrote resolved manuscript to {out.relative_to(ROOT)} ({count} placeholders substituted)")
     return 0
 
 
