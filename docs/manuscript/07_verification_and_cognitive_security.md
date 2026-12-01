@@ -20,7 +20,7 @@ The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rathe
 A candidate with claimed layer $\ell$ is *accepted* when it elaborates against the built library, declares at least one theorem, and every declared theorem $d$ satisfies $\mathrm{axioms}(d) \subseteq \mathcal{F} \cup A_\ell$, where $\mathcal{F}$ is Lean's foundational three and $A_\ell$ the allowance of layer $\ell$ (registered premises at Layer 4, nothing below), so `sorryAx` and every unregistered axiom are excluded. In the logged runs a candidate must also import only modules of layer at most $\ell$ and quote each cited passage exactly as it occurs at the cited locus of the pinned corpora.
 :::
 
-Four fixtures exercise the gate of Definition [@def:gate4]:
+Four fixtures exercise the gate of [@def:gate4]:
 
 - a correct sandhi derivation (*rāma + īśa → rāmeśa*) is accepted;
 - a hidden `sorry` is rejected;

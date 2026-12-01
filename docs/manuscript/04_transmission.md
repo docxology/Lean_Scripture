@@ -54,7 +54,7 @@ Scholars proposed thresholds of 4, 5, 10, 12, 40, 70 and more [@brown2009hadith]
 For a fixed corroboration number, raising the *tawātur* threshold never upgrades a report's grade (`grade_mutawatir_antitone`).
 :::
 
-**Worked case.** The ḥadīth of intentions (*innamā al-aʿmālu bi-l-niyyāt*, al-Bukhārī no. 1) is the textbook case of a report that is single-stranded for its first generations. It passes from ʿUmar to ʿAlqama b. Waqqāṣ, then to Muḥammad b. Ibrāhīm al-Taymī, then to Yaḥyā b. Saʿīd al-Anṣārī, and fans out only after Yaḥyā. With five chains through Yaḥyā, Corollary [@cor:bottleneck] applies: every interior-disjoint subfamily has at most one chain (`intentions_corroboration_le_one`), and the report is *gharīb* at its narrowest point for any threshold of 2 or more (`intentions_gharib`). The fan-out below Yaḥyā uses generic transmitter identifiers and is illustrative.
+**Worked case.** The ḥadīth of intentions (*innamā al-aʿmālu bi-l-niyyāt*, al-Bukhārī no. 1) is the textbook case of a report that is single-stranded for its first generations. It passes from ʿUmar to ʿAlqama b. Waqqāṣ, then to Muḥammad b. Ibrāhīm al-Taymī, then to Yaḥyā b. Saʿīd al-Anṣārī, and fans out only after Yaḥyā. With five chains through Yaḥyā, [@cor:bottleneck] applies: every interior-disjoint subfamily has at most one chain (`intentions_corroboration_le_one`), and the report is *gharīb* at its narrowest point for any threshold of 2 or more (`intentions_gharib`). The fan-out below Yaḥyā uses generic transmitter identifiers and is illustrative.
 
 **Exact certificates.** Weak duality bounds a family by a set that hits *that family*. To certify that $k$ is the maximum, a cut must meet every valid $s$–$t$ chain, including chains nobody has listed, and there are unboundedly many walks. `Scripture.Core.Provenance.Menger` reduces this to a finite computation. `reach` is the set of nodes reachable from the source without entering the cut. It is a forward closure that reaches its fixpoint within $n$ rounds on $n$ nodes (`reach_closed`).
 
@@ -86,7 +86,7 @@ The minimum age is a parameter (default 5). Under it:
 
 - Mālik (b. 93, d. 179) → al-Shāfiʿī (b. 150, d. 204) → Aḥmad b. Ḥanbal (b. 164) is certified;
 - the "golden chain" Ibn ʿUmar → Nāfiʿ → Mālik is *undetermined*, because Nāfiʿ's birth year is not known. The checker does not certify what the data do not establish;
-- a forged link from Nāfiʿ (d. 117) to al-Shāfiʿī (b. 150) is refuted, and by Definition [@def:continuity] so is any chain containing it.
+- a forged link from Nāfiʿ (d. 117) to al-Shāfiʿī (b. 150) is refuted, and by [@def:continuity] so is any chain containing it.
 
 Against a registry of attested teacher→student edges, defects are located and typed. Two adjacent unattested links repaired by substituting one registered narrator are classified as *taṣḥīf*. A single unattested junction between two attested segments is classified as *idrāj* (splicing). This mirrors the corruption types used to evaluate IsnadGuard [@aldoboni2026isnadguard].
 

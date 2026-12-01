@@ -14,21 +14,25 @@ Let $H$ be a finite Horn theory over $n$ atoms and $\mathrm{cl}_H$ its forward-c
 
 Part (i) counts established facts: a round either changes nothing or adds at least one fact, and at most *n* facts exist. Part (iii) says that a verdict depends only on the set of established facts.
 
-Theorem [@thm:horn] is the formal content of the claim that closed fiqh chapters collapse to finite-state machines under Horn theories [@abdelwahab2026alghasali], proved here for all finite Horn theories at once.
+[@thm:horn] is the formal content of the claim that closed fiqh chapters collapse to finite-state machines under Horn theories [@abdelwahab2026alghasali], proved here for all finite Horn theories at once.
 
 ## Fiqh: the validity of prayer and elimination of candidate causes
 
 The **validity of prayer** is a Horn chapter. The four acts of *wuḍūʾ* named in Q 5:6 (washing the face, washing the arms to the elbows, wiping the head, washing the feet) yield *wuḍūʾ*. *Wuḍūʾ*, the *qibla*, the entry of the prayer time, covering of the *ʿawra* and intention yield validity. Dropping the wiping of the head makes the prayer invalid (`invalid_without_wiping_head`). Facts presented in any order are accepted by the derived automaton.
 
-The **ritual-purity automaton** has three states: *ṭāhir*, minor impurity and *janāba*. Whether *ghusl* also lifts minor impurity is a madhhab parameter, and it is load-bearing (`ghusl_alone_depends_on_madhhab`). ::: {.proposition #prop:janaba title="Wuḍūʾ never lifts janāba"}
+The **ritual-purity automaton** has three states: *ṭāhir*, minor impurity and *janāba*. Whether *ghusl* also lifts minor impurity is a madhhab parameter, and it is load-bearing (`ghusl_alone_depends_on_madhhab`).
+
+::: {.proposition #prop:janaba title="Wuḍūʾ never lifts janāba"}
 For every sequence of purity events, after a major nullifier no number of *wuḍūʾ* events alone reaches a state that permits prayer (`wudu_never_lifts_janaba`, by induction on the sequence).
 :::
 
-***Al-sabr wa al-taqsīm*** (probing and division) [@hallaq1997history] enumerates candidate ratios legis and eliminates every candidate that is not present exactly in the prohibited cases. ::: {.proposition #prop:illa title="Probing and division"}
+***Al-sabr wa al-taqsīm*** (probing and division) [@hallaq1997history] enumerates candidate ratios legis and eliminates every candidate that is not present exactly in the prohibited cases.
+
+::: {.proposition #prop:illa title="Probing and division"}
 With the classical case base and the majority view on intoxicating date-wine, intoxication is the only candidate *ʿilla* that survives elimination (`illa_is_intoxication`); with only grape wine and water on record, grape-origin survives alongside it (`underdetermined_with_two_cases`).
 :::
 
-The inference is only as strong as its case base, and Proposition [@prop:illa] says so.
+The inference is only as strong as its case base, and [@prop:illa] says so.
 
 ## Levitical purity as a guarded state monad with proof-carrying access
 
@@ -43,7 +47,9 @@ Access is guarded by **proof arguments**. Entering the holy of holies requires p
 
 ::: {.proposition #prop:strange-fire title="Strange fire is untypable"}
 No term of the incense-offering type has a fire source other than the altar, so Nadab and Abihu's "strange fire" (Lev 10:1) is unrepresentable (`strange_fire_untypable`).
-::: The following regressions are checked by `decide`:
+:::
+
+The following regressions are checked by `decide`:
 
 - Miriam is outside the camp on day 6 and readmissible on day 7;
 - a carcass defiles until evening;
@@ -65,7 +71,7 @@ Every rank-certified framework has exactly one stable extension (`acyclic_unique
 For Talmudic disputes [@abraham2011loops; @abraham2014handling]:
 
 ::: {.proposition #prop:loops title="Loops and time stamps"}
-(i) An odd loop (three positions in a cycle) has no stable extension (`oddLoop_no_stable`); (ii) an even loop (mutual invalidation) has exactly the two one-sided ones (`evenLoop_two_stable`); (iii) under *hilkheta ke-vatrai* ("the law follows the later authorities") only attacks by a later authority on an earlier one are kept, so every stamped dispute is rank-certified by reverse time and, by Theorem [@thm:unique-stable], has a unique ruling (`stamped_unique`).
+(i) An odd loop (three positions in a cycle) has no stable extension (`oddLoop_no_stable`); (ii) an even loop (mutual invalidation) has exactly the two one-sided ones (`evenLoop_two_stable`); (iii) under *hilkheta ke-vatrai* ("the law follows the later authorities") only attacks by a later authority on an earlier one are kept, so every stamped dispute is rank-certified by reverse time and, by [@thm:unique-stable], has a unique ruling (`stamped_unique`).
 :::
 
 Stable semantics leaves an odd loop with no resolution at all, which misdescribes a *sugya* that leaves a circular dispute open. The SCC-recursive semantics CF2 [@baroni2005scc] treats odd and even loops alike. On a single strongly connected component its extensions are the maximal conflict-free sets. Otherwise it recurses component by component, each restricted to the arguments that the choice made upstream leaves unattacked. `Scripture.Core.Logic.CF2` implements it over bitmasks with explicit fuel, so the kernel can enumerate:
@@ -77,7 +83,9 @@ Stable semantics leaves an odd loop with no resolution at all, which misdescribe
 For every one of the 512 attack relations on three arguments, self-attacks included, the set of CF2 extensions is non-empty and contains every stable extension (`census_three`, decided by the kernel).
 :::
 
-Rabbinic uncertainty is handled by rules, not probabilities [@gabbay2011uncertainty]. ::: {.proposition #prop:safek title="Rules for doubt"}
+Rabbinic uncertainty is handled by rules, not probabilities [@gabbay2011uncertainty].
+
+::: {.proposition #prop:safek title="Rules for doubt"}
 A doubt in a Torah-level matter is resolved stringently: an action is permitted only if every possible state permits it (`deoraita_conservative`). A doubt in a rabbinic matter is resolved leniently, and a Torah-level permission implies the rabbinic one whenever some state is possible (`deoraita_implies_derabbanan`). In monetary law, majority never dislodges possession (`monetary_ignores_rov`).
 :::
 
@@ -95,6 +103,28 @@ Animals are movables, so the general rule of 1:5 ("only by pulling") and the ani
 
 ::: {.proposition #prop:agav title="Agav"}
 Movables pass together with land acquired by money, deed or possession in the same act, never without land and never the other way round (`agav_requires_land`); adding items to a deal never undoes an acquisition (`acquiredIn_mono`).
+:::
+
+## Rabbi Ishmael's middot as inference schemes
+
+`Scripture.Talmudic.Middot` formalizes five of Rabbi Ishmael's thirteen hermeneutical rules as inference schemes over explicit data.
+
+::: {.theorem #thm:dayyo title="Dayyo is exact"}
+*Kal va-ḥomer* projects a known penalty from a lighter to a weightier case. With the *dayyo* restriction ("it suffices that the derived be like its source") the projection is capped, and the cap is exact: for every weightier case the capped inference returns precisely the source's penalty (`dayyo_exact`), whereas without the cap the derived penalty can exceed it (`no_dayyo_exceeds`).
+:::
+
+::: {.example #ex:miriam title="Miriam, Num 12:14"}
+A father's rebuke carries 7 days of exclusion; for the doubled severity of a divine rebuke the uncapped projection gives 14 days and the capped one 7, which is the Torah's own verdict (`miriam_uncapped`, `miriam_dayyo`).
+:::
+
+::: {.proposition #prop:gezerah title="Gezerah shavah links do not compose"}
+For a fixed shared term, transferring a law between verses that contain it is a congruence (`transfer_congr`) that never removes a law (`transfer_extends`); but "shares some term" is not transitive across different terms, so two links do not compose into one (`sharesSome_not_transitive`).
+:::
+
+*Binyan av* is a conservative extension, antitone in the paradigm's relevant features, and it adds nothing when the paradigm lacks the law (`binyan_extends`, `binyan_antitone`, `binyan_needs_paradigm`).
+
+::: {.theorem #thm:kelal title="General and particular"}
+*Kelal u-ferat* (general then particular) and *perat u-khelal* (particular then general) give the same extension if and only if the particular exhausts the general (`orders_coincide_iff`); in every case the former is contained in the latter (`kelal_le_perat`). On the standard examples, Lev 1:2 excludes the wild animal and Exod 22:9 includes it (`lev_1_2`, `exod_22_9`).
 :::
 
 ## Farāʾiḍ: Qurʾānic inheritance, distributed exactly
@@ -119,7 +149,9 @@ The kernel also reproduces the two *ʿumariyyatān*, in which the mother takes a
 
 ## Mīmāṃsā deontics: the *śyena*, bMDL and a decidable sequent calculus
 
-The Veda enjoins the *śyena* rite on one who desires to harm an enemy, and it also commands *na hiṃsyāt sarvā bhūtāni*: harm no living being. ::: {.proposition #prop:sdl-collapse title="SDL cannot hold the śyena"}
+The Veda enjoins the *śyena* rite on one who desires to harm an enemy, and it also commands *na hiṃsyāt sarvā bhūtāni*: harm no living being.
+
+::: {.proposition #prop:sdl-collapse title="SDL cannot hold the śyena"}
 In Standard Deontic Logic with factual detachment, the two commands are jointly inconsistent on every serial frame (`sdl_syena_collapse`, a direct consequence of axiom D).
 :::
 
@@ -164,11 +196,19 @@ Its models are the paper's m-frames: an S4 relation with a neighbourhood functio
 
 ::: {.theorem #thm:bmdl-sound title="bMDL is sound"}
 Every bMDL theorem is valid in every finite m-model (`soundness`), and the D-form $\neg O(\bot/\theta)$ is derivable syntactically from \eqref{eq:bmdl-2} (`deriv_D`).
-::: Kernel-checked deciders for the m-frame conditions, for tautologies and for validity in a finite model are each proved correct. ::: {.proposition #prop:syena-bmdl title="The śyena in bMDL"}
-The set $\{O(\neg\mathit{harm}/\top),\ O(\mathit{\acute{s}yena}/\mathit{desire}),\ \Box(\mathit{\acute{s}yena} \to \mathit{harm}),\ \Box\mathit{desire}\}$ is refuted by a bMDL derivation (`syena_conflict`); without $\Box\mathit{desire}$ a two-world m-model satisfies the first three, so bMDL does not refute them (`syena_consistent`); and $O(\neg\mathit{harm}/\top) \to O(\neg\mathit{harm}/\mathit{desire})$ is not a theorem (`no_strengthening`).
-::: The formula set is our encoding of the case.
+:::
 
-**The sequent calculus GbMDL.** `Scripture.Vedic.GbMDL` adds the paper's cut-free sequent calculus: the G3 propositional rules and the rules 4, T, Mon, D₁ and D₂, with sequents read as sets, so weakening and contraction are admissible. Every rule, cut included, is sound for finite m-models. ::: {.theorem #thm:gbmdl-complete title="Completeness of cut-free GbMDL"}
+Kernel-checked deciders for the m-frame conditions, for tautologies and for validity in a finite model are each proved correct.
+
+::: {.proposition #prop:syena-bmdl title="The śyena in bMDL"}
+The set $\{O(\neg\mathit{harm}/\top),\ O(\mathit{\acute{s}yena}/\mathit{desire}),\ \Box(\mathit{\acute{s}yena} \to \mathit{harm}),\ \Box\mathit{desire}\}$ is refuted by a bMDL derivation (`syena_conflict`); without $\Box\mathit{desire}$ a two-world m-model satisfies the first three, so bMDL does not refute them (`syena_consistent`); and $O(\neg\mathit{harm}/\top) \to O(\neg\mathit{harm}/\mathit{desire})$ is not a theorem (`no_strengthening`).
+:::
+
+The formula set is our encoding of the case.
+
+**The sequent calculus GbMDL.** `Scripture.Vedic.GbMDL` adds the paper's cut-free sequent calculus: the G3 propositional rules and the rules 4, T, Mon, D₁ and D₂, with sequents read as sets, so weakening and contraction are admissible. Every rule, cut included, is sound for finite m-models.
+
+::: {.theorem #thm:gbmdl-complete title="Completeness of cut-free GbMDL"}
 A sequent is derivable in cut-free GbMDL if and only if it is valid in every finite m-model (`gderiv_iff_svalid`). The proof builds a canonical countermodel whose worlds are the saturated underivable sequents over the subformulas; its neighbourhood function satisfies the five m-frame conditions precisely because Mon, D₁ and D₂ do not apply.
 :::
 
@@ -180,4 +220,4 @@ A sequent is derivable in cut-free GbMDL if and only if it is valid in every fin
 A saturation procedure over the finitely many subformula sequents is sound and complete for cut-free derivability (`dec_iff`), so derivability in GbMDL and validity in finite m-models are decidable.
 :::
 
-The kernel runs the procedure of Theorem [@thm:gbmdl-dec] on axioms T and 4 and on $\neg O(\bot/p)$. The translation from sequents back to the Hilbert system and the paper's EXPTIME bound are not mechanized. The later logics LPr and LKu [@vanberkel2023deontic] are not formalized, because their axioms could not be read from the build environment.
+The kernel runs the procedure of [@thm:gbmdl-dec] on axioms T and 4 and on $\neg O(\bot/p)$. The translation from sequents back to the Hilbert system and the paper's EXPTIME bound are not mechanized. The later logics LPr and LKu [@vanberkel2023deontic] are not formalized, because their axioms could not be read from the build environment.
