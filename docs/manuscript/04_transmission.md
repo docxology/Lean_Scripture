@@ -1,0 +1,59 @@
+# Transmission graphs (Layer 2) {#sec:transmission}
+
+## One provenance algebra
+
+A single node type covers manuscript witnesses (siglum, hand, century), narrators (identifier, lifespan, *jarḥ wa-taʿdīl* grade) and oral lineages. A single edge type records the relation and an optional typed defect: omission, substitution, addition, transposition, *taṣḥīf*, *idrāj* or *inqiṭāʿ*.
+
+Transmission is causal, so a `CriticalGraph` carries an **acyclicity certificate**, not an assertion. The certificate is a rank function that strictly increases along every edge. From it, `RankCert.no_cycle` proves that no witness reaches itself, and `checkRank_sound` makes certificates decidable.
+
+## Overlap-discounted corroboration
+
+Counting chains over-counts evidence. Forty chains that share one transmitter are, at that generation, a single report. The correct measure is the number of *internally vertex-disjoint* chains, which by Menger's theorem [@menger1927] equals the size of a minimum vertex cut. We prove the direction that certification needs, constructively, for any finite family:
+
+$$\textbf{(weak duality)}\quad \textsf{DisjointFamily}(F) \wedge \textsf{Hits}(C, F) \;\Rightarrow\; \lvert F\rvert \le \lvert C\rvert \qquad (\texttt{disjoint\_le\_cut}).$$
+
+The proof inducts on the family. For each chain it removes one cut vertex the chain uses; disjointness guarantees that no other chain needed that vertex. One corollary is the **bottleneck theorem** (`bottleneck`): if every chain passes through one narrator, a disjoint family has at most one chain, however many chains are counted. A `Certificate` pairs a disjoint family of size *k* with a hitting set of size *k*, which fixes the corroboration number at exactly *k*.
+
+Classical grading is a function of that certified number:
+
+- *gharīb*: 1;
+- *ʿazīz*: 2;
+- *mashhūr*: 3 or more;
+- *mutawātir*: at or above a threshold.
+
+Scholars proposed thresholds of 4, 5, 10, 12, 40, 70 and more [@brown2009hadith], so the threshold is an explicit parameter. Raising it never upgrades a report (`grade_mutawatir_antitone`).
+
+**Worked case.** The ḥadīth of intentions (*innamā al-aʿmālu bi-l-niyyāt*, al-Bukhārī no. 1) is the textbook case of a report that is single-stranded for its first generations. It passes from ʿUmar to ʿAlqama b. Waqqāṣ, then to Muḥammad b. Ibrāhīm al-Taymī, then to Yaḥyā b. Saʿīd al-Anṣārī, and fans out only after Yaḥyā. With five chains through Yaḥyā, `intentions_corroboration_le_one` proves that every interior-disjoint subfamily has at most one chain. The report is therefore *gharīb* at its narrowest point for any threshold of 2 or more (`intentions_gharib`). The fan-out below Yaḥyā uses generic transmitter identifiers and is illustrative.
+
+This formalizes the overlap-discounting idea of recent graph-based ḥadīth authentication [@ghriss2025hadith]. It also applies to graph datasets such as Multi-IsnadSet, which has 2,092 narrator nodes and 77,797 edges for *Ṣaḥīḥ Muslim* [@farooqi2024multiisnadset].
+
+## Continuity and typed defects
+
+A teacher→student link has one of three verdicts:
+
+- *certified*, when the teacher's death year is at least the student's birth year plus a minimum hearing age;
+- *refuted*, when both dates are known and the condition fails;
+- *undetermined*, when a date is unknown.
+
+The minimum age is a parameter (default 5). Under it:
+
+- Mālik (b. 93, d. 179) → al-Shāfiʿī (b. 150, d. 204) → Aḥmad b. Ḥanbal (b. 164) is certified;
+- the "golden chain" Ibn ʿUmar → Nāfiʿ → Mālik is *undetermined*, because Nāfiʿ's birth year is not known. The checker does not certify what the data do not establish;
+- a forged link from Nāfiʿ (d. 117) to al-Shāfiʿī (b. 150) is refuted, and a refuted link refutes the whole chain (`refuted_link_refutes`).
+
+Against a registry of attested teacher→student edges, defects are located and typed. Two adjacent unattested links repaired by substituting one registered narrator are classified as *taṣḥīf*. A single unattested junction between two attested segments is classified as *idrāj* (splicing). This mirrors the corruption types used to evaluate IsnadGuard [@aldoboni2026isnadguard].
+
+## Critical apparatus without the copyrighted apparatus
+
+The NA28/UBS5 apparatus text is not reproduced. We encode a typed schema instead:
+
+- witness classes and conventional dates;
+- seven reading statuses (includes, includes with doubt signs, omits, omits with a blank space, relocated, added in the margin, lacuna);
+- publicly documented attestation facts for two variation units [@metzger1994textual].
+
+Each unit is a total function from witnesses to statuses.
+
+- **Pericope Adulterae** (John 7:53–8:11). The earliest Greek witness that lacks it dates to c. 200 (papyrus $\mathfrak{P}^{66}$), and the earliest that contains it to c. 400 (Codex Bezae) (`pa_earliest_lacking`, `pa_earliest_attesting`). Every listed Greek witness before 400 lacks it. Family 1 relocates it to the end of John and family 13 to after Luke 21:38. A and C are *lacunose* here, a status distinct from omission.
+- **Comma Johanneum** (1 John 5:7b–8a). No listed Greek manuscript dated before 1300 carries it in its text (`comma_absent_from_early_greek`). The earliest attestation of any kind is Latin (Priscillian, c. 380).
+
+These theorems are claims about the encoded witness list, so they are only as good as that list. The data sit in one auditable place and can be extended.

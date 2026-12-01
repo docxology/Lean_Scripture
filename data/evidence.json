@@ -1,0 +1,72 @@
+{
+  "measured": {
+    "bibliography_entries": 56,
+    "citations": {
+      "items": 28,
+      "partial_items": 10,
+      "partial_rows": 11,
+      "rows": 31,
+      "verified_items": 18
+    },
+    "corpus_units": 17,
+    "formalization_map_claims": 63,
+    "gates": {
+      "declarations_audited": 4397,
+      "gate0_registered_modules": 37
+    },
+    "lean": {
+      "examples": 32,
+      "lean_files": 42,
+      "lean_lines": 5075,
+      "per_layer": {
+        "0": {
+          "examples": 5,
+          "lines": 841,
+          "modules": 8,
+          "theorems": 25
+        },
+        "1": {
+          "examples": 20,
+          "lines": 898,
+          "modules": 5,
+          "theorems": 53
+        },
+        "2": {
+          "examples": 4,
+          "lines": 537,
+          "modules": 4,
+          "theorems": 21
+        },
+        "3": {
+          "examples": 3,
+          "lines": 1124,
+          "modules": 7,
+          "theorems": 62
+        },
+        "4": {
+          "examples": 0,
+          "lines": 1383,
+          "modules": 13,
+          "theorems": 92
+        }
+      },
+      "registered_modules": 37,
+      "theorems": 253
+    },
+    "ledger": {
+      "axiom_usage": {
+        "Classical.choice": 13,
+        "Quot.sound": 30,
+        "Scripture.Biblical.Theology.Creation.fiat_creation": 3,
+        "propext": 50,
+        "sorryAx": 1
+      },
+      "layer4_theorems": 108
+    }
+  },
+  "python": {
+    "coverage_percent": 99.6,
+    "tests_passed": 65
+  },
+  "schema": "lean-scripture-evidence-v1"
+}

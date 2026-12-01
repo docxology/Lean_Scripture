@@ -1,0 +1,19 @@
+# Supplement S02 — Citation audit of the design brief {#sec:s02}
+
+All 28 sources cited by the design brief were checked on 2026-12-01 against arXiv, PubMed/PMC, OpenAlex, publisher DOIs and public repository pages. All exist, and none is fabricated. 18 were cited correctly (**VERIFIED**). 10 had an error of title, year, venue, author list or editor role, or merged two sources (**PARTIAL**). The bibliography of this paper uses the corrected forms. The full table, with notes on what each source actually claims, is in `docs/CITATION_AUDIT.md`.
+
+| Source (as cited in the brief) | Status | Correction |
+|---|---|---|
+| Al-Ghasali (2026) | PARTIAL | full title "…via Finite State Automata and Large Language Models"; author Abdelwahab [@abdelwahab2026alghasali] |
+| ProofBridge (2025) | PARTIAL | "…in Lean via Joint Embeddings"; six authors; ICLR 2026 [@jana2026proofbridge] |
+| "ICML 2025" ḥadīth graphs | PARTIAL | MusIML workshop at ICML 2025 [@ghriss2025hadith] |
+| IsnadGuard (2026) | PARTIAL | "…in Hadith Transmission Networks"; ICML 2026; no OpenReview record found [@aldoboni2026isnadguard] |
+| Modal Catuṣkoṭi (2026) | PARTIAL | Chapman, "…Formalizing Emptiness in Classical Modal Logic" [@chapman2026modal] |
+| arXiv:2505.09333 as "Syādvāda" | PARTIAL | a Bohr paper [@ghose2025context]; the Saptabhaṅgī paper is [@ghose2025saptabhangi] |
+| Schang (2022) | PARTIAL | 2013, *IJJS* 9(4) [@schang2013onevalued] |
+| Mīmāṃsā JLLI paper | PARTIAL | van Berkel, Ciabattoni, Freschi, Gulisano, Olszewski [@vanberkel2023deontic] |
+| Mīmāṃsā JPL paper | PARTIAL | Ciabattoni, Dik, Freschi [@ciabattoni2025betternot] |
+| *Studies in Talmudic Logic*, loops | PARTIAL | Vol. 5 [@abraham2011loops] versus the EPiC 2014 paper [@abraham2014handling] |
+| Schumann (ed.), *Talmudic Logic* | PARTIAL | Schumann as **author**, Vol. 6 [@schumann2012talmudic] |
+| buddhist-comparative-logic, "34 modules" | VERIFIED (nuance) | 34 modules mirror 35 Isabelle theories; the full tree has 115 [@ariake2026buddhist] |
+| Benzmüller (2026); Panday & Ghosh; Pramana; Multi-IsnadSet; Diehl; Sun & Liu; Zhang & Liu; Liu, Seligman & van Benthem; TABLEAUX 2015; Gabbay & Koppel; Priest 2008, 2010; Ganeri; Oppenheimer & Zalta; Benzmüller & Woltzenlogel Paleo; Anderson; CCHM; Bible.lean; godel-ontological | VERIFIED | — |
