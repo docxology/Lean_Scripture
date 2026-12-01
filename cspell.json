@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "language": "en,en-GB",
+  "description": "Domain dictionary for Lean_Scripture (Lean, Lake, and transliterated technical vocabulary).",
+  "words": [
+    "Abhava", "abhāva", "Abhidharma", "agnisomiya", "agnīṣomīya", "ahad", "anekantavada", "anekāntavāda",
+    "anumana", "apavada", "apavāda", "Astadhyayi", "Aṣṭādhyāyī", "avacchedaka", "avaktavya", "Bavli",
+    "bhanga", "bhaṅga", "catuskoti", "catuṣkoṭi", "dirgha", "dīrgha", "docxology", "elan", "fiqh",
+    "ghunnah", "gotva", "guna", "guṇa", "hadith", "ḥadīth", "Ifa", "Ifá", "idgham", "idrāj", "idraj",
+    "ikhfa", "iqlab", "isnad", "isnād", "ittisal", "izhar", "janaba", "kevalanvayi", "kevalānvayī",
+    "lakefile", "Mathlib", "meji", "Mimamsa", "Mīmāṃsā", "Mohist", "mutawatir", "mutawātir", "Navya",
+    "Nyaya", "Nyāya", "odu", "olean", "Panini", "Pāṇini", "padartha", "padārtha", "paramparā",
+    "pratiyogin", "qiraat", "sapakṣa", "Saptabhangi", "saptabhaṅgī", "sandhi", "sasnadimattva",
+    "shkop", "sugya", "sūtra", "sutras", "syadvada", "syādvāda", "syena", "śyena", "tadatmya",
+    "tādātmya", "tajwid", "tajwīd", "tashif", "taṣḥīf", "tasheef", "tawatur", "Tipitaka", "Tipiṭaka",
+    "vrddhi", "vṛddhi", "vyapti", "vyāpti", "vyatireka", "wudu", "wuḍūʾ", "yan", "yaṇ", "Yijing"
+  ],
+  "ignorePaths": [".venv/**", "lean/.lake/**", "output/**", "uv.lock", "MANIFEST_SHA256.txt", "data/**"]
+}

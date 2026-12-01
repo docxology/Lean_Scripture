@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Lean Scripture: A Five-Layer, Axiom-Audited Lean 4 Formalization of Eight Scriptural and Philosophical-Logical Traditions"
+version: 0.1.0
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/docxology/Lean_Scripture"
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+    affiliation: Active Inference Institute
+keywords:
+  - Lean 4
+  - formal verification
+  - comparative philosophy of logic
+  - textual criticism
+  - deontic logic
+  - paraconsistent logic
+  - cognitive security
