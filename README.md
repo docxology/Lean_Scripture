@@ -79,7 +79,7 @@ Each claim below links to its declaration through [`docs/FORMALIZATION_MAP.md`](
 - per-declaration statistics: kind, axioms, sharing-aware proof sizes;
 - evaluations of the formal definitions: the psalm map, hexagram dynamics, sandhi junctions, a census of all 512 three-argument attack relations, syādvāda pairs, and the validity of ten inference forms in five logics.
 
-`scripts/stats.py` aggregates them into [`data/stats/`](data/stats/). `scripts/figures.py` draws ten figures, which appear in section 8 of the paper.
+`scripts/stats.py` aggregates them into [`data/stats/`](data/stats/). `scripts/figures.py` draws ten figures, which appear in the statistics section of the paper.
 
 ```bash
 uv run --locked python scripts/stats.py            # needs a built lean/ package
