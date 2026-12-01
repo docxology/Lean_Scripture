@@ -1,16 +1,16 @@
 # Architecture {#sec:architecture}
 
-## Five layers, one direction
+## Five layers, one direction of dependency
 
 The library is a single Lake package, `Scripture`, under `lean/`. Lean's core library is its only dependency: there is no Mathlib. A cold build therefore takes under a minute on commodity hardware, and the axiom ledger records only choices made in this repository. The five layers are:
 
 | Layer | Content | Invariant | Modules |
 |---|---|---|---|
-| **L0** | Canon-parametric corpora, loci, alignments, content addressing | no `sorry`, no custom axiom | 8 |
-| **L1** | Grammars, morphology, recitation rules, combinatorial indices | no `sorry`, no custom axiom | 5 |
-| **L2** | Transmission and critical-apparatus graphs | no `sorry`, no custom axiom | 4 |
-| **L3** | Executable deontic, ritual and legal semantics | no `sorry`, no custom axiom | 7 |
-| **L4** | Non-classical logics and doctrinal kernels | premises in types, or registered in the ledger | 13 |
+| **L0** | Canon-parametric corpora, loci, alignments, content addressing | no `sorry`, no custom axiom | {{lean.per_layer.l0.modules}} |
+| **L1** | Grammars, morphology, recitation rules, combinatorial indices | no `sorry`, no custom axiom | {{lean.per_layer.l1.modules}} |
+| **L2** | Transmission and critical-apparatus graphs | no `sorry`, no custom axiom | {{lean.per_layer.l2.modules}} |
+| **L3** | Executable deontic, ritual and legal semantics | no `sorry`, no custom axiom | {{lean.per_layer.l3.modules}} |
+| **L4** | Non-classical logics and doctrinal kernels | premises in types, or registered in the ledger | {{lean.per_layer.l4.modules}} |
 
 : The five layers. Module counts are those of the registry in `Scripture/Audit/Layers.lean`.
 
@@ -19,7 +19,7 @@ A module may import only modules of the same or a lower layer. Generic engines l
 - `Scripture.Islamic.Fiqh` (L3) instantiates `Scripture.Core.Logic.Horn` (L3);
 - `Scripture.Buddhist.Catuskoti` (L4) instantiates `Scripture.Core.Logic.FDE` (L4).
 
-## Gates inside the build
+## Gates that run inside the kernel build
 
 The design brief calls for four CI gates. We moved three of them *into the kernel build*, so a violation is a build failure rather than a lint warning. `Scripture.Audit.Check` imports every content module and runs two commands written as Lean metaprograms:
 
@@ -29,14 +29,14 @@ The design brief calls for four CI gates. We moved three of them *into the kerne
 On the release described here, the gates report:
 
 ```
-Gate 0 ok: 77 registered modules, imports respect the layer order
-Gates 2–3 ok: 8767 declarations audited; sorryAx confined to
+Gate 0 ok: {{lean.modules.n}} registered modules, imports respect the layer order
+Gates 2–3 ok: {{lean.declarations_raw}} declarations audited; sorryAx confined to
   [Scripture.Biblical.Theology.Eschatology.revelation_22_20]
 ```
 
 We tested the gates by adding, to the L1 module `Scripture.Oral.Ifa`, a `sorry`-proved theorem, an unregistered axiom, and a theorem that uses that axiom. The build failed and named all three declarations. Gate 1 (deterministic ingestion) and Gate 4 (candidate acceptance) live in Python because they concern files and external proposals (see *Verification and cognitive security*).
 
-## Repository layout
+## Where everything lives: the repository layout
 
 The repository follows the docxology template's standalone-project convention:
 
@@ -57,4 +57,4 @@ docs/                  PREMISES, AXIOM_LEDGER, FORMALIZATION_MAP, CITATION_AUDIT
 docs/manuscript/       this paper (rendered by the docxology template)
 ```
 
-The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 160 tests reach 99.6% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.
+The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its {{python.tests}} tests reach {{python.coverage}} branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.

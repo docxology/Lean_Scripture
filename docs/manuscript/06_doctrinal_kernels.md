@@ -2,7 +2,7 @@
 
 Layer 4 is permanently fragmentary by design. Every result either states its premises as explicit arguments (structures of axioms, frame conditions, model parameters) or depends on one of exactly two ledger entries (see *Verification and cognitive security*).
 
-## Higher-order modal metaphysics: Scott and Anderson
+## Ontological arguments with every premise in the type
 
 We use a shallow embedding of higher-order modal logic in the style of Benzmüller and Woltzenlogel Paleo [@benzmuller2013afp; @benzmuller2014ecai]:
 
@@ -29,9 +29,9 @@ The first two KB rows reproduce, in Lean 4, the Isabelle/HOL finding that S5 is 
 
 **Gödel's original axioms are inconsistent.** Gödel's 1970 notes define an essence of $x$ without the conjunct that $x$ has it. The empty property is then vacuously an essence of everything (`empty_is_original_essence`), and necessary existence of a Godlike being would require something to have the empty property. Benzmüller and Woltzenlogel Paleo found this inconsistency with the prover LEO-II [@benzmuller2016ijcai]. `GodelOriginal.godel_original_inconsistent` proves it as an ordinary theorem: axioms A1, A2, A3 and A5 with the original definition, taken as hypotheses over an arbitrary model, yield `False` at every world. No frame condition is assumed, so the argument holds in K. The one structural fact it needs, that no world is a dead end, is itself derived from the axioms (`no_dead_end`). The proof is constructive and depends on no axioms at all. Scott's corrected essence never admits the empty property (`empty_not_scott_essence`), and his axioms have a model. Gödel's original axioms are satisfied only by the model with no worlds.
 
-**The 30-theory dataset with its premises made explicit.** @benzmuller2026lean renders in Lean 4 the 30 theories of the AFP entry *Notes on Gödel's Ontological Argument*: Gödel's 1970 axioms, Scott's and Anderson's variants, S5, S4 and K bases, possibilist and actualist quantifiers, and the "no evil" corollaries, with 294 theorems. Every premise there is a Lean `axiom`, 159 in all, which our Gate 2–3 would reject. `scripts/notes_port_check.py` ports the dataset mechanically into `Scripture.Biblical.Theology.Notes`. A signature constant (worlds, entities, accessibility, positivity) becomes a class held as a section variable. Each of the 120 premises becomes a `Prop` class. A theorem takes a premise class as an instance binder exactly when the original theorem's `#print axioms` lists it. The 45 statements the original leaves to a countermodel or open become type-checked statements without proofs. Proofs are copied verbatim, the kernel accepts all 294 with no axiom beyond Lean's three, and the authors' own 399 parse-agreement checks pass against the port. The gain is that Γ now sits in each theorem's type, where the gate can read it. The inconsistency of Gödel's 1970 axioms carries no frame condition, so it holds in K, which agrees with `GodelOriginal`. Scott's necessary existence and modal collapse name symmetry as their only frame premise. In the S4 variant, ◇∃G → □∃G needs reflexivity and one axiom. CI regenerates the port from the vendored sources and requires byte equality.
+**The {{notes.modules}}-theory dataset with its premises made explicit.** @benzmuller2026lean renders in Lean 4 the {{notes.modules}} theories of the AFP entry *Notes on Gödel's Ontological Argument*: Gödel's 1970 axioms, Scott's and Anderson's variants, S5, S4 and K bases, possibilist and actualist quantifiers, and the "no evil" corollaries, with {{notes.theorems}} theorems. Every premise there is a Lean `axiom`, {{notes.axioms}} in all, which our Gate 2–3 would reject. `scripts/notes_port_check.py` ports the dataset mechanically into `Scripture.Biblical.Theology.Notes`. A signature constant (worlds, entities, accessibility, positivity) becomes a class held as a section variable. Each of the {{notes.premise_classes}} premises becomes a `Prop` class. A theorem takes a premise class as an instance binder exactly when the original theorem's `#print axioms` lists it. The {{notes.statements_only}} statements the original leaves to a countermodel or open become type-checked statements without proofs. Proofs are copied verbatim, the kernel accepts all {{notes.theorems}} with no axiom beyond Lean's three, and the authors' own {{notes.parse_examples}} parse-agreement checks pass against the port. The gain is that Γ now sits in each theorem's type, where the gate can read it. The inconsistency of Gödel's 1970 axioms carries no frame condition, so it holds in K, which agrees with `GodelOriginal`. Scott's necessary existence and modal collapse name symmetry as their only frame premise. In the S4 variant, ◇∃G → □∃G needs reflexivity and one axiom. CI regenerates the port from the vendored sources and requires byte equality.
 
-## Four values, a fifth, and emptiness
+## Four truth values, a fifth, and the emptiness of emptiness
 
 **FDE.** Belnap–Dunn values are pairs (told true, told false) [@belnap1977useful; @dunn1976intuitive]. Negation swaps the pair, conjunction and disjunction act componentwise, and the values *t* and *b* are designated. We prove the following:
 
@@ -56,13 +56,13 @@ Emptiness is internalized as an object-language operator *śūnya*, so it can be
 
 Modus tollens fails in object-level FDE, but it holds for reasoning *about* emptiness, because that reasoning takes place in Lean's classical metalanguage (`meta_modus_tollens`). This is the formal sense in which a modal catuṣkoṭi "keeps modus tollens".
 
-## Sevenfold predication
+## Sevenfold predication is not truth-functional
 
 In the Jain theory each standpoint (*naya*) assigns *true*, *false* or *non-assertible* (*avaktavya*). The *bhaṅga* of a proposition is the **set of values attained** over a non-empty family of standpoints. That set is a non-empty subset of three values, so there are exactly 2³ − 1 = 7 predications (`seven`), and all seven are realized (`bhanga_surjective`) [@ganeri2002jaina; @priest2008jaina; @schang2013onevalued; @matilal1981jainism].
 
 The central result is **non-compositionality** (`not_compositional`). Two pairs of propositions can have the same component *bhaṅga*s, both *asti-nāsti*, while their conjunctions have different *bhaṅga*s, *asti-nāsti* and *nāsti*. A seven-valued truth table therefore cannot replace the standpoint semantics: compounds must be evaluated standpoint by standpoint. *Syāt* is a possibility operator indexed by standpoints. It is not "anything goes": a proposition false from every standpoint is not "arguably true", and no standpoint is inconsistent (`syat_nontrivial`). The textbook pot argument evaluates three perspectives: the pot's own substance, place, time and form; another's; and both together. It yields the seventh *bhaṅga* (`pot_all_three`).
 
-## Navya-Nyāya outside `Prop`
+## Navya-Nyāya outside `Prop`, and across a cubical bridge
 
 Lean's `Prop` is proof-irrelevant: all proofs of a proposition are definitionally equal, so all identity proofs coincide (`uip`). For Navya-Nyāya, *how* two things are related is part of the content [@ingalls1951materials; @matilal1968negation]. Panday and Ghosh therefore move to cubical type theory [@panday2026cubical; @cohen2018cubical]. Inside Lean we keep intensional structure in `Type`:
 
@@ -92,7 +92,7 @@ The last item is identity of structure without h-set collapse, the point that Le
 
 The port also shows that the paper's NoUpādhi condition follows from the pervasion, and that its similarity type is uninhabitable under univalence. The paper's soundness, faithfulness and decidability theorems refer to semantics or proof systems it does not define, so they are not ported. These findings concern the statements as written. They do not touch the project of reading Navya-Nyāya in cubical type theory, which the corrected versions carry out.
 
-## Mohist *móu* as monotonicity
+## Mohist *móu*: when parallel inference holds, and when it fails
 
 The *Xiǎoqǔ* (*Mozi* 45) contrasts two inferences [@graham1978later]:
 
@@ -105,13 +105,13 @@ Following @liu2011ancient and @sun2020mou, validity tracks the monotonicity of t
 - *shā rén* ("killing people"), read as the lexicalized, norm-laden category of homicide, is not monotone. Executing a robber was lawful, so it is not homicide, and the parallel inference fails (`robber_case`, `killLex_not_plain`);
 - *zhōu* (comprehensiveness) appears as polarity. Loving people requires loving all of them and is antitone (`love_antitone`), while riding horses requires riding only some.
 
-## Trinitarian grammar
+## Trinitarian grammar: relations of origin under a quotient
 
 If "the Father is God" and "the Son is God" are read as identities, transitivity makes the Father and the Son identical, contradicting the distinction of persons (`naive_identity_collapse`). On the quotient reading, "is God" maps a person into the quotient of the hypostases by consubstantiality. Then each person is God (`each_is_God`), there is exactly one God (`one_God`), and the persons remain three. This uses only Lean's built-in `Quot.sound`, and it excludes both modalism and Arianism (cf. @vaninwagen1988three).
 
 The *filioque* is an explicit Boolean parameter. Under the Thomist premise that persons are distinguished only by *opposed* relations of origin (*ST* I q.36 a.2), the eastern model fails to distinguish Son and Spirit and the western model succeeds (`opposed_relations_need_filioque`). Under the weaker premise that differing origin profiles suffice, both models succeed (`profiles_distinguish`). Which premise to adopt is the theological question. The formalization makes the choice visible; it does not decide it.
 
-## The two ledger entries
+## The only two ledger entries: one axiom, one open goal
 
 **Creation.** Gen 1:1 is admitted as the single custom axiom, `fiat_creation : {F : CreationFrame // ExNihilo F}` (registered as P-BIB-CREATION). Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admitting it is consistent relative to Lean's foundations. Every theorem that uses it, such as `in_the_beginning` and `creator_uncreated`, shows the axiom under `#print axioms`. An axiom-free conditional form that takes `ExNihilo F` as a hypothesis is also provided.
 
