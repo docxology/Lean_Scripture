@@ -74,7 +74,142 @@
       "source_units": 512,
       "tradition": "chinese/lunyu",
       "units": 512
+    },
+    {
+      "blob_sha256": "88f44da5786d236c546e7d4a8a436261ddd23456a2357ccb39017f6dad1ae81f",
+      "duplicate_texts": 4,
+      "name": "mengzi",
+      "nfc_changes": 0,
+      "source_units": 690,
+      "tradition": "chinese/mengzi",
+      "units": 686
+    },
+    {
+      "blob_sha256": "4ede5956739a8c14e91e6ceb1e0bd1b4aac8655dfd93121a539cac34a1fed9a7",
+      "duplicate_texts": 0,
+      "name": "daxue",
+      "nfc_changes": 0,
+      "source_units": 16,
+      "tradition": "chinese/daxue",
+      "units": 16
+    },
+    {
+      "blob_sha256": "04f2265a287863f6bb0fb009bd9afab6c2d31bde8093b035882a083555420bac",
+      "duplicate_texts": 0,
+      "name": "zhongyong",
+      "nfc_changes": 0,
+      "source_units": 39,
+      "tradition": "chinese/zhongyong",
+      "units": 39
+    },
+    {
+      "blob_sha256": "47af514031982eadc92f171ba3013ed4b10137e8fa252fe68246be862350c8cd",
+      "duplicate_texts": 3,
+      "name": "shijing",
+      "nfc_changes": 0,
+      "source_units": 1319,
+      "tradition": "chinese/shijing",
+      "units": 1316
+    },
+    {
+      "blob_sha256": "5345071651aef5619219280d164b56b0da8ab16d2ff9cb92dd7759c959eae9c9",
+      "duplicate_texts": 105,
+      "name": "udana",
+      "nfc_changes": 0,
+      "source_units": 667,
+      "tradition": "buddhist/paliTipitaka",
+      "units": 562
+    },
+    {
+      "blob_sha256": "fbe15136d01b3d982f939ed047369656a4d27dbd81e96ee1d4ad0be28a795cbd",
+      "duplicate_texts": 218,
+      "name": "itivuttaka",
+      "nfc_changes": 0,
+      "source_units": 711,
+      "tradition": "buddhist/paliTipitaka",
+      "units": 493
+    },
+    {
+      "blob_sha256": "71ef94700bd9d9fd5358e01359b5139492622db50ed4cada6620b9f37f1b2705",
+      "duplicate_texts": 9,
+      "name": "suttanipata",
+      "nfc_changes": 0,
+      "source_units": 1294,
+      "tradition": "buddhist/paliTipitaka",
+      "units": 1285
+    },
+    {
+      "blob_sha256": "1aa57eadb6a6bd7674154c3bf38736611c387c1b5fb4c0120bda3d123cfd5d8f",
+      "duplicate_texts": 0,
+      "name": "mishnah_avot",
+      "nfc_changes": 108,
+      "source_units": 108,
+      "tradition": "talmudic/mishnah",
+      "units": 108
+    },
+    {
+      "blob_sha256": "a662e0e012d1d67804c68e90c89d4784dceef2ada9bcfb9ae9de8c1d085cd9cd",
+      "duplicate_texts": 0,
+      "name": "mishnah_sanhedrin",
+      "nfc_changes": 71,
+      "source_units": 71,
+      "tradition": "talmudic/mishnah",
+      "units": 71
+    },
+    {
+      "blob_sha256": "21857e8c790e4e56214c2be6474ec328376697ef3819235dd0eefcaa9c088c65",
+      "duplicate_texts": 0,
+      "name": "mmk",
+      "nfc_changes": 0,
+      "source_units": 448,
+      "tradition": "buddhist/sanskrit",
+      "units": 448
+    },
+    {
+      "blob_sha256": "be66d7447b39c150319044b2610911b4f39c9d5b0f6f2e29586668dd0c6e05e2",
+      "duplicate_texts": 0,
+      "name": "yogasutra",
+      "nfc_changes": 0,
+      "source_units": 195,
+      "tradition": "darsana/yoga",
+      "units": 195
+    },
+    {
+      "blob_sha256": "ab1fef866d75832cb650273d156d4cdcf1fed3b5f4d0687ee2d730d670745fed",
+      "duplicate_texts": 0,
+      "name": "katha_upanishad",
+      "nfc_changes": 0,
+      "source_units": 119,
+      "tradition": "vedic/upanisad",
+      "units": 119
+    },
+    {
+      "blob_sha256": "37da893456ab3fb72ee52a69199aad76607ef068be4f232ecd63257e0d132543",
+      "duplicate_texts": 6,
+      "name": "book_of_mormon",
+      "nfc_changes": 0,
+      "source_units": 6604,
+      "tradition": "restoration/bookOfMormon",
+      "units": 6598
+    },
+    {
+      "blob_sha256": "057561032f1344de1bb6b54be39a8a1bed92886d435b9262b30fdee352fd335c",
+      "duplicate_texts": 19,
+      "name": "japji",
+      "nfc_changes": 0,
+      "source_units": 385,
+      "tradition": "sikh/guruGranthSahib",
+      "units": 366
+    },
+    {
+      "blob_sha256": "59f841315b19c9d6417a30e8cb4cf131b9a5fd4bde9857ab96697d98d9211072",
+      "duplicate_texts": 236,
+      "name": "vulgate_clementine",
+      "nfc_changes": 0,
+      "source_units": 35809,
+      "tradition": "biblical/catholic73",
+      "units": 35573
     }
   ],
-  "total_units": 48392
+  "total_units": 96267
 }

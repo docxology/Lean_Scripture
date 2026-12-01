@@ -7,6 +7,9 @@
 # The Kanseki Repository (kanripo) GitHub texts were considered as a CText substitute
 # but carry no licence statement in any repository, so they are not sharded; the
 # Lunyu comes from chinese-poetry/chinese-poetry (MIT) instead.
+# Considered and not sharded in the third round: the GRETIL Bhagavad Gita (the mirror
+# holds it only interleaved with commentary), and Zoroastrian, Coptic and Ge'ez
+# sources (no GitHub source with a verifiable licence was found).
 schema: lean-scripture-sources-v1
 shards:
   - name: oshb
@@ -62,3 +65,105 @@ shards:
     commit: b8594f81a89752241442f2ce267d6f66f96704ee
     files: "论语/lunyu.json"
     license: "MIT, (c) 2016 JackeyGao (chinese-poetry repository LICENSE)"
+  - name: mengzi
+    title: Mengzi (Mencius), chinese-poetry edition
+    tradition: chinese/mengzi
+    repo: chinese-poetry/chinese-poetry
+    commit: b8594f81a89752241442f2ce267d6f66f96704ee
+    files: "四书五经/mengzi.json"
+    license: "MIT, (c) 2016 JackeyGao (chinese-poetry repository LICENSE)"
+  - name: daxue
+    title: Daxue (Great Learning), chinese-poetry edition
+    tradition: chinese/daxue
+    repo: chinese-poetry/chinese-poetry
+    commit: b8594f81a89752241442f2ce267d6f66f96704ee
+    files: "四书五经/daxue.json"
+    license: "MIT, (c) 2016 JackeyGao (chinese-poetry repository LICENSE)"
+  - name: zhongyong
+    title: Zhongyong (Doctrine of the Mean), chinese-poetry edition
+    tradition: chinese/zhongyong
+    repo: chinese-poetry/chinese-poetry
+    commit: b8594f81a89752241442f2ce267d6f66f96704ee
+    files: "四书五经/zhongyong.json"
+    license: "MIT, (c) 2016 JackeyGao (chinese-poetry repository LICENSE)"
+  - name: shijing
+    title: Shijing (Classic of Poetry), chinese-poetry edition
+    tradition: chinese/shijing
+    repo: chinese-poetry/chinese-poetry
+    commit: b8594f81a89752241442f2ce267d6f66f96704ee
+    files: "诗经/shijing.json"
+    license: "MIT, (c) 2016 JackeyGao (chinese-poetry repository LICENSE)"
+  - name: udana
+    title: Udana (Mahasangiti root text)
+    tradition: buddhist/paliTipitaka
+    repo: suttacentral/bilara-data
+    commit: f6d46478c00fe266557f4520d0ca6cf3af7a9f05
+    files: "root/pli/ms/sutta/kn/ud/*/*_root-pli-ms.json"
+    license: "SuttaCentral public-domain dedication (bilara-data LICENSE.md; suttacentral.net/licensing), as for dhp"
+  - name: itivuttaka
+    title: Itivuttaka (Mahasangiti root text)
+    tradition: buddhist/paliTipitaka
+    repo: suttacentral/bilara-data
+    commit: f6d46478c00fe266557f4520d0ca6cf3af7a9f05
+    files: "root/pli/ms/sutta/kn/iti/*/*_root-pli-ms.json"
+    license: "SuttaCentral public-domain dedication (bilara-data LICENSE.md; suttacentral.net/licensing), as for dhp"
+  - name: suttanipata
+    title: Sutta Nipata (Mahasangiti root text)
+    tradition: buddhist/paliTipitaka
+    repo: suttacentral/bilara-data
+    commit: f6d46478c00fe266557f4520d0ca6cf3af7a9f05
+    files: "root/pli/ms/sutta/kn/snp/*/*_root-pli-ms.json"
+    license: "SuttaCentral public-domain dedication (bilara-data LICENSE.md; suttacentral.net/licensing), as for dhp"
+  - name: mishnah_avot
+    title: Pirkei Avot (Torat Emet 357, via Sefaria export)
+    tradition: talmudic/mishnah
+    url: "https://storage.googleapis.com/sefaria-export/json/Mishnah/Seder Nezikin/Pirkei Avot/Hebrew/merged.json"
+    license: "Torat Emet 357 text as distributed in the Sefaria public export"
+  - name: mishnah_sanhedrin
+    title: Mishnah Sanhedrin (Torat Emet 357, via Sefaria export)
+    tradition: talmudic/mishnah
+    url: "https://storage.googleapis.com/sefaria-export/json/Mishnah/Seder Nezikin/Mishnah Sanhedrin/Hebrew/merged.json"
+    license: "Torat Emet 357 text as distributed in the Sefaria public export"
+  - name: mmk
+    title: Nagarjuna, Mulamadhyamakakarika (GRETIL TEI)
+    tradition: buddhist/sanskrit
+    repo: sanskrit-texts/gretil-corpus
+    commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
+    files: "1_sanskr/sa_nAgArjuna-mUlamadhyamakakArikA.xml"
+    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file)"
+  - name: yogasutra
+    title: Patanjali, Yogasutra (GRETIL TEI)
+    tradition: darsana/yoga
+    repo: sanskrit-texts/gretil-corpus
+    commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
+    files: "1_sanskr/sa_pataJjali-yogasUtra.xml"
+    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file)"
+  - name: katha_upanishad
+    title: Katha Upanisad (GRETIL TEI)
+    tradition: vedic/upanisad
+    repo: sanskrit-texts/gretil-corpus
+    commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
+    files: "1_sanskr/sa_kathopaniSad.xml"
+    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file)"
+  - name: book_of_mormon
+    title: The Book of Mormon (bcbooks/scriptures-json, bom-4)
+    tradition: restoration/bookOfMormon
+    repo: bcbooks/scriptures-json
+    commit: 3bda76e40add4582165340ea6b1198dc6ad26ae1
+    files: "book-of-mormon.json"
+    license: "CC0-1.0 (package.json); the edition excludes copyrighted material (README)"
+  - name: japji
+    title: Japji Sahib (Guru Granth Sahib, angs 1-8; Shabad OS database)
+    tradition: sikh/guruGranthSahib
+    repo: shabados/database
+    commit: 918c1d42d02e385e7ed48ef44994c75a2cb50293
+    files: "collections/banis/JAPJ.toml"
+    follow: shabados-bani-lines
+    license: "MIT, (c) Shabad OS Organization and Contributors (LICENSE.md)"
+  - name: vulgate_clementine
+    title: Clementine Vulgate (scrollmapper/bible_databases)
+    tradition: biblical/catholic73
+    repo: scrollmapper/bible_databases
+    commit: 59b18c5af5845728c275d5b7178ad0d024172b1f
+    files: "formats/json/VulgClementine.json"
+    license: "MIT, (c) 2024 Scrollmapper (repository LICENSE); the 1592 Clementine text is in the public domain"
