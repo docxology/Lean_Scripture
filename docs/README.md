@@ -61,7 +61,16 @@ Rendering uses a separate checkout of [docxology/template](https://github.com/do
 - a XeLaTeX distribution that includes `fvextra`;
 - the system fonts DejaVu Sans Mono.
 
-Make this repository available at `projects/working/Lean_Scripture` inside the template checkout, as a symlink to a git checkout so that Stage 04 can bind the rendered output to tracked sources. Then run both commands from the template root:
+Link this repository into the template checkout as `projects/working/<name>`. Two requirements apply:
+
+- The link must be a symlink to a git checkout, so that Stage 04 can bind the rendered output to tracked sources.
+- `<name>` must equal the checkout directory's basename. Stage 03 names the PDF after the link, and Stage 04 names it after the resolved directory, so a mismatch fails Stage 04.
+
+For a checkout at `../Lean_Scripture`, create the link and run both stages from the template root:
+
+```bash
+ln -s "$(realpath ../Lean_Scripture)" projects/working/Lean_Scripture
+```
 
 ```bash
 uv run --locked python scripts/pipeline/stage_03_render.py --project working/Lean_Scripture
@@ -70,6 +79,8 @@ uv run --locked python scripts/pipeline/stage_03_render.py --project working/Lea
 ```bash
 uv run --locked python scripts/pipeline/stage_04_validate.py --project working/Lean_Scripture
 ```
+
+Template revision `24f4cd1` was verified on 2026-12-01. Stage 03 rendered the PDF and HTML. Stage 04 passed all nine checks, including the evidence registry, and bound the rendered-provenance receipt to 85 tracked source files.
 
 The template resolves `docs/manuscript/` natively (`resolve_source_manuscript_dir`). Stage 03 writes:
 
