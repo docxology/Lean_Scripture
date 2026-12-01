@@ -108,6 +108,24 @@ On a five-world model, emptiness varies across worlds (`sunya_varies`); $T(T(\va
 
 Modus tollens fails in object-level FDE, but it holds for reasoning *about* emptiness, because that reasoning takes place in Lean's classical metalanguage (`meta_modus_tollens`). This is the formal sense in which a modal catuṣkoṭi "keeps modus tollens".
 
+## Dependent origination: cessation, conditionality and where linearity is used
+
+`Scripture.Buddhist.Paticcasamuppada` formalizes the twelve links (*nidāna*) from ignorance to ageing-and-death and the specific-conditionality formula of Udāna 1.1–1.3: *imasmiṃ sati idaṃ hoti … imassa nirodhā idaṃ nirujjhati*, "when this is, that is … from the cessation of this, that ceases".
+
+::: {.proposition #prop:asati title="The cessation clause is contraposition"}
+For every family of links, the *asati* clause ("when this is not, that is not") is exactly the contrapositive of dependence ("that requires this") (`asati_iff_requires`).
+:::
+
+::: {.theorem #thm:cessation title="Cessation propagates forward"}
+If each link requires its condition, the cessation of any link stops every later link (`cessation_forward`); in particular, with the cessation of ignorance, ageing-and-death ceases (`avijja_nirodha`). On a linear chain, the formula holding on every edge is equivalent to global arising together with global cessation (`idappaccayata_iff`).
+:::
+
+::: {.proposition #prop:conjunctive title="Where linearity is used"}
+On an arbitrary conditionality graph, cessation propagates along every path whenever each result requires all of its conditions (`requires_reach`); it fails as soon as a result can arise from either of two conditions (`disjunctive_branch`).
+:::
+
+The doctrine's linear, or conjunctive, reading of *paccaya* is therefore a premise, and the kernel shows exactly where it is used.
+
 ## Sevenfold predication is not truth-functional
 
 ::: {.definition #def:bhanga title="Bhaṅga"}
@@ -123,6 +141,24 @@ There are two pairs of propositions with the same component *bhaṅga*s, both *a
 :::
 
 A seven-valued truth table therefore cannot replace the standpoint semantics: compounds must be evaluated standpoint by standpoint. *Syāt* is a possibility operator indexed by standpoints. It is not "anything goes": a proposition false from every standpoint is not "arguably true", and no standpoint is inconsistent (`syat_nontrivial`). The textbook pot argument evaluates three perspectives: the pot's own substance, place, time and form; another's; and both together. It yields the seventh *bhaṅga* (`pot_all_three`).
+
+## Standpoint-indexed connectives: when the conjuncts' bhaṅgas suffice
+
+`Scripture.Jain.Nayavada` resolves the non-compositionality of [@thm:not-compositional] by moving the connectives from *bhaṅga*s to standpoints: negation, conjunction and disjunction act *naya* by *naya*.
+
+::: {.definition #def:joint title="Joint pattern"}
+For propositions $p$ and $q$ evaluated over a family of standpoints, the *joint pattern* is the set of value pairs $(p(s), q(s))$ that occur at some standpoint $s$; the component *bhaṅga*s are its two projections (`bhanga_eq_marg₁`, `bhanga_eq_marg₂`).
+:::
+
+::: {.theorem #thm:joint title="Compounds are functions of the joint pattern"}
+For every binary connective applied standpoint by standpoint, the *bhaṅga* of the compound is a function of the joint pattern (`compound_of_joint`), and negation is compositional on *bhaṅga*s, swapping true and false (`neg_compositional`). The two-standpoint families of [@thm:not-compositional] have equal projections and different joint patterns (`projection_forgets`).
+:::
+
+::: {.theorem #thm:determined title="When the conjuncts suffice"}
+Over all 49 pairs of component *bhaṅga*s and all 511 non-empty joint patterns, the *bhaṅga* of a conjunction, and likewise of a disjunction, is determined by the components if and only if one component is single-valued (*asti*, *nāsti* or *avaktavya*) or the pair is {*asti-avaktavya*, *nāsti-avaktavya*}: 35 of the 49 pairs (`conj_determined_iff`, `disj_determined_iff`, `conj_determined_count`). The table holds for every family of standpoints (`determined_sound`), and every joint pattern is realized, so it is exact (`joint_realize`).
+:::
+
+An *asti* conjunct is neutral and a *nāsti* conjunct absorbing, for every family (`conj_asti_left`, `conj_nasti_left`).
 
 ## Navya-Nyāya outside `Prop`, and across a cubical bridge
 
@@ -192,6 +228,18 @@ Following @liu2011ancient and @sun2020mou, validity tracks the monotonicity of t
 - *shā rén* ("killing people"), read as the lexicalized, norm-laden category of homicide, is not monotone. Executing a robber was lawful, so it is not homicide, and the parallel inference fails (`robber_case`, `killLex_not_plain`);
 - *zhōu* (comprehensiveness) appears as polarity. Loving people requires loving all of them and is antitone (`love_antitone`), while riding horses requires riding only some.
 
+## The Daxue's eight steps and the rectification of names
+
+`Scripture.Chinese.Daxue` takes the logical form of two Confucian chains, whose texts are in the committed `daxue` and `lunyu` shards. The *Daxue* states its eight steps twice: regressively, whoever would bring peace to the world must first order the state, and so on down to the investigation of things; progressively, things investigated, then knowledge extended, and so on up to the world at peace.
+
+::: {.theorem #thm:daxue title="Both chains are needed"}
+For chains of any length, the regressive form makes every step require the root, so a root in disorder leaves no branch in order (`regressive_reach`, `root_disorder`), and the progressive form makes the root suffice for every branch (`progressive_reach`). Together they make all steps pairwise equivalent (`both_equiv`, `daxue_equiv`), and neither does alone: a model with only the investigation of things achieved satisfies the regressive chain, and a model with only the world at peace satisfies the progressive one (`regressive_alone`, `progressive_alone`).
+:::
+
+::: {.proposition #prop:names title="Lunyu 13.3"}
+The sorites on the rectification of names ("if names are not correct, speech does not accord …") is valid by transitivity (`sorites`) and is exactly the contrapositive of the regressive chain (`negChain_iff`); correct names are necessary for the people's ease but not sufficient, by a countermodel (`people_at_ease_needs_names`, `rectification_not_sufficient`).
+:::
+
 ## The categorical syllogism and the Stoic indemonstrables
 
 The categorical syllogism is the shared logic of scholastic, Avicennan and comparative debate. `Scripture.Core.Logic.Syllogistic` settles it by a complete census. The kernel cannot range over all models, so the module first proves a small-model property.
@@ -237,6 +285,24 @@ If persons are distinguished only by opposed relations of origin (*ST* I q.36 a.
 :::
 
 Under the weaker premise that differing origin profiles suffice, both models succeed (`profiles_distinguish`). Which premise to adopt is the theological question. The formalization makes the choice visible; it does not decide it.
+
+## The Mūl Mantar: oneness as a premise, timelessness as invariance
+
+`Scripture.Sikh.Mulmantar` formalizes the opening of the Japji Sahib, whose text is the first unit of the committed `japji` shard. The numeral ੧ of ੴ is read as *exactly one* creator. It is a hypothesis of the theorems that use it, never an axiom.
+
+::: {.proposition #prop:ik title="Ik is a substantive premise"}
+The premise that there is exactly one creator has a model (`ik_satisfiable`), and it fails both in a model with no creator and in one with two (`ik_not_valid`); so it is not a logical truth. Under it, every attribute of the creator holds of whatever is the creator (`ik_unique`, `ik_transfer`).
+:::
+
+::: {.theorem #thm:akal title="Timelessness as invariance"}
+The opening slok, true in the beginning, through the ages, now and hereafter, is equivalent to truth at every time (`slok_iff_always`). For any type of times, reading *akāl* as invariance under change of time, truth now gives truth always (`akal_now_always`), and conversely (`always_akal`).
+:::
+
+::: {.proposition #prop:lakh title="Pauṛī 1: repetition and invariants"}
+If a method preserves an invariant that excludes the goal, no number of repetitions of it reaches the goal (`repetition_never_reaches`); "though one think a hundred thousand times" is the instance (`lakh_var`).
+:::
+
+The nine attributes of the Mūl Mantar are recorded in textual order, three of them privative (`mul_mantar_shape`); the traditional outline of the Japji Sahib is recorded but, since the shard addresses lines by page, not checked against it.
 
 ## The only two ledger entries: one axiom, one open goal
 

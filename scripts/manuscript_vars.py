@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generate docs/manuscript/manuscript_vars.yaml from data/ (template variable injection).
+"""Generate docs/manuscript/manuscript_vars.yaml from data/ (template variable injection), and
+data/formalism_claim_ledger.yaml from the manuscript's numbered formalisms (evidence for their
+cross-references).
 
     uv run --locked python scripts/manuscript_vars.py          # write the YAML
     uv run --locked python scripts/manuscript_vars.py --check  # fail on drift, unresolved
@@ -35,10 +37,16 @@ def main(argv: list[str]) -> int:
             body = path.read_text(encoding="utf-8")
             problems += [f"{path.name}: unresolved {{{{{k}}}}}" for k in mv.placeholders(body) if k not in flat]
             problems += [f"{path.name}:{line}: bare measured literal {tok}" for line, tok in mv.stray_literals(body, flat, constants=constants)]
+        ledger = ROOT / mv.LEDGER_TARGET
+        if not ledger.exists() or ledger.read_text(encoding="utf-8") != mv.render_ledger(ROOT):
+            problems.append("formalism_claim_ledger.yaml is stale: run scripts/manuscript_vars.py")
+        problems += mv.formalism_problems(ROOT)
         print("manuscript variables up to date" if not problems else "\n".join(problems))
         return 1 if problems else 0
     target.write_text(text, encoding="utf-8")
-    print(f"wrote {mv.TARGET} ({len(mv.flatten(mv.build(ROOT)))} variables)")
+    (ROOT / mv.LEDGER_TARGET).write_text(mv.render_ledger(ROOT), encoding="utf-8")
+    print(f"wrote {mv.TARGET} ({len(mv.flatten(mv.build(ROOT)))} variables) and {mv.LEDGER_TARGET} "
+          f"({len(mv.formalisms(ROOT))} formalisms)")
     if argv == ["--inject"]:
         out, count = mv.inject(ROOT)
         print(f"wrote resolved manuscript to {out.relative_to(ROOT)} ({count} placeholders substituted)")

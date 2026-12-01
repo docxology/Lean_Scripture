@@ -162,3 +162,35 @@ def test_script_check_and_usage() -> None:
     assert ok.returncode == 0, ok.stdout + ok.stderr
     usage = subprocess.run([sys.executable, str(script), "--bogus"], capture_output=True, text=True, check=False)
     assert usage.returncode == 2
+
+
+def test_formalisms_numbered_and_ledger_current() -> None:
+    decl = mv.formalisms(ROOT)
+    kinds = {d["kind"] for d in decl}
+    assert {"theorem", "proposition", "definition", "corollary", "example", "axiom", "claim"} <= kinds
+    assert len({d["id"] for d in decl}) == len(decl) >= 80
+    assert mv.formalism_problems(ROOT) == []
+    assert (ROOT / mv.LEDGER_TARGET).read_text(encoding="utf-8") == mv.render_ledger(ROOT)
+    ledger = yaml.safe_load(mv.render_ledger(ROOT))
+    assert {c["claim_id"] for c in ledger["claims"]} == {d["id"] for d in decl}
+    assert all(c["kind"] == "citation" and c["value"] == c["claim_id"] for c in ledger["claims"])
+    verify = next(d for d in decl if d["id"] == "thm:verify-sound")
+    assert "Blob.verify_sound" in verify["lean"] and verify["kind"] == "theorem"
+
+
+def test_formalism_problems_detect_duplicates_and_dangling(tmp_path: Path) -> None:
+    md = tmp_path / "docs" / "manuscript"
+    md.mkdir(parents=True)
+    (md / "01_a.md").write_text(
+        '::: {.theorem #thm:a title="A"}\nBody `x`.\n:::\n\n::: {.lemma #lem:b}\nB.\n:::\n\nSee [@thm:a] and [@thm:zz]; Theorem [@thm:a] doubles.\n',
+        encoding="utf-8")
+    (md / "02_b.md").write_text('::: {.theorem #thm:a title="Again"}\nC.\n:::\n', encoding="utf-8")
+    decl = mv.formalisms(tmp_path)
+    assert [d["id"] for d in decl] == ["thm:a", "lem:b", "thm:a"]
+    assert decl[0]["lean"] == ["x"] and decl[1]["title"] == ""
+    problems = mv.formalism_problems(tmp_path)
+    assert "duplicate formalism label thm:a" in problems
+    assert any("undeclared thm:zz" in p for p in problems)
+    assert any("kind word before reference [@thm:a]" in p for p in problems)
+    assert "lem:b: lemma" not in mv.render_ledger(tmp_path)
+    assert "docs/manuscript/01_a.md: lemma" in mv.render_ledger(tmp_path)

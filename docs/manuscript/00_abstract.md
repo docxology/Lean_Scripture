@@ -24,6 +24,9 @@ The release contains {{lean.lines}} lines of Mathlib-free Lean, with {{lean.theo
 - Scott's ontological argument in KB with modal collapse, Anderson's emendation, which avoids collapse, an axiom-free proof that Gödel's original axioms are inconsistent, and a port of a {{notes.modules}}-theory ontological dataset in which all {{notes.axioms}} axioms become explicit hypotheses;
 - Belnap–Dunn emptiness whose own emptiness is satisfiable, and Dignāga's wheel of reasons decided cell by cell;
 - a complete census of the categorical syllogism under and without existential import, and Chrysippus's five indemonstrables with his first *thema*;
+- Anselm's *Proslogion* II reduced to a single premise, and the First Way and the kalām argument with each premise's role separated by countermodels;
+- Rabbi Ishmael's *kal va-ḥomer* with an exact *dayyo* cap, *gezerah shavah* as a congruence that does not compose, and the order-sensitivity of *kelal u-ferat*;
+- standpoint-indexed connectives that decide exactly when the conjuncts' *bhaṅga*s fix a compound's, dependent origination with the conjunctive premise isolated, the Daxue's two chains, and the Mūl Mantar's oneness as a satisfiable but non-logical premise;
 - a proof that Jain sevenfold predication is not truth-functional;
 - Navya-Nyāya delimited absence kept outside proof-irrelevant `Prop`, with a Cubical Agda bridge in which identity of structure is not a proposition, and a port of a published cubical treatment that finds six of its fifteen theorems false as stated;
 - Mohist *móu* inference as monotonicity.
