@@ -39,7 +39,7 @@ The proof inducts on the family. For each chain it removes one cut vertex the ch
 If every chain passes through one narrator, every internally disjoint family has at most one chain, however many chains are counted (`bottleneck`).
 :::
 
-A `Certificate` pairs a disjoint family of size *k* with a hitting set of size *k*, which by Equation \eqref{eq:weak-duality} fixes the corroboration number at exactly *k*.
+A `Certificate` pairs a disjoint family of size *k* with a hitting set of size *k*, which by [@thm:weak-duality] fixes the corroboration number at exactly *k*.
 
 Classical grading is a function of that certified number:
 

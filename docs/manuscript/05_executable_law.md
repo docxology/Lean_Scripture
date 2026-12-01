@@ -195,7 +195,7 @@ Its models are the paper's m-frames: an S4 relation with a neighbourhood functio
 :::
 
 ::: {.theorem #thm:bmdl-sound title="bMDL is sound"}
-Every bMDL theorem is valid in every finite m-model (`soundness`), and the D-form $\neg O(\bot/\theta)$ is derivable syntactically from \eqref{eq:bmdl-2} (`deriv_D`).
+Every bMDL theorem is valid in every finite m-model (`soundness`), and the D-form $\neg O(\bot/\theta)$ is derivable syntactically from the half-hen schema of [@def:bmdl] (`deriv_D`).
 :::
 
 Kernel-checked deciders for the m-frame conditions, for tautologies and for validity in a finite model are each proved correct.

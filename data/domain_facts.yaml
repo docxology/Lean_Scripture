@@ -71,3 +71,7 @@ facts:
   - {statement: "Sefer Yetzirah: 22 letters = 3 mothers + 7 doubles + 12 simples", values: [22, 3, 7, 12], lean: Scripture.Judaic.SeferYetzirah.partition_counts}
   - {statement: "Sefer Yetzirah: 231 gates", values: [231], lean: Scripture.Judaic.SeferYetzirah.gates_231}
   - {statement: "Sefer Yetzirah: 14 articulations of the doubles; 14 qualities", values: [14], lean: Scripture.Judaic.SeferYetzirah.articulations_14}
+  - {statement: "Nayavada: 7 bhanga x 7 = 49 pairs, 35 determined; 9 value pairs, 511 non-empty joint patterns (masks below 512)", values: [49, 35, 9, 511, 512, 7], lean: Scripture.Jain.Nayavada.conj_determined_count}
+  - {statement: "Daxue: eight steps (indices 0-7); Lunyu 13.3, six stages", values: [8, 0, 7, 13, 3, 13.3, 6], lean: Scripture.Chinese.Daxue.eight_steps}
+  - {statement: "Paticcasamuppada: twelve links; Udana 1.1-1.3", values: [12, 1, 2, 3], lean: Scripture.Buddhist.Paticcasamuppada.twelve}
+  - {statement: "Mul Mantar: 9 attributes, 3 privative; four named times; lakh = 100,000; 38 paurris, 41 parts", values: [9, 3, 4, 100000, 38, 41, 1], lean: Scripture.Sikh.Mulmantar.japji_outline_shape}
