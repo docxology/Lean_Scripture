@@ -1,0 +1,60 @@
+"""Gate 4: the kernel decides whether a proposed formalization is accepted."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+import candidate_gate as cg
+from tests.conftest import requires_lake
+
+FIX = Path(__file__).resolve().parent / "fixtures"
+
+
+def test_declared_theorems_namespaced() -> None:
+    src = "namespace N\n@[simp] theorem a : True := trivial\nprivate theorem b : True := trivial\nend N\n"
+    assert cg.declared_theorems(src) == ["N.a", "N.b"]
+    assert cg.declared_theorems("theorem c : True := trivial") == ["c"]
+
+
+def test_with_audit() -> None:
+    assert cg.with_audit("x", ["N.a"]).endswith("#print axioms N.a\n")
+
+
+def test_parse_axioms() -> None:
+    out = "'N.a' depends on axioms: [propext, sorryAx]\n'N.b' does not depend on any axioms\n"
+    assert cg.parse_axioms(out) == {"N.a": ["propext", "sorryAx"], "N.b": []}
+
+
+@pytest.mark.parametrize(
+    "output, code, thms, accepted, reason",
+    [
+        ("'N.a' depends on axioms: [propext]", 0, ["N.a"], True, None),
+        ("'N.a' depends on axioms: [sorryAx]", 0, ["N.a"], False, "uses sorry"),
+        ("'N.a' depends on axioms: [N.x]", 0, ["N.a"], False, "unregistered"),
+        ("error: boom", 1, ["N.a"], False, "does not elaborate"),
+        ("", 0, [], False, "no theorem"),
+        ("", 0, ["N.a"], False, "no axiom report"),
+        ("", 127, ["N.a"], False, "lake not available"),
+    ],
+)
+def test_judge(output: str, code: int, thms: list[str], accepted: bool, reason: str | None) -> None:
+    v = cg.judge(output, code, thms, frozenset())
+    assert v.accepted is accepted
+    if reason:
+        assert any(reason in r for r in v.reasons)
+
+
+def test_judge_allowance() -> None:
+    v = cg.judge("'N.a' depends on axioms: [N.x]", 0, ["N.a"], frozenset({"N.x"}))
+    assert v.accepted
+
+
+@requires_lake
+@pytest.mark.parametrize(
+    "name, accepted",
+    [("GoodCandidate", True), ("SorryCandidate", False), ("AxiomCandidate", False), ("BrokenCandidate", False)],
+)
+def test_fixtures(built: Path, name: str, accepted: bool) -> None:
+    assert cg.check_candidate(FIX / f"{name}.lean", root=built).accepted is accepted

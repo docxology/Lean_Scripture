@@ -1,0 +1,72 @@
+import Lean
+
+/-!
+# Audit — layer registry and premise ledger allowances
+
+The single source of truth for which module lives in which layer, which
+custom axioms are registered confessional premises, and which declaration may
+depend on `sorryAx`.  `docs/PREMISES.md` mirrors these lists for human readers;
+`tests/test_premises_sync.py` checks that the two agree.
+-/
+
+namespace Scripture.Audit
+
+open Lean
+
+/-- Axioms built into Lean's foundations, allowed everywhere. -/
+def standardAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
+
+/-- Registered confessional premises admitted as kernel axioms (Layer 4 only). -/
+def registeredAxioms : List Name := [`Scripture.Biblical.Theology.Creation.fiat_creation]
+
+/-- The only declaration allowed to depend on `sorryAx`. -/
+def sorryAllowance : List Name := [`Scripture.Biblical.Theology.Eschatology.revelation_22_20]
+
+/-- Module → layer.  Every `Scripture.*` module outside `Scripture.Audit` must appear here. -/
+def layers : List (Name × Nat) := [
+  -- L0: canon-parametric corpus
+  (`Scripture.Core.Corpus.Tradition, 0),
+  (`Scripture.Core.Corpus.Locus, 0),
+  (`Scripture.Core.Corpus.PartialIso, 0),
+  (`Scripture.Core.Corpus.SHA256, 0),
+  (`Scripture.Core.Corpus.Blob, 0),
+  (`Scripture.Core.Corpus.Generated.Sample, 0),
+  (`Scripture.Core.Corpus.LookupMain, 0),
+  (`Scripture.Biblical.Versification, 0),
+  -- L1: grammars, morphology, recitation, combinatorial indices
+  (`Scripture.Biblical.Morphology, 1),
+  (`Scripture.Vedic.Panini, 1),
+  (`Scripture.Islamic.Tajwid, 1),
+  (`Scripture.Chinese.Yijing, 1),
+  (`Scripture.Oral.Ifa, 1),
+  -- L2: transmission and apparatus graphs
+  (`Scripture.Core.Provenance.Graph, 2),
+  (`Scripture.Core.Provenance.Corroboration, 2),
+  (`Scripture.Biblical.Apparatus, 2),
+  (`Scripture.Islamic.Isnad, 2),
+  -- L3: executable deontic, ritual and legal semantics
+  (`Scripture.Core.Logic.Horn, 3),
+  (`Scripture.Core.Logic.Argumentation, 3),
+  (`Scripture.Core.Logic.Deontic, 3),
+  (`Scripture.Islamic.Fiqh, 3),
+  (`Scripture.Biblical.Levitical, 3),
+  (`Scripture.Talmudic.Sugya, 3),
+  (`Scripture.Vedic.Mimamsa, 3),
+  -- L4: non-classical logics and doctrinal kernels
+  (`Scripture.Core.Logic.Modal, 4),
+  (`Scripture.Core.Logic.FDE, 4),
+  (`Scripture.Core.Logic.Syadvada, 4),
+  (`Scripture.Core.Logic.Intensional, 4),
+  (`Scripture.Buddhist.Catuskoti, 4),
+  (`Scripture.Jain.Saptabhangi, 4),
+  (`Scripture.NavyaNyaya.Padartha, 4),
+  (`Scripture.NavyaNyaya.Vyapti, 4),
+  (`Scripture.Chinese.Mohist, 4),
+  (`Scripture.Biblical.Theology.Ontological, 4),
+  (`Scripture.Biblical.Theology.Trinity, 4),
+  (`Scripture.Biblical.Theology.Creation, 4),
+  (`Scripture.Biblical.Theology.Eschatology, 4)]
+
+def layerOf (m : Name) : Option Nat := (layers.find? (·.1 == m)).map (·.2)
+
+end Scripture.Audit
