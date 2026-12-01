@@ -87,6 +87,14 @@ def count_lines_matching(text: str, pattern: str) -> int:
     return len(re.findall(pattern, text, re.M))
 
 
+def shard_stats(index_path: Path) -> dict:
+    """Per-shard unit counts of the pinned-upstream corpora (``scripts/corpora.py``)."""
+    index = json.loads(Path(index_path).read_text(encoding="utf-8"))
+    keep = ("units", "source_units", "duplicate_texts", "nfc_changes", "morph_codes", "apparatus_units")
+    return {"total_units": index["total_units"], "total_source_units": sum(s["source_units"] for s in index["shards"]),
+            "by_shard": {s["name"]: {k: s[k] for k in keep if k in s} for s in index["shards"]}}
+
+
 def collect(root: Path, build_output: str) -> dict:
     """All measured facts (deterministic for a given tree and build log)."""
     docs = root / "docs"
@@ -99,6 +107,7 @@ def collect(root: Path, build_output: str) -> dict:
             (root / "data/corpus/MANIFEST.sha256").read_text(encoding="utf-8"), r"^[0-9a-f]{64}  [0-9a-f]{16}  "),
         "bibliography_entries": count_lines_matching(
             (docs / "manuscript/references.bib").read_text(encoding="utf-8"), r"^@\w+\{"),
+        "shards": shard_stats(root / "data/corpus/shards/index.json"),
         "formalization_map_claims": count_lines_matching(
             (docs / "FORMALIZATION_MAP.md").read_text(encoding="utf-8"), r"^\| L[0-4] \|"),
     }

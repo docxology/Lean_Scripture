@@ -1,4 +1,5 @@
 import Scripture.Audit.Check
+import Std.Data.HashMap
 
 /-!
 # Reports — domain data computed by the formal definitions
@@ -16,12 +17,16 @@ Contents:
   first two nuclear iterates;
 * `sandhi` — all 144 vowel junctions: firing sūtra, output and weight drop;
 * `af_census` — all 512 attack relations on three arguments (self-attacks
-  included): number of stable extensions and whether a rank certificate exists;
+  included): number of stable and of CF2 extensions, and whether a rank
+  certificate exists;
 * `syadvada` — all 81 pairs of three-valued valuations over two standpoints with
   the *bhaṅga*s of both conjuncts and of the conjunction;
 * `logic_profile` — validity of ten classical inference forms in CL, K3, LP,
   FDE and FDEₑ, decided by exhausting the valuations of `p`, `q`;
-* `isnad` — the chains of the ḥadīth of intentions.
+* `isnad` — the chains of the ḥadīth of intentions;
+* `menger` — the exact Menger certificates (disjoint chains = cut size);
+* `oshb_coverage` — the verified OSHB parser run over every distinct morphology
+  code of the committed `oshb` shard (parse, print, well-formedness).
 -/
 
 open Lean
@@ -53,7 +58,8 @@ def afCensus : Json :=
   toJson <| (List.range 512).map fun bits =>
     let att := attOf bits
     Json.mkObj [("relation", toJson bits), ("attacks", toJson ((List.range 9).filter (bits.testBit ·)).length),
-      ("stable", toJson (stableCount att)), ("acyclic", toJson (rankCertified att))]
+      ("stable", toJson (stableCount att)), ("cf2", toJson (Scripture.Core.Logic.CF2.cf2 att).length),
+      ("acyclic", toJson (rankCertified att))]
 
 /-! ## Logic profile -/
 
@@ -145,15 +151,63 @@ def psalmTable : Json :=
   toJson <| (List.range 150).map fun i =>
     Json.mkObj [("mt", toJson (i + 1)), ("lxx", toJson (psalmMTtoLXX (i + 1)))]
 
+/-! ## Exact Menger certificates -/
+
+open Scripture.Core.Provenance.Menger in
+def certJson {n : Nat} {E : List (Nat × Nat)} {s t : Nat} (name : String) (c : ExactCert n E s t) : Json :=
+  Json.mkObj [("graph", toJson name), ("vertices", toJson n), ("edges", toJson E.length),
+    ("disjoint_chains", toJson c.family.length), ("cut", toJson c.cut)]
+
+open Scripture.Core.Provenance.Menger in
+def mengerTable : Json :=
+  toJson [certJson "intentions" intentionsCert, certJson "aziz" azizCert]
+
+/-! ## OSHB morphology coverage (reads the committed shard's code table) -/
+
+open Scripture.Biblical.Morphology in
+/-- Language and constructor name of the verbal stem of a segment, if any. -/
+def segStem : Segment → Option (String × String)
+  | .finite st .. | .participle st .. | .infinitive st .. =>
+    let last (s : String) := (s.splitOn ".").getLast!
+    match st with
+    | .heb s => some ("hebrew", last (reprStr s))
+    | .aram s => some ("aramaic", last (reprStr s))
+  | _ => none
+
+open Scripture.Biblical.Morphology in
+def oshbCoverage (path : System.FilePath) : IO Json := do
+  let txt ← IO.FS.readFile path
+  let mut codes := 0; let mut toks := 0; let mut okC := 0; let mut okT := 0
+  let mut heb := 0; let mut arc := 0
+  let mut stems : Std.HashMap (String × String) Nat := {}
+  for line in txt.splitOn "\n" do
+    match line.splitOn "\t" with
+    | [c, k] =>
+      let k := k.toNat!
+      codes := codes + 1; toks := toks + k
+      if c.startsWith "H" then heb := heb + 1 else if c.startsWith "A" then arc := arc + 1
+      match parse c with
+      | some m =>
+        if m.print == c && decide m.WellFormed then okC := okC + 1; okT := okT + k
+        for seg in m.head :: m.rest do
+          if let some key := segStem seg then stems := stems.insert key (stems.getD key 0 + k)
+      | none => pure ()
+    | _ => pure ()
+  return Json.mkObj [("codes", toJson codes), ("tokens", toJson toks), ("codes_roundtrip", toJson okC),
+    ("tokens_roundtrip", toJson okT), ("hebrew_codes", toJson heb), ("aramaic_codes", toJson arc),
+    ("stem_tokens", toJson <| (stems.toList.mergeSort fun a b => decide (a.1.1 < b.1.1) || (a.1.1 == b.1.1 && decide (a.1.2 ≤ b.1.2))).map fun ((l, n), k) =>
+      Json.mkObj [("lang", toJson l), ("stem", toJson n), ("tokens", toJson k)])]
+
 def exportAll : Json :=
   Json.mkObj [("schema", toJson "lean-scripture-domain-export-v1"),
     ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
     ("af_census", afCensus), ("syadvada", syadvadaPairs), ("logic_profile", logicProfile),
-    ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains)]
+    ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains), ("menger", mengerTable)]
 
 end Scripture.Reports
 
 #eval show IO Unit from do
+  let cov ← Scripture.Reports.oshbCoverage "../data/corpus/shards/oshb_morph_codes.tsv"
   IO.println "EXPORT-BEGIN"
-  IO.println Scripture.Reports.exportAll.compress
+  IO.println (Scripture.Reports.exportAll.setObjVal! "oshb_coverage" cov).compress
   IO.println "EXPORT-END"

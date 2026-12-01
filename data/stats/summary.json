@@ -1,197 +1,202 @@
 {
   "declarations": {
-    "authored": 1712,
-    "authored_theorems": 253,
-    "axiom_free_theorems": 79,
+    "authored": 2284,
+    "authored_theorems": 374,
+    "axiom_free_theorems": 103,
     "axiom_profile": {
-      "no axioms": 79,
-      "propext + Quot.sound": 55,
-      "propext only": 64,
+      "no axioms": 103,
+      "propext + Quot.sound": 87,
+      "propext only": 105,
       "registered premise": 2,
       "tracked sorry": 1,
-      "uses Classical.choice": 52
+      "uses Classical.choice": 76
     },
     "axiom_profile_percent": {
-      "no axioms": 31.2,
-      "propext + Quot.sound": 21.7,
-      "propext only": 25.3,
-      "registered premise": 0.8,
-      "tracked sorry": 0.4,
-      "uses Classical.choice": 20.6
+      "no axioms": 27.5,
+      "propext + Quot.sound": 23.3,
+      "propext only": 28.1,
+      "registered premise": 0.5,
+      "tracked sorry": 0.3,
+      "uses Classical.choice": 20.3
     },
     "by_layer": {
       "0": {
-        "authored": 253,
-        "axiom_free_percent": 24.0,
+        "authored": 254,
+        "axiom_free_percent": 23.1,
         "axiom_profile": {
           "no axioms": 6,
           "propext + Quot.sound": 0,
           "propext only": 11,
           "registered premise": 0,
           "tracked sorry": 0,
-          "uses Classical.choice": 8
+          "uses Classical.choice": 9
         },
-        "declarations": 741,
+        "declarations": 749,
         "definitions": 174,
         "proof_size": {
           "max": 1073,
-          "median": 51.0,
+          "median": 55.0,
           "min": 9,
-          "n": 25,
+          "n": 26,
           "q1": 38.0,
-          "q3": 100.0
+          "q3": 111.25
         },
         "statement_size": {
-          "max": 49,
+          "max": 94,
           "median": 27.0,
           "min": 10,
-          "n": 25,
+          "n": 26,
           "q1": 19.0,
-          "q3": 41.0
+          "q3": 41.75
         },
-        "theorems": 25,
+        "theorems": 26,
         "types": 13
       },
       "1": {
-        "authored": 438,
-        "axiom_free_percent": 32.1,
+        "authored": 715,
+        "axiom_free_percent": 19.7,
         "axiom_profile": {
-          "no axioms": 17,
-          "propext + Quot.sound": 18,
-          "propext only": 11,
+          "no axioms": 15,
+          "propext + Quot.sound": 21,
+          "propext only": 19,
           "registered premise": 0,
           "tracked sorry": 0,
-          "uses Classical.choice": 7
+          "uses Classical.choice": 21
         },
-        "declarations": 1144,
-        "definitions": 273,
+        "declarations": 1776,
+        "definitions": 434,
         "proof_size": {
-          "max": 4944,
-          "median": 80.0,
+          "max": 6007,
+          "median": 53.5,
           "min": 9,
-          "n": 53,
-          "q1": 48.0,
-          "q3": 126.0
+          "n": 76,
+          "q1": 38.0,
+          "q3": 119.5
         },
         "statement_size": {
           "max": 102,
-          "median": 16.0,
+          "median": 22.0,
           "min": 5,
-          "n": 53,
-          "q1": 15.0,
-          "q3": 28.0
+          "n": 76,
+          "q1": 14.0,
+          "q3": 31.25
         },
-        "theorems": 53,
-        "types": 18
+        "theorems": 76,
+        "types": 25
       },
       "2": {
-        "authored": 255,
-        "axiom_free_percent": 23.8,
+        "authored": 311,
+        "axiom_free_percent": 39.2,
         "axiom_profile": {
-          "no axioms": 5,
-          "propext + Quot.sound": 3,
-          "propext only": 9,
+          "no axioms": 20,
+          "propext + Quot.sound": 7,
+          "propext only": 15,
           "registered premise": 0,
           "tracked sorry": 0,
-          "uses Classical.choice": 4
+          "uses Classical.choice": 9
         },
-        "declarations": 674,
-        "definitions": 167,
+        "declarations": 839,
+        "definitions": 189,
         "proof_size": {
-          "max": 807,
-          "median": 67.0,
-          "min": 38,
-          "n": 21,
-          "q1": 44.0,
-          "q3": 130.0
+          "max": 941,
+          "median": 49.0,
+          "min": 1,
+          "n": 51,
+          "q1": 1.0,
+          "q3": 126.5
         },
         "statement_size": {
-          "max": 67,
+          "max": 163,
           "median": 31.0,
-          "min": 17,
-          "n": 21,
-          "q1": 28.0,
-          "q3": 41.0
+          "min": 15,
+          "n": 51,
+          "q1": 17.0,
+          "q3": 53.0
         },
-        "theorems": 21,
-        "types": 15
+        "theorems": 51,
+        "types": 17
       },
       "3": {
-        "authored": 283,
-        "axiom_free_percent": 24.2,
+        "authored": 509,
+        "axiom_free_percent": 15.6,
         "axiom_profile": {
-          "no axioms": 15,
-          "propext + Quot.sound": 17,
-          "propext only": 10,
+          "no axioms": 19,
+          "propext + Quot.sound": 42,
+          "propext only": 37,
           "registered premise": 0,
           "tracked sorry": 0,
-          "uses Classical.choice": 20
+          "uses Classical.choice": 24
         },
-        "declarations": 677,
-        "definitions": 170,
+        "declarations": 1230,
+        "definitions": 292,
         "proof_size": {
-          "max": 1293,
-          "median": 79.5,
-          "min": 18,
-          "n": 62,
-          "q1": 59.0,
-          "q3": 255.25
+          "max": 2703,
+          "median": 100.0,
+          "min": 1,
+          "n": 122,
+          "q1": 63.5,
+          "q3": 356.75
         },
         "statement_size": {
           "max": 69,
-          "median": 37.5,
-          "min": 16,
-          "n": 62,
+          "median": 38.0,
+          "min": 9,
+          "n": 122,
           "q1": 27.0,
           "q3": 46.0
         },
-        "theorems": 62,
-        "types": 18
+        "theorems": 122,
+        "types": 28
       },
       "4": {
-        "authored": 483,
-        "axiom_free_percent": 39.1,
+        "authored": 495,
+        "axiom_free_percent": 43.4,
         "axiom_profile": {
-          "no axioms": 36,
+          "no axioms": 43,
           "propext + Quot.sound": 17,
           "propext only": 23,
           "registered premise": 2,
           "tracked sorry": 1,
           "uses Classical.choice": 13
         },
-        "declarations": 1161,
-        "definitions": 280,
+        "declarations": 1183,
+        "definitions": 283,
         "proof_size": {
           "max": 2688,
           "median": 72.0,
           "min": 1,
-          "n": 92,
-          "q1": 40.5,
-          "q3": 176.5
+          "n": 99,
+          "q1": 42.0,
+          "q3": 163.0
         },
         "statement_size": {
           "max": 70,
-          "median": 22.0,
+          "median": 23.0,
           "min": 3,
-          "n": 92,
-          "q1": 14.75,
-          "q3": 41.0
+          "n": 99,
+          "q1": 15.0,
+          "q3": 39.0
         },
-        "theorems": 92,
-        "types": 28
+        "theorems": 99,
+        "types": 29
       }
     },
-    "declarations": 4397,
-    "generated": 2685,
+    "declarations": 5777,
+    "generated": 3493,
     "kinds": {
       "axiom": 1,
-      "constructor": 301,
-      "def": 1064,
-      "inductive": 92,
+      "constructor": 424,
+      "def": 1372,
+      "inductive": 112,
       "opaque": 1,
-      "theorem": 253
+      "theorem": 374
     },
     "largest_proofs": [
+      {
+        "layer": 1,
+        "name": "Scripture.Biblical.Morphology.parseSeg_toChars",
+        "value_size": 6007
+      },
       {
         "layer": 1,
         "name": "Scripture.Vedic.Panini.mem_vowels",
@@ -199,48 +204,56 @@
       },
       {
         "layer": 1,
-        "name": "Scripture.Biblical.Morphology.parseSeg_toChars",
-        "value_size": 4427
-      },
-      {
-        "layer": 1,
         "name": "Scripture.Vedic.Panini.rewrite_total",
         "value_size": 4423
+      },
+      {
+        "layer": 3,
+        "name": "Scripture.Vedic.BMDL.isMFrame_sound",
+        "value_size": 2703
       },
       {
         "layer": 4,
         "name": "Scripture.Core.Logic.FDE.k3_submatrix",
         "value_size": 2688
-      },
-      {
-        "layer": 4,
-        "name": "Scripture.Core.Logic.FDE.lp_submatrix",
-        "value_size": 2446
       }
     ],
     "proof_size": {
-      "max": 4944,
-      "median": 74.0,
+      "max": 6007,
+      "median": 75.0,
       "min": 1,
-      "n": 253,
-      "q1": 45.0,
-      "q3": 157.0
+      "n": 374,
+      "q1": 42.0,
+      "q3": 184.5
     },
-    "spearman_statement_vs_proof": 0.289,
+    "spearman_statement_vs_proof": 0.344,
     "statement_size": {
-      "max": 102,
-      "median": 27.0,
+      "max": 163,
+      "median": 29.0,
       "min": 3,
-      "n": 253,
-      "q1": 17.0,
-      "q3": 41.0
+      "n": 374,
+      "q1": 17.25,
+      "q3": 42.0
     }
   },
   "domain": {
     "af_census": {
       "acyclic": 25,
+      "cf2_counts": {
+        "acyclic": {
+          "1": 25
+        },
+        "cyclic": {
+          "1": 385,
+          "2": 87,
+          "3": 15
+        }
+      },
+      "cf2_exceeds_stable": 330,
       "cyclic": 487,
       "frameworks": 512,
+      "no_cf2": 0,
+      "no_stable": 282,
       "stable_counts": {
         "acyclic": {
           "1": 25
@@ -266,6 +279,251 @@
         "K3": 8,
         "LP": 6
       }
+    },
+    "menger": {
+      "aziz": {
+        "corroboration": 2,
+        "cut": [
+          1,
+          2
+        ],
+        "edges": 5,
+        "vertices": 4
+      },
+      "intentions": {
+        "corroboration": 1,
+        "cut": [
+          4
+        ],
+        "edges": 14,
+        "vertices": 11
+      }
+    },
+    "oshb_coverage": {
+      "aramaic_codes": 518,
+      "codes": 3464,
+      "codes_roundtrip": 3464,
+      "hebrew_codes": 2946,
+      "stem_tokens": [
+        {
+          "lang": "aramaic",
+          "stem": "aphel",
+          "tokens": 24
+        },
+        {
+          "lang": "aramaic",
+          "stem": "haphel",
+          "tokens": 144
+        },
+        {
+          "lang": "aramaic",
+          "stem": "hishtaphel",
+          "tokens": 2
+        },
+        {
+          "lang": "aramaic",
+          "stem": "hithpaal",
+          "tokens": 33
+        },
+        {
+          "lang": "aramaic",
+          "stem": "hithpeel",
+          "tokens": 50
+        },
+        {
+          "lang": "aramaic",
+          "stem": "hithpolel",
+          "tokens": 1
+        },
+        {
+          "lang": "aramaic",
+          "stem": "hophal",
+          "tokens": 12
+        },
+        {
+          "lang": "aramaic",
+          "stem": "ishtaphel",
+          "tokens": 1
+        },
+        {
+          "lang": "aramaic",
+          "stem": "ithpaal",
+          "tokens": 3
+        },
+        {
+          "lang": "aramaic",
+          "stem": "ithpeel",
+          "tokens": 4
+        },
+        {
+          "lang": "aramaic",
+          "stem": "ithpoel",
+          "tokens": 1
+        },
+        {
+          "lang": "aramaic",
+          "stem": "pael",
+          "tokens": 85
+        },
+        {
+          "lang": "aramaic",
+          "stem": "peal",
+          "tokens": 652
+        },
+        {
+          "lang": "aramaic",
+          "stem": "peil",
+          "tokens": 63
+        },
+        {
+          "lang": "aramaic",
+          "stem": "polel",
+          "tokens": 1
+        },
+        {
+          "lang": "aramaic",
+          "stem": "saphel",
+          "tokens": 1
+        },
+        {
+          "lang": "aramaic",
+          "stem": "shaphel",
+          "tokens": 15
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hiphil",
+          "tokens": 9489
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hishtaphel",
+          "tokens": 96
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hithpael",
+          "tokens": 920
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hithpalpel",
+          "tokens": 20
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hithpoel",
+          "tokens": 2
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hithpolel",
+          "tokens": 108
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hophal",
+          "tokens": 409
+        },
+        {
+          "lang": "hebrew",
+          "stem": "hothpaal",
+          "tokens": 8
+        },
+        {
+          "lang": "hebrew",
+          "stem": "niphal",
+          "tokens": 4161
+        },
+        {
+          "lang": "hebrew",
+          "stem": "nithpael",
+          "tokens": 3
+        },
+        {
+          "lang": "hebrew",
+          "stem": "palel",
+          "tokens": 7
+        },
+        {
+          "lang": "hebrew",
+          "stem": "pealal",
+          "tokens": 6
+        },
+        {
+          "lang": "hebrew",
+          "stem": "piel",
+          "tokens": 6502
+        },
+        {
+          "lang": "hebrew",
+          "stem": "pilel",
+          "tokens": 1
+        },
+        {
+          "lang": "hebrew",
+          "stem": "pilpel",
+          "tokens": 52
+        },
+        {
+          "lang": "hebrew",
+          "stem": "poal",
+          "tokens": 8
+        },
+        {
+          "lang": "hebrew",
+          "stem": "poel",
+          "tokens": 77
+        },
+        {
+          "lang": "hebrew",
+          "stem": "polal",
+          "tokens": 11
+        },
+        {
+          "lang": "hebrew",
+          "stem": "polel",
+          "tokens": 181
+        },
+        {
+          "lang": "hebrew",
+          "stem": "polpal",
+          "tokens": 2
+        },
+        {
+          "lang": "hebrew",
+          "stem": "pual",
+          "tokens": 467
+        },
+        {
+          "lang": "hebrew",
+          "stem": "pulal",
+          "tokens": 15
+        },
+        {
+          "lang": "hebrew",
+          "stem": "qal",
+          "tokens": 50430
+        },
+        {
+          "lang": "hebrew",
+          "stem": "qalPassive",
+          "tokens": 31
+        },
+        {
+          "lang": "hebrew",
+          "stem": "tiphil",
+          "tokens": 3
+        }
+      ],
+      "stems_attested": 42,
+      "stems_attested_by_lang": {
+        "aramaic": 17,
+        "hebrew": 25
+      },
+      "tokens": 306774,
+      "tokens_roundtrip": 306774,
+      "verb_tokens": 74101
     },
     "psalms": {
       "aligned": 144,

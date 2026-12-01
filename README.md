@@ -23,12 +23,12 @@ The work is organized as a strict **five-layer** dependency graph, and the axiom
 | Layer | Content | Modules |
 |---|---|---|
 | **L0** | Canon-parametric corpora, loci, certified versification alignments, SHA-256 content addressing | 8 |
-| **L1** | OSHB morphology, Pāṇinian sandhi, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸ | 5 |
-| **L2** | Rank-certified transmission graphs, weak Menger corroboration, isnād defects, critical apparatus | 4 |
-| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, Mīmāṃsā deontics | 7 |
-| **L4** | Scott/Anderson modal metaphysics, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 13 |
+| **L1** | Full OSHB morphology (Hebrew and Aramaic), Pāṇinian sandhi and tripādī, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸ | 6 |
+| **L2** | Rank-certified transmission graphs, weak and exact Menger corroboration, isnād defects, critical apparatus, SBLGNT apparatus of John | 6 |
+| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, CF2, kinyan, Mīmāṃsā deontics, bMDL | 10 |
+| **L4** | Scott/Anderson modal metaphysics, Gödel's original inconsistency, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 14 |
 
-The release contains 5,077 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 253 named theorems and 32 kernel-checked examples. The audit covers 4,397 declarations. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
+The release contains 7,949 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 374 named theorems and 33 kernel-checked examples. The audit covers 5,777 declarations. Five pinned-upstream corpus shards (OSHB, SBLGNT, Tanzil, Dhammapada, Mishnah Berakhot) hold 37,394 content-addressed units, and a Cubical Agda bridge (`agda/`) restates the Navya-Nyāya modules. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
 
 ## Quick start
 
@@ -56,21 +56,37 @@ uv run --locked python scripts/check_candidate.py tests/fixtures/GoodCandidate.l
 cd lean && lake exe scripture-lookup verify ../data/corpus/sample.bin   # Lean SHA-256 vs Python
 ```
 
+```bash
+uv run --locked --extra dev python scripts/corpora.py fetch && uv run --locked --extra dev python scripts/corpora.py check   # pinned shards
+```
+
+```bash
+uv run --locked --extra dev python scripts/gate4_log.py --check   # Gate 4 proposal–verification log
+```
+
+```bash
+python3 scripts/agda_check.py --agda /path/to/agda --cubical /path/to/cubical   # Cubical Agda bridge
+```
+
 ## Highlights
 
 Each claim below links to its declaration through [`docs/FORMALIZATION_MAP.md`](docs/FORMALIZATION_MAP.md).
 
 - **Psalms MT↔LXX** as a certified partial bijection: 144 of the 150 psalms align one-to-one. Merges and splits are refused.
-- **OSHB morphology**: `parse (print m) = some m` for every tag.
+- **OSHB morphology**: `parse (print m) = some m` for every tag, Hebrew and Aramaic; the parser round-trips all 3,464 codes of the Westminster Leningrad Codex.
 - **Pāṇini 6.1**: the five vowel-sandhi sūtras with *apavāda* priority. The system is total and terminating (a kernel-checked table of all 144 vowel junctions), with hiatus-free normal forms.
-- **Ḥadīth corroboration**: weak Menger duality. A shared narrator caps corroboration at 1 however many chains are counted.
+- **Pāṇini 8.3–8.4 and accent**: ṇatva, contact assimilation and the *śāt* exception in sūtra order, with general lemmas (ṇatva never touches the pada end; one udātta per pada).
+- **Ḥadīth corroboration**: weak Menger duality, and exact certificates from a verified cut checker. A shared narrator caps corroboration at 1 however many chains are counted.
+- **SBLGNT apparatus**: all 773 variation units of John as generated Lean data, with per-edition agreement decided by the kernel.
 - **Horn legal chapters** collapse to deterministic automata, and their verdicts do not depend on the order of the facts.
-- **Talmudic disputes**: odd loops have no resolution, even loops have two, and time-stamped disputes have exactly one.
-- **Śyena controversy**: inconsistent in SDL with factual detachment, consistent in dyadic preference semantics.
-- **Scott's ontological argument** in KB, together with modal collapse. **Anderson's emendation** keeps necessary existence and admits a model with contingency.
+- **Talmudic disputes**: odd loops have no stable resolution, even loops have two, and time-stamped disputes have exactly one. CF2 gives the odd loop three, and over all 512 three-argument frameworks it is never empty and contains every stable extension.
+- **Kinyan** (Mishnah Kiddushin 1:3–5): the R. Meir/Sages dispute occupies exactly the cells the text names; *agav* is monotone.
+- **Śyena controversy**: inconsistent in SDL with factual detachment, consistent in dyadic preference semantics. **bMDL** (S4 + three Mīmāṃsā axioms) as a deep embedding, sound for finite m-models.
+- **Scott's ontological argument** in KB, together with modal collapse. **Anderson's emendation** keeps necessary existence and admits a model with contingency. **Gödel's original axioms** are inconsistent, proved with no axioms in plain K.
 - **FDE and catuṣkoṭi**: the emptiness of emptiness is satisfiable. Priest's fifth value collapses only at the designation level, not at the level of consequence. This corrects the design brief.
 - **Syādvāda**: exactly seven predications, and they are *not* truth-functional.
-- **Navya-Nyāya**: delimited absence and coextension without identity, both kept out of proof-irrelevant `Prop`.
+- **Navya-Nyāya**: delimited absence and coextension without identity, both kept out of proof-irrelevant `Prop`. A Cubical Agda bridge proves equal-by-univalence encodings and a frame whose self-identity is not a proposition.
+- **Gate 4 log**: 14 hand-written candidates; 6 accepted, 8 rejected, each for a distinct, logged reason.
 
 ## Statistics and figures
 

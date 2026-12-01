@@ -158,4 +158,22 @@ def verify (b : ByteArray) : Bool :=
       | some t => SHA256.uid64 t == (row b i).1
       | none => false)
 
+/-- **Checker soundness.** If `verify` accepts a blob, its index uids are pairwise
+distinct (strictly sorted) and every payload re-hashes to its own uid.  Large
+shards rely on this theorem: the kernel proves the checker correct once, and the
+compiled checker runs over the data (`scripture-lookup verify`). -/
+theorem verify_sound (b : ByteArray) (h : verify b = true) :
+    ∃ n, header? b = some n ∧ ((List.range n).map fun i => (row b i).1).Nodup ∧
+      ∀ i ∈ List.range n, ∃ t, text? b i = some t ∧ SHA256.uid64 t = (row b i).1 := by
+  unfold verify at h
+  split at h
+  · cases h
+  · next n hn =>
+    simp only [Bool.and_eq_true, List.all_eq_true] at h
+    refine ⟨n, hn, strictlySorted_nodup h.1, fun i hi => ?_⟩
+    have := h.2 i hi
+    split at this
+    · next t ht => exact ⟨t, ht, by simpa using this⟩
+    · cases this
+
 end Scripture.Core.Corpus.Blob
