@@ -47,6 +47,11 @@ and fails on any difference.
 | L3 | All | Horn closure reaches a fixpoint within n rounds | `close_closed` | [`lean/Scripture/Core/Logic/Horn.lean:148`](../lean/Scripture/Core/Logic/Horn.lean#L148) |
 | L3 | All | Closed-chapter verdicts are order-independent | `close_add_comm` | [`lean/Scripture/Core/Logic/Horn.lean:181`](../lean/Scripture/Core/Logic/Horn.lean#L181) |
 | L3 | Islamic | Wuḍūʾ alone never lifts janāba | `wudu_never_lifts_janaba` | [`lean/Scripture/Islamic/Fiqh.lean:101`](../lean/Scripture/Islamic/Fiqh.lean#L101) |
+| L3 | Islamic | Farāʾiḍ: the estate is distributed exactly in every configuration (ʿawl, radd, residue) | `sum_eq_den` | [`lean/Scripture/Islamic/Faraid.lean:190`](../lean/Scripture/Islamic/Faraid.lean#L190) |
+| L3 | Islamic | ʿAwl never increases a Qurʾānic share | `awl_never_increases` | [`lean/Scripture/Islamic/Faraid.lean:230`](../lean/Scripture/Islamic/Faraid.lean#L230) |
+| L3 | Islamic | Q 4:11: a son receives exactly twice a daughter | `son_double_daughter` | [`lean/Scripture/Islamic/Faraid.lean:302`](../lean/Scripture/Islamic/Faraid.lean#L302) |
+| L3 | Islamic | Al-minbariyya: ʿawl from 24 to 27, the wife's eighth becomes a ninth | `minbariyya_awl` | [`lean/Scripture/Islamic/Faraid.lean:349`](../lean/Scripture/Islamic/Faraid.lean#L349) |
+| L3 | Islamic | Majority radd raises eligible heirs proportionally and leaves the spouse unchanged | `radd_never_decreases` | [`lean/Scripture/Islamic/Faraid.lean:255`](../lean/Scripture/Islamic/Faraid.lean#L255) |
 | L3 | Islamic | Al-sabr wa al-taqsīm isolates intoxication as the ʿilla | `illa_is_intoxication` | [`lean/Scripture/Islamic/Fiqh.lean:148`](../lean/Scripture/Islamic/Fiqh.lean#L148) |
 | L3 | Biblical | Nadab and Abihu's strange fire is unrepresentable | `strange_fire_untypable` | [`lean/Scripture/Biblical/Levitical.lean:114`](../lean/Scripture/Biblical/Levitical.lean#L114) |
 | L3 | Biblical | Num 19:12 — no cleanness on day 7 without the day-3 sprinkling | `corpse_missing_third_day` | [`lean/Scripture/Biblical/Levitical.lean:143`](../lean/Scripture/Biblical/Levitical.lean#L143) |
@@ -81,6 +86,18 @@ and fails on any difference.
 | L4 | Biblical | Anderson avoids modal collapse | `anderson_avoids_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:196`](../lean/Scripture/Core/Logic/Modal.lean#L196) |
 | L4 | Biblical | Gödel's original axioms are inconsistent on every frame (K), with no axioms used | `godel_original_inconsistent` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:88`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L88) |
 | L4 | Biblical | The empty property is an original essence of everything, never a Scott essence | `empty_not_scott_essence` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:64`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L64) |
+| L4 | All | Syllogistic: the 8-region Venn pattern decides validity over all finite models | `validB_iff` | [`lean/Scripture/Core/Logic/Syllogistic.lean:279`](../lean/Scripture/Core/Logic/Syllogistic.lean#L279) |
+| L4 | All | Of the 256 syllogistic forms exactly 24 are valid with existential import and 15 without | `census` | [`lean/Scripture/Core/Logic/Syllogistic.lean:360`](../lean/Scripture/Core/Logic/Syllogistic.lean#L360) |
+| L4 | All | The 24 valid forms are exactly the named moods; nine need existential import | `named_valid` | [`lean/Scripture/Core/Logic/Syllogistic.lean:367`](../lean/Scripture/Core/Logic/Syllogistic.lean#L367) |
+| L4 | All | Darapti is valid only under existential import | `darapti_needs_import` | [`lean/Scripture/Core/Logic/Syllogistic.lean:379`](../lean/Scripture/Core/Logic/Syllogistic.lean#L379) |
+| L4 | Buddhist | Dignāga's wheel: 2 valid, 2 contradictory, 5 inconclusive reasons | `wheel_counts` | [`lean/Scripture/Buddhist/Hetucakra.lean:74`](../lean/Scripture/Buddhist/Hetucakra.lean#L74) |
+| L4 | Buddhist | A reason is valid iff anvaya and vyatireka hold over the known loci | `valid_iff` | [`lean/Scripture/Buddhist/Hetucakra.lean:136`](../lean/Scripture/Buddhist/Hetucakra.lean#L136) |
+| L4 | Buddhist | A contradictory reason is pervaded by the absence of the sādhya | `contradictory_iff` | [`lean/Scripture/Buddhist/Hetucakra.lean:161`](../lean/Scripture/Buddhist/Hetucakra.lean#L161) |
+| L4 | Buddhist | The wheel agrees with Navya-Nyāya pervasion on smoke and fire | `agrees_with_vyapti` | [`lean/Scripture/Buddhist/Hetucakra.lean:239`](../lean/Scripture/Buddhist/Hetucakra.lean#L239) |
+| L4 | Stoic | Chrysippus's five indemonstrables are schematically valid | `ind4` | [`lean/Scripture/Stoic/Indemonstrables.lean:96`](../lean/Scripture/Stoic/Indemonstrables.lean#L96) |
+| L4 | Stoic | The fourth indemonstrable needs exclusive disjunction | `fourth_needs_exclusive` | [`lean/Scripture/Stoic/Indemonstrables.lean:115`](../lean/Scripture/Stoic/Indemonstrables.lean#L115) |
+| L4 | Stoic | Chrysippus's first thema, as a general metatheorem | `first_thema` | [`lean/Scripture/Stoic/Indemonstrables.lean:124`](../lean/Scripture/Stoic/Indemonstrables.lean#L124) |
+| L4 | Stoic | Affirming the consequent is invalid | `affirming_consequent_invalid` | [`lean/Scripture/Stoic/Indemonstrables.lean:109`](../lean/Scripture/Stoic/Indemonstrables.lean#L109) |
 | L4 | Biblical | Benzmüller's Gödel 1970 axioms are inconsistent with no frame premise (K) | `Inconsistency` | [`lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean:98`](../lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean#L98) |
 | L4 | Biblical | Scott: necessary existence needs only symmetry among frame conditions | `T3` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:82`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L82) |
 | L4 | Biblical | Scott: modal collapse with A1–A5 and symmetry | `MC` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:89`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L89) |
