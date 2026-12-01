@@ -37,6 +37,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Biblical.Morphology, 1),
   (`Scripture.Vedic.Panini, 1),
   (`Scripture.Vedic.Tripadi, 1),
+  (`Scripture.Vedic.Tripadi2, 1),
   (`Scripture.Islamic.Tajwid, 1),
   (`Scripture.Chinese.Yijing, 1),
   (`Scripture.Oral.Ifa, 1),
