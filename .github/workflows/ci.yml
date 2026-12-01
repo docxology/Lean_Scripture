@@ -46,6 +46,8 @@ jobs:
         run: |
           uv run --locked --extra dev python scripts/menger_certs.py fetch
           uv run --locked --extra dev python scripts/menger_certs.py --check
+      - name: Manuscript variables, formalism ledger and the no-hard-coded-numbers lint are current
+        run: uv run --locked --extra dev python scripts/manuscript_vars.py --check
       - name: Gate 0 source mirror and premise-registry sync
         run: uv run --locked python scripts/check_layers.py
       - name: Ledger, formalization map, statistics and evidence are current
