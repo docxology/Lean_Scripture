@@ -41,9 +41,35 @@ The first two KB rows reproduce, in Lean 4, the Isabelle/HOL finding that S5 is 
 In every model of higher-order modal logic, on any accessibility relation whatever, axioms A1, A2, A3 and A5 with Gödel's original definition of essence yield `False` at every world (`godel_original_inconsistent`). The proof is constructive, uses no axioms at all, and derives the one structural fact it needs, that no world is a dead end (`no_dead_end`).
 :::
 
-So the argument fails already in K. Scott's corrected essence never admits the empty property (`empty_not_scott_essence`), and his axioms have a model (Theorem [@thm:scott]); Gödel's original axioms are satisfied only by the model with no worlds.
+So the argument fails already in K. Scott's corrected essence never admits the empty property (`empty_not_scott_essence`), and his axioms have a model ([@thm:scott]); Gödel's original axioms are satisfied only by the model with no worlds.
 
 **The {{notes.modules}}-theory dataset with its premises made explicit.** @benzmuller2026lean renders in Lean 4 the {{notes.modules}} theories of the AFP entry *Notes on Gödel's Ontological Argument*: Gödel's 1970 axioms, Scott's and Anderson's variants, S5, S4 and K bases, possibilist and actualist quantifiers, and the "no evil" corollaries, with {{notes.theorems}} theorems. Every premise there is a Lean `axiom`, {{notes.axioms}} in all, which our Gate 2–3 would reject. `scripts/notes_port_check.py` ports the dataset mechanically into `Scripture.Biblical.Theology.Notes`. A signature constant (worlds, entities, accessibility, positivity) becomes a class held as a section variable. Each of the {{notes.premise_classes}} premises becomes a `Prop` class. A theorem takes a premise class as an instance binder exactly when the original theorem's `#print axioms` lists it. The {{notes.statements_only}} statements the original leaves to a countermodel or open become type-checked statements without proofs. Proofs are copied verbatim, the kernel accepts all {{notes.theorems}} with no axiom beyond Lean's three, and the authors' own {{notes.parse_examples}} parse-agreement checks pass against the port. The gain is that Γ now sits in each theorem's type, where the gate can read it. The inconsistency of Gödel's 1970 axioms carries no frame condition, so it holds in K, which agrees with `GodelOriginal`. Scott's necessary existence and modal collapse name symmetry as their only frame premise. In the S4 variant, ◇∃G → □∃G needs reflexivity and one axiom. CI regenerates the port from the vendored sources and requires byte equality.
+
+## Anselm, Aquinas and the kalām: what each premise does
+
+`Scripture.Biblical.Theology.Anselm` reconstructs *Proslogion* II in the free logic with definite descriptions of @oppenheimer2011simplification, with the semantics of the description stated explicitly: "that than which none greater can be conceived" denotes only if exactly one thing fits, and an atomic formula with an empty description is false.
+
+::: {.theorem #thm:anselm title="One premise suffices"}
+The premise "if that than which none greater can be conceived does not exist, then something greater than it is conceivable" alone implies that it exists (`exists_from_P2_alone`). It does so by forcing the description to denote (`P2_implies_denotes`), which already contains the claims that such a thing is conceivable and that it is unique (`P2_implies_P1`).
+:::
+
+::: {.proposition #prop:anselm-other title="The other premises do not carry the conclusion"}
+The premises that such a thing is conceivable and that it is unique, without the one above, have a one-object model in which the description denotes a non-existent (`P1_P3_without_P2`); read *de re* ("every non-existent such thing has a greater conceivable thing"), the premise above holds in a model with nothing conceivable and yields neither denotation nor existence (`P2_de_re_insufficient`). All three premises together have a model (`premises_consistent`).
+:::
+
+The computationally discovered simplification is therefore a theorem about the description's semantics, which is where the argument's whole weight rests.
+
+`Scripture.Biblical.Theology.FirstWay` states Aquinas's First Way over an arbitrary domain, with its premises as hypotheses.
+
+::: {.theorem #thm:first-way title="An unmoved mover"}
+If something is moved and the relation "moves" is well-founded, then there is an unmoved mover at the head of the chain of every moved thing (`first_mover_of`, `first_mover`). Read as "causes to begin to exist", the same theorem is al-Ghazālī's kalām argument for an uncaused cause (`kalam_first_cause`).
+:::
+
+::: {.proposition #prop:first-way-premises title="What each premise of the First Way does"}
+(i) Well-foundedness already implies that nothing moves itself, so "whatever is moved is moved by another" is a consequence, not an independent premise (`regress_gives_other`). (ii) The no-regress premise is indispensable: on the natural numbers with each number moved by its successor, every other premise holds and there is no unmoved mover (`regress_indispensable`). (iii) The premises do not give one first mover: a finite well-founded model has two (`not_unique`).
+:::
+
+The identification "and this everyone understands to be God" thus needs a uniqueness premise that the argument as stated does not supply.
 
 ## Four truth values, a fifth, and the emptiness of emptiness
 
@@ -55,7 +81,9 @@ Belnap–Dunn values are pairs (told true, told false) [@belnap1977useful; @dunn
 Explosion, excluded middle and disjunctive syllogism fail; modus tollens for the material conditional fails (countermodel $p = t$, $q = b$); double negation, addition and simplification hold (`explosion_fails` and companions). Strong Kleene K3 is the non-glut sub-matrix and LP the non-gap sub-matrix, each closed under all connectives (`k3_submatrix`, `lp_submatrix`).
 :::
 
-**The fifth value.** Priest adds an *ineffable* value *e* that is infectious: any compound with an *e* component takes the value *e* [@priest2010catuskoti]. The design brief claimed that this value "maps onto an existing corner". ::: {.theorem #thm:fifth-value title="The fifth value changes the logic"}
+**The fifth value.** Priest adds an *ineffable* value *e* that is infectious: any compound with an *e* component takes the value *e* [@priest2010catuskoti]. The design brief claimed that this value "maps onto an existing corner".
+
+::: {.theorem #thm:fifth-value title="The fifth value changes the logic"}
 The ineffable value $e$, like $n$, is undesignated (`e_like_n_at_designation`), which is also the content of the corresponding theorem in @ariake2026buddhist. But addition $p \models p \lor q$ holds in FDE and fails in FDEₑ (`fifth_value_changes_logic`), while FDEₑ is conservative over FDE on valuations free of $e$ (`eval5_embeds`).
 :::
 
@@ -92,7 +120,9 @@ There are exactly $2^3 - 1 = 7$ *bhaṅga*s (`seven`), and all seven are realize
 
 ::: {.theorem #thm:not-compositional title="Sevenfold predication is not truth-functional"}
 There are two pairs of propositions with the same component *bhaṅga*s, both *asti-nāsti*, whose conjunctions have different *bhaṅga*s, *asti-nāsti* and *nāsti* (`not_compositional`).
-::: A seven-valued truth table therefore cannot replace the standpoint semantics: compounds must be evaluated standpoint by standpoint. *Syāt* is a possibility operator indexed by standpoints. It is not "anything goes": a proposition false from every standpoint is not "arguably true", and no standpoint is inconsistent (`syat_nontrivial`). The textbook pot argument evaluates three perspectives: the pot's own substance, place, time and form; another's; and both together. It yields the seventh *bhaṅga* (`pot_all_three`).
+:::
+
+A seven-valued truth table therefore cannot replace the standpoint semantics: compounds must be evaluated standpoint by standpoint. *Syāt* is a possibility operator indexed by standpoints. It is not "anything goes": a proposition false from every standpoint is not "arguably true", and no standpoint is inconsistent (`syat_nontrivial`). The textbook pot argument evaluates three perspectives: the pot's own substance, place, time and form; another's; and both together. It yields the seventh *bhaṅga* (`pot_all_three`).
 
 ## Navya-Nyāya outside `Prop`, and across a cubical bridge
 
@@ -145,7 +175,7 @@ A semantics over finite inferences explains the wheel.
 Over the known loci of a finite inference, a reason is valid exactly when it co-occurs with the property to be proved somewhere and every locus bearing the reason bears the property, the *anvaya* and *vyatireka* of the triple mark (`valid_iff`); it is contradictory exactly when it is pervaded by the property's absence (`contradictory_iff`).
 :::
 
-The textbook reasons about sound (produced, effort-born, knowable, audible) land in their traditional cells, and on the loci of the Navya-Nyāya module smoke proves fire while fire does not prove smoke (`agrees_with_vyapti`), in agreement with Proposition [@prop:vyapti].
+The textbook reasons about sound (produced, effort-born, knowable, audible) land in their traditional cells, and on the loci of the Navya-Nyāya module smoke proves fire while fire does not prove smoke (`agrees_with_vyapti`), in agreement with [@prop:vyapti].
 
 ![Dignāga's nine cells by verdict: presence of the reason in the similar and in the dissimilar instances, each cell marked valid, contradictory or inconclusive.](../../output/figures/hetucakra.png){#fig:hetucakra width=70%}
 
@@ -196,11 +226,17 @@ If "the Father is God" and "the Son is God" are read as identities, the Father a
 
 ::: {.theorem #thm:one-god title="One God under the quotient"}
 If "is God" maps a person into the quotient of the hypostases by consubstantiality, then each person is God (`each_is_God`), there is exactly one God (`one_God`), and the persons remain three.
-::: This uses only Lean's built-in `Quot.sound`, and it excludes both modalism and Arianism (cf. @vaninwagen1988three).
+:::
 
-The *filioque* is an explicit Boolean parameter. ::: {.proposition #prop:filioque title="Opposed relations need the filioque"}
+This uses only Lean's built-in `Quot.sound`, and it excludes both modalism and Arianism (cf. @vaninwagen1988three).
+
+The *filioque* is an explicit Boolean parameter.
+
+::: {.proposition #prop:filioque title="Opposed relations need the filioque"}
 If persons are distinguished only by opposed relations of origin (*ST* I q.36 a.2), the eastern model fails to distinguish Son and Spirit and the western model succeeds (`opposed_relations_need_filioque`).
-::: Under the weaker premise that differing origin profiles suffice, both models succeed (`profiles_distinguish`). Which premise to adopt is the theological question. The formalization makes the choice visible; it does not decide it.
+:::
+
+Under the weaker premise that differing origin profiles suffice, both models succeed (`profiles_distinguish`). Which premise to adopt is the theological question. The formalization makes the choice visible; it does not decide it.
 
 ## The only two ledger entries: one axiom, one open goal
 
@@ -208,10 +244,10 @@ If persons are distinguished only by opposed relations of origin (*ST* I q.36 a.
 `fiat_creation : {F : CreationFrame // ExNihilo F}`, registered as P-BIB-CREATION.
 :::
 
-Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admitting Axiom [@ax:creation] is consistent relative to Lean's foundations. Every theorem that uses it, such as `in_the_beginning` and `creator_uncreated`, shows the axiom under `#print axioms`. An axiom-free conditional form that takes `ExNihilo F` as a hypothesis is also provided.
+Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admitting [@ax:creation] is consistent relative to Lean's foundations. Every theorem that uses it, such as `in_the_beginning` and `creator_uncreated`, shows the axiom under `#print axioms`. An axiom-free conditional form that takes `ExNihilo F` as a hypothesis is also provided.
 
 ::: {.claim #claim:eschaton title="Eschatology, Rev 22:20"}
 "Surely I come quickly": `revelation_22_20`, the single `sorry`, registered as P-BIB-ESCHATON.
 :::
 
-Claim [@claim:eschaton] is stated over an `opaque` frame that the kernel cannot unfold. The gate requires that no other declaration depend on it, and `lake build` warns about it on every build. On its own terms an eschatological promise has no derivation yet, and the library does not fake one.
+[@claim:eschaton] is stated over an `opaque` frame that the kernel cannot unfold. The gate requires that no other declaration depend on it, and `lake build` warns about it on every build. On its own terms an eschatological promise has no derivation yet, and the library does not fake one.
