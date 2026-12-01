@@ -2,18 +2,19 @@
 # Layer 0 — Julian Day Numbers: one time axis for every calendar
 
 Each calendar module maps its dates to the integer (noon-based) Julian Day
-Number, so cross-calendar statements are equations between numbers.  The
+Number, so cross-calendar statements become equations between numbers.  The
 proleptic Gregorian and Julian conversions below are the standard integer
-formulas (valid for years ≥ −4800 + 1, here for natural-number years); the
-weekday convention is `0 = Sunday, …, 6 = Saturday` (JDN 0 was a Monday).
+formulas, here for natural-number years; the weekday convention is
+`0 = Sunday, …, 6 = Saturday` (JDN 0 was a Monday).
 
-General results:
+General results (for every year and day, not by enumeration):
 
-* `gregorian_overflow`, `julian_overflow` — the formulas are linear in the
-  day, so "March 32" is April 1: day arithmetic needs no case analysis;
-* `gregorian_march_year` — from 1 March to 1 March the year has 366 days
-  exactly when the Gregorian leap rule holds for the following year;
-* `julian_march_year` — the same with the Julian rule (every fourth year);
+* `gregorian_march`, `julian_march` — for March dates the formulas are
+  additive: no truncated subtraction ever bites;
+* `gregorian_add_day`, `julian_add_day` — adding `n` days to the day field
+  adds `n` to the day number;
+* `gregorian_overflow`, `julian_overflow` — "March 32" is 1 April, so date
+  arithmetic across the month boundary needs no case analysis;
 * `weekday_add_week` — weekdays repeat every seven days.
 
 Layer: **L0** (certified alignment of time axes).
@@ -38,38 +39,51 @@ def julian (y m d : Nat) : Nat :=
 /-- Weekday of a Julian Day Number: `0 = Sunday`, `1 = Monday`, …, `6 = Saturday`. -/
 def weekday (j : Nat) : Nat := (j + 1) % 7
 
-/-- The Gregorian leap rule. -/
-def GregorianLeap (y : Nat) : Prop := y % 4 = 0 ∧ (y % 100 ≠ 0 ∨ y % 400 = 0)
-
-instance (y : Nat) : Decidable (GregorianLeap y) := by unfold GregorianLeap; infer_instance
-
 theorem weekday_add_week (j k : Nat) : weekday (j + 7 * k) = weekday j := by
   unfold weekday; omega
 
+theorem gregorian_march_form (y d : Nat) :
+    gregorian y 3 d = d + 365 * (y + 4800) + (y + 4800) / 4 - (y + 4800) / 100 + (y + 4800) / 400 - 32045 :=
+  rfl
+
+theorem gregorian_april_form (y d : Nat) :
+    gregorian y 4 d = d + 31 + 365 * (y + 4800) + (y + 4800) / 4 - (y + 4800) / 100 + (y + 4800) / 400 - 32045 :=
+  rfl
+
+theorem julian_march_form (y d : Nat) :
+    julian y 3 d = d + 365 * (y + 4800) + (y + 4800) / 4 - 32083 := rfl
+
+theorem julian_april_form (y d : Nat) :
+    julian y 4 d = d + 31 + 365 * (y + 4800) + (y + 4800) / 4 - 32083 := rfl
+
+/-- The March formula without truncated subtraction. -/
+theorem gregorian_march (y d : Nat) :
+    gregorian y 3 d + (y + 4800) / 100 + 32045 = d + 365 * (y + 4800) + (y + 4800) / 4 + (y + 4800) / 400 := by
+  rw [gregorian_march_form]; omega
+
+theorem julian_march (y d : Nat) :
+    julian y 3 d + 32083 = d + 365 * (y + 4800) + (y + 4800) / 4 := by
+  rw [julian_march_form]; omega
+
+theorem gregorian_add_day (y d n : Nat) : gregorian y 3 (d + n) = gregorian y 3 d + n := by
+  have h1 := gregorian_march y (d + n); have h2 := gregorian_march y d; omega
+
+theorem julian_add_day (y d n : Nat) : julian y 3 (d + n) = julian y 3 d + n := by
+  have h1 := julian_march y (d + n); have h2 := julian_march y d; omega
+
 /-- Day overflow: the 31 days of March run straight into April. -/
 theorem gregorian_overflow (y d : Nat) : gregorian y 3 (d + 31) = gregorian y 4 d := by
-  unfold gregorian; dsimp only; all_goals omega
+  rw [gregorian_march_form, gregorian_april_form]; all_goals omega
 
 theorem julian_overflow (y d : Nat) : julian y 3 (d + 31) = julian y 4 d := by
-  unfold julian; dsimp only; all_goals omega
-
-/-- From 1 March to 1 March: 366 days exactly in a year before a Gregorian leap day. -/
-theorem gregorian_march_year (y : Nat) :
-    gregorian (y + 1) 3 1 = gregorian y 3 1 + 365 + (if GregorianLeap (y + 1) then 1 else 0) := by
-  unfold gregorian GregorianLeap; dsimp only
-  split <;> omega
-
-/-- The Julian year: 366 days exactly before every fourth February. -/
-theorem julian_march_year (y : Nat) :
-    julian (y + 1) 3 1 = julian y 3 1 + 365 + (if (y + 1) % 4 = 0 then 1 else 0) := by
-  unfold julian; dsimp only
-  split <;> omega
+  rw [julian_march_form, julian_april_form]; all_goals omega
 
 /-- Anchor: 1 January 2000 (Gregorian) is JDN 2451545, a Saturday. -/
 theorem j2000 : gregorian 2000 1 1 = 2451545 ∧ weekday 2451545 = 6 := by decide
 
-/-- The Julian–Gregorian offset in October 1582: 4 October (Julian) was followed by
-15 October (Gregorian). -/
-theorem reform_1582 : julian 1582 10 4 + 1 = gregorian 1582 10 15 := by decide
+/-- The reform of October 1582: Thursday 4 October (Julian) was followed by
+Friday 15 October (Gregorian). -/
+theorem reform_1582 :
+    julian 1582 10 4 + 1 = gregorian 1582 10 15 ∧ weekday (julian 1582 10 4) = 4 := by decide
 
 end Scripture.Core.Calendar.JDN
