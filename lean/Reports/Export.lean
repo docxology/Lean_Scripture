@@ -25,6 +25,9 @@ Contents:
   FDE and FDEₑ, decided by exhausting the valuations of `p`, `q`;
 * `isnad` — the chains of the ḥadīth of intentions;
 * `menger` — the exact Menger certificates (disjoint chains = cut size);
+* `faraid` — the named inheritance cases distributed by `Islamic.Faraid`;
+* `syllogistic` — all 256 mood–figure forms, valid with and without existential import;
+* `hetucakra` — Dignāga's nine cells with their verdicts;
 * `oshb_coverage` — the verified OSHB parser run over every distinct morphology
   code of the committed `oshb` shard (parse, print, well-formedness).
 -/
@@ -198,11 +201,48 @@ def oshbCoverage (path : System.FilePath) : IO Json := do
     ("stem_tokens", toJson <| (stems.toList.mergeSort fun a b => decide (a.1.1 < b.1.1) || (a.1.1 == b.1.1 && decide (a.1.2 ≤ b.1.2))).map fun ((l, n), k) =>
       Json.mkObj [("lang", toJson l), ("stem", toJson n), ("tokens", toJson k)])]
 
+/-! ## Farāʾiḍ: the named cases, distributed by the verified engine -/
+
+open Scripture.Islamic.Faraid in
+def faraidCase (name : String) (h : Heirs) : Json :=
+  let d := distribute .majority h
+  let last (x : String) := (x.splitOn ".").getLast!
+  Json.mkObj [("case", toJson name), ("den", toJson d.den),
+    ("parts", toJson <| d.parts.map fun (c, k) => Json.mkObj [("heir", toJson (last (reprStr c))), ("num", toJson k)])]
+
+open Scripture.Islamic.Faraid in
+def faraidTable : Json :=
+  toJson [faraidCase "al-minbariyya" minbariyya, faraidCase "ʿumariyya (husband)" gharra1,
+    faraidCase "ʿumariyya (wife)" gharra2, faraidCase "al-mubāhala" mubahala,
+    faraidCase "radd with a wife" wifeMotherDaughter]
+
+/-! ## Syllogistic census: every mood-figure form, with and without existential import -/
+
+open Scripture.Core.Logic.Syllogistic in
+def syllogisticTable : Json :=
+  let last (x : String) := (x.splitOn ".").getLast!
+  toJson <| figs.flatMap fun f => qs.flatMap fun a => qs.flatMap fun b => qs.map fun c =>
+    let σ := mk f a b c
+    let nm := (named.find? fun (_, τ) => τ == σ).map (·.1)
+    Json.mkObj [("figure", toJson (last (reprStr f))),
+      ("mood", toJson (last (reprStr a) ++ last (reprStr b) ++ last (reprStr c))),
+      ("valid_import", toJson (validB true σ)), ("valid_no_import", toJson (validB false σ)),
+      ("name", toJson (nm.getD ""))]
+
+/-! ## Dignāga's wheel of reasons -/
+
+open Scripture.Buddhist.Hetucakra in
+def hetucakraTable : Json :=
+  let last (x : String) := (x.splitOn ".").getLast!
+  toJson <| cells.map fun c => Json.mkObj [("sapaksa", toJson (last (reprStr c.sapaksa))),
+    ("vipaksa", toJson (last (reprStr c.vipaksa))), ("verdict", toJson (last (reprStr (verdict c))))]
+
 def exportAll : Json :=
   Json.mkObj [("schema", toJson "lean-scripture-domain-export-v1"),
     ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
     ("af_census", afCensus), ("syadvada", syadvadaPairs), ("logic_profile", logicProfile),
-    ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains), ("menger", mengerTable)]
+    ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains), ("menger", mengerTable),
+    ("faraid", faraidTable), ("syllogistic", syllogisticTable), ("hetucakra", hetucakraTable)]
 
 end Scripture.Reports
 
