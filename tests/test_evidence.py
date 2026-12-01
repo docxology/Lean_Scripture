@@ -1,0 +1,63 @@
+"""Measured evidence: parsers, aggregation, and drift of data/evidence.json."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+import evidence as ev
+from tests.conftest import requires_lake
+
+BUILD = "info: Gate 0 ok: 37 registered modules, x\ninfo: Gates 2–3 ok: 4397 declarations audited; y\n"
+
+
+def test_lean_stats(root: Path) -> None:
+    s = ev.lean_stats(root / "lean")
+    assert s["registered_modules"] == 37
+    assert sum(r["modules"] for r in s["per_layer"].values()) == 37
+    assert s["theorems"] > 200 and s["lean_lines"] > 4000
+
+
+def test_gate_stats() -> None:
+    assert ev.gate_stats(BUILD) == {"gate0_registered_modules": 37, "declarations_audited": 4397}
+    with pytest.raises(ValueError):
+        ev.gate_stats("nothing")
+
+
+def test_ledger_stats() -> None:
+    md = "| `A.t` | `A` | propext, X.ax |\n| `A.u` | `A` | (none) |\n"
+    assert ev.ledger_stats(md) == {"layer4_theorems": 2, "axiom_usage": {"X.ax": 1, "propext": 1}}
+
+
+def test_citation_stats() -> None:
+    md = "| 1 | a | VERIFIED | x |\n| 2a | b | PARTIAL | y |\n| 2b | c | VERIFIED | z |\n"
+    assert ev.citation_stats(md) == {
+        "items": 2, "verified_items": 1, "partial_items": 1, "rows": 3, "partial_rows": 1}
+
+
+def test_render_and_coverage() -> None:
+    text = ev.render({"a": 1}, {"tests_passed": 3, "coverage_percent": 99.0})
+    payload = json.loads(text)
+    assert payload["measured"] == {"a": 1} and payload["python"]["tests_passed"] == 3
+    assert "python" not in json.loads(ev.render({"a": 1}))
+    assert ev.coverage_percent({"totals": {"percent_covered": 99.6123}}) == 99.6
+
+
+def test_collect_static_parts(root: Path) -> None:
+    facts = ev.collect(root, BUILD)
+    committed = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))["measured"]
+    for key in ("lean", "ledger", "citations", "corpus_units", "bibliography_entries",
+                "formalization_map_claims"):
+        assert facts[key] == committed[key], key
+    assert facts["citations"]["items"] == 28
+
+
+@requires_lake
+def test_gate_numbers_current(built: Path) -> None:
+    from lake_orchestrator import run_lake
+
+    out = run_lake(["build"], built).output
+    committed = json.loads((built / "data/evidence.json").read_text(encoding="utf-8"))["measured"]
+    assert ev.gate_stats(out) == committed["gates"]

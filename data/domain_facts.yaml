@@ -1,0 +1,45 @@
+# Domain constants stated in the manuscript (verse numbers, dates, counts).
+# Each fact names the Lean declaration that encodes it (`lean`) or, for facts
+# about the literature rather than the formalization, a bibliography key (`cite`).
+# tests/test_domain_facts.py checks that every `lean` name resolves and every
+# `cite` key exists in docs/manuscript/references.bib.
+schema: lean-scripture-domain-facts-v1
+facts:
+  # --- Versification (Scripture.Biblical.Versification) ---
+  - {statement: "MT psalms aligned one-to-one with the LXX", values: [144, 150], lean: Scripture.Biblical.Versification.psalms_bijective_count}
+  - {statement: "MT 9-10 merge into LXX 9; MT 114-115 into LXX 113", values: [9, 10, 113, 114, 115], lean: Scripture.Biblical.Versification.psalm9_10_merge_refused}
+  - {statement: "MT 116 splits into LXX 114-115; MT 147 into LXX 146-147", values: [116, 146, 147], lean: Scripture.Biblical.Versification.psalm147_split_refused}
+  - {statement: "Psalm 23 (MT) is Psalm 22 (LXX); Psalm 51 is 50", values: [23, 22, 51, 50], lean: Scripture.Biblical.Versification.psalm23_is_lxx22}
+  - {statement: "English Malachi 4:1-6 = Hebrew 3:19-24 (4:5 = 3:23)", values: [4, 1, 6, 3, 19, 24, 5, 23], lean: Scripture.Biblical.Versification.elijah_verse}
+  - {statement: "English Joel 2:28-32 = Hebrew 3:1-5; English 3 = Hebrew 4", values: [2, 28, 32, 3, 1, 5, 4], lean: Scripture.Biblical.Versification.spirit_poured}
+  # --- Panini (Scripture.Vedic.Panini) ---
+  - {statement: "Astadhyayi section 6.1 sutras 6.1.77, .78, .87, .88, .101", values: [6.1, 77, 78, 87, 88, 101], lean: Scripture.Vedic.Panini.sutras}
+  - {statement: "All 144 vowel junctions checked; weights 2 (simple) and 3 (diphthong)", values: [144, 2, 3], lean: Scripture.Vedic.Panini.local_decrease_table}
+  - {statement: "The Astadhyayi has roughly 4,000 sutras; retroflexion rules in section 8.4", values: [4000, 8.4], cite: kiparsky2009architecture}
+  # --- Tajwid (Scripture.Islamic.Tajwid) ---
+  - {statement: "Nun sakinah classes 6 + 6 + 1 + 15 over 28 consonants", values: [6, 1, 15, 28], lean: Scripture.Islamic.Tajwid.class_sizes}
+  # --- Yijing / Ifa ---
+  - {statement: "64 hexagrams; 8 reversal-symmetric; nuclear attractors within 2 steps", values: [64, 8, 2], lean: Scripture.Chinese.Yijing.reversal_symmetric_count}
+  - {statement: "256 odu, 16 principal, 240 combinations", values: [256, 16, 240], lean: Scripture.Oral.Ifa.meji_count}
+  # --- Isnad (Scripture.Islamic.Isnad) ---
+  - {statement: "Malik b. 93 d. 179; al-Shafii b. 150 d. 204; Ahmad b. 164 d. 241; Nafi d. 117; Ibn Umar d. 73", values: [93, 179, 150, 204, 164, 241, 117, 73], lean: Scripture.Islamic.Isnad.malik_shafii_ahmad_certified}
+  - {statement: "Default minimum hearing age 5; hadith of intentions is al-Bukhari no. 1; five illustrative chains", values: [5, 1], lean: Scripture.Islamic.Isnad.intentions_raw_count}
+  - {statement: "Proposed tawatur thresholds", values: [4, 5, 10, 12, 40, 70], cite: brown2009hadith}
+  - {statement: "Multi-IsnadSet: 2,092 narrator nodes and 77,797 edges", values: [2092, 77797], cite: farooqi2024multiisnadset}
+  # --- Apparatus (Scripture.Biblical.Apparatus) ---
+  - {statement: "Pericope Adulterae John 7:53-8:11; P66 c. 200; Bezae c. 400; f13 after Luke 21:38; f1 after John 21:25", values: [7, 53, 8, 11, 66, 200, 400, 21, 38, 25, 13], lean: Scripture.Biblical.Apparatus.pa_earliest_lacking}
+  - {statement: "Comma Johanneum 1 John 5:7-8; none before 1300 in Greek text; Priscillian c. 380", values: [1, 5, 7, 8, 1300, 380], lean: Scripture.Biblical.Apparatus.comma_absent_from_early_greek}
+  # --- Levitical (Scripture.Biblical.Levitical) ---
+  - {statement: "Lev 11:24; Lev 12: son 7/40 days, daughter 14/80; Num 19:11-12 days 3 and 7; Num 12:14; Lev 16 tenth day of seventh month; Lev 10:1", values: [11, 24, 12, 7, 40, 14, 80, 19, 3, 16, 10, 1, 6], lean: Scripture.Biblical.Levitical.daughter_period_double}
+  # --- Fiqh ---
+  - {statement: "Q 5:6 names the four obligatory acts of wudu", values: [5, 6, 4], lean: Scripture.Islamic.Fiqh.prayerChapter}
+  # --- Doctrine ---
+  - {statement: "Gen 1:1", values: [1], lean: Scripture.Biblical.Theology.Creation.in_the_beginning}
+  - {statement: "Rev 22:20", values: [22, 20], lean: Scripture.Biblical.Theology.Eschatology.revelation_22_20}
+  - {statement: "Aquinas, Summa Theologiae I q.36 a.2", values: [36, 2], lean: Scripture.Biblical.Theology.Trinity.opposed_relations_need_filioque}
+  - {statement: "Mozi chapter 45 (Xiaoqu)", values: [45], lean: Scripture.Chinese.Mohist.robber_case}
+  - {statement: "Four Belnap-Dunn values; fifth value e; five-world emptiness model", values: [4, 5], lean: Scripture.Buddhist.Catuskoti.sunya_sunya_consistent}
+  - {statement: "Seven predications = 2^3 - 1; three perspectives in the pot argument", values: [7, 3], lean: Scripture.Core.Logic.Syadvada.seven}
+  - {statement: "Seven padarthas; seven nayas", values: [7], lean: Scripture.NavyaNyaya.Padartha.seven_padarthas}
+  - {statement: "Rgveda 1.1.1; Tattvarthasutra 1.1; Dhammapada 1", values: [1.1], lean: Scripture.Core.Corpus.Generated.Sample.entries}
+  - {statement: "SHA-256 per FIPS 180-4; Lean 4 toolchain v4.35.0", values: [180, 4, 4.35], lean: Scripture.Core.Corpus.SHA256.hexDigest}
