@@ -10,6 +10,7 @@ import Scripture.Biblical.Versification
 import Scripture.Biblical.Morphology
 import Scripture.Vedic.Panini
 import Scripture.Vedic.Tripadi
+import Scripture.Vedic.Tripadi2
 import Scripture.Islamic.Tajwid
 import Scripture.Chinese.Yijing
 import Scripture.Oral.Ifa
