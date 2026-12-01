@@ -1,0 +1,59 @@
+{
+  "accepted_with_registered_premises": [],
+  "anchors": {
+    "failed": 1,
+    "outside_corpora": 2,
+    "verified": 7
+  },
+  "by_claimed_layer": {
+    "3": {
+      "accepted": 4,
+      "rejected": 1
+    },
+    "4": {
+      "accepted": 4,
+      "rejected": 1
+    }
+  },
+  "by_tradition": {
+    "biblical": {
+      "accepted": 2,
+      "rejected": 1
+    },
+    "buddhist": {
+      "accepted": 1,
+      "rejected": 0
+    },
+    "islamic": {
+      "accepted": 2,
+      "rejected": 0
+    },
+    "navya-nyaya": {
+      "accepted": 1,
+      "rejected": 0
+    },
+    "talmudic": {
+      "accepted": 1,
+      "rejected": 1
+    },
+    "vedic": {
+      "accepted": 1,
+      "rejected": 0
+    }
+  },
+  "candidates": 10,
+  "gate_sha256": "294a907c7476ae9fca3299246a766f4857c1e28f232401499fcd457bd2d042ae",
+  "kernel_accepted": 9,
+  "lean": "4.35.0",
+  "matches_expected": 0,
+  "rejection_categories": {
+    "citation": 1,
+    "ill-typed": 1
+  },
+  "schema": "lean-scripture-gate4-v1",
+  "verdicts": {
+    "accepted": 8,
+    "rejected": 2
+  },
+  "with_expectation": 0
+}

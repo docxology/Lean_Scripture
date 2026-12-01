@@ -12,10 +12,14 @@ Citation conventions, verified over all 6,934 units by :func:`conventions`:
   is used);
 * NIV is cited in 235 units and never on the NA28 reading; NA27 is cited in 34
   units, all in the Catholic Letters, never on the NA28 reading.  An uncited NIV
-  or NA27 is therefore resolved to the NA28 reading.  This is an inference from
-  the data (the upstream repository does not document it), so NIV statistics
-  are reported with the rule named, and the kernel theorems use only the four
-  always-cited editions plus explicitly cited NIV readings.
+  or NA27 is therefore resolved to the NA28 reading.  The rule is the one the
+  SBLGNT introduction states for the NA28 revision of the apparatus (NIV and
+  NA27 are cited only where they differ from NA28; ebible.org's copy of the
+  introduction and Logos, "Updates to the SBLGNT Apparatus").  The upstream
+  repository does not include that introduction, so the rule is also checked
+  against the data (:func:`conventions`); NIV statistics are reported with the
+  rule named, and the kernel theorems use only the four always-cited editions
+  plus explicitly cited NIV readings.
 
 Agreement is counted over *apparatus units*, i.e. places where at least one
 edition differs from SBLGNT, not over the whole text.
@@ -139,6 +143,10 @@ def stats(units: list[dict], source: Path = APPARATUS) -> dict:
         "source": {"repo": "LogosBible/SBLGNT", "commit": _sblgnt_commit(),
                    "jsonl_sha256": _sha256(source)},
         "rule": "NIV and NA27 are cited only where they depart from NA28; uncited => NA28 reading",
+        "rule_source": ("SBLGNT introduction, NA28 revision of the apparatus (sblgnt.com/about/introduction; "
+                        "ebible.org grcsbl introduction) and Logos, 'Updates to the SBLGNT Apparatus'; "
+                        "not included in the LogosBible/SBLGNT repository; consistent with the data "
+                        "(see conventions)"),
         "conventions": conventions(units),
         "units": total,
         "agree_with_sblgnt": agree,

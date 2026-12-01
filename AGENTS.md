@@ -24,6 +24,9 @@ Five-layer Lean 4 formalization of scriptural and philosophical-logical traditio
    | `data/corpus/shards/*`, `data/upstream/sources.lock.json` | `scripts/corpora.py fetch` then `build` (pins in `data/upstream/sources.yaml`) |
    | `lean/Scripture/Biblical/Generated/ApparatusJohn.lean`, `data/stats/apparatus.json` | `scripts/apparatus_gen.py` |
    | `data/gate4/log.jsonl`, `data/gate4/summary.json` | `scripts/gate4_log.py` (rerun after any change to `src/candidate_gate.py`) |
+   | `data/gate4/llm/log.jsonl`, `data/gate4/llm/summary.json` | `scripts/gate4_log.py --set llm` |
+   | `lean/Scripture/Biblical/Theology/Notes/*.lean`, `data/stats/notes_port.json` | `scripts/notes_port_check.py --write` (from `data/upstream/benzmuller2026/`) |
+   | `lean/Scripture/Islamic/Generated/IsnadCerts.lean`, `data/stats/menger.json` | `scripts/menger_certs.py fetch` then `scripts/menger_certs.py` |
    | `docs/AXIOM_LEDGER.md` | `scripts/axiom_ledger.py` |
    | `docs/FORMALIZATION_MAP.md` | `scripts/formalization_map.py` |
    | `data/stats/*` (declaration statistics, domain exports, summary) | `scripts/stats.py` |
@@ -31,7 +34,7 @@ Five-layer Lean 4 formalization of scriptural and philosophical-logical traditio
    | `data/evidence.json` | `scripts/evidence.py --with-tests` |
    | `MANIFEST_SHA256.txt` | `scripts/build_manifest.py` |
 
-5. **Manuscript numbers.** Every number in `docs/manuscript/` must be backed by `data/evidence.json` (measured), `data/stats/summary.json` (computed from the Lean reports), another generated summary under `data/` (`data/stats/apparatus.json`, `data/gate4/summary.json`, `data/corpus/shards/index.json`), `data/toolchain.yaml`, or `data/domain_facts.yaml` (a Lean declaration or a citation). Template Stage 04 rejects unsupported numbers.
+5. **Manuscript numbers.** Every number in `docs/manuscript/` must be backed by `data/evidence.json` (measured), `data/stats/summary.json` (computed from the Lean reports), another generated summary under `data/` (`data/stats/apparatus.json`, `data/stats/menger.json`, `data/stats/notes_port.json`, `data/gate4/summary.json`, `data/gate4/llm/summary.json`, `data/corpus/shards/index.json`), `data/toolchain.yaml`, or `data/domain_facts.yaml` (a Lean declaration or a citation). Template Stage 04 rejects unsupported numbers.
 6. **Tests.** Tests use no mocks and call the real `lake` when it is available. Coverage of `src/` must stay at or above 90%.
 
 ## Commands
@@ -78,6 +81,18 @@ uv run --locked --extra dev python scripts/apparatus_gen.py --check
 
 ```bash
 uv run --locked --extra dev python scripts/gate4_log.py --check
+```
+
+```bash
+uv run --locked --extra dev python scripts/gate4_log.py --set llm --check
+```
+
+```bash
+uv run --locked python scripts/notes_port_check.py --check && uv run --locked python scripts/notes_port_check.py --lean
+```
+
+```bash
+uv run --locked --extra dev python scripts/menger_certs.py fetch && uv run --locked --extra dev python scripts/menger_certs.py --check
 ```
 
 ```bash

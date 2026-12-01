@@ -18,11 +18,16 @@ and fails on any difference.
 | L1 | Vedic | Pāṇinian vowel sandhi covers every vowel junction | `rewrite_total` | [`lean/Scripture/Vedic/Panini.lean:127`](../lean/Scripture/Vedic/Panini.lean#L127) |
 | L1 | Vedic | Every sandhi step strictly decreases a well-founded measure | `step_decreases` | [`lean/Scripture/Vedic/Panini.lean:172`](../lean/Scripture/Vedic/Panini.lean#L172) |
 | L1 | Vedic | Every derivation ends in a hiatus-free normal form | `derive_normal` | [`lean/Scripture/Vedic/Panini.lean:217`](../lean/Scripture/Vedic/Panini.lean#L217) |
-| L1 | Vedic | Tripādī ṇatva rewrites nothing but n ↦ ṇ | `natva_neutral` | [`lean/Scripture/Vedic/Tripadi.lean:263`](../lean/Scripture/Vedic/Tripadi.lean#L263) |
-| L1 | Vedic | 8.4.37 padāntasya: the final phoneme is never retroflexed | `natva_padanta` | [`lean/Scripture/Vedic/Tripadi.lean:288`](../lean/Scripture/Vedic/Tripadi.lean#L288) |
-| L1 | Vedic | 8.4.44 śāt blocks palatalization in praśna | `prasna_without_8_4_44` | [`lean/Scripture/Vedic/Tripadi.lean:410`](../lean/Scripture/Vedic/Tripadi.lean#L410) |
-| L1 | Vedic | 8.3.34 feeds 8.4.40: rāmaḥ ca → rāmaś ca | `ramas_ca` | [`lean/Scripture/Vedic/Tripadi.lean:400`](../lean/Scripture/Vedic/Tripadi.lean#L400) |
-| L1 | Vedic | 6.1.158 + 8.4.66 leave exactly one udātta per pada | `accent_one_udatta` | [`lean/Scripture/Vedic/Tripadi.lean:363`](../lean/Scripture/Vedic/Tripadi.lean#L363) |
+| L1 | Vedic | Tripādī ṇatva rewrites nothing but n ↦ ṇ | `natva_neutral` | [`lean/Scripture/Vedic/Tripadi.lean:262`](../lean/Scripture/Vedic/Tripadi.lean#L262) |
+| L1 | Vedic | 8.4.37 padāntasya: the final phoneme is never retroflexed | `natva_padanta` | [`lean/Scripture/Vedic/Tripadi.lean:287`](../lean/Scripture/Vedic/Tripadi.lean#L287) |
+| L1 | Vedic | 8.4.44 śāt blocks palatalization in praśna | `prasna_without_8_4_44` | [`lean/Scripture/Vedic/Tripadi.lean:409`](../lean/Scripture/Vedic/Tripadi.lean#L409) |
+| L1 | Vedic | 8.3.34 feeds 8.4.40: rāmaḥ ca → rāmaś ca | `ramas_ca` | [`lean/Scripture/Vedic/Tripadi.lean:399`](../lean/Scripture/Vedic/Tripadi.lean#L399) |
+| L1 | Vedic | 6.1.158 + 8.4.66 leave exactly one udātta per pada | `accent_one_udatta` | [`lean/Scripture/Vedic/Tripadi.lean:362`](../lean/Scripture/Vedic/Tripadi.lean#L362) |
+| L1 | Vedic | The obligatory form is always among the derived forms (any rule list) | `obligatory_mem_derive` | [`lean/Scripture/Vedic/Tripadi2.lean:297`](../lean/Scripture/Vedic/Tripadi2.lean#L297) |
+| L1 | Vedic | Outside names, 8.4.3-aware ṇatva coincides with 8.4.1–2 | `natvaC_nonsamjna` | [`lean/Scripture/Vedic/Tripadi2.lean:308`](../lean/Scripture/Vedic/Tripadi2.lean#L308) |
+| L1 | Vedic | 8.4.3 agaḥ: ṛc-ayana → ṛgayana, the g blocks ṇatva | `rgayana` | [`lean/Scripture/Vedic/Tripadi2.lean:388`](../lean/Scripture/Vedic/Tripadi2.lean#L388) |
+| L1 | Vedic | 8.4.63 is optional: tat śivaḥ → tac śivaḥ / tac chivaḥ | `tac_chivah` | [`lean/Scripture/Vedic/Tripadi2.lean:419`](../lean/Scripture/Vedic/Tripadi2.lean#L419) |
+| L1 | Vedic | 8.4.42 na padāntāṭ ṭor anām: madhuliṭ tarati | `madhulit_tarati` | [`lean/Scripture/Vedic/Tripadi2.lean:396`](../lean/Scripture/Vedic/Tripadi2.lean#L396) |
 | L1 | Islamic | Nūn-sākinah rules partition the 28 consonants (6+6+1+15) | `partition_exact` | [`lean/Scripture/Islamic/Tajwid.lean:67`](../lean/Scripture/Islamic/Tajwid.lean#L67) |
 | L1 | Chinese | Nuclear-hexagram map reaches {Qian, Kun, Jiji, Weiji} in two steps | `nuclear_two_steps` | [`lean/Scripture/Chinese/Yijing.lean:101`](../lean/Scripture/Chinese/Yijing.lean#L101) |
 | L1 | Chinese | Exactly 8 hexagrams are reversal-symmetric | `reversal_symmetric_count` | [`lean/Scripture/Chinese/Yijing.lean:94`](../lean/Scripture/Chinese/Yijing.lean#L94) |
@@ -32,6 +37,9 @@ and fails on any difference.
 | L2 | Islamic | A shared bottleneck narrator caps corroboration at 1 | `bottleneck` | [`lean/Scripture/Core/Provenance/Corroboration.lean:71`](../lean/Scripture/Core/Provenance/Corroboration.lean#L71) |
 | L2 | All | The reachability cut checker is sound | `cut_sound` | [`lean/Scripture/Core/Provenance/Menger.lean:183`](../lean/Scripture/Core/Provenance/Menger.lean#L183) |
 | L2 | All | An exact Menger certificate bounds every disjoint chain family | `maximal` | [`lean/Scripture/Core/Provenance/Menger.lean:225`](../lean/Scripture/Core/Provenance/Menger.lean#L225) |
+| L2 | Islamic | 33 exact corroboration certificates on a real isnād dataset, checked by the kernel | `corroboration_numbers` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:559`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L559) |
+| L2 | Islamic | The largest certified bundle (11 chains) has exactly 6 independent routes | `narrator_20001_exact` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:563`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L563) |
+| L2 | Islamic | Two chains of bukhari:427 meet at one companion: corroboration exactly 1 | `hadith_bukhari_427` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:52`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L52) |
 | L2 | Islamic | The ḥadīth of intentions is gharīb at its narrowest point | `intentions_corroboration_le_one` | [`lean/Scripture/Islamic/Isnad.lean:142`](../lean/Scripture/Islamic/Isnad.lean#L142) |
 | L2 | Islamic | A temporally impossible link refutes the chain (inqiṭāʿ) | `forged_link_refuted` | [`lean/Scripture/Islamic/Isnad.lean:85`](../lean/Scripture/Islamic/Isnad.lean#L85) |
 | L2 | Biblical | Earliest Greek witness lacking the Pericope Adulterae (c. 200) | `pa_earliest_lacking` | [`lean/Scripture/Biblical/Apparatus.lean:104`](../lean/Scripture/Biblical/Apparatus.lean#L104) |
@@ -61,6 +69,11 @@ and fails on any difference.
 | L3 | Vedic | With □desire, bMDL refutes the śyena commands | `syena_conflict` | [`lean/Scripture/Vedic/BMDL.lean:492`](../lean/Scripture/Vedic/BMDL.lean#L492) |
 | L3 | Vedic | Without □desire, bMDL does not refute them (two-world m-model) | `syena_consistent` | [`lean/Scripture/Vedic/BMDL.lean:557`](../lean/Scripture/Vedic/BMDL.lean#L557) |
 | L3 | Vedic | The general prohibition does not strengthen to the desire condition | `no_strengthening` | [`lean/Scripture/Vedic/BMDL.lean:567`](../lean/Scripture/Vedic/BMDL.lean#L567) |
+| L3 | Vedic | Cut-free GbMDL is sound and complete for finite m-models | `gderiv_iff_svalid` | [`lean/Scripture/Vedic/GbMDL.lean:1270`](../lean/Scripture/Vedic/GbMDL.lean#L1270) |
+| L3 | Vedic | Cut is admissible in GbMDL | `cut_admissible` | [`lean/Scripture/Vedic/GbMDL.lean:1274`](../lean/Scripture/Vedic/GbMDL.lean#L1274) |
+| L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:853`](../lean/Scripture/Vedic/GbMDL.lean#L853) |
+| L3 | Vedic | Every bMDL theorem has a cut-free sequent derivation | `hilbert_embedding` | [`lean/Scripture/Vedic/GbMDL.lean:1278`](../lean/Scripture/Vedic/GbMDL.lean#L1278) |
+| L3 | Vedic | bMDL has the finite model property with a 4^n bound | `fmp` | [`lean/Scripture/Vedic/GbMDL.lean:1289`](../lean/Scripture/Vedic/GbMDL.lean#L1289) |
 | L4 | Biblical | Scott: necessary existence in KB | `scott_T3` | [`lean/Scripture/Core/Logic/Modal.lean:109`](../lean/Scripture/Core/Logic/Modal.lean#L109) |
 | L4 | Biblical | Scott: modal collapse in KB | `scott_modal_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:114`](../lean/Scripture/Core/Logic/Modal.lean#L114) |
 | L4 | Biblical | Scott's axioms are satisfiable | `scott_consistent` | [`lean/Scripture/Core/Logic/Modal.lean:123`](../lean/Scripture/Core/Logic/Modal.lean#L123) |
@@ -68,6 +81,11 @@ and fails on any difference.
 | L4 | Biblical | Anderson avoids modal collapse | `anderson_avoids_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:196`](../lean/Scripture/Core/Logic/Modal.lean#L196) |
 | L4 | Biblical | Gödel's original axioms are inconsistent on every frame (K), with no axioms used | `godel_original_inconsistent` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:88`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L88) |
 | L4 | Biblical | The empty property is an original essence of everything, never a Scott essence | `empty_not_scott_essence` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:64`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L64) |
+| L4 | Biblical | Benzmüller's Gödel 1970 axioms are inconsistent with no frame premise (K) | `Inconsistency` | [`lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean:98`](../lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean#L98) |
+| L4 | Biblical | Scott: necessary existence needs only symmetry among frame conditions | `T3` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:82`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L82) |
+| L4 | Biblical | Scott: modal collapse with A1–A5 and symmetry | `MC` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:89`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L89) |
+| L4 | Biblical | S4 variant: ◇∃G → □∃G from Ax3 and reflexivity alone | `Th3` | [`lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1inS4.lean:85`](../lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1inS4.lean#L85) |
+| L4 | Biblical | Necessarily no Evil-like being (closed with oops in the AFP source) | `NecNoEvil` | [`lean/Scripture/Biblical/Theology/Notes/ThereIsNoEvil2.lean:34`](../lean/Scripture/Biblical/Theology/Notes/ThereIsNoEvil2.lean#L34) |
 | L4 | Buddhist | FDE: explosion fails | `explosion_fails` | [`lean/Scripture/Core/Logic/FDE.lean:73`](../lean/Scripture/Core/Logic/FDE.lean#L73) |
 | L4 | Buddhist | K3 is the non-glut sub-matrix of FDE | `k3_submatrix` | [`lean/Scripture/Core/Logic/FDE.lean:116`](../lean/Scripture/Core/Logic/FDE.lean#L116) |
 | L4 | Buddhist | The fifth value changes the consequence relation | `fifth_value_changes_logic` | [`lean/Scripture/Core/Logic/FDE.lean:170`](../lean/Scripture/Core/Logic/FDE.lean#L170) |
