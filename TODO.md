@@ -1,24 +1,21 @@
 # TODO
 
-The roadmap follows `docs/manuscript/09_limits_and_future_work.md`. Items marked done were delivered in the third round; the open parts say what blocked them.
+The roadmap follows `docs/manuscript/09_limits_and_future_work.md`. Done items were delivered in rounds 3 and 4; open items say what blocks them.
 
-- [x] **Corpora.** Pinned, lock-verified shards: OSHB, SBLGNT, Tanzil (verbatim), Dhammapada (SuttaCentral), Mishnah Berakhot (Sefaria). CI rebuilds them byte for byte and runs the kernel-proved checker.
-  - [ ] GRETIL and CText (hosts unreachable from the build environment).
-  - [ ] More Sefaria tractates (Kiddushin is already fetched for `Talmudic.Kinyan`; pin it as a shard).
-- [x] **Pāṇini.** Tripādī fragment: 8.3.34, 8.4.1–2, 8.4.37, 8.4.40–41, 8.4.44, 6.1.158, 8.4.66.
-  - [ ] Compound ṇatva (8.4.3 ff.), optional visarga forms (8.3.35–37), 8.4.42–43, 8.4.63, internal sandhi beyond the tripādī.
+- [x] **Corpora.** Eight pinned, lock-verified shards: OSHB, SBLGNT, Tanzil (verbatim), Dhammapada, Mishnah Berakhot and Kiddushin, Ṛgveda (GRETIL via the `sanskrit-texts/gretil-corpus` mirror, CC BY-NC-SA) and Lunyu (`chinese-poetry`, MIT).
+  - [ ] Kanseki Repository texts (Mozi, Daodejing, Zhouyi): blocked until a licence is stated.
+- [x] **Pāṇini.** 22 tripādī sūtras (`Tripadi`, `Tripadi2`), including compound ṇatva 8.4.3, optional 8.3.35–37 / 8.4.45 / 8.4.56 / 8.4.63, and 8.4.42–43.
+  - [ ] The vārttika making 8.4.45 obligatory before nasal suffixes; 8.2.36 ff., 8.2.66 ff., 8.4.4 ff., 8.4.59, 8.4.62; internal sandhi beyond book 8.
 - [x] **OSHB.** All 27 Hebrew and 26 Aramaic stems; every code of the WLC round-trips.
-- [x] **Menger.** Exact cut checker (`Menger.cut_sound`, `ExactCert.maximal`).
-  - [ ] Run it on Multi-IsnadSet (2,092 nodes and 77,797 edges) once the dataset host is reachable; add a Python certificate generator (max-flow on the split graph).
-- [x] **Apparatus.** SBLGNT apparatus of John as generated Lean data; NT-wide agreement statistics.
-  - [ ] Confirm the inferred NIV/NA27 citation rule against the SBLGNT introduction.
-- [x] **Mīmāṃsā.** bMDL deep embedding, sound for finite m-models; śyena conflict and consistency.
-  - [ ] GbMDL sequent calculus, cut admissibility, decidability.
-  - [ ] LKu / LPr (axioms not yet read: Springer and TU Wien hosts blocked).
-- [x] **Talmud.** CF2 semantics with the 512-relation census; kinyan (Kiddushin 1:3–5).
-- [x] **Ontological arguments.** Gödel's original axioms are inconsistent (axiom-free, plain K).
-  - [ ] Port the 30-theory dataset of Benzmüller (2026) when it is reachable as data.
-- [x] **Navya-Nyāya.** Cubical Agda bridge (`agda/`, `--cubical --safe`).
-  - [ ] Port the Panday–Ghosh signature theorems themselves.
-- [x] **Gate 4.** Logged, CI-checked run of 14 hand-written candidates with layer and citation checks.
-  - [ ] Run the same log over language-model proposals.
+- [x] **Menger.** Exact cut checker; certificate generator (`scripts/menger_certs.py`); 33 kernel-checked certificates on the Muhaddithat isnād dataset.
+  - [ ] Multi-IsnadSet: the loader hook exists (`chains_from_records`); the download from data.mendeley.com was refused in the build environment.
+- [x] **Apparatus.** SBLGNT apparatus of John; NIV/NA27 citation rule sourced (SBLGNT introduction via ebible.org; Logos notes).
+- [x] **Mīmāṃsā.** bMDL deep embedding; GbMDL sequent calculus with soundness, completeness, semantic cut admissibility, FMP (4^n) and decidability.
+  - [ ] Syntactic cut elimination; the EXPTIME bound.
+  - [ ] LKu / LPr: the open PDF on repositum.tuwien.at could not be downloaded in the build environment.
+- [x] **Talmud.** CF2 with the 512-relation census; kinyan (Kiddushin 1:3–5).
+- [x] **Ontological arguments.** Gödel's original inconsistency; the 30-theory Benzmüller (2026) dataset with all 159 axioms as hypotheses.
+- [x] **Navya-Nyāya.** Cubical Agda bridge; Panday–Ghosh theorems ported (6 of 15 refuted as stated, with corrections).
+  - [ ] Standpoint-indexed connectives for compound *bhaṅga*s.
+- [x] **Gate 4.** Hand-written log (14) and blind single-shot language-model run (10).
+  - [ ] Iterated loops in which the proposer sees the gate's verdicts.
