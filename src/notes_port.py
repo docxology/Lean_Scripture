@@ -252,6 +252,12 @@ class ModuleInventory:
     binder_mismatches: list[str] = field(default_factory=list)
 
 
+def _leading_binders(text: str, theorem: str) -> list[str] | None:
+    """The instance binders written directly after ``theorem <name>`` (None if absent)."""
+    hit = re.search(rf"^theorem {re.escape(theorem)}(?=[\s(:{{\[])((?: \[[^\]]+\])*)", text, re.M)
+    return re.findall(r"\[([^\]]+)\]", hit.group(1)) if hit else None
+
+
 def inventory(sources: dict[str, str], ported: dict[str, str],
               report: dict[str, dict[str, list[str]]]) -> dict[str, ModuleInventory]:
     out = {}
@@ -261,9 +267,8 @@ def inventory(sources: dict[str, str], ported: dict[str, str],
         axs = axioms_of(src)
         mismatches = []
         for t in orig:
-            hit = re.search(rf"^theorem {re.escape(t)}((?: \[[^\]]+\])*)", dst, re.M)
-            got = re.findall(r"\[([^\]]+)\]", hit.group(1)) if hit else None
-            want = [b[1:-1] for b in binders_for(report[m][t])]
+            got, own = (_leading_binders(text, t) for text in (dst, src))
+            want = [b[1:-1] for b in binders_for(report[m][t])] + (own or [])
             if got != want:
                 mismatches.append(t)
         out[m] = ModuleInventory(
@@ -277,11 +282,32 @@ def inventory(sources: dict[str, str], ported: dict[str, str],
     return out
 
 
+def strip_comments(text: str) -> str:
+    """Lean source without ``/- … -/`` blocks (nested) and ``--`` line comments."""
+    out, depth, k = [], 0, 0
+    while k < len(text):
+        two = text[k:k + 2]
+        if two == "/-":
+            depth += 1
+            k += 2
+        elif two == "-/" and depth:
+            depth -= 1
+            k += 2
+        elif depth:
+            k += 1
+        elif two == "--":
+            k = text.find("\n", k) if "\n" in text[k:] else len(text)
+        else:
+            out.append(text[k])
+            k += 1
+    return "".join(out)
+
+
 def leftovers(ported: dict[str, str]) -> dict[str, list[str]]:
-    """Modules whose port still contains an ``axiom`` or a ``sorry`` (must be empty)."""
+    """Modules whose port still contains an ``axiom`` or a ``sorry`` in code (must be empty)."""
     bad = {}
     for m, text in ported.items():
-        hits = re.findall(r"^\s*axiom\s+\S+|\bsorry\b", text, re.M)
+        hits = re.findall(r"^\s*axiom\s+\S+|\bsorry\b", strip_comments(text), re.M)
         if hits:
             bad[m] = hits
     return bad

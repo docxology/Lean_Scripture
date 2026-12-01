@@ -1,0 +1,172 @@
+{
+  "axioms_as_instance_binders": 6,
+  "axioms_as_premise_classes": 120,
+  "axioms_as_signature_classes": 33,
+  "axioms_original": 159,
+  "binder_agreement": 294,
+  "binder_mismatches": [],
+  "missing": [],
+  "modules": 30,
+  "parse_agreement_examples": 399,
+  "per_module": {
+    "EvilDerivable": {
+      "premises": 5,
+      "statements_only": 1,
+      "theorems": 14
+    },
+    "GoedelVariantHOML1": {
+      "premises": 5,
+      "statements_only": 0,
+      "theorems": 8
+    },
+    "GoedelVariantHOML1AndersonQuant": {
+      "premises": 5,
+      "statements_only": 0,
+      "theorems": 8
+    },
+    "GoedelVariantHOML1inS4": {
+      "premises": 5,
+      "statements_only": 0,
+      "theorems": 7
+    },
+    "GoedelVariantHOML1poss": {
+      "premises": 5,
+      "statements_only": 0,
+      "theorems": 8
+    },
+    "GoedelVariantHOML2": {
+      "premises": 6,
+      "statements_only": 1,
+      "theorems": 18
+    },
+    "GoedelVariantHOML2AndersonQuant": {
+      "premises": 6,
+      "statements_only": 1,
+      "theorems": 18
+    },
+    "GoedelVariantHOML2inS4": {
+      "premises": 6,
+      "statements_only": 1,
+      "theorems": 5
+    },
+    "GoedelVariantHOML2poss": {
+      "premises": 6,
+      "statements_only": 1,
+      "theorems": 18
+    },
+    "GoedelVariantHOML2possInS4": {
+      "premises": 6,
+      "statements_only": 1,
+      "theorems": 5
+    },
+    "GoedelVariantHOML3": {
+      "premises": 6,
+      "statements_only": 2,
+      "theorems": 18
+    },
+    "GoedelVariantHOML3AndersonQuant": {
+      "premises": 6,
+      "statements_only": 2,
+      "theorems": 18
+    },
+    "GoedelVariantHOML3inS4": {
+      "premises": 6,
+      "statements_only": 1,
+      "theorems": 5
+    },
+    "GoedelVariantHOML3poss": {
+      "premises": 6,
+      "statements_only": 2,
+      "theorems": 18
+    },
+    "GoedelVariantHOML3possInS4": {
+      "premises": 6,
+      "statements_only": 1,
+      "theorems": 5
+    },
+    "HOMLinHOL": {
+      "premises": 3,
+      "statements_only": 0,
+      "theorems": 0
+    },
+    "HOMLinHOLonlyK": {
+      "premises": 0,
+      "statements_only": 0,
+      "theorems": 0
+    },
+    "HOMLinHOLonlyS4": {
+      "premises": 2,
+      "statements_only": 0,
+      "theorems": 0
+    },
+    "ModalFilter": {
+      "premises": 0,
+      "statements_only": 0,
+      "theorems": 0
+    },
+    "ScottVariantHOML": {
+      "premises": 5,
+      "statements_only": 1,
+      "theorems": 14
+    },
+    "ScottVariantHOMLAndersonQuant": {
+      "premises": 5,
+      "statements_only": 1,
+      "theorems": 14
+    },
+    "ScottVariantHOMLinK": {
+      "premises": 5,
+      "statements_only": 2,
+      "theorems": 4
+    },
+    "ScottVariantHOMLinS4": {
+      "premises": 5,
+      "statements_only": 2,
+      "theorems": 4
+    },
+    "ScottVariantHOMLposs": {
+      "premises": 5,
+      "statements_only": 1,
+      "theorems": 14
+    },
+    "ScottVariantHOMLpossInS4": {
+      "premises": 5,
+      "statements_only": 2,
+      "theorems": 4
+    },
+    "SurjectiveCantor": {
+      "premises": 0,
+      "statements_only": 0,
+      "theorems": 3
+    },
+    "TestsHOML": {
+      "premises": 0,
+      "statements_only": 10,
+      "theorems": 32
+    },
+    "TestsHOMLinS4": {
+      "premises": 0,
+      "statements_only": 12,
+      "theorems": 30
+    },
+    "ThereIsNoEvil1": {
+      "premises": 0,
+      "statements_only": 0,
+      "theorems": 1
+    },
+    "ThereIsNoEvil2": {
+      "premises": 0,
+      "statements_only": 0,
+      "theorems": 1
+    }
+  },
+  "schema": "lean-scripture-notes-port-v1",
+  "source": {
+    "arxiv": "2609.26806",
+    "files": "Notes/*.lean",
+    "licence": "CC BY 4.0"
+  },
+  "statements_only": 45,
+  "theorems_original": 294,
+  "theorems_ported": 294
+}
