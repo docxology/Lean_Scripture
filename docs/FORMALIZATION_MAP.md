@@ -23,6 +23,11 @@ and fails on any difference.
 | L1 | Vedic | 8.4.44 śāt blocks palatalization in praśna | `prasna_without_8_4_44` | [`lean/Scripture/Vedic/Tripadi.lean:409`](../lean/Scripture/Vedic/Tripadi.lean#L409) |
 | L1 | Vedic | 8.3.34 feeds 8.4.40: rāmaḥ ca → rāmaś ca | `ramas_ca` | [`lean/Scripture/Vedic/Tripadi.lean:399`](../lean/Scripture/Vedic/Tripadi.lean#L399) |
 | L1 | Vedic | 6.1.158 + 8.4.66 leave exactly one udātta per pada | `accent_one_udatta` | [`lean/Scripture/Vedic/Tripadi.lean:362`](../lean/Scripture/Vedic/Tripadi.lean#L362) |
+| L1 | Judaic | Sefer Yetzirah: 3 mothers, 7 doubles, 12 simples partition the 22 letters | `partition_counts` | [`lean/Scripture/Judaic/SeferYetzirah.lean:66`](../lean/Scripture/Judaic/SeferYetzirah.lean#L66) |
+| L1 | Judaic | Unordered pairs of any list number n(n−1)/2 | `pairs_length_mul` | [`lean/Scripture/Judaic/SeferYetzirah.lean:99`](../lean/Scripture/Judaic/SeferYetzirah.lean#L99) |
+| L1 | Judaic | The 231 gates, each joining two distinct letters | `gates_231` | [`lean/Scripture/Judaic/SeferYetzirah.lean:120`](../lean/Scripture/Judaic/SeferYetzirah.lean#L120) |
+| L1 | Judaic | The seven contraries form a fixed-point-free involution | `contrary_ne` | [`lean/Scripture/Judaic/SeferYetzirah.lean:168`](../lean/Scripture/Judaic/SeferYetzirah.lean#L168) |
+| L1 | Judaic | The three mothers correspond one-to-one to air, water and fire | `mother_element_bijective` | [`lean/Scripture/Judaic/SeferYetzirah.lean:198`](../lean/Scripture/Judaic/SeferYetzirah.lean#L198) |
 | L1 | Vedic | The obligatory form is always among the derived forms (any rule list) | `obligatory_mem_derive` | [`lean/Scripture/Vedic/Tripadi2.lean:297`](../lean/Scripture/Vedic/Tripadi2.lean#L297) |
 | L1 | Vedic | Outside names, 8.4.3-aware ṇatva coincides with 8.4.1–2 | `natvaC_nonsamjna` | [`lean/Scripture/Vedic/Tripadi2.lean:308`](../lean/Scripture/Vedic/Tripadi2.lean#L308) |
 | L1 | Vedic | 8.4.3 agaḥ: ṛc-ayana → ṛgayana, the g blocks ṇatva | `rgayana` | [`lean/Scripture/Vedic/Tripadi2.lean:388`](../lean/Scripture/Vedic/Tripadi2.lean#L388) |
@@ -66,6 +71,11 @@ and fails on any difference.
 | L3 | Talmudic | Kiddushin 1:4–5: the animal rules defeat the general movables rule (non-monotonic) | `specificity_defeats_general` | [`lean/Scripture/Talmudic/Kinyan.lean:168`](../lean/Scripture/Talmudic/Kinyan.lean#L168) |
 | L3 | Talmudic | Agav: movables pass by money, deed or possession only with land acquired by the same act | `agav_requires_land` | [`lean/Scripture/Talmudic/Kinyan.lean:191`](../lean/Scripture/Talmudic/Kinyan.lean#L191) |
 | L3 | Talmudic | Agav is monotone: adding items never undoes an acquisition | `acquiredIn_mono` | [`lean/Scripture/Talmudic/Kinyan.lean:201`](../lean/Scripture/Talmudic/Kinyan.lean#L201) |
+| L3 | Talmudic | Dayyo is exact: a capped kal va-ḥomer returns precisely the source's penalty | `dayyo_exact` | [`lean/Scripture/Talmudic/Middot.lean:75`](../lean/Scripture/Talmudic/Middot.lean#L75) |
+| L3 | Talmudic | Num 12:14: seven days with dayyo, fourteen without | `miriam_dayyo` | [`lean/Scripture/Talmudic/Middot.lean:88`](../lean/Scripture/Talmudic/Middot.lean#L88) |
+| L3 | Talmudic | Gezerah shavah is a congruence for each shared term | `transfer_congr` | [`lean/Scripture/Talmudic/Middot.lean:116`](../lean/Scripture/Talmudic/Middot.lean#L116) |
+| L3 | Talmudic | Links through different terms do not compose | `sharesSome_not_transitive` | [`lean/Scripture/Talmudic/Middot.lean:151`](../lean/Scripture/Talmudic/Middot.lean#L151) |
+| L3 | Talmudic | Kelal u-ferat and perat u-khelal coincide iff the particular exhausts the general | `orders_coincide_iff` | [`lean/Scripture/Talmudic/Middot.lean:217`](../lean/Scripture/Talmudic/Middot.lean#L217) |
 | L3 | Vedic | SDL with detachment makes the śyena commands inconsistent | `sdl_syena_collapse` | [`lean/Scripture/Vedic/Mimamsa.lean:38`](../lean/Scripture/Vedic/Mimamsa.lean#L38) |
 | L3 | Vedic | Dyadic preference semantics keeps them consistent | `syena_consistent` | [`lean/Scripture/Vedic/Mimamsa.lean:62`](../lean/Scripture/Vedic/Mimamsa.lean#L62) |
 | L3 | Vedic | Specific duties restrict prohibitions; optional rites do not | `syena_violation` | [`lean/Scripture/Vedic/Mimamsa.lean:115`](../lean/Scripture/Vedic/Mimamsa.lean#L115) |
@@ -86,6 +96,15 @@ and fails on any difference.
 | L4 | Biblical | Anderson avoids modal collapse | `anderson_avoids_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:196`](../lean/Scripture/Core/Logic/Modal.lean#L196) |
 | L4 | Biblical | Gödel's original axioms are inconsistent on every frame (K), with no axioms used | `godel_original_inconsistent` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:88`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L88) |
 | L4 | Biblical | The empty property is an original essence of everything, never a Scott essence | `empty_not_scott_essence` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:64`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L64) |
+| L4 | Biblical | Proslogion II: the 'greater would be conceivable' premise alone yields existence (Oppenheimer–Zalta) | `exists_from_P2_alone` | [`lean/Scripture/Biblical/Theology/Anselm.lean:89`](../lean/Scripture/Biblical/Theology/Anselm.lean#L89) |
+| L4 | Biblical | That premise forces the description to denote | `P2_implies_denotes` | [`lean/Scripture/Biblical/Theology/Anselm.lean:75`](../lean/Scripture/Biblical/Theology/Anselm.lean#L75) |
+| L4 | Biblical | Without it, the description can denote a non-existent | `P1_P3_without_P2` | [`lean/Scripture/Biblical/Theology/Anselm.lean:101`](../lean/Scripture/Biblical/Theology/Anselm.lean#L101) |
+| L4 | Biblical | Read de re, the premise no longer forces denotation | `P2_de_re_insufficient` | [`lean/Scripture/Biblical/Theology/Anselm.lean:127`](../lean/Scripture/Biblical/Theology/Anselm.lean#L127) |
+| L4 | Biblical | First Way: motion and a well-founded movers' relation give an unmoved mover | `first_mover` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:55`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L55) |
+| L4 | Biblical | The no-regress premise is indispensable (ℕ with successor) | `regress_indispensable` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:74`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L74) |
+| L4 | Biblical | The premises do not give a unique first mover | `not_unique` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:104`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L104) |
+| L4 | Biblical | Well-foundedness already implies 'moved by another' | `regress_gives_other` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:63`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L63) |
+| L4 | Islamic | Kalām: no infinite regress of causes gives an uncaused cause | `kalam_first_cause` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:120`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L120) |
 | L4 | All | Syllogistic: the 8-region Venn pattern decides validity over all finite models | `validB_iff` | [`lean/Scripture/Core/Logic/Syllogistic.lean:279`](../lean/Scripture/Core/Logic/Syllogistic.lean#L279) |
 | L4 | All | Of the 256 syllogistic forms exactly 24 are valid with existential import and 15 without | `census` | [`lean/Scripture/Core/Logic/Syllogistic.lean:360`](../lean/Scripture/Core/Logic/Syllogistic.lean#L360) |
 | L4 | All | The 24 valid forms are exactly the named moods; nine need existential import | `named_valid` | [`lean/Scripture/Core/Logic/Syllogistic.lean:367`](../lean/Scripture/Core/Logic/Syllogistic.lean#L367) |

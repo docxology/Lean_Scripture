@@ -11,6 +11,7 @@ import Scripture.Biblical.Morphology
 import Scripture.Vedic.Panini
 import Scripture.Vedic.Tripadi
 import Scripture.Vedic.Tripadi2
+import Scripture.Judaic.SeferYetzirah
 import Scripture.Islamic.Tajwid
 import Scripture.Chinese.Yijing
 import Scripture.Oral.Ifa
@@ -30,6 +31,7 @@ import Scripture.Islamic.Faraid
 import Scripture.Biblical.Levitical
 import Scripture.Talmudic.Sugya
 import Scripture.Talmudic.Kinyan
+import Scripture.Talmudic.Middot
 import Scripture.Vedic.Mimamsa
 import Scripture.Vedic.BMDL
 import Scripture.Vedic.GbMDL
@@ -47,6 +49,8 @@ import Scripture.NavyaNyaya.Vyapti
 import Scripture.Chinese.Mohist
 import Scripture.Biblical.Theology.Ontological
 import Scripture.Biblical.Theology.GodelOriginal
+import Scripture.Biblical.Theology.Anselm
+import Scripture.Biblical.Theology.FirstWay
 import Scripture.Biblical.Theology.Trinity
 import Scripture.Biblical.Theology.Creation
 import Scripture.Biblical.Theology.Eschatology
