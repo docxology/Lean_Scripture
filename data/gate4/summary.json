@@ -70,5 +70,6 @@
   "verdicts": {
     "accepted": 6,
     "rejected": 8
-  }
+  },
+  "with_expectation": 14
 }

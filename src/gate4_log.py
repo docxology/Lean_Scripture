@@ -50,6 +50,8 @@ SORRY_RE = re.compile(r"(?<![\w.'])sorry(?![\w'])")
 NATIVE_RE = re.compile(r"\._native\.native_decide\.|^Lean\.ofReduceBool$|^Lean\.trustCompiler$")
 REQUIRED = ("id", "tradition", "debate", "claimed_layer", "proposer", "expected", "anchors")
 VOLATILE = ("elapsed_s", "commit")
+# ``none``: no verdict was registered before the run (e.g. single-shot model proposals).
+EXPECTATIONS = ("accepted", "rejected", "none")
 
 
 class CandidateError(ValueError):
@@ -77,8 +79,8 @@ def load_candidate(path: Path) -> Candidate:
     missing = [k for k in REQUIRED if k not in (meta or {})]
     if missing:
         raise CandidateError(f"{path.name}: header lacks {missing}")
-    if meta["expected"] not in ("accepted", "rejected"):
-        raise CandidateError(f"{path.name}: expected must be 'accepted' or 'rejected'")
+    if meta["expected"] not in EXPECTATIONS:
+        raise CandidateError(f"{path.name}: expected must be 'accepted', 'rejected' or 'none'")
     return Candidate(Path(path), meta, source)
 
 
@@ -261,8 +263,8 @@ def run_candidate(c: Candidate, root: Path, registry: Registry, corpus: Corpus, 
         "proposer": c.meta["proposer"],
         "expected": c.meta["expected"],
         "verdict": "accepted" if accepted else "rejected",
-        "matches_expected": (accepted and c.meta["expected"] == "accepted")
-        or (not accepted and c.meta["expected"] == "rejected"),
+        "matches_expected": None if c.meta["expected"] == "none"
+        else (accepted and c.meta["expected"] == "accepted") or (not accepted and c.meta["expected"] == "rejected"),
         "kernel_accepted": v.accepted,
         "reasons": v.reasons + layer + bad_anchor,
         "categories": categories(v.reasons, v.axioms, errors, layer, anchors, c.source),
@@ -308,7 +310,8 @@ def summarize(records: list[dict]) -> dict:
         "schema": SCHEMA,
         "candidates": len(records),
         "verdicts": {v: sum(r["verdict"] == v for r in records) for v in ("accepted", "rejected")},
-        "matches_expected": sum(r["matches_expected"] for r in records),
+        "matches_expected": sum(r["matches_expected"] is True for r in records),
+        "with_expectation": sum(r["matches_expected"] is not None for r in records),
         "kernel_accepted": sum(r["kernel_accepted"] for r in records),
         "rejection_categories": dict(sorted(cats.items())),
         "by_tradition": tally(lambda r: r["tradition"]),
