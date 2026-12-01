@@ -12,6 +12,8 @@ and fails on any difference.
 | L0 | All | Partial isomorphisms compose | `trans` | [`lean/Scripture/Core/Corpus/PartialIso.lean:41`](../lean/Scripture/Core/Corpus/PartialIso.lean#L41) |
 | L0 | Biblical | MT↔LXX psalm numbering is a certified partial bijection (144 of 150 psalms align one-to-one) | `psalms_bijective_count` | [`lean/Scripture/Biblical/Versification.lean:77`](../lean/Scripture/Biblical/Versification.lean#L77) |
 | L0 | Biblical | English Malachi 4:5 = Hebrew Malachi 3:23 | `elijah_verse` | [`lean/Scripture/Biblical/Versification.lean:119`](../lean/Scripture/Biblical/Versification.lean#L119) |
+| L0 | All | JDN day arithmetic: adding n days adds n; March 32 is 1 April | `gregorian_overflow` | [`lean/Scripture/Core/Calendar/JDN.lean:75`](../lean/Scripture/Core/Calendar/JDN.lean#L75) |
+| L0 | All | The 1582 reform: Julian 4 October + 1 = Gregorian 15 October | `reform_1582` | [`lean/Scripture/Core/Calendar/JDN.lean:86`](../lean/Scripture/Core/Calendar/JDN.lean#L86) |
 | L1 | Biblical | OSHB morphology codes round-trip (parse ∘ print = some) | `parse_print` | [`lean/Scripture/Biblical/Morphology.lean:454`](../lean/Scripture/Biblical/Morphology.lean#L454) |
 | L1 | Biblical | Distinct morphological analyses never share a code | `print_injective` | [`lean/Scripture/Biblical/Morphology.lean:459`](../lean/Scripture/Biblical/Morphology.lean#L459) |
 | L1 | Biblical | Every Hebrew and Aramaic stem letter decodes back to its stem | `ofCode_code` | [`lean/Scripture/Biblical/Morphology.lean:119`](../lean/Scripture/Biblical/Morphology.lean#L119) |
@@ -23,6 +25,21 @@ and fails on any difference.
 | L1 | Vedic | 8.4.44 śāt blocks palatalization in praśna | `prasna_without_8_4_44` | [`lean/Scripture/Vedic/Tripadi.lean:409`](../lean/Scripture/Vedic/Tripadi.lean#L409) |
 | L1 | Vedic | 8.3.34 feeds 8.4.40: rāmaḥ ca → rāmaś ca | `ramas_ca` | [`lean/Scripture/Vedic/Tripadi.lean:399`](../lean/Scripture/Vedic/Tripadi.lean#L399) |
 | L1 | Vedic | 6.1.158 + 8.4.66 leave exactly one udātta per pada | `accent_one_udatta` | [`lean/Scripture/Vedic/Tripadi.lean:362`](../lean/Scripture/Vedic/Tripadi.lean#L362) |
+| L1 | Christian | Gregorian Easter always falls between 22 March and 25 April | `gregorianEaster_range` | [`lean/Scripture/Christian/Computus.lean:136`](../lean/Scripture/Christian/Computus.lean#L136) |
+| L1 | Christian | Gregorian Easter is always a Sunday (independent JDN weekday) | `gregorianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:173`](../lean/Scripture/Christian/Computus.lean#L173) |
+| L1 | Christian | Julian (Orthodox) Easter is always a Sunday | `julianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:206`](../lean/Scripture/Christian/Computus.lean#L206) |
+| L1 | Christian | Gauss's algorithm agrees with the anonymous algorithm, 1583–4099 | `gauss_agrees` | [`lean/Scripture/Christian/Computus.lean:245`](../lean/Scripture/Christian/Computus.lean#L245) |
+| L1 | Judaic | Lo ADU rosh: Rosh Hashanah never falls on Sunday, Wednesday or Friday | `lo_adu_rosh` | [`lean/Scripture/Judaic/Calendar.lean:239`](../lean/Scripture/Judaic/Calendar.lean#L239) |
+| L1 | Judaic | Every Hebrew year has 353–355 or 383–385 days and is one of 14 keviyot | `yearLength_mem` | [`lean/Scripture/Judaic/Calendar.lean:244`](../lean/Scripture/Judaic/Calendar.lean#L244) |
+| L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:264`](../lean/Scripture/Judaic/Calendar.lean#L264) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 1) | `fromDays_toDays` | [`lean/Scripture/Islamic/Hijri.lean:155`](../lean/Scripture/Islamic/Hijri.lean#L155) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:178`](../lean/Scripture/Islamic/Hijri.lean#L178) |
+| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:61`](../lean/Scripture/Vedic/Pingala.lean#L61) |
+| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:195`](../lean/Scripture/Vedic/Pingala.lean#L195) |
+| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:268`](../lean/Scripture/Vedic/Pingala.lean#L268) |
+| L1 | Judaic | Atbash is an involution (up to final forms) | `atbash_atbash` | [`lean/Scripture/Judaic/Gematria.lean:110`](../lean/Scripture/Judaic/Gematria.lean#L110) |
+| L1 | Islamic | The first 22 abjad values are the 22 Hebrew values | `abjad_hebrew` | [`lean/Scripture/Islamic/Abjad.lean:57`](../lean/Scripture/Islamic/Abjad.lean#L57) |
+| L1 | Christian | Greek isopsephy follows the units–tens–hundreds law (27 letters) | `greek_place` | [`lean/Scripture/Christian/Isopsephy.lean:45`](../lean/Scripture/Christian/Isopsephy.lean#L45) |
 | L1 | Judaic | Sefer Yetzirah: 3 mothers, 7 doubles, 12 simples partition the 22 letters | `partition_counts` | [`lean/Scripture/Judaic/SeferYetzirah.lean:66`](../lean/Scripture/Judaic/SeferYetzirah.lean#L66) |
 | L1 | Judaic | Unordered pairs of any list number n(n−1)/2 | `pairs_length_mul` | [`lean/Scripture/Judaic/SeferYetzirah.lean:99`](../lean/Scripture/Judaic/SeferYetzirah.lean#L99) |
 | L1 | Judaic | The 231 gates, each joining two distinct letters | `gates_231` | [`lean/Scripture/Judaic/SeferYetzirah.lean:120`](../lean/Scripture/Judaic/SeferYetzirah.lean#L120) |
