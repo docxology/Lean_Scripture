@@ -1404,6 +1404,48 @@ def fig_hetucakra(domain: dict, out: Path) -> Path:
 
 # ---------------------------------------------------------------- registry
 
+# ---------------------------------------------------------------- calendars
+
+def fig_calendars(domain: dict, out: Path) -> Path:
+    """Easter dates (Gregorian and Julian, each in its own calendar) and Hebrew year types."""
+    easter = domain["easter"]
+    days = [(3, d) for d in range(22, 32)] + [(4, d) for d in range(1, 26)]
+    greg = defaultdict(int)
+    jul = defaultdict(int)
+    for r in easter:
+        greg[(r["month"], r["day"])] += 1
+        jul[(r["julian_month"], r["julian_day"])] += 1
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 3.9), gridspec_kw={"width_ratios": [1.65, 1]})
+    xs = range(len(days))
+    ax.bar([x - 0.2 for x in xs], [greg[k] for k in days], width=0.4, color=SERIES[0], label="Gregorian")
+    ax.bar([x + 0.2 for x in xs], [jul[k] for k in days], width=0.4, color=SERIES[1], label="Julian")
+    ticks = [i for i, k in enumerate(days) if k in ((3, 22), (4, 1), (4, 10), (4, 18), (4, 25))]
+    ax.set_xticks(ticks, [f"{d} {'Mar' if m == 3 else 'Apr'}" for i, (m, d) in enumerate(days) if i in ticks])
+    ax.set_ylabel("Years")
+    ax.set_title(f"Easter, {easter[0]['year']}–{easter[-1]['year']}: every date between "
+                 f"22 March and 25 April", loc="left")
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    _grid(ax)
+    years = domain["hebrew_years"]
+    names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    kinds = defaultdict(int)
+    for r in years:
+        kinds[(r["weekday"], r["length"])] += 1
+    order = sorted(kinds, key=lambda k: (k[1] > 380, k[0], k[1]))
+    colors = {353: SEQ[2], 354: SEQ[4], 355: SEQ[6], 383: "#f9c59c", 384: SERIES[1], 385: "#b24a10"}
+    for y, k in enumerate(order):
+        bx.barh(y, kinds[k], color=colors[k[1]], height=0.72)
+        bx.text(kinds[k] + 2, y, str(kinds[k]), va="center", fontsize=7, color=INK2)
+    bx.set_yticks(range(len(order)), [f"{names[w]} · {l} days" for w, l in order], fontsize=7.5)
+    bx.invert_yaxis()
+    bx.set_xlabel("Years   (blue: common years, orange: leap years; darker = longer)")
+    bx.set_title(f"Hebrew year types, AM {years[0]['am']}–{years[-1]['am']}: {len(order)} kinds",
+                 loc="left")
+    _grid(bx, "x")
+    fig.tight_layout()
+    return _save(fig, out)
+
+
 FIGURES = [
     ("fig:ga-architecture", "ga_architecture.png", "The library at a glance: traditions by layers",
      "Grid of traditions against the five layers; each occupied cell shows its authored theorems, modules and one certified result taken from the formalization map.", "Graphical abstract"),
@@ -1441,6 +1483,8 @@ FIGURES = [
      "Normalised horizontal stacked bars, one per named inheritance case, splitting the estate among the heirs; each segment is labelled with its exact fraction and each bar with the denominator after proportional reduction or return."),
     ("fig:syllogistic", "syllogistic.png", "All categorical syllogisms by figure and mood",
      "Four grids, one per syllogistic figure, of premise pairs against conclusion type; dark cells are valid without existential import, light cells valid only with it, grey cells invalid; valid moods carry their traditional names."),
+    ("fig:calendars", "calendars.png", "Easter and the Hebrew year by the verified calendars",
+     "Left: bars of how often each date from 22 March to 25 April is Easter Sunday, Gregorian and Julian, each in its own calendar, over the exported years. Right: horizontal bars of how many years of each Hebrew year type (weekday of Rosh Hashanah and length) occur over the exported Anno Mundi years."),
     ("fig:hetucakra", "hetucakra.png", "Dignāga's wheel of reasons",
      "Three by three grid of whether a reason occurs in all, some or none of the similar cases against all, some or none of the dissimilar cases, each cell marked valid, contradictory or inconclusive."),
     ("fig:yijing", "yijing.png", "Nuclear-hexagram dynamics",
@@ -1510,6 +1554,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_faraid(domain, out_dir / "faraid.png"),
         fig_syllogistic(domain, out_dir / "syllogistic.png"),
         fig_hetucakra(domain, out_dir / "hetucakra.png"),
+        fig_calendars(domain, out_dir / "calendars.png"),
         fig_yijing(domain, out_dir / "yijing.png"),
         fig_sandhi(domain, out_dir / "sandhi.png"),
         fig_psalms(domain, out_dir / "psalms.png"),
