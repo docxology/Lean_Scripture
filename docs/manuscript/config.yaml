@@ -4,7 +4,7 @@
 # (docs/manuscript/ is supported natively by resolve_source_manuscript_dir).
 paper:
   title: "Lean Scripture"
-  subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Eight Scriptural and Philosophical-Logical Traditions"
+  subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
   version: "0.1.0"
   date: ""
   cover:
