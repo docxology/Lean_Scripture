@@ -15,8 +15,11 @@ BUILD = "info: Gate 0 ok: 37 registered modules, x\ninfo: Gates 2–3 ok: 4397 d
 
 def test_lean_stats(root: Path) -> None:
     s = ev.lean_stats(root / "lean")
-    assert s["registered_modules"] == 37
-    assert sum(r["modules"] for r in s["per_layer"].values()) == 37
+    from premises import registry_from_lean
+
+    reg = registry_from_lean((root / "lean/Scripture/Audit/Layers.lean").read_text(encoding="utf-8"))
+    assert s["registered_modules"] == len(reg.layers) >= 44
+    assert sum(r["modules"] for r in s["per_layer"].values()) == s["registered_modules"]
     assert s["theorems"] > 200 and s["lean_lines"] > 4000
 
 
@@ -49,9 +52,16 @@ def test_collect_static_parts(root: Path) -> None:
     facts = ev.collect(root, BUILD)
     committed = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))["measured"]
     for key in ("lean", "ledger", "citations", "corpus_units", "bibliography_entries",
-                "formalization_map_claims"):
+                "formalization_map_claims", "shards"):
         assert facts[key] == committed[key], key
     assert facts["citations"]["items"] == 28
+
+
+def test_shard_stats(root: Path) -> None:
+    sh = ev.shard_stats(root / "data/corpus/shards/index.json")
+    assert sh["total_units"] == sum(v["units"] for v in sh["by_shard"].values())
+    assert sh["total_source_units"] == sum(v["source_units"] for v in sh["by_shard"].values())
+    assert sh["by_shard"]["quran"]["nfc_changes"] > 0   # recorded, never applied (verbatim shard)
 
 
 @requires_lake

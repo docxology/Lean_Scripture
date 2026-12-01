@@ -61,3 +61,20 @@ is a premise, not a fact.
   Schang (2013) directly and does not rest on the mislabelled arXiv ID.
 * **Talmudic loops.** The argumentation module cites the EPiC 2014 paper for odd and even
   loops, and Vol. 5 for normative loops.
+
+## Sources added by the implementation
+
+These are not in the specification; the implementation cites them for formalizations
+added in the third round. They were checked on **2026-12-01**. Direct fetches from
+crossref, dblp, ijcai.org and Springer were blocked by the proxy, so the bibliographic
+data below rests on search-engine listings of the publisher and author pages, except for
+A1, whose LaTeX source was read from arXiv.
+
+| Id | Source | Status | Basis |
+|---|---|---|---|
+| A1 | Ciabattoni, Freschi, Genco & Lellmann (TABLEAUX 2015), bMDL | VERIFIED | arXiv:1705.03211v1 LaTeX source: Def. 1 axioms (1)–(3), Def. 5–6 m-frames, Thm 1, Cor. 3. |
+| A2 | Benzmüller & Woltzenlogel Paleo (IJCAI 2016), inconsistency of Gödel's original axioms | VERIFIED | IJCAI 2016 proceedings listing (paper 137, pp. 936–942, AAAI Press). |
+| A3 | Baroni, Giacomin & Guida (2005), SCC-recursiveness | VERIFIED | Author page and DBLP: *Artificial Intelligence* 168(1–2):162–210. |
+
+The later Mīmāṃsā logics LPr and LKu (van Berkel et al., JLLI 2023) are **not** cited or
+formalized: every host serving the paper was blocked, so their axioms could not be read.

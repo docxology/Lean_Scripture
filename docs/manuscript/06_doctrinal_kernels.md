@@ -27,6 +27,8 @@ Scott's axioms form a structure, `ScottAxioms R P`, taken as a hypothesis, so th
 
 The first two KB rows reproduce, in Lean 4, the Isabelle/HOL finding that S5 is not needed [@benzmuller2014ecai], and they agree with @benzmuller2026lean. They also confirm Sobel's objection: on the same frames Scott's premises remove all contingency. Anderson's emendation [@anderson1990emendations] keeps necessary existence on KTB frames. We construct a two-world model of all his axioms in which a contingent proposition is true but not necessary. That model is the precise sense in which the emendation "leaves room for free will". `Scripture.Biblical.Theology.Ontological` restates these results as the doctrinal claims they are usually taken to support, with the premises left visible.
 
+**Gödel's original axioms are inconsistent.** Gödel's 1970 notes define an essence of $x$ without the conjunct that $x$ has it. The empty property is then vacuously an essence of everything (`empty_is_original_essence`), and necessary existence of a Godlike being would require something to have the empty property. Benzmüller and Woltzenlogel Paleo found this inconsistency with the prover LEO-II [@benzmuller2016ijcai]. `GodelOriginal.godel_original_inconsistent` proves it as an ordinary theorem: axioms A1, A2, A3 and A5 with the original definition, taken as hypotheses over an arbitrary model, yield `False` at every world. No frame condition is assumed, so the argument holds in K. The one structural fact it needs, that no world is a dead end, is itself derived from the axioms (`no_dead_end`). The proof is constructive and depends on no axioms at all. Scott's corrected essence never admits the empty property (`empty_not_scott_essence`), and his axioms have a model. Gödel's original axioms are satisfied only by the model with no worlds.
+
 ## Four values, a fifth, and emptiness
 
 **FDE.** Belnap–Dunn values are pairs (told true, told false) [@belnap1977useful; @dunn1976intuitive]. Negation swaps the pair, conjunction and disjunction act componentwise, and the values *t* and *b* are designated. We prove the following:
@@ -60,13 +62,22 @@ The central result is **non-compositionality** (`not_compositional`). Two pairs 
 
 ## Navya-Nyāya outside `Prop`
 
-Lean's `Prop` is proof-irrelevant: all proofs of a proposition are definitionally equal, so all identity proofs coincide (`uip`). For Navya-Nyāya, *how* two things are related is part of the content [@ingalls1951materials; @matilal1968negation]. Panday and Ghosh therefore move to cubical type theory [@panday2026cubical; @cohen2018cubical]. Short of a cubical bridge, we keep intensional structure in `Type`:
+Lean's `Prop` is proof-irrelevant: all proofs of a proposition are definitionally equal, so all identity proofs coincide (`uip`). For Navya-Nyāya, *how* two things are related is part of the content [@ingalls1951materials; @matilal1968negation]. Panday and Ghosh therefore move to cubical type theory [@panday2026cubical; @cohen2018cubical]. Inside Lean we keep intensional structure in `Type`:
 
 - **Routes stay distinct.** `Type`-valued relational paths through different relations are different objects (`routes_distinct`). The corresponding `Prop`-level reachability statements cannot be distinguished (`prop_routes_collapse`).
 - **Coextension without identity.** Cowness (*gotva*) and possessing a dewlap and the rest (*sāsnādimattva*) agree on the whole domain but are different properties (`coextension_without_identity`).
 - **Delimited absence.** On ground that holds a red pot, "no pot *qua* pot" is false and "no pot *qua* blue pot" is true (`delimitor_matters`). The relation matters too: the pot is present by contact, not by inherence (`relation_matters`).
 - **Double absence.** The absence of an absence holds exactly where its counterpositive holds (`double_absence`). A normalization that cancels paired absences preserves truth at every locus (`norm_sound`).
 - **Inference.** Pervasion plus the reason's presence in the subject yields the conclusion (`anumana_valid`). Pervasion is asymmetric, as the red-hot iron ball shows (`vyapti_asymmetric`). The deviating reason is exactly the failure of pervasion (`savyabhicara_iff_not_vyapti`). For a universally present property such as knowability, negative concomitance holds vacuously for *every* reason and so cannot establish anything (`kevalanvayi_vyatireka_vacuous`).
+
+**A cubical bridge.** `Type` blocks the collapse but is not univalent, so an equivalence of two encodings is still not an equality. The `agda/` tree restates the Navya-Nyāya modules in Cubical Agda (Agda 2.8.0 with the cubical library at tag v0.9, every module under `--cubical --safe`, no postulates) and proves what Lean cannot state:
+
+- Gaṅgeśa's definition of pervasion (*sādhyābhāvavad-avṛttitvam*) and the direct definition are equal *types*, so the smoke–fire pervasion carries over by transport (`vyapti≡gangesa`);
+- one inference situation, encoded once over the Lean locus type and once as a two-bit row table, is a single point of the type of situations, and its pervasion results move across without re-proof (`situationPath`);
+- two layouts of a qualified cognition (qualificand, qualifier, limitor, relation) are one type, and their truth conditions are one function along that path (`cognitionPath`, `truthPath`);
+- the mutual-absence frame on pot and cloth is identical with itself in two provably different ways, trivially and by exchanging the relata, so frames do not form a set while the relata do (`¬isSetRelFrame`).
+
+The last item is identity of structure without h-set collapse, the point that Lean's UIP excludes. A separate CI workflow checks the tree with the pinned binary and library.
 
 ## Mohist *móu* as monotonicity
 

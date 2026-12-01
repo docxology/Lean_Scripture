@@ -237,22 +237,124 @@ def fig_logic_profile(domain: dict, out: Path) -> Path:
 # ---------------------------------------------------------------- argumentation census
 
 def fig_af_census(summary: dict, out: Path) -> Path:
-    sc = summary["domain"]["af_census"]["stable_counts"]
-    ks = sorted({int(k) for d in sc.values() for k in d})
-    fig, ax = plt.subplots(figsize=(7, 3.4))
-    for s, (name, color) in enumerate([("acyclic", SERIES[0]), ("cyclic", SERIES[1])]):
-        vals = [sc.get(name, {}).get(str(k), 0) for k in ks]
-        xs = [k + (s - 0.5) * 0.36 for k in ks]
-        bars = ax.bar(xs, vals, width=0.34, color=color, edgecolor=SURFACE, linewidth=2,
-                      label=f"{name} ({sum(vals)} frameworks)")
-        for b, v in zip(bars, vals):
-            if v:
-                ax.text(b.get_x() + b.get_width() / 2, v, str(v), ha="center", va="bottom", fontsize=8)
-    ax.set_xticks(ks)
-    ax.set_xlabel("Number of stable extensions")
-    ax.set_ylabel("Attack relations on 3 arguments")
-    ax.legend(frameon=False, fontsize=8)
-    _grid(ax)
+    census = summary["domain"]["af_census"]
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.4), sharey=True)
+    for ax, key, title in [(axes[0], "stable_counts", "Stable semantics"), (axes[1], "cf2_counts", "CF2 semantics")]:
+        sc = census[key]
+        ks = [0, 1, 2, 3]
+        for s, (name, color) in enumerate([("acyclic", SERIES[0]), ("cyclic", SERIES[1])]):
+            vals = [sc.get(name, {}).get(str(k), 0) for k in ks]
+            xs = [k + (s - 0.5) * 0.36 for k in ks]
+            bars = ax.bar(xs, vals, width=0.34, color=color, edgecolor=SURFACE, linewidth=2,
+                          label=f"{name} ({sum(vals)} relations)")
+            for b, v in zip(bars, vals):
+                if v:
+                    ax.text(b.get_x() + b.get_width() / 2, v, str(v), ha="center", va="bottom", fontsize=8)
+        ax.set_xticks(ks)
+        ax.set_xlabel("Number of extensions")
+        ax.set_title(title, loc="left")
+        _grid(ax)
+    axes[0].set_ylabel("Attack relations on 3 arguments")
+    axes[0].legend(frameon=False, fontsize=8)
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- OSHB stems
+
+def fig_stems(domain: dict, out: Path) -> Path:
+    rows = domain["oshb_coverage"]["stem_tokens"]
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 4.2), gridspec_kw={"width_ratios": [1.15, 1]})
+    for ax, lang, color in [(axes[0], "hebrew", SERIES[0]), (axes[1], "aramaic", SERIES[1])]:
+        sel = sorted((r for r in rows if r["lang"] == lang), key=lambda r: -r["tokens"])[:12][::-1]
+        ys = range(len(sel))
+        ax.barh(list(ys), [r["tokens"] for r in sel], color=color, height=0.7)
+        ax.set_xscale("log")
+        ax.set_yticks(list(ys), [r["stem"] for r in sel])
+        for y, r in zip(ys, sel):
+            ax.text(r["tokens"] * 1.08, y, f"{r['tokens']:,}", va="center", fontsize=7.5, color=INK2)
+        total = sum(r["tokens"] for r in rows if r["lang"] == lang)
+        n = sum(1 for r in rows if r["lang"] == lang)
+        ax.set_title(f"{lang.capitalize()}: {n} stems attested, {total:,} verb tokens", loc="left")
+        ax.set_xlabel("Verbal tokens (log scale)")
+        ax.set_xlim(right=max(r["tokens"] for r in sel) * 4)
+        _grid(ax, "x")
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- corpus shards
+
+def fig_shards(evidence: dict, out: Path) -> Path:
+    shards = evidence["measured"]["shards"]["by_shard"]
+    names = sorted(shards, key=lambda k: shards[k]["source_units"])
+    fig, ax = plt.subplots(figsize=(7.4, 2.9))
+    for y, name in enumerate(names):
+        row = shards[name]
+        ax.barh(y, row["units"], color=SERIES[0], height=0.62)
+        if row["duplicate_texts"]:
+            ax.barh(y, row["duplicate_texts"], left=row["units"], color=SERIES[3], height=0.62)
+        note = f"{row['units']:,} addresses"
+        if row["duplicate_texts"]:
+            note += f" + {row['duplicate_texts']} repeated texts"
+        ax.text(row["source_units"] * 1.06, y, note, va="center", fontsize=8, color=INK)
+    ax.set_xscale("log")
+    ax.set_yticks(range(len(names)), [n.replace("_", " ") for n in names])
+    ax.set_xlim(right=max(shards[n]["source_units"] for n in names) * 9)
+    ax.set_xlabel("Source units (log scale); repeated texts share one content address")
+    _grid(ax, "x")
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- apparatus
+
+APP_EDITIONS = ["NA28", "NIV", "WH", "Treg", "RP"]
+
+
+def fig_apparatus(app: dict, out: Path) -> Path:
+    books = app["book_order"]
+    fig, ax = plt.subplots(figsize=(7.2, 8.2))
+    for i, book in enumerate(books):
+        row = app["books"][book]
+        for j, ed in enumerate(APP_EDITIONS):
+            rate = row["agree"][ed] / row["units"] if row["units"] else 0.0
+            color = SEQ[min(int(rate * len(SEQ)), len(SEQ) - 1)]
+            ax.add_patch(Rectangle((j, i), 1, 1, facecolor=color, edgecolor=SURFACE, linewidth=1.5))
+            ax.text(j + 0.5, i + 0.5, f"{100 * rate:.0f}", ha="center", va="center", fontsize=7,
+                    color=label_ink(color) if color in ("#cce3fd", "#9dc8f7") else "#ffffff")
+        ax.text(len(APP_EDITIONS) + 0.12, i + 0.5, f"{row['units']}", va="center", fontsize=7, color=INK2)
+    ax.set_xlim(0, len(APP_EDITIONS) + 0.9)
+    ax.set_ylim(len(books), 0)
+    ax.set_xticks([j + 0.5 for j in range(len(APP_EDITIONS))] + [len(APP_EDITIONS) + 0.4],
+                  APP_EDITIONS + ["units"])
+    ax.xaxis.tick_top()
+    ax.set_yticks([i + 0.5 for i in range(len(books))], books)
+    ax.tick_params(length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    total = app["agree_rate"]
+    ax.set_xlabel("  ".join(f"{ed} {100 * total[ed]:.1f}%" for ed in APP_EDITIONS) + "  (all books)",
+                  fontsize=8, color=INK2)
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- Gate 4
+
+def fig_gate4(log: list[dict], out: Path) -> Path:
+    rows = sorted(log, key=lambda r: (r["verdict"] != "accepted", r["claimed_layer"], r["id"]))
+    fig, ax = plt.subplots(figsize=(7.6, 0.36 * len(rows) + 0.9))
+    for y, r in enumerate(rows):
+        ok = r["verdict"] == "accepted"
+        color = SERIES[2] if ok else SERIES[7]
+        ax.add_patch(FancyBboxPatch((0.02, y + 0.15), 0.96, 0.7, boxstyle="round,pad=0,rounding_size=0.08",
+                                    facecolor=color, edgecolor="none"))
+        ax.text(0.5, y + 0.5, "accepted" if ok else "rejected", ha="center", va="center", fontsize=7.5,
+                color="#ffffff")
+        why = ", ".join(r["categories"]) if r["categories"] else (
+            "registered premise" if r["registered_premises_used"] else "kernel-clean")
+        ax.text(1.15, y + 0.5, f"{r['id']}  (L{r['claimed_layer']}, {r['tradition']})", va="center", fontsize=8)
+        ax.text(5.1, y + 0.5, why, va="center", fontsize=8, color=INK2)
+    ax.set_xlim(0, 7.6)
+    ax.set_ylim(len(rows), 0)
+    ax.axis("off")
     return _save(fig, out)
 
 
@@ -409,7 +511,7 @@ def fig_syadvada(domain: dict, out: Path) -> Path:
 
 FIGURES = [
     ("fig:architecture", "architecture.png", "Module dependency graph of the five layers",
-     "Thirty-seven registered modules in five columns L0 to L4; lines are imports, which only point to the same or a higher layer; marker area grows with authored theorems."),
+     "Registered modules in five columns L0 to L4; lines are imports, which only point to the same or a higher layer; marker area grows with authored theorems."),
     ("fig:layer-profile", "layer_profile.png", "Modules, authored theorems and lines of Lean per layer",
      "Three bar charts, one per measure, comparing layers L0 to L4."),
     ("fig:axiom-profile", "axiom_profile.png", "Axiom profile of authored theorems per layer",
@@ -418,8 +520,16 @@ FIGURES = [
      "Strip plot on a logarithmic scale of the number of distinct sub-expressions in each theorem's proof term, with median and interquartile box per layer."),
     ("fig:logic-profile", "logic_profile.png", "Validity of ten inference forms in five logics",
      "Grid of ten inference forms by five logics (classical, K3, LP, FDE, FDE with Priest's fifth value); each cell says whether the form is valid."),
-    ("fig:af-census", "af_census.png", "Stable extensions of all attack relations on three arguments",
-     "Grouped bars of the number of attack relations with zero to three stable extensions, split into acyclic and cyclic relations."),
+    ("fig:af-census", "af_census.png", "Stable and CF2 extensions of all attack relations on three arguments",
+     "Two panels of grouped bars: the number of attack relations with zero to three stable extensions, and with one to three CF2 extensions, each split into acyclic and cyclic relations."),
+    ("fig:stems", "stems.png", "Verbal stems over the Westminster Leningrad Codex",
+     "Two horizontal bar charts on a logarithmic scale of verb tokens per stem, Hebrew and Aramaic, computed by the verified OSHB parser over every morphology code of the committed shard."),
+    ("fig:shards", "shards.png", "Pinned-upstream corpus shards",
+     "Horizontal bars on a logarithmic scale of source units per shard, split into distinct content addresses and repeated texts that share an address."),
+    ("fig:apparatus", "apparatus.png", "Agreement of five editions with the SBLGNT across its apparatus",
+     "Heat map of the 27 New Testament books against NA28, NIV, Westcott-Hort, Tregelles and Robinson-Pierpont; each cell gives the percentage of the book's apparatus units where that edition prints the SBLGNT reading."),
+    ("fig:gate4", "gate4.png", "Gate 4 proposal-verification log",
+     "One row per candidate formalization with its verdict, claimed layer, tradition and the reason for rejection, or kernel-clean for accepted candidates."),
     ("fig:yijing", "yijing.png", "Nuclear-hexagram dynamics",
      "Eight by eight grid of hexagrams by lower and upper trigram, each tinted by the attractor reached after two nuclear steps."),
     ("fig:sandhi", "sandhi.png", "The 144 vowel junctions of Pāṇinian sandhi",
@@ -448,6 +558,12 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_proof_sizes(decls, summary, out_dir / "proof_sizes.png"),
         fig_logic_profile(domain, out_dir / "logic_profile.png"),
         fig_af_census(summary, out_dir / "af_census.png"),
+        fig_stems(domain, out_dir / "stems.png"),
+        fig_shards(evidence, out_dir / "shards.png"),
+        fig_apparatus(json.loads((root / "data/stats/apparatus.json").read_text(encoding="utf-8")),
+                      out_dir / "apparatus.png"),
+        fig_gate4([json.loads(line) for line in (root / "data/gate4/log.jsonl").read_text(encoding="utf-8").splitlines()
+                   if line.strip()], out_dir / "gate4.png"),
         fig_yijing(domain, out_dir / "yijing.png"),
         fig_sandhi(domain, out_dir / "sandhi.png"),
         fig_psalms(domain, out_dir / "psalms.png"),

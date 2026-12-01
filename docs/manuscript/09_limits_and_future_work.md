@@ -4,15 +4,15 @@
 
 - **Truth.** No theorem certifies a historical, metaphysical or theological claim. Layer 4 certifies $\Gamma \vdash \varphi$ for the stated Γ, and in places the satisfiability of Γ.
 - **Coverage.** Every tradition module is a *fragment* chosen because it carries structural weight:
-  - five sūtras, not the *Aṣṭādhyāyī*;
+  - fourteen sūtras, not the *Aṣṭādhyāyī*;
   - one nūn-sākinah rule family, not all of tajwīd;
-  - two apparatus units, not NA28;
+  - two witness-level variation units and the SBLGNT's own apparatus, not NA28;
   - one prayer chapter and one purity automaton, not fiqh.
 
   The engines are generic, so extending a module adds data and instances rather than new logic.
 - **Data.** Theorems about manuscripts and narrators are claims about the encoded witness lists and date tables. They are only as good as those lists, which sit in one auditable place per module. The isnād fan-out below Yaḥyā b. Saʿīd is illustrative.
-- **Trusted base.** Besides Lean's kernel, the trusted base includes the compiler for the `@[implemented_by]` lookup (re-checked at run time on the sample) and for `#guard_msgs` evaluations of the SHA-256 test vectors. These are evaluations, not kernel proofs.
-- **Navya-Nyāya.** Keeping intensional structure in `Type` blocks proof-irrelevant collapse, but it is not the cubical semantics of @panday2026cubical. An export bridge to Cubical Agda for their signature theorems is future work.
+- **Trusted base.** Besides Lean's kernel, the trusted base includes the compiler for the `@[implemented_by]` lookup (re-checked at run time on the sample), for `#guard_msgs` evaluations of the SHA-256 test vectors, and for the shard checker. `verify_sound` is a kernel theorem about the checker, but running it over megabytes of data is compiled evaluation. The Agda bridge adds Agda's own checker, and its correspondence to the Lean definitions is written by hand, not translated mechanically.
+- **Navya-Nyāya.** Keeping intensional structure in `Type` blocks proof-irrelevant collapse. The Cubical Agda bridge supplies univalent transport and a non-propositional identity of frames, but it restates our structures; it does not port the signature theorems of @panday2026cubical.
 
 ## Corrections to the design brief
 
@@ -26,9 +26,17 @@ The brief behind this project is itself a sacred-text-adjacent artefact, so it g
 
 ## Roadmap
 
-1. **Corpora.** Pinned snapshots of OSHB, SBLGNT, Sefaria, Tanzil, GRETIL, SuttaCentral and CText through the existing ingester, with sharded blobs and per-shard metadata stubs.
-2. **Grammar.** Further *Aṣṭādhyāyī* sections (internal sandhi, retroflexion 8.4, accent) on the same rule-priority and termination template. Full OSHB stem coverage. Aramaic.
-3. **Transmission.** An exact Menger certificate *checker* that verifies cuts over all *s*–*t* chains, not only the family at hand, run on Multi-IsnadSet. Apparatus schemas for SBLGNT and Byzantine-text exemplars.
-4. **Law.** The bMDL and LKu sequent calculi of @ciabattoni2015mimamsa as deep embeddings with decidability proofs. More closed fiqh chapters. Talmudic CF2 semantics.
-5. **Doctrine.** Port the 30-theory dataset of @benzmuller2026lean. A cubical bridge for Navya-Nyāya. Standpoint-indexed connectives for compound *bhaṅga*s.
-6. **Gate 4 in practice.** Run proposal–verification loops over tafsīr, midrash, patristic and śāstra debates, logging every accepted and rejected candidate with its axiom set.
+The previous release listed six roadmap items. This release delivers most of them; the rest are blocked by access, not by design.
+
+| Item | Delivered | Not delivered, and why |
+|---|---|---|
+| Corpora | Pinned, lock-verified shards of OSHB, SBLGNT, Tanzil (verbatim), the Dhammapada (SuttaCentral) and Mishnah Berakhot (Sefaria); CI rebuilds them byte for byte; `verify_sound` | GRETIL and CText were unreachable from the build environment |
+| Grammar | The tripādī fragment (ṇatva, contact assimilation, *śāt*, accent); all 27 Hebrew and 26 Aramaic stems, round-tripping every code of the codex | Pāṇinian internal sandhi beyond the tripādī; compound ṇatva |
+| Transmission | The exact Menger cut checker with `ExactCert.maximal`; the SBLGNT apparatus of John as kernel data, with NT-wide statistics | Multi-IsnadSet: its host was unreachable, so the checker has not been run on it |
+| Law | CF2 with an exhaustive three-argument census; kinyan; bMDL as a deep embedding, sound for finite m-models | bMDL's sequent calculus, cut admissibility and decidability; LKu and LPr, whose axioms could not be read; more fiqh chapters |
+| Doctrine | Gödel's original inconsistency, axiom-free; the Cubical Agda bridge | The 30-theory dataset of @benzmuller2026lean, which was not reachable as data; standpoint-indexed connectives for compound *bhaṅga*s |
+| Gate 4 | A logged, CI-checked run of 14 candidates with layer and citation checks | Proposals from a language model rather than by hand |
+
+: Roadmap status.
+
+The next steps follow from the right-hand column: run the Menger checker on Multi-IsnadSet once it is reachable, mechanize bMDL's cut admissibility over the existing embedding, extend the tripādī to compounds, and run Gate 4 on model-generated proposals with the same log.

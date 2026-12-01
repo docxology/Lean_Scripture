@@ -30,7 +30,7 @@ We therefore use Lean's dependent type theory as a *metalanguage*. It hosts deep
 
 ## Contributions
 
-1. **Architecture** (see *Architecture*). A five-layer, one-way dependency graph with 37 registered modules. A kernel-side metaprogram enforces three things during `lake build`: layer order, the absence of `sorry` and custom axioms in Layers 0–3, and a premise ledger for Layer 4.
+1. **Architecture** (see *Architecture*). A five-layer, one-way dependency graph with 44 registered modules. A kernel-side metaprogram enforces three things during `lake build`: layer order, the absence of `sorry` and custom axioms in Layers 0–3, and a premise ledger for Layer 4.
 2. **Corpus and grammar layers** (see *Corpora and grammars*). A content-addressed binary corpus contract, with a pure-Lean SHA-256 that re-derives the Python ingester's identifiers. Certified versification alignments. A round-trip theorem for OSHB morphology. A terminating, rule-ordered fragment of Pāṇinian sandhi. A decidable tajwīd partition. The Yijing and Ifá combinatorial indices.
 3. **Transmission layer** (see *Transmission graphs*). Rank-certified acyclicity. A constructive weak Menger duality that discounts corroboration for overlapping chains. Typed isnād defects. A total witness-to-reading schema for two contested New Testament passages.
 4. **Executable-law layer** (see *Executable law and ritual*). Horn closure as a closure operator with order independence and finite-automaton collapse. A ritual-purity automaton. *Al-sabr wa al-taqsīm*. Levitical purity as a guarded state monad. Dung argumentation, with the theorem that rank-certified (time-stamped) disputes have exactly one stable resolution. Mīmāṃsā deontics.
