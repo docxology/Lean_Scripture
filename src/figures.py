@@ -358,6 +358,47 @@ def fig_gate4(log: list[dict], out: Path) -> Path:
     return _save(fig, out)
 
 
+# ---------------------------------------------------------------- Menger on real isnād data
+
+def fig_menger(menger: dict, out: Path) -> Path:
+    certs = [c for c in menger["certificates"] if c["in_lean"]]
+    counts: dict[tuple[int, int], int] = defaultdict(int)
+    for c in certs:
+        counts[(c["chains"], c["corroboration"])] += 1
+    fig, ax = plt.subplots(figsize=(6.8, 4.0))
+    top = max(c["chains"] for c in certs) + 1
+    ax.plot([0, top], [0, top], color=GRID, linewidth=1.2, zorder=0)
+    ax.text(4.6, 5.6, "diagonal: every counted\nchain independent", fontsize=7.5, color=INK2, ha="right")
+    for (x, y), n in sorted(counts.items()):
+        ax.scatter([x], [y], s=60 + 45 * n, color=SERIES[0], alpha=0.85, edgecolor=SURFACE, linewidth=1, zorder=2)
+        if n > 1:
+            ax.text(x, y, str(n), ha="center", va="center", fontsize=7, color="#ffffff", zorder=3)
+    ax.set_xlim(0, top)
+    ax.set_ylim(0, max(c["corroboration"] for c in certs) + 1.5)
+    ax.set_xlabel("Chains counted in the bundle")
+    ax.set_ylabel("Certified corroboration (exact)")
+    ax.set_title(f"{len(certs)} kernel-checked certificates; numbers in markers count coincident bundles",
+                 loc="left", fontsize=9)
+    _grid(ax, "both")
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- Benzmüller (2026) port
+
+def fig_notes(notes: dict, out: Path) -> Path:
+    rows = sorted(notes["per_module"].items(), key=lambda kv: (kv[1]["theorems"], kv[0]))
+    fig, ax = plt.subplots(figsize=(7.4, 0.26 * len(rows) + 1.0))
+    for y, (name, r) in enumerate(rows):
+        ax.barh(y, r["theorems"], color=SERIES[0], height=0.7)
+        note = f"{r['premises']} premises" if r["theorems"] else f"definitions only, {r['premises']} premises"
+        ax.text(r["theorems"] + 0.4, y, note, va="center", fontsize=7, color=INK2)
+    ax.set_yticks(range(len(rows)), [n for n, _ in rows], fontsize=7)
+    ax.set_xlim(0, max(r["theorems"] for _, r in rows) * 1.35)
+    ax.set_xlabel("Theorems ported (premises are hypotheses; no axioms)")
+    _grid(ax, "x")
+    return _save(fig, out)
+
+
 # ---------------------------------------------------------------- Yijing
 
 def _draw_hexagram(ax, x: float, y: float, lines: list[int], w: float = 0.62, h: float = 0.62) -> None:
@@ -530,6 +571,12 @@ FIGURES = [
      "Heat map of the 27 New Testament books against NA28, NIV, Westcott-Hort, Tregelles and Robinson-Pierpont; each cell gives the percentage of the book's apparatus units where that edition prints the SBLGNT reading."),
     ("fig:gate4", "gate4.png", "Gate 4 proposal-verification log",
      "One row per candidate formalization with its verdict, claimed layer, tradition and the reason for rejection, or kernel-clean for accepted candidates."),
+    ("fig:gate4-llm", "gate4_llm.png", "Gate 4 on blind language-model proposals",
+     "One row per single-shot model proposal with the gate's verdict, the claimed layer, the tradition and the reason for rejection, or kernel-clean for accepted proposals."),
+    ("fig:menger", "menger.png", "Exact corroboration on a real isnād dataset",
+     "Scatter of chains counted against the certified corroboration number for each kernel-checked certificate, with the diagonal where every chain would be independent; marker size and the number inside count coincident bundles."),
+    ("fig:notes", "notes.png", "The Benzmüller (2026) dataset with explicit premises",
+     "Horizontal bars of the number of theorems ported per module, each labelled with the number of premise classes that replace the module's axioms."),
     ("fig:yijing", "yijing.png", "Nuclear-hexagram dynamics",
      "Eight by eight grid of hexagrams by lower and upper trigram, each tinted by the attractor reached after two nuclear steps."),
     ("fig:sandhi", "sandhi.png", "The 144 vowel junctions of Pāṇinian sandhi",
@@ -564,6 +611,10 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
                       out_dir / "apparatus.png"),
         fig_gate4([json.loads(line) for line in (root / "data/gate4/log.jsonl").read_text(encoding="utf-8").splitlines()
                    if line.strip()], out_dir / "gate4.png"),
+        fig_gate4([json.loads(line) for line in (root / "data/gate4/llm/log.jsonl").read_text(encoding="utf-8").splitlines()
+                   if line.strip()], out_dir / "gate4_llm.png"),
+        fig_menger(json.loads((root / "data/stats/menger.json").read_text(encoding="utf-8")), out_dir / "menger.png"),
+        fig_notes(json.loads((root / "data/stats/notes_port.json").read_text(encoding="utf-8")), out_dir / "notes.png"),
         fig_yijing(domain, out_dir / "yijing.png"),
         fig_sandhi(domain, out_dir / "sandhi.png"),
         fig_psalms(domain, out_dir / "psalms.png"),

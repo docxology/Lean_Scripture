@@ -26,7 +26,7 @@ The committed sample is deliberately small and in the public domain. It holds Ge
 
 ## Pinned-upstream shards
 
-Five larger corpora are fetched at pinned commits (or, for object storage, pinned by the SHA-256 of every file in `data/upstream/sources.lock.json`) and packed by `scripts/corpora.py` into one `SCRB` shard each. Each shard comes with a manifest and a locus table that maps every source reference to its content address.
+Eight larger corpora are fetched at pinned commits (or, for object storage, pinned by the SHA-256 of every file in `data/upstream/sources.lock.json`) and packed by `scripts/corpora.py` into one `SCRB` shard each. Each shard comes with a manifest and a locus table that maps every source reference to its content address.
 
 | Shard | Upstream | Source units | Content addresses |
 |---|---|---:|---:|
@@ -35,14 +35,17 @@ Five larger corpora are fetched at pinned commits (or, for object storage, pinne
 | `quran` | Tanzil *simple* text, stored verbatim | 6,236 | 6,057 |
 | `dhp` | Dhammapada, Mahāsaṅgīti root (SuttaCentral) | 423 | 423 |
 | `mishnah_berakhot` | Mishnah Berakhot (Sefaria export) | 57 | 57 |
+| `mishnah_kiddushin` | Mishnah Kiddushin (Sefaria export), the text behind `Talmudic.Kinyan` | 47 | 47 |
+| `rigveda` | Ṛgveda, GRETIL TEI via a GitHub mirror, by maṇḍala, sūkta and ṛc | 10,552 | 10,439 |
+| `lunyu` | Lunyu (`chinese-poetry` repository, MIT) | 512 | 512 |
 
-Together the shards hold 37,394 distinct addresses for 37,868 source units. A repeated verse is one text and therefore one address, and the locus table still resolves every reference. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of 23,011 of the 23,213 Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil licence forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered 5,657 of its verses.
+Together the shards hold 48,392 distinct addresses for 48,979 source units. A repeated verse is one text and therefore one address, and the locus table still resolves every reference. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of 23,011 of the 23,213 Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil licence forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered 5,657 of its verses.
 
 The shards are too large to elaborate, so their invariants are discharged by a checker whose soundness is a kernel theorem:
 
 $$\mathtt{verify}\ b = \mathtt{true} \implies \text{uids pairwise distinct} \wedge \forall i,\ \mathrm{uid64}(\mathrm{text}_i) = \mathrm{uid}_i \qquad (\texttt{verify\_sound}).$$
 
-CI fetches the pinned upstreams, rebuilds every shard byte for byte and runs the compiled checker over all of them. GRETIL and CText were unreachable from the build environment and are not yet sharded.
+CI fetches the pinned upstreams, rebuilds every shard byte for byte and runs the compiled checker over all of them. Each shard keeps its upstream licence, recorded in a notice next to the blobs. The Ṛgveda is CC BY-NC-SA, so that shard is non-commercial; its accent marks are dropped, as in GRETIL's own plain text. GRETIL and CText themselves are unreachable from the build environment, so the Ṛgveda comes from a GitHub mirror of GRETIL's TEI files. The Kanseki Repository's classical Chinese texts were not sharded, because none of their repositories states a licence; the Lunyu stands in for CText.
 
 `Blob.lookup` shows the `@[implemented_by]` pattern. The kernel sees a linear-scan specification, while compiled code runs a binary search. Because `implemented_by` is a trusted compiler pragma, we do not claim it is verified. The `verify` executable re-checks the sample instead.
 
@@ -110,7 +113,15 @@ Every derivation returns the trace of sūtras that fired. *rāmaḥ ca* passes t
 - it never touches the final phoneme (`natva_padanta`);
 - a pada accented by 6.1.158 and 8.4.66 keeps exactly one udātta (`accent_one_udatta`), as in Ṛgveda 1.1.1 *agním īḷe* (`agnim_ile`).
 
-Not modelled: the optional visarga forms of 8.3.35–37, ṇatva across compound members (8.4.3 ff.; the name *rāmāyaṇa* is given as one unit), 8.4.42–43, 8.4.63, pracaya, and the lexical placement of the accent, which is input. Both modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
+In this module the name *rāmāyaṇa* is given as one unit; pracaya and the lexical placement of the accent, which is input, are not modelled. The rules it leaves out are added next. `Scripture.Vedic.Tripadi2` extends the fragment to 22 sūtras without changing the base pipeline, whose traces the theorems above fix:
+
+- word-final sandhi: 8.2.30 *coḥ kuḥ*, 8.2.39 *jhalāṃ jaśo 'nte*, 8.3.23 *mo 'nusvāraḥ*, 8.4.55 *khari ca*;
+- the visarga before sibilants, velars and labials (8.3.35–37);
+- ṇatva across the members of a name (8.4.3), blocked by a *g* in the prior member, as in *ṛgayana* (`rgayana`);
+- the blockers 8.4.42–43 (`madhulit_tarati`);
+- the optional 8.4.45, 8.4.56 and 8.4.63.
+
+Optional rules return *sets* of forms: *tat śivaḥ* yields both *tac śivaḥ* and *tac chivaḥ* (`tac_chivah`). Two results hold for every rule list: not applying an optional rule is always an outcome (`mem_optScan_self`), and the form produced by the obligatory rules alone is always derived (`obligatory_mem_derive`). Outside names, the 8.4.3-aware ṇatva coincides with that of 8.4.1–2 (`natvaC_nonsamjna`). The vārttika that makes 8.4.45 obligatory before nasal suffixes (*ṣaṇṇām*) is not modelled. All three modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
 
 ## Tajwīd: *nūn sākinah* and *tanwīn*
 
