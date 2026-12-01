@@ -37,6 +37,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Biblical.Morphology, 1),
   (`Scripture.Vedic.Panini, 1),
   (`Scripture.Vedic.Tripadi, 1),
+  (`Scripture.Vedic.Tripadi2, 1),
   (`Scripture.Islamic.Tajwid, 1),
   (`Scripture.Chinese.Yijing, 1),
   (`Scripture.Oral.Ifa, 1),
@@ -47,6 +48,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Biblical.Apparatus, 2),
   (`Scripture.Biblical.Generated.ApparatusJohn, 2),
   (`Scripture.Islamic.Isnad, 2),
+  (`Scripture.Islamic.Generated.IsnadCerts, 2),
   -- L3: executable deontic, ritual and legal semantics
   (`Scripture.Core.Logic.Horn, 3),
   (`Scripture.Core.Logic.Argumentation, 3),
@@ -58,6 +60,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Talmudic.Kinyan, 3),
   (`Scripture.Vedic.Mimamsa, 3),
   (`Scripture.Vedic.BMDL, 3),
+  (`Scripture.Vedic.GbMDL, 3),
   -- L4: non-classical logics and doctrinal kernels
   (`Scripture.Core.Logic.Modal, 4),
   (`Scripture.Core.Logic.FDE, 4),
@@ -72,7 +75,38 @@ def layers : List (Name × Nat) := [
   (`Scripture.Biblical.Theology.GodelOriginal, 4),
   (`Scripture.Biblical.Theology.Trinity, 4),
   (`Scripture.Biblical.Theology.Creation, 4),
-  (`Scripture.Biblical.Theology.Eschatology, 4)]
+  (`Scripture.Biblical.Theology.Eschatology, 4),
+  -- L4: port of Benzmüller (2026), premises as hypotheses
+  (`Scripture.Biblical.Theology.Notes.EvilDerivable, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML1, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML1AndersonQuant, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML1inS4, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML1poss, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML2, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML2AndersonQuant, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML2inS4, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML2poss, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML2possInS4, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML3, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML3AndersonQuant, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML3inS4, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML3poss, 4),
+  (`Scripture.Biblical.Theology.Notes.GoedelVariantHOML3possInS4, 4),
+  (`Scripture.Biblical.Theology.Notes.HOMLinHOL, 4),
+  (`Scripture.Biblical.Theology.Notes.HOMLinHOLonlyK, 4),
+  (`Scripture.Biblical.Theology.Notes.HOMLinHOLonlyS4, 4),
+  (`Scripture.Biblical.Theology.Notes.ModalFilter, 4),
+  (`Scripture.Biblical.Theology.Notes.ScottVariantHOML, 4),
+  (`Scripture.Biblical.Theology.Notes.ScottVariantHOMLAndersonQuant, 4),
+  (`Scripture.Biblical.Theology.Notes.ScottVariantHOMLinK, 4),
+  (`Scripture.Biblical.Theology.Notes.ScottVariantHOMLinS4, 4),
+  (`Scripture.Biblical.Theology.Notes.ScottVariantHOMLposs, 4),
+  (`Scripture.Biblical.Theology.Notes.ScottVariantHOMLpossInS4, 4),
+  (`Scripture.Biblical.Theology.Notes.SurjectiveCantor, 4),
+  (`Scripture.Biblical.Theology.Notes.TestsHOML, 4),
+  (`Scripture.Biblical.Theology.Notes.TestsHOMLinS4, 4),
+  (`Scripture.Biblical.Theology.Notes.ThereIsNoEvil1, 4),
+  (`Scripture.Biblical.Theology.Notes.ThereIsNoEvil2, 4)]
 
 def layerOf (m : Name) : Option Nat := (layers.find? (·.1 == m)).map (·.2)
 

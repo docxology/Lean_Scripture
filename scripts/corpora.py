@@ -48,6 +48,7 @@ def git_fetch(repo: str, commit: str, patterns: list[str], dest: Path) -> list[P
     run = lambda *a: subprocess.run(a, cwd=work, check=True, capture_output=True, text=True)  # noqa: E731
     work.mkdir(parents=True)
     run("git", "init", "-q")
+    run("git", "config", "core.quotepath", "false")  # non-ASCII paths (e.g. 论语/) listed verbatim
     run("git", "remote", "add", "origin", f"https://github.com/{repo}")
     run("git", "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit)
     names = run("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD").stdout.split("\n")
@@ -81,12 +82,15 @@ def fetch() -> int:
         for f in files:
             key = f"{shard['name']}/{f.relative_to(dest)}"
             new_lock[key] = cs.file_sha256(f)
-    if lock and lock != new_lock:
-        bad = sorted(k for k in set(lock) | set(new_lock) if lock.get(k) != new_lock.get(k))
+    # every locked file must come back byte-identical; files of newly added shards extend the lock
+    bad = sorted(k for k in lock if new_lock.get(k) != lock[k])
+    if bad:
         print("pin mismatch:\n  " + "\n  ".join(bad))
         return 1
+    added = sorted(set(new_lock) - set(lock))
     LOCK.write_text(json.dumps(new_lock, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"fetched {len(new_lock)} files; lock {'verified' if lock else 'written'}")
+    print(f"fetched {len(new_lock)} files; lock {'verified' if lock else 'written'}"
+          + (f"; {len(added)} new file(s) locked" if lock and added else ""))
     return 0
 
 
@@ -104,6 +108,12 @@ def build(out: Path) -> dict:
                        cs.parse_mishnah(p / "mishnah_berakhot" / "merged.json", 1, "Mishnah Berakhot"), out),
         cs.build_shard("quran", "quranic/hafs", cs.parse_tanzil(p / "quran" / "data" / "tanzil" / "simple.json"),
                        out, verbatim=True),
+        cs.build_shard("rigveda", "vedic/rig",
+                       cs.parse_gretil_rv(p / "rigveda" / "1_sanskr" / "sa_Rgveda-edAufrecht.xml"), out),
+        cs.build_shard("mishnah_kiddushin", "talmudic/mishnah",
+                       cs.parse_mishnah(p / "mishnah_kiddushin" / "merged.json", 30, "Mishnah Kiddushin"), out),
+        cs.build_shard("lunyu", "chinese/lunyu", cs.parse_chinese_poetry(p / "lunyu" / "论语" / "lunyu.json", "Lunyu"),
+                       out),
     ]
     (out / "oshb_morph_codes.tsv").write_text("".join(f"{c}\t{n}\n" for c, n in codes.items()), encoding="utf-8")
     (out / "sblgnt_apparatus.jsonl").write_text(

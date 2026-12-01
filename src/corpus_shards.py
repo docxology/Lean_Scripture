@@ -11,6 +11,9 @@ sample corpus is, and packed into its own ``SCRB`` blob:
 | ``dhp`` | suttacentral/bilara-data (Mahāsaṅgīti root, Dhammapada) | public-domain dedication (SuttaCentral) |
 | ``mishnah_berakhot`` | Sefaria export bucket (Torat Emet 357) | as published by Sefaria |
 | ``quran`` | risan/quran-json mirror of Tanzil *simple* | CC BY 3.0, verbatim only |
+| ``rigveda`` | sanskrit-texts/gretil-corpus (GRETIL TEI, Aufrecht / van Nooten–Holland) | CC BY-NC-SA 4.0 |
+| ``mishnah_kiddushin`` | Sefaria export bucket (Torat Emet 357) | as published by Sefaria |
+| ``lunyu`` | chinese-poetry/chinese-poetry (论语) | MIT |
 
 The Tanzil licence forbids changing the text, so the Qur'an shard is stored
 verbatim; ``build_shard`` records whether NFC normalization would have altered
@@ -216,6 +219,46 @@ def parse_mishnah(path: Path, tractate_index: int, title: str) -> list[Unit]:
             if txt.strip():
                 units.append(Unit((tractate_index, c, m), f"{title} {c}:{m}", re.sub(r"<[^>]+>", "", txt).strip()))
     return units
+
+
+TEI = "{http://www.tei-c.org/ns/1.0}"
+RV_ID = re.compile(r"RV_(\d+)\.(\d+)\.(\d+)$")
+
+
+def _plain(elem) -> str:
+    """Text of a TEI element without its ``<orig>`` content (GRETIL's plain-text rule)."""
+    parts = [elem.text or ""]
+    for child in elem:
+        if child.tag != TEI + "orig":
+            parts.append(_plain(child))
+        parts.append(child.tail or "")
+    return "".join(parts)
+
+
+def parse_gretil_rv(path: Path) -> list[Unit]:
+    """Ṛgveda from GRETIL TEI: one unit per ṛc (``<lg xml:id="RV_m.sss.rr">``), its
+    pādas joined by a space; accent marks, which GRETIL keeps in ``<orig>``, dropped."""
+    import xml.etree.ElementTree as ET  # noqa: PLC0415  (stdlib; local to keep import time low)
+
+    root = ET.parse(path).getroot()  # noqa: S314  (pinned, checksum-locked upstream file)
+    units = []
+    for lg in root.iter(TEI + "lg"):
+        m = RV_ID.match(lg.get("{http://www.w3.org/XML/1998/namespace}id") or "")
+        if not m:
+            continue
+        lines = [" ".join(_plain(l).split()) for l in lg.iter(TEI + "l")]
+        md, su, rc = (int(g) for g in m.groups())
+        units.append(Unit((md, su, rc), f"RV {md}.{su}.{rc}", " ".join(x for x in lines if x)))
+    return units
+
+
+def parse_chinese_poetry(path: Path, title: str) -> list[Unit]:
+    """A ``chinese-poetry`` classic: a list of chapters with ``paragraphs``; one unit
+    per paragraph, addressed (chapter, paragraph)."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return [Unit((c, k), f"{title} {c}.{k}", para.strip())
+            for c, chapter in enumerate(data, start=1)
+            for k, para in enumerate(chapter["paragraphs"], start=1) if para.strip()]
 
 
 def parse_tanzil(path: Path) -> list[Unit]:

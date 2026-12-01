@@ -47,7 +47,34 @@
       "source_units": 6236,
       "tradition": "quranic/hafs",
       "units": 6057
+    },
+    {
+      "blob_sha256": "ba3e2af2c3975b9c1d894707e636a479226f1c7816b96483ec849c9daba995e6",
+      "duplicate_texts": 113,
+      "name": "rigveda",
+      "nfc_changes": 0,
+      "source_units": 10552,
+      "tradition": "vedic/rig",
+      "units": 10439
+    },
+    {
+      "blob_sha256": "9d2005b744e82513f13587c894b2f7693f9ab8792ce9894b5a70ab4da8bfe0c1",
+      "duplicate_texts": 0,
+      "name": "mishnah_kiddushin",
+      "nfc_changes": 47,
+      "source_units": 47,
+      "tradition": "talmudic/mishnah",
+      "units": 47
+    },
+    {
+      "blob_sha256": "d5963ca7f9d2b94dddc8fb7d28e55e725cbc4d3c8f0cec8830ee5fbc0bb4ac2a",
+      "duplicate_texts": 0,
+      "name": "lunyu",
+      "nfc_changes": 0,
+      "source_units": 512,
+      "tradition": "chinese/lunyu",
+      "units": 512
     }
   ],
-  "total_units": 37394
+  "total_units": 48392
 }
