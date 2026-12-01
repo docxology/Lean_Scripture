@@ -7,12 +7,12 @@ Chinese quotations (all are standard Linux fonts).
 
 ```latex
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
-\usepackage[margin=2.4cm]{geometry}
+\usepackage[margin=1.5cm,top=1.6cm,bottom=1.8cm,footskip=0.7cm]{geometry}
 \usepackage{graphicx,float}
 \usepackage{booktabs,longtable,array}
 \usepackage{xcolor}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\hypersetup{colorlinks=true,linkcolor=red,citecolor=red,urlcolor=red,anchorcolor=red,filecolor=red}
 \usepackage{natbib}
 \IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.85]}{}
 ```
