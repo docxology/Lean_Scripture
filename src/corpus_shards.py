@@ -253,12 +253,119 @@ def parse_gretil_rv(path: Path) -> list[Unit]:
 
 
 def parse_chinese_poetry(path: Path, title: str) -> list[Unit]:
-    """A ``chinese-poetry`` classic: a list of chapters with ``paragraphs``; one unit
-    per paragraph, addressed (chapter, paragraph)."""
+    """A ``chinese-poetry`` classic: a list of chapters with ``paragraphs`` (or a single
+    such chapter object); one unit per paragraph, addressed (chapter, paragraph)."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        data = [data]
     return [Unit((c, k), f"{title} {c}.{k}", para.strip())
             for c, chapter in enumerate(data, start=1)
             for k, para in enumerate(chapter["paragraphs"], start=1) if para.strip()]
+
+
+def parse_shijing(path: Path) -> list[Unit]:
+    """The Shijing (``chinese-poetry``): 305 poems, one unit per stanza, addressed
+    (poem, stanza) in the file's canonical order."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return [Unit((i, k), f"Shijing {i}.{k}", stanza.strip())
+            for i, poem in enumerate(data, start=1)
+            for k, stanza in enumerate(poem["content"], start=1) if stanza.strip()]
+
+
+def _num_key(num: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in num.split("."))
+
+
+def parse_pali_book(book_dir: Path, prefix: str, label: str, code: int) -> list[Unit]:
+    """A Khuddaka book from bilara-data (Mahāsaṅgīti root): segments
+    ``<prefix><sutta>:<section>.<line>``; one unit per (sutta, section >= 1), its lines
+    joined; the ``:0.x`` headers are dropped.  Path: (book code, sutta ordinal, section)."""
+    seg_re = re.compile(rf"^{re.escape(prefix)}([\d.]+):(\d+)\.(\d+)$")
+    sections: dict[tuple[str, int], list[tuple[int, str]]] = {}
+    for f in sorted(Path(book_dir).rglob(f"{prefix}*_root-pli-ms.json")):
+        for key, txt in json.loads(f.read_text(encoding="utf-8")).items():
+            m = seg_re.match(key)
+            if m and int(m.group(2)) >= 1 and txt.strip():
+                sections.setdefault((m.group(1), int(m.group(2))), []).append((int(m.group(3)), txt.strip()))
+    suttas = sorted({num for num, _ in sections}, key=_num_key)
+    ordinal = {num: i for i, num in enumerate(suttas, start=1)}
+    return [Unit((code, ordinal[num], sec), f"{label} {num}:{sec}", " ".join(t for _, t in sorted(lines)))
+            for (num, sec), lines in sorted(sections.items(), key=lambda kv: (_num_key(kv[0][0]), kv[0][1]))]
+
+
+DANDA_TAIL = re.compile(r"[\s/|]+$")
+
+
+def parse_gretil_marked(path: Path, siglum: str, label: str) -> list[Unit]:
+    """A GRETIL TEI text whose verses (or sūtras) close with an inline marker such as
+    ``// MMK_1.1 //`` or ``|| YS_1.1 ||``: the ``<l>`` lines since the previous marker form
+    one unit, addressed by the marker's numbers; ``<orig>`` content is dropped, as in
+    GRETIL's plain text, and trailing daṇḍas are removed from each line."""
+    import xml.etree.ElementTree as ET  # noqa: PLC0415  (stdlib; local to keep import time low)
+
+    marker = re.compile(rf"(?:/{{1,2}}|\|{{1,2}})\s*{re.escape(siglum)}_([\d.,]+)\s*(?:/{{1,2}}|\|{{1,2}})?\s*$")
+    root = ET.parse(path).getroot()  # noqa: S314  (pinned, checksum-locked upstream file)
+    units, pending = [], []
+    for line in root.iter(TEI + "l"):
+        text = " ".join(_plain(line).split())
+        m = marker.search(text)
+        body = DANDA_TAIL.sub("", text[: m.start()] if m else text)
+        if body:
+            pending.append(body)
+        if m:
+            num = m.group(1).replace(",", ".")
+            units.append(Unit(_num_key(num), f"{label} {num}", " ".join(pending)))
+            pending = []
+    return units
+
+
+def parse_lds(path: Path) -> list[Unit]:
+    """A ``bcbooks/scriptures-json`` volume (books → chapters → verses carrying their own
+    reference): one unit per verse, addressed (book, chapter, verse)."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return [Unit((b, ch["chapter"], v["verse"]), v["reference"], v["text"].strip())
+            for b, book in enumerate(data["books"], start=1)
+            for ch in book["chapters"] for v in ch["verses"] if v["text"].strip()]
+
+
+def parse_scrollmapper(path: Path, label: str) -> list[Unit]:
+    """A ``scrollmapper/bible_databases`` JSON translation: one unit per verse, addressed
+    (book, chapter, verse); the reference uses the file's (English) book names."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return [Unit((b, ch["chapter"], v["verse"]), f"{label} {book['name']} {ch['chapter']}:{v['verse']}",
+                 v["text"].strip())
+            for b, book in enumerate(data["books"], start=1)
+            for ch in book["chapters"] for v in ch["verses"] if v["text"].strip()]
+
+
+def _toml(path: Path) -> dict:
+    import tomllib  # noqa: PLC0415
+
+    return tomllib.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def shabados_line_path(line_id: str) -> str:
+    """Repository path of a Shabad OS line record (``collections/lines/0/0N/0NVY.toml``)."""
+    return f"collections/lines/{line_id[0]}/{line_id[:2]}/{line_id}.toml"
+
+
+def shabados_bani_lines(bani_toml: Path) -> list[str]:
+    """Line ids of a Shabad OS bani, in order."""
+    return [line for section in _toml(bani_toml)["sections"] for line in section["lines"]]
+
+
+def parse_shabados_bani(root: Path, bani: str, label: str) -> list[Unit]:
+    """A Shabad OS bani: one unit per database line (a tuk), its first ``primary`` content
+    (Gurmukhi, with the database's vishram marks); addressed (ang, printed line, k), where
+    k numbers the tuks that share a printed line of the Guru Granth Sahib."""
+    units, seen = [], {}
+    for line_id in shabados_bani_lines(Path(root) / "collections" / "banis" / f"{bani}.toml"):
+        rec = _toml(Path(root) / shabados_line_path(line_id))
+        primary = next(c for c in rec["content"] if c.get("type") == "primary")
+        page, line = primary["page"], primary["line"]
+        k = seen[(page, line)] = seen.get((page, line), 0) + 1
+        units.append(Unit((page, line, k), f"{label} {page}:{line}.{k}", primary["data"].strip()))
+    return units
 
 
 def parse_tanzil(path: Path) -> list[Unit]:
