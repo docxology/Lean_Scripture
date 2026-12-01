@@ -166,6 +166,7 @@ def domain_section(summary: dict, syadvada_rows: list[dict] | None = None) -> di
                  "aramaic_stems_attested": num(cov["stems_attested_by_lang"]["aramaic"]), "stems": stems},
         "isnad": {"chains": num(dom["isnad"]["chains"]), "narrators": num(dom["isnad"]["distinct_narrators"])},
         **logic_census_section(dom),
+        **calendar_section(dom),
     }
 
 
@@ -192,6 +193,38 @@ def logic_census_section(dom: dict) -> dict:
                                        **{h: num(v) for h, v in case["parts"].items()},
                                        "heirs": counted(len(case["parts"]))}
                          for name, case in dom["faraid"].items()}
+    return out
+
+
+def _joined(items: list) -> str:
+    """``a, b and c``."""
+    items = [str(x) for x in items]
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def calendar_section(dom: dict) -> dict:
+    """Easter and Hebrew-year censuses computed by the verified calendar modules, when exported."""
+    out: dict = {}
+    if "easter" in dom:
+        e = dom["easter"]
+        out["easter"] = {"years": num(e["years"]), "first_year": str(e["first_year"]),
+                         "last_year": str(e["last_year"]), "distinct_dates": counted(e["distinct_dates"]),
+                         "earliest": e["earliest"], "latest": e["latest"],
+                         "most_frequent": e["most_frequent"],
+                         "most_frequent_count": num(e["most_frequent_count"])}
+    if "hebrew_years" in dom:
+        h = dom["hebrew_years"]
+        by_type = {k.replace("-", "_").lower(): num(v) for k, v in h["by_type"].items()}
+        common = max(h["by_type"].items(), key=lambda kv: kv[1])
+        rare = min(h["by_type"].items(), key=lambda kv: kv[1])
+        out["hebrew_years"] = {
+            "years": num(h["years"]), "first_am": str(h["first_am"]), "last_am": str(h["last_am"]),
+            "year_types": counted(h["year_types"]), "leap_years": num(h["leap_years"]),
+            "common_years": num(h["years"] - h["leap_years"]),
+            "weekdays": _joined(h["weekdays"]), "weekday_count": counted(len(h["weekdays"])),
+            "lengths": _joined(h["lengths"]), "by_type": by_type,
+            "most_common": {"type": common[0].replace("-", ", "), "count": num(common[1])},
+            "least_common": {"type": rare[0].replace("-", ", "), "count": num(rare[1])}}
     return out
 
 

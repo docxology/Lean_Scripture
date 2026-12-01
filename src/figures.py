@@ -262,15 +262,23 @@ def corpus_openings(root: Path) -> list[tuple[str, str]]:
 # ---------------------------------------------------------------- cover
 
 def _mosaic_geometry(sizes: list[int], width: float, height: float, gap: float, min_w: list[float]):
-    """Rows per column and square cell size (inches) that best fill a band."""
-    best = (0.0, 1)
-    for rows in range(4, 80):
-        cols = [math.ceil(n / rows) for n in sizes]
-        cell = min(height / rows, (width - gap * (len(sizes) - 1)) / max(sum(cols), 1))
-        used = sum(max(c * cell, m) for c, m in zip(cols, min_w)) + gap * (len(sizes) - 1)
-        if used <= width and cell > best[0]:
-            best = (cell, rows)
-    return best
+    """Rows per column and square cell size (inches) that best fill a band.
+
+    Label slots and gaps are tightened step by step until some layout fits, so that adding
+    traditions can never leave the mosaic empty (a zero cell size)."""
+    for _ in range(12):
+        best = (0.0, 1)
+        for rows in range(4, 120):
+            cols = [math.ceil(n / rows) for n in sizes]
+            cell = min(height / rows, (width - gap * (len(sizes) - 1)) / max(sum(cols), 1))
+            used = sum(max(c * cell, m) for c, m in zip(cols, min_w)) + gap * (len(sizes) - 1)
+            if used <= width and cell > best[0]:
+                best = (cell, rows)
+        if best[0] > 0:
+            return best
+        gap *= 0.8
+        min_w = [m * 0.85 for m in min_w]
+    raise ValueError("no mosaic layout fits the band")
 
 
 def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out: Path,
@@ -318,7 +326,11 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     min_w = [0.068 * len(lab) * 0.62 + 0.05 for lab in labels]
     cell, rows_per_col = _mosaic_geometry([len(by_trad[t]) for t in order], W - 0.1, band_top - base, gap, min_w)
     widths = [math.ceil(len(by_trad[t]) / rows_per_col) * cell for t in order]
+    while sum(max(w, m) for w, m in zip(widths, min_w)) + gap * (len(order) - 1) > W - 0.1:
+        gap *= 0.8
+        min_w = [m * 0.85 for m in min_w]
     slots = [max(w, m) for w, m in zip(widths, min_w)]
+    label_pts = 5.3 if len(order) <= 10 else 4.4
     x = (W - (sum(slots) + gap * (len(order) - 1))) / 2
     for t, bw, slot, lab in zip(order, widths, slots, labels):
         items = sorted(by_trad[t])
@@ -336,7 +348,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
         for layer, c0, c1 in runs:
             ax.plot([bx + c0 * cell, bx + (c1 + 1) * cell - cell * 0.18], [base - 0.05] * 2, color=SERIES[layer],
                     linewidth=1.5, solid_capstyle="butt")
-        ax.text(x + slot / 2, base - 0.11, lab, ha="center", va="top", fontsize=5.3, color=INK, fontweight="bold")
+        ax.text(x + slot / 2, base - 0.11, lab, ha="center", va="top", fontsize=label_pts, color=INK, fontweight="bold")
         ax.text(x + slot / 2, base - 0.24, f"{len(items):,}", ha="center", va="top", fontsize=5, color=INK2)
         x += slot + gap
 

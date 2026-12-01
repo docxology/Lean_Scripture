@@ -9,27 +9,27 @@
       "verified_items": 18
     },
     "corpus_units": 17,
-    "formalization_map_claims": 103,
+    "formalization_map_claims": 176,
     "gates": {
-      "declarations_audited": 8767,
-      "gate0_registered_modules": 77
+      "declarations_audited": 11032,
+      "gate0_registered_modules": 97
     },
     "lean": {
-      "examples": 78,
-      "lean_files": 81,
-      "lean_lines": 13986,
+      "examples": 79,
+      "lean_files": 101,
+      "lean_lines": 18358,
       "per_layer": {
         "0": {
           "examples": 5,
-          "lines": 859,
-          "modules": 8,
-          "theorems": 26
+          "lines": 974,
+          "modules": 9,
+          "theorems": 39
         },
         "1": {
           "examples": 20,
-          "lines": 1901,
-          "modules": 7,
-          "theorems": 107
+          "lines": 3424,
+          "modules": 15,
+          "theorems": 214
         },
         "2": {
           "examples": 5,
@@ -39,43 +39,85 @@
         },
         "3": {
           "examples": 3,
-          "lines": 3475,
-          "modules": 11,
-          "theorems": 228
+          "lines": 4156,
+          "modules": 13,
+          "theorems": 278
         },
         "4": {
-          "examples": 45,
-          "lines": 5076,
-          "modules": 44,
-          "theorems": 393
+          "examples": 46,
+          "lines": 7069,
+          "modules": 53,
+          "theorems": 524
         }
       },
-      "registered_modules": 77,
-      "theorems": 807
+      "registered_modules": 97,
+      "theorems": 1108
     },
     "ledger": {
       "axiom_usage": {
-        "Classical.choice": 202,
-        "Quot.sound": 220,
+        "Classical.choice": 224,
+        "Quot.sound": 289,
         "Scripture.Biblical.Theology.Creation.fiat_creation": 3,
-        "propext": 240,
+        "propext": 333,
         "sorryAx": 1
       },
-      "layer4_theorems": 394
+      "layer4_theorems": 525
     },
     "shards": {
       "by_shard": {
+        "book_of_mormon": {
+          "duplicate_texts": 6,
+          "nfc_changes": 0,
+          "source_units": 6604,
+          "units": 6598
+        },
+        "daxue": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 16,
+          "units": 16
+        },
         "dhp": {
           "duplicate_texts": 0,
           "nfc_changes": 0,
           "source_units": 423,
           "units": 423
         },
+        "itivuttaka": {
+          "duplicate_texts": 218,
+          "nfc_changes": 0,
+          "source_units": 711,
+          "units": 493
+        },
+        "japji": {
+          "duplicate_texts": 19,
+          "nfc_changes": 0,
+          "source_units": 385,
+          "units": 366
+        },
+        "katha_upanishad": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 119,
+          "units": 119
+        },
         "lunyu": {
           "duplicate_texts": 0,
           "nfc_changes": 0,
           "source_units": 512,
           "units": 512
+        },
+        "mengzi": {
+          "duplicate_texts": 4,
+          "nfc_changes": 0,
+          "source_units": 690,
+          "units": 686
+        },
+        "mishnah_avot": {
+          "duplicate_texts": 0,
+          "nfc_changes": 108,
+          "source_units": 108,
+          "units": 108
         },
         "mishnah_berakhot": {
           "duplicate_texts": 0,
@@ -88,6 +130,18 @@
           "nfc_changes": 47,
           "source_units": 47,
           "units": 47
+        },
+        "mishnah_sanhedrin": {
+          "duplicate_texts": 0,
+          "nfc_changes": 71,
+          "source_units": 71,
+          "units": 71
+        },
+        "mmk": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 448,
+          "units": 448
         },
         "oshb": {
           "duplicate_texts": 281,
@@ -114,15 +168,51 @@
           "nfc_changes": 27,
           "source_units": 7939,
           "units": 7925
+        },
+        "shijing": {
+          "duplicate_texts": 3,
+          "nfc_changes": 0,
+          "source_units": 1319,
+          "units": 1316
+        },
+        "suttanipata": {
+          "duplicate_texts": 9,
+          "nfc_changes": 0,
+          "source_units": 1294,
+          "units": 1285
+        },
+        "udana": {
+          "duplicate_texts": 105,
+          "nfc_changes": 0,
+          "source_units": 667,
+          "units": 562
+        },
+        "vulgate_clementine": {
+          "duplicate_texts": 236,
+          "nfc_changes": 0,
+          "source_units": 35809,
+          "units": 35573
+        },
+        "yogasutra": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 195,
+          "units": 195
+        },
+        "zhongyong": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 39,
+          "units": 39
         }
       },
-      "total_source_units": 48979,
-      "total_units": 48392
+      "total_source_units": 97454,
+      "total_units": 96267
     }
   },
   "python": {
-    "coverage_percent": 99.6,
-    "tests_passed": 160
+    "coverage_percent": 98.9,
+    "tests_passed": 186
   },
   "schema": "lean-scripture-evidence-v1"
 }
