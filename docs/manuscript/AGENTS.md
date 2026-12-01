@@ -12,7 +12,8 @@
 | `05_executable_law.md` | L3: Horn/DFA, fiqh, Levitical monad, argumentation, Mīmāṃsā |
 | `06_doctrinal_kernels.md` | L4: Scott/Anderson, FDE/catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist, Trinity, ledger entries |
 | `07_verification_and_cognitive_security.md` | Gates, ledger, Gate 4, manipulation vectors, active-inference reading |
-| `08_limits_and_future_work.md` | Non-claims, corrections to the brief, roadmap |
+| `08_statistics_and_visualization.md` | Statistics over the formalization and the formal domain objects; ten figures from the Lean reports |
+| `09_limits_and_future_work.md` | Non-claims, corrections to the brief, roadmap |
 | `S01_premise_ledger.md` | Premise registry and ledger summary |
 | `S02_citation_audit.md` | Citation audit summary |
 | `99_references.md` + `references.bib` | Bibliography (corrected per `docs/CITATION_AUDIT.md`) |
