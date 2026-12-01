@@ -71,6 +71,32 @@ Three classical versification divergences are certified:
 
 A reusable tactic, `alignment_tac`, discharges the inverse obligations. It splits every branch of the range conditions and closes the arithmetic with `omega`.
 
+## Three calendars on one day axis
+
+Liturgical time is a corpus coordinate too. `Scripture.Core.Calendar.JDN` puts every calendar on the integer Julian Day Number, with weekdays numbered from Sunday, and proves the Gregorian and Julian conversions additive in the day field (`gregorian_add_day`, `julian_add_day`); the Gregorian reform is the step from Julian 4 October 1582 to Gregorian 15 October 1582, a Thursday to a Friday (`reform_1582`).
+
+::: {.theorem #thm:easter title="Easter is a Sunday between 22 March and 25 April"}
+For every year, the anonymous Gregorian algorithm (Meeus–Jones–Butcher), stated exactly as printed, returns a date between 22 March and 25 April (`gregorianEaster_range`) that is a Sunday by the independent Julian-Day weekday (`gregorianEaster_sunday`); the same holds for Meeus's Julian algorithm in Julian reckoning (`julianEaster_range`, `julianEaster_sunday`).
+:::
+
+The heart of the proof is a modular identity: the algorithm's Sunday letter cancels its epact against the weekday of 22 March, for every century and every year within it (`sunday_core`). It is proved for all years, not enumerated. Gauss's formulation, with its two exceptional rules, agrees with the anonymous one for every year from 1583 to 4099, checked by the kernel (`gauss_agrees`). The module reproduces the extremes, 22 March in 1818 and 2285 and 25 April in 2038, and Orthodox Easter 2024, 22 April Julian, that is 5 May Gregorian (`gregorian_examples`, `julian_examples`).
+
+`Scripture.Judaic.Calendar` encodes Hillel II's fixed calendar: the *molad* counted in *ḥalakim* (1080 to the hour), the 19-year cycle with leap years 3, 6, 8, 11, 14, 17 and 19, and the four postponements (*deḥiyyot*).
+
+::: {.theorem #thm:hillel title="Lo ADU rosh and the fourteen keviyot"}
+For every year: Rosh Hashanah never falls on Sunday, Wednesday or Friday (`lo_adu_rosh`); a common year has 353, 354 or 355 days and a leap year 383, 384 or 385, and the pair (weekday of the new year, year length) is always one of the 14 *keviyot* (`yearLength_mem`); and no two consecutive years are leap years (`no_consecutive_leaps`).
+:::
+
+The postponements GaTaRaD and BeTUTaKPaT exist precisely to exclude 356 and 382 days. The proof reduces every year to the weekday of its *molad* and its parts within the day, with the carry into the next year's *molad* made explicit, so that each case is a small linear problem. Each of the 14 *keviyot* occurs between AM 5701 and 5736 (`keviyot_attained`), and the kernel reproduces Rosh Hashanah 5785, Thursday 3 October 2024, and 5786, 23 September 2025 (`anchors`).
+
+`Scripture.Islamic.Hijri` formalizes the tabular Hijri calendar, with the common 30-year scheme of eleven leap years (2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29) and the civil epoch, Friday 16 July 622 Julian, JDN 1948440 (`epoch_julian`).
+
+::: {.theorem #thm:hijri title="The tabular Hijri calendar is a certified bijection"}
+The closed-form conversions between Hijri dates and day counts are mutually inverse for every valid date and every day count (`fromDays_toDays`, `toDays_fromDays`); a year has 355 days exactly when it is a leap year and 354 otherwise (`yearLength`); and every 30 years add 10,631 days (`cycle`).
+:::
+
+Observed calendars, other tabular schemes and the month structure of the Hebrew year are not modelled.
+
 ## Hebrew and Aramaic morphology with a round-trip theorem
 
 Open Scriptures Hebrew Bible tags such as `HVqp3ms` (Hebrew, verb, qal, perfect, third person, masculine, singular) or `HR/Ncfsa` (a preposition prefix, then a feminine singular absolute common noun) get a typed abstract syntax, a printer and a parser [@oshb].
@@ -151,6 +177,20 @@ For every rule list and every input: not applying an optional rule is always one
 
 The vārttika that makes 8.4.45 obligatory before nasal suffixes (*ṣaṇṇām*) is not modelled. All three modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
 
+## Piṅgala's prosody: binary counting, the meru and Fibonacci
+
+`Scripture.Vedic.Pingala` formalizes the combinatorics of Piṅgala's *Chandaḥśāstra*. The *prastāra* enumerates the metres of $n$ heavy (*guru*) and light (*laghu*) syllables; *naṣṭa* recovers a pattern from its row and *uddiṣṭa* a row from its pattern.
+
+::: {.theorem #thm:prastara title="The prastāra is binary counting"}
+For every $n$, *naṣṭa* and *uddiṣṭa* are mutually inverse between rows $0,\dots,2^n-1$ and $n$-syllable patterns (`uddista_nasta`, `nasta_uddista`), so the *prastāra* lists each of the $2^n$ patterns exactly once (`mem_prastara`, `prastara_nodup`, `prastara_length`).
+:::
+
+::: {.theorem #thm:meru title="The meru and Hemacandra's count"}
+The number of $n$-syllable patterns with $k$ heavy syllables is the $k$-th entry of the $n$-th row of the *meru-prastāra*, which follows Pascal's recurrence (`meru_count`), and each row sums to $2^n$ (`meru_row_sum`). Hemacandra's enumeration of the metres of $m$ morae is sound and complete for every $m$, and their number is the Fibonacci number $F_{m+1}$ (`matra_sound`, `matra_complete`, `matra_count`).
+:::
+
+The kernel lists the three-syllable *prastāra*, the fifth row of the *meru* (1, 5, 10, 10, 5, 1) and the first counts of metres by morae (1, 2, 3, 5, 8, 13, 21, 34) (`prastara_three`, `meru_five`, `matra_counts`). The *gaṇa* names and the procedures *saṅkhyā* and *adhvan* are not modelled.
+
 ## Tajwīd: a decidable partition for *nūn sākinah* and *tanwīn*
 
 The four treatments of an unvowelled *nūn* are decidable predicates over Arabic code points:
@@ -175,6 +215,24 @@ Over all 64 hexagrams: complement and reversal are commuting involutions; exactl
 :::
 
 Ifá's 256 *odù* are ℤ₂⁸. Exactly 16 are principal (*méjì*) and 240 are combinations, and the indexing is a bijection onto `Fin 256`. We deliberately fix no lineage-specific seniority order.
+
+## Letter-numerals: gematria, abjad and isopsephy share one law
+
+Three alphabetic numeral systems, the Hebrew (`Scripture.Judaic.Gematria`), the Arabic *abjad* (`Scripture.Islamic.Abjad`) and the Greek (`Scripture.Christian.Isopsephy`), are one construction.
+
+::: {.definition #def:place-value title="Units, tens and hundreds"}
+The letter at place $i$ (counting from 0) has value $v(i) = 10^{\lfloor i/9 \rfloor}\,(i \bmod 9 + 1)$, so the first nine letters are units, the next nine tens and the next nine hundreds (`placeValue`).
+:::
+
+::: {.theorem #thm:letter-numerals title="One law for three alphabets"}
+All 22 Hebrew values follow $v$ (`value_place`); the 27 Greek numeral letters, with the archaic ϛ (6), ϟ (90) and ϡ (900), follow $v$ (`greek_place`); the first 27 of the 28 *abjad* letters follow $v$ and the last is 1000 (`abjad_place`, `abjad_thousand`). The first 22 *abjad* values and the first 22 Greek values are exactly the Hebrew values (`abjad_hebrew`, `hebrew_prefix`), and each system is additive over concatenation (`hechrachi_append` and its counterparts).
+:::
+
+::: {.proposition #prop:atbash title="Atbash is an involution"}
+Atbash, which exchanges the $i$-th and the $(21-i)$-th letters, is an involution on every character up to final forms, hence on every word (`atbash_atbash`, `atbash_atbash_word`); it maps Jeremiah's ששך to בבל (Jer 25:26, 51:41) and לב קמי to כשדים (Jer 51:1) (`jeremiah_atbash`).
+:::
+
+The examples are values, not interpretations: אחד = אהבה = 13, יהוה = 26 and אליעזר = 318 (Gen 14:14, as Nedarim 32a reads it) (`gematria_examples`), the *basmala* بسم الله الرحمن الرحيم = 786 (`basmala`), and ιησους = 888 (`iesous`). Vowel points and cantillation count zero.
 
 ## Sefer Yetzirah: the alphabet's classes and its 231 gates
 
