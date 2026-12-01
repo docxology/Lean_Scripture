@@ -1,0 +1,35 @@
+# Lean_Scripture CI: the kernel build runs Gates 0, 2 and 3 (Scripture.Audit.Check);
+# the Python steps run Gate 1 (deterministic ingestion), registry/ledger/map drift
+# checks, Gate 4 fixtures and the test suite with its coverage floor.
+name: Lean_Scripture CI
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lake build (compiles L0–L4 and runs the kernel-side gates)
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - name: Gate 1 — deterministic ingestion
+        run: uv run --locked python scripts/ingest.py --check
+      - name: Gate 0 source mirror and premise-registry sync
+        run: uv run --locked python scripts/check_layers.py
+      - name: Ledger, formalization map and evidence are current
+        run: |
+          uv run --locked python scripts/axiom_ledger.py --check
+          uv run --locked python scripts/formalization_map.py --check
+          uv run --locked --extra dev python scripts/evidence.py --check
+      - name: Tests (Gate 4 fixtures, SHA-256 cross-check, coverage ≥ 90%)
+        run: uv run --locked --extra dev pytest tests/ --cov=src --cov-fail-under=90

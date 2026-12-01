@@ -1,0 +1,94 @@
+# Non-classical logics and doctrinal kernels (Layer 4) {#sec:doctrine}
+
+Layer 4 is permanently fragmentary by design. Every result either states its premises as explicit arguments (structures of axioms, frame conditions, model parameters) or depends on one of exactly two ledger entries (see *Verification and cognitive security*).
+
+## Higher-order modal metaphysics: Scott and Anderson
+
+We use a shallow embedding of higher-order modal logic in the style of Benzmüller and Woltzenlogel Paleo [@benzmuller2013afp; @benzmuller2014ecai]:
+
+- propositions are world predicates;
+- properties are `D → W → Prop` over a constant domain;
+- positivity is an intensional property of properties;
+- the accessibility relation `R` is an explicit argument of every theorem.
+
+Scott's axioms form a structure, `ScottAxioms R P`, taken as a hypothesis, so the premise set Γ is part of every statement [@sobel2004logic].
+
+| Result | Frame condition | Declaration |
+|---|---|---|
+| Positive properties are possibly exemplified | none | `scott_T1` |
+| Godlikeness is an essence of any Godlike being | none | `scott_T2` |
+| Necessary existence $\Box\exists x\, G(x)$ | symmetry (KB) | `scott_T3` |
+| Modal collapse: $p \to \Box p$ for every $p$ | symmetry (KB) | `scott_modal_collapse` |
+| The axioms have a model | — | `scott_consistent` |
+| Anderson: necessary existence | reflexive + symmetric (KTB) | `anderson_T3` |
+| Anderson: a model with contingency | two-world universal frame | `anderson_avoids_collapse` |
+
+: Ontological arguments with explicit frames.
+
+The first two KB rows reproduce, in Lean 4, the Isabelle/HOL finding that S5 is not needed [@benzmuller2014ecai], and they agree with @benzmuller2026lean. They also confirm Sobel's objection: on the same frames Scott's premises remove all contingency. Anderson's emendation [@anderson1990emendations] keeps necessary existence on KTB frames. We construct a two-world model of all his axioms in which a contingent proposition is true but not necessary. That model is the precise sense in which the emendation "leaves room for free will". `Scripture.Biblical.Theology.Ontological` restates these results as the doctrinal claims they are usually taken to support, with the premises left visible.
+
+## Four values, a fifth, and emptiness
+
+**FDE.** Belnap–Dunn values are pairs (told true, told false) [@belnap1977useful; @dunn1976intuitive]. Negation swaps the pair, conjunction and disjunction act componentwise, and the values *t* and *b* are designated. We prove the following:
+
+- explosion fails;
+- excluded middle fails;
+- disjunctive syllogism fails;
+- **modus tollens for the material conditional fails** (countermodel *p = t*, *q = b*);
+- double negation, addition and simplification hold;
+- strong Kleene K3 is the non-glut sub-matrix and LP the non-gap sub-matrix, each closed under all connectives (`k3_submatrix`, `lp_submatrix`).
+
+**The fifth value.** Priest adds an *ineffable* value *e* that is infectious: any compound with an *e* component takes the value *e* [@priest2010catuskoti]. The design brief claimed that this value "maps onto an existing corner". We prove that this holds **only at the designation level**: *e*, like *n*, is undesignated (`e_like_n_at_designation`), which is also the content of the corresponding theorem in @ariake2026buddhist. It is false for the logic: addition $p \models p \lor q$ holds in FDE and fails in FDEₑ (`fifth_value_changes_logic`). FDEₑ is conservative over FDE on valuations free of *e* (`eval5_embeds`).
+
+**Modal emptiness.** The four corners of the tetralemma (*is*, *is not*, *both*, *neither*) are exactly the four values (`koti_bijective`). Following the modal reading of Madhyamaka rejection of all four corners [@garfield1995fundamental; @chapman2026modal], a thesis is *empty* at a world when no corner holds of it necessarily:
+
+$$T(\varphi) \;\triangleq\; \neg\Box(v\varphi{=}t)\wedge\neg\Box(v\varphi{=}f)\wedge\neg\Box(v\varphi{=}b)\wedge\neg\Box(v\varphi{=}n).$$
+
+Emptiness is internalized as an object-language operator *śūnya*, so it can be iterated. On a five-world model:
+
+- emptiness varies across worlds (`sunya_varies`);
+- **the emptiness of emptiness is satisfiable** (`sunya_sunya_consistent`);
+- an empty thesis coexists with an undesignated one, so emptiness does not explode (`empty_not_explosive`).
+
+Modus tollens fails in object-level FDE, but it holds for reasoning *about* emptiness, because that reasoning takes place in Lean's classical metalanguage (`meta_modus_tollens`). This is the formal sense in which a modal catuṣkoṭi "keeps modus tollens".
+
+## Sevenfold predication
+
+In the Jain theory each standpoint (*naya*) assigns *true*, *false* or *non-assertible* (*avaktavya*). The *bhaṅga* of a proposition is the **set of values attained** over a non-empty family of standpoints. That set is a non-empty subset of three values, so there are exactly 2³ − 1 = 7 predications (`seven`), and all seven are realized (`bhanga_surjective`) [@ganeri2002jaina; @priest2008jaina; @schang2013onevalued; @matilal1981jainism].
+
+The central result is **non-compositionality** (`not_compositional`). Two pairs of propositions can have the same component *bhaṅga*s, both *asti-nāsti*, while their conjunctions have different *bhaṅga*s, *asti-nāsti* and *nāsti*. A seven-valued truth table therefore cannot replace the standpoint semantics: compounds must be evaluated standpoint by standpoint. *Syāt* is a possibility operator indexed by standpoints. It is not "anything goes": a proposition false from every standpoint is not "arguably true", and no standpoint is inconsistent (`syat_nontrivial`). The textbook pot argument evaluates three perspectives: the pot's own substance, place, time and form; another's; and both together. It yields the seventh *bhaṅga* (`pot_all_three`).
+
+## Navya-Nyāya outside `Prop`
+
+Lean's `Prop` is proof-irrelevant: all proofs of a proposition are definitionally equal, so all identity proofs coincide (`uip`). For Navya-Nyāya, *how* two things are related is part of the content [@ingalls1951materials; @matilal1968negation]. Panday and Ghosh therefore move to cubical type theory [@panday2026cubical; @cohen2018cubical]. Short of a cubical bridge, we keep intensional structure in `Type`:
+
+- **Routes stay distinct.** `Type`-valued relational paths through different relations are different objects (`routes_distinct`). The corresponding `Prop`-level reachability statements cannot be distinguished (`prop_routes_collapse`).
+- **Coextension without identity.** Cowness (*gotva*) and possessing a dewlap and the rest (*sāsnādimattva*) agree on the whole domain but are different properties (`coextension_without_identity`).
+- **Delimited absence.** On ground that holds a red pot, "no pot *qua* pot" is false and "no pot *qua* blue pot" is true (`delimitor_matters`). The relation matters too: the pot is present by contact, not by inherence (`relation_matters`).
+- **Double absence.** The absence of an absence holds exactly where its counterpositive holds (`double_absence`). A normalization that cancels paired absences preserves truth at every locus (`norm_sound`).
+- **Inference.** Pervasion plus the reason's presence in the subject yields the conclusion (`anumana_valid`). Pervasion is asymmetric, as the red-hot iron ball shows (`vyapti_asymmetric`). The deviating reason is exactly the failure of pervasion (`savyabhicara_iff_not_vyapti`). For a universally present property such as knowability, negative concomitance holds vacuously for *every* reason and so cannot establish anything (`kevalanvayi_vyatireka_vacuous`).
+
+## Mohist *móu* as monotonicity
+
+The *Xiǎoqǔ* (*Mozi* 45) contrasts two inferences [@graham1978later]:
+
+- "a white horse is a horse; riding a white horse is riding a horse" (*shì ér rán*, valid);
+- "a robber is a person … killing a robber is not killing a person" (*shì ér bù rán*, invalid).
+
+Following @liu2011ancient and @sun2020mou, validity tracks the monotonicity of the verb context:
+
+- riding is existential and therefore upward monotone (`ride_monotone`), so the parallel inference goes through (`mou_valid_upward`);
+- *shā rén* ("killing people"), read as the lexicalized, norm-laden category of homicide, is not monotone. Executing a robber was lawful, so it is not homicide, and the parallel inference fails (`robber_case`, `killLex_not_plain`);
+- *zhōu* (comprehensiveness) appears as polarity. Loving people requires loving all of them and is antitone (`love_antitone`), while riding horses requires riding only some.
+
+## Trinitarian grammar
+
+If "the Father is God" and "the Son is God" are read as identities, transitivity makes the Father and the Son identical, contradicting the distinction of persons (`naive_identity_collapse`). On the quotient reading, "is God" maps a person into the quotient of the hypostases by consubstantiality. Then each person is God (`each_is_God`), there is exactly one God (`one_God`), and the persons remain three. This uses only Lean's built-in `Quot.sound`, and it excludes both modalism and Arianism (cf. @vaninwagen1988three).
+
+The *filioque* is an explicit Boolean parameter. Under the Thomist premise that persons are distinguished only by *opposed* relations of origin (*ST* I q.36 a.2), the eastern model fails to distinguish Son and Spirit and the western model succeeds (`opposed_relations_need_filioque`). Under the weaker premise that differing origin profiles suffice, both models succeed (`profiles_distinguish`). Which premise to adopt is the theological question. The formalization makes the choice visible; it does not decide it.
+
+## The two ledger entries
+
+**Creation.** Gen 1:1 is admitted as the single custom axiom, `fiat_creation : {F : CreationFrame // ExNihilo F}` (registered as P-BIB-CREATION). Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admitting it is consistent relative to Lean's foundations. Every theorem that uses it, such as `in_the_beginning` and `creator_uncreated`, shows the axiom under `#print axioms`. An axiom-free conditional form that takes `ExNihilo F` as a hypothesis is also provided.
+
+**Eschatology.** Rev 22:20 ("Surely I come quickly") is the single `sorry`, `revelation_22_20` (registered as P-BIB-ESCHATON). It is stated over an `opaque` frame that the kernel cannot unfold. The gate requires that no other declaration depend on it, and `lake build` warns about it on every build. On its own terms an eschatological promise has no derivation yet, and the library does not fake one.

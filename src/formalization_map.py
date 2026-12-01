@@ -1,0 +1,139 @@
+"""Specification claim → Lean declaration map with live ``file:line`` anchors.
+
+The curated ``CLAIMS`` list is the single place where a specification claim is
+tied to a declaration; anchors are recomputed from the sources, so the map in
+``docs/FORMALIZATION_MAP.md`` cannot drift silently (CI regenerates and diffs it).
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+#: (layer, tradition, claim, fully qualified Lean name)
+CLAIMS: list[tuple[str, str, str, str]] = [
+    ("L0", "All", "Content uids are strictly ordered, hence collision-free", "Scripture.Core.Corpus.Generated.Sample.uids_nodup"),
+    ("L0", "All", "Every generated row is a well-formed locus of its tradition", "Scripture.Core.Corpus.Generated.Sample.all_wellFormed"),
+    ("L0", "All", "Partial isomorphisms compose", "Scripture.Core.Corpus.PartialIso.trans"),
+    ("L0", "Biblical", "MT↔LXX psalm numbering is a certified partial bijection (144 of 150 psalms align one-to-one)", "Scripture.Biblical.Versification.psalms_bijective_count"),
+    ("L0", "Biblical", "English Malachi 4:5 = Hebrew Malachi 3:23", "Scripture.Biblical.Versification.elijah_verse"),
+    ("L1", "Biblical", "OSHB morphology codes round-trip (parse ∘ print = some)", "Scripture.Biblical.Morphology.parse_print"),
+    ("L1", "Biblical", "Distinct morphological analyses never share a code", "Scripture.Biblical.Morphology.print_injective"),
+    ("L1", "Vedic", "Pāṇinian vowel sandhi covers every vowel junction", "Scripture.Vedic.Panini.rewrite_total"),
+    ("L1", "Vedic", "Every sandhi step strictly decreases a well-founded measure", "Scripture.Vedic.Panini.step_decreases"),
+    ("L1", "Vedic", "Every derivation ends in a hiatus-free normal form", "Scripture.Vedic.Panini.derive_normal"),
+    ("L1", "Islamic", "Nūn-sākinah rules partition the 28 consonants (6+6+1+15)", "Scripture.Islamic.Tajwid.partition_exact"),
+    ("L1", "Chinese", "Nuclear-hexagram map reaches {Qian, Kun, Jiji, Weiji} in two steps", "Scripture.Chinese.Yijing.nuclear_two_steps"),
+    ("L1", "Chinese", "Exactly 8 hexagrams are reversal-symmetric", "Scripture.Chinese.Yijing.reversal_symmetric_count"),
+    ("L1", "Oral (Ifá)", "256 odù, 16 principal", "Scripture.Oral.Ifa.meji_count"),
+    ("L2", "All", "Rank-certified transmission graphs are acyclic", "Scripture.Core.Provenance.RankCert.no_cycle"),
+    ("L2", "All", "Weak Menger duality: disjoint chains ≤ any hitting set", "Scripture.Core.Provenance.Corroboration.disjoint_le_cut"),
+    ("L2", "Islamic", "A shared bottleneck narrator caps corroboration at 1", "Scripture.Core.Provenance.Corroboration.bottleneck"),
+    ("L2", "Islamic", "The ḥadīth of intentions is gharīb at its narrowest point", "Scripture.Islamic.Isnad.intentions_corroboration_le_one"),
+    ("L2", "Islamic", "A temporally impossible link refutes the chain (inqiṭāʿ)", "Scripture.Islamic.Isnad.forged_link_refuted"),
+    ("L2", "Biblical", "Earliest Greek witness lacking the Pericope Adulterae (c. 200)", "Scripture.Biblical.Apparatus.pa_earliest_lacking"),
+    ("L2", "Biblical", "No pre-1300 Greek manuscript carries the Comma Johanneum in its text", "Scripture.Biblical.Apparatus.comma_absent_from_early_greek"),
+    ("L3", "All", "Horn closure reaches a fixpoint within n rounds", "Scripture.Core.Logic.Horn.close_closed"),
+    ("L3", "All", "Closed-chapter verdicts are order-independent", "Scripture.Core.Logic.Horn.close_add_comm"),
+    ("L3", "Islamic", "Wuḍūʾ alone never lifts janāba", "Scripture.Islamic.Fiqh.wudu_never_lifts_janaba"),
+    ("L3", "Islamic", "Al-sabr wa al-taqsīm isolates intoxication as the ʿilla", "Scripture.Islamic.Fiqh.illa_is_intoxication"),
+    ("L3", "Biblical", "Nadab and Abihu's strange fire is unrepresentable", "Scripture.Biblical.Levitical.strange_fire_untypable"),
+    ("L3", "Biblical", "Num 19:12 — no cleanness on day 7 without the day-3 sprinkling", "Scripture.Biblical.Levitical.corpse_missing_third_day"),
+    ("L3", "All", "Rank-certified argumentation has exactly one stable extension", "Scripture.Core.Logic.Argumentation.acyclic_unique_stable"),
+    ("L3", "Talmudic", "Odd loops admit no stable resolution", "Scripture.Talmudic.Sugya.oddLoop_no_stable"),
+    ("L3", "Talmudic", "Even loops admit exactly two", "Scripture.Talmudic.Sugya.evenLoop_two_stable"),
+    ("L3", "Talmudic", "Temporal stamping yields a unique ruling", "Scripture.Talmudic.Sugya.stamped_unique"),
+    ("L3", "Talmudic", "Torah-level doubt is resolved conservatively", "Scripture.Talmudic.Sugya.deoraita_conservative"),
+    ("L3", "Vedic", "SDL with detachment makes the śyena commands inconsistent", "Scripture.Vedic.Mimamsa.sdl_syena_collapse"),
+    ("L3", "Vedic", "Dyadic preference semantics keeps them consistent", "Scripture.Vedic.Mimamsa.syena_consistent"),
+    ("L3", "Vedic", "Specific duties restrict prohibitions; optional rites do not", "Scripture.Vedic.Mimamsa.syena_violation"),
+    ("L4", "Biblical", "Scott: necessary existence in KB", "Scripture.Core.Logic.Modal.scott_T3"),
+    ("L4", "Biblical", "Scott: modal collapse in KB", "Scripture.Core.Logic.Modal.scott_modal_collapse"),
+    ("L4", "Biblical", "Scott's axioms are satisfiable", "Scripture.Core.Logic.Modal.scott_consistent"),
+    ("L4", "Biblical", "Anderson: necessary existence in KTB", "Scripture.Core.Logic.Modal.anderson_T3"),
+    ("L4", "Biblical", "Anderson avoids modal collapse", "Scripture.Core.Logic.Modal.anderson_avoids_collapse"),
+    ("L4", "Buddhist", "FDE: explosion fails", "Scripture.Core.Logic.FDE.explosion_fails"),
+    ("L4", "Buddhist", "K3 is the non-glut sub-matrix of FDE", "Scripture.Core.Logic.FDE.k3_submatrix"),
+    ("L4", "Buddhist", "The fifth value changes the consequence relation", "Scripture.Core.Logic.FDE.fifth_value_changes_logic"),
+    ("L4", "Buddhist", "Emptiness of emptiness T(T(p)) is satisfiable", "Scripture.Buddhist.Catuskoti.sunya_sunya_consistent"),
+    ("L4", "Jain", "Exactly seven predications, all realized", "Scripture.Core.Logic.Syadvada.bhanga_surjective"),
+    ("L4", "Jain", "Bhaṅgas are not compositional", "Scripture.Core.Logic.Syadvada.not_compositional"),
+    ("L4", "Jain", "The pot argument yields the seventh bhaṅga", "Scripture.Jain.Saptabhangi.pot_all_three"),
+    ("L4", "Navya-Nyāya", "Prop-level witnesses collapse (UIP)", "Scripture.Core.Logic.Intensional.uip"),
+    ("L4", "Navya-Nyāya", "Type-level relational routes stay distinct", "Scripture.Core.Logic.Intensional.routes_distinct"),
+    ("L4", "Navya-Nyāya", "Coextension without identity", "Scripture.NavyaNyaya.Padartha.coextension_without_identity"),
+    ("L4", "Navya-Nyāya", "The delimitor of an absence changes its truth value", "Scripture.NavyaNyaya.Padartha.delimitor_matters"),
+    ("L4", "Navya-Nyāya", "Double absence holds exactly where its counterpositive does", "Scripture.NavyaNyaya.Padartha.double_absence"),
+    ("L4", "Navya-Nyāya", "Pervasion is asymmetric (the red-hot iron ball)", "Scripture.NavyaNyaya.Vyapti.vyapti_asymmetric"),
+    ("L4", "Navya-Nyāya", "Negative concomitance is vacuous for kevalānvayī properties", "Scripture.NavyaNyaya.Vyapti.kevalanvayi_vyatireka_vacuous"),
+    ("L4", "Chinese", "Riding is upward monotone (shì ér rán)", "Scripture.Chinese.Mohist.ride_monotone"),
+    ("L4", "Chinese", "Killing robbers is not killing people (shì ér bù rán)", "Scripture.Chinese.Mohist.robber_case"),
+    ("L4", "Chinese", "Loving people is antitone (zhōu)", "Scripture.Chinese.Mohist.love_antitone"),
+    ("L4", "Biblical", "Naive Trinitarian identity collapses", "Scripture.Biblical.Theology.Trinity.naive_identity_collapse"),
+    ("L4", "Biblical", "One God under the quotient", "Scripture.Biblical.Theology.Trinity.one_God"),
+    ("L4", "Biblical", "Opposed relations of origin require the filioque", "Scripture.Biblical.Theology.Trinity.opposed_relations_need_filioque"),
+    ("L4", "Biblical", "Creation ex nihilo is satisfiable (relative consistency of P-BIB-CREATION)", "Scripture.Biblical.Theology.Creation.exNihilo_satisfiable"),
+    ("L4", "Biblical", "Gen 1:1 from the registered axiom", "Scripture.Biblical.Theology.Creation.in_the_beginning"),
+    ("L4", "Biblical", "Rev 22:20 — the one tracked open goal", "Scripture.Biblical.Theology.Eschatology.revelation_22_20"),
+]
+
+DECL_RE_TMPL = r"^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:theorem|def|axiom|structure|inductive|abbrev)\s+{name}\b"
+
+
+@dataclass(frozen=True)
+class Anchor:
+    layer: str
+    tradition: str
+    claim: str
+    name: str
+    path: str
+    line: int
+
+
+def locate(lean_root: Path, name: str) -> tuple[str, int] | None:
+    """Find the file and line declaring ``name`` (last component, within its namespace file)."""
+    parts = name.split(".")
+    short_candidates = [".".join(parts[i:]) for i in range(len(parts) - 1, 0, -1)]
+    for path in sorted((lean_root / "Scripture").rglob("*.lean")):
+        text = path.read_text(encoding="utf-8")
+        ns_match = re.search(r"^namespace\s+(\S+)", text, re.M)
+        ns = ns_match.group(1) if ns_match else ""
+        if not name.startswith(ns + "."):
+            continue
+        rel_name = name[len(ns) + 1 :]
+        for short in [rel_name, *short_candidates]:
+            pat = re.compile(DECL_RE_TMPL.format(name=re.escape(short)), re.M)
+            m = pat.search(text)
+            if m:
+                line = text[: m.start()].count("\n") + 1
+                return (str(path.relative_to(lean_root.parent)), line)
+    return None
+
+
+def anchors(lean_root: Path) -> tuple[list[Anchor], list[str]]:
+    found, missing = [], []
+    for layer, trad, claim, name in CLAIMS:
+        loc = locate(lean_root, name)
+        if loc is None:
+            missing.append(name)
+        else:
+            found.append(Anchor(layer, trad, claim, name, loc[0], loc[1]))
+    return found, missing
+
+
+def render(found: list[Anchor]) -> str:
+    out = [
+        "# Formalization map",
+        "",
+        "Specification claims → Lean declarations, with `file:line` anchors recomputed from",
+        "source by `scripts/formalization_map.py`. Do not edit by hand. CI regenerates this file",
+        "and fails on any difference.",
+        "",
+        "| Layer | Tradition | Claim | Declaration | Anchor |",
+        "|---|---|---|---|---|",
+    ]
+    for a in found:
+        short = a.name.split(".")[-1]
+        out.append(f"| {a.layer} | {a.tradition} | {a.claim} | `{short}` | [`{a.path}:{a.line}`](../{a.path}#L{a.line}) |")
+    return "\n".join(out) + "\n"
