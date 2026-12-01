@@ -28,6 +28,8 @@ Contents:
 * `faraid` — the named inheritance cases distributed by `Islamic.Faraid`;
 * `syllogistic` — all 256 mood–figure forms, valid with and without existential import;
 * `hetucakra` — Dignāga's nine cells with their verdicts;
+* `easter` — Gregorian and Julian Easter for 1583–4099 (`Christian.Computus`);
+* `hebrew_years` — weekday of Rosh Hashanah and year length for AM 5001–6000 (`Judaic.Calendar`);
 * `oshb_coverage` — the verified OSHB parser run over every distinct morphology
   code of the committed `oshb` shard (parse, print, well-formedness).
 -/
@@ -237,12 +239,30 @@ def hetucakraTable : Json :=
   toJson <| cells.map fun c => Json.mkObj [("sapaksa", toJson (last (reprStr c.sapaksa))),
     ("vipaksa", toJson (last (reprStr c.vipaksa))), ("verdict", toJson (last (reprStr (verdict c))))]
 
+/-! ## Calendars: Easter dates and Hebrew year types, by the verified algorithms -/
+
+open Scripture.Christian.Computus in
+def easterTable : Json :=
+  toJson <| (List.range 2517).map fun i =>
+    let y := 1583 + i
+    let (m, d) := gregorianEaster y
+    let (jm, jd) := julianEaster y
+    Json.mkObj [("year", toJson y), ("month", toJson m), ("day", toJson d),
+      ("julian_month", toJson jm), ("julian_day", toJson jd)]
+
+open Scripture.Judaic.Calendar in
+/-- Anno Mundi years 5001–6000: weekday of Rosh Hashanah (0 = Sunday) and year length. -/
+def hebrewTable : Json :=
+  toJson <| (List.range 1000).map fun i =>
+    let j := 5000 + i
+    Json.mkObj [("am", toJson (j + 1)), ("weekday", toJson (rosh j % 7)), ("length", toJson (yearLength j))]
+
 def exportAll : Json :=
   Json.mkObj [("schema", toJson "lean-scripture-domain-export-v1"),
     ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
     ("af_census", afCensus), ("syadvada", syadvadaPairs), ("logic_profile", logicProfile),
     ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains), ("menger", mengerTable),
-    ("faraid", faraidTable), ("syllogistic", syllogisticTable), ("hetucakra", hetucakraTable)]
+    ("faraid", faraidTable), ("easter", easterTable), ("hebrew_years", hebrewTable), ("syllogistic", syllogisticTable), ("hetucakra", hetucakraTable)]
 
 end Scripture.Reports
 

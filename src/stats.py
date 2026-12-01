@@ -168,6 +168,36 @@ def summarize_declarations(decls: list[dict]) -> dict:
     }
 
 
+MONTHS = {3: "March", 4: "April"}
+
+
+def _easter_summary(rows: list[dict]) -> dict:
+    """Gregorian Easter dates over the exported range (Christian.Computus)."""
+    if not rows:
+        return {}
+    dates = Counter((r["month"], r["day"]) for r in rows)
+    (m, d), n = max(dates.items(), key=lambda kv: (kv[1], -kv[0][0], -kv[0][1]))
+    lo, hi = min(dates), max(dates)
+    return {"years": len(rows), "first_year": rows[0]["year"], "last_year": rows[-1]["year"],
+            "distinct_dates": len(dates), "earliest": f"{lo[1]} {MONTHS[lo[0]]}",
+            "latest": f"{hi[1]} {MONTHS[hi[0]]}", "most_frequent": f"{d} {MONTHS[m]}", "most_frequent_count": n}
+
+
+WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+
+def _hebrew_summary(rows: list[dict]) -> dict:
+    """Weekday of Rosh Hashanah and year length over the exported years (Judaic.Calendar)."""
+    if not rows:
+        return {}
+    kinds = Counter((r["weekday"], r["length"]) for r in rows)
+    return {"years": len(rows), "first_am": rows[0]["am"], "last_am": rows[-1]["am"],
+            "year_types": len(kinds), "leap_years": sum(r["length"] > 380 for r in rows),
+            "weekdays": sorted({WEEKDAYS[w] for w, _ in kinds}, key=WEEKDAYS.index),
+            "lengths": sorted({l for _, l in kinds}),
+            "by_type": {f"{WEEKDAYS[w]}-{l}": c for (w, l), c in sorted(kinds.items())}}
+
+
 def summarize_domain(dom: dict) -> dict:
     psalms = dom["psalms"]
     refused = [p["mt"] for p in psalms if p["lxx"] is None]
@@ -224,6 +254,8 @@ def summarize_domain(dom: dict) -> dict:
             "valid_by_figure": dict(Counter(r["figure"] for r in dom.get("syllogistic", []) if r["valid_import"])),
         },
         "hetucakra": dict(Counter(r["verdict"] for r in dom.get("hetucakra", []))),
+        "easter": _easter_summary(dom.get("easter", [])),
+        "hebrew_years": _hebrew_summary(dom.get("hebrew_years", [])),
         "oshb_coverage": {**dom["oshb_coverage"],
                           "stems_attested": len(dom["oshb_coverage"]["stem_tokens"]),
                           "verb_tokens": sum(r["tokens"] for r in dom["oshb_coverage"]["stem_tokens"]),
