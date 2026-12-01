@@ -45,7 +45,21 @@ For Talmudic disputes [@abraham2011loops; @abraham2014handling]:
 - an **even loop** (mutual invalidation) has exactly the two one-sided resolutions (`evenLoop_two_stable`);
 - **temporal stamping** under *hilkheta ke-vatrai* ("the law follows the later authorities") keeps only attacks by a later authority on an earlier one. Every stamped dispute is rank-certified by reverse time and therefore has a unique ruling (`stamped_unique`).
 
+Stable semantics leaves an odd loop with no resolution at all, which misdescribes a *sugya* that leaves a circular dispute open. The SCC-recursive semantics CF2 [@baroni2005scc] treats odd and even loops alike. On a single strongly connected component its extensions are the maximal conflict-free sets. Otherwise it recurses component by component, each restricted to the arguments that the choice made upstream leaves unattacked. `Scripture.Core.Logic.CF2` implements it over bitmasks with explicit fuel, so the kernel can enumerate:
+
+- the odd loop has exactly three CF2 extensions, one per position, where stable semantics has none (`oddLoop_cf2`);
+- the even loop keeps its two resolutions, and an acyclic chain its single grounded one (`evenLoop_cf2`, `chain_cf2`);
+- over **all 512** attack relations on three arguments, self-attacks included, CF2 is never empty and contains every stable extension (`census_three`, decided by the kernel).
+
 Rabbinic uncertainty is handled by rules, not probabilities [@gabbay2011uncertainty]. A doubt in a Torah-level matter is resolved stringently: an action is permitted only if every possible state permits it (`deoraita_conservative`). A doubt in a rabbinic matter is resolved leniently. A Torah-level permission implies the rabbinic one whenever some state is possible (`deoraita_implies_derabbanan`). In monetary law, majority never dislodges possession (`monetary_ignores_rov`).
+
+## Kinyan: modes of acquisition
+
+Mishnah Kiddushin 1:3–5 lists the acts that transfer ownership. Land and a Canaanite slave pass by money, deed or possession. Movables pass by pulling. A large animal passes by handing over. For a small animal the text records a dispute: R. Meir and R. Eliezer require lifting, and the Sages accept pulling. `Scripture.Talmudic.Kinyan` encodes only what the text lists, as a decidable `acquires : Opinion → Asset → Mode → Bool`, and proves one theorem per clause against the Hebrew and English of the Sefaria export.
+
+- **The dispute is exactly where the text puts it.** Over all inputs, the two opinions differ precisely on a small animal by pulling or by lifting (`dispute_literal`). Sefaria's English renders the Sages as "by pulling *also*", while the Hebrew names only pulling. The reading is therefore a parameter, and under the inclusive reading the disagreement shrinks to the pulling cell alone (`dispute_inclusive`).
+- **Specificity is non-monotonic.** Animals are movables, so the general rule of 1:5 ("only by pulling") and the animal rules of 1:4 overlap. The specific rules win, and refining "movable" to "animal" retracts conclusions (`specificity_defeats_general`).
+- ***Agav* is monotone in the bundle.** Movables pass together with land acquired by money, deed or possession in the same act, never without land and never the other way round (`agav_requires_land`). Adding items to a deal never undoes an acquisition (`acquiredIn_mono`, a general proof).
 
 ## Mīmāṃsā deontics and the *śyena*
 
@@ -59,4 +73,12 @@ Following the Mīmāṃsā analysis [@ciabattoni2015mimamsa; @vanberkel2023deont
 - the performer's world violates the standing prohibition (`syena_performer_violates`), which is the Mīmāṃsā verdict that the performer incurs fault;
 - abstention is a *better-not* configuration for the rite (`syena_better_not`; cf. @ciabattoni2025betternot).
 
-Specificity separates the *śyena* from the *agnīṣomīya* animal sacrifice. A *duty* (*nitya*) restricts a general prohibition within its own domain, but an optional, desire-based rite (*kāmya*) does not. The kernel checks both verdicts (`agnisomiya_no_violation`, `syena_violation`). This module is a semantic reconstruction in the spirit of the cited sequent calculi, not a port of them.
+Specificity separates the *śyena* from the *agnīṣomīya* animal sacrifice. A *duty* (*nitya*) restricts a general prohibition within its own domain, but an optional, desire-based rite (*kāmya*) does not. The kernel checks both verdicts (`agnisomiya_no_violation`, `syena_violation`). This module is a semantic reconstruction in the spirit of the cited calculi, not a port of them.
+
+**bMDL as a deep embedding.** `Scripture.Vedic.BMDL` ports the logic itself. Basic Mīmāṃsā deontic logic extends S4 with a dyadic $O(\varphi/\theta)$ and three schemata drawn from Mīmāṃsā hermeneutics [@ciabattoni2015mimamsa]:
+
+1. $(\Box(\varphi \to \psi) \wedge O(\varphi/\theta)) \to O(\psi/\theta)$, closure under necessary consequence;
+2. $\Box(\psi \to \neg\varphi) \to \neg(O(\varphi/\theta) \wedge O(\psi/\theta))$, the "half-hen" principle that incompatible acts are not both enjoined under one condition;
+3. $(\Box(\psi \leftrightarrow \theta) \wedge O(\varphi/\psi)) \to O(\varphi/\theta)$, substitution of necessarily equivalent conditions.
+
+Formulas are a deep embedding. Models are the paper's m-frames, an S4 relation with a neighbourhood function satisfying five conditions, over `Fin n`. The Hilbert system is proved sound for every finite m-model (`soundness`), and the D-form $\neg O(\bot/\theta)$ is derived syntactically from axiom (2) (`deriv_D`). Kernel-checked deciders for the m-frame conditions, for tautologies and for validity in a finite model are each proved correct. On the *śyena*, $O(\neg\mathit{harm}/\top)$, $O(\mathit{\acute{s}yena}/\mathit{desire})$ and $\Box(\mathit{\acute{s}yena} \to \mathit{harm})$ are refuted by an actual bMDL derivation once the desire is necessary (`syena_conflict`). Without $\Box\mathit{desire}$, a two-world m-model satisfies all three, so bMDL does not refute them (`syena_consistent`), and the prohibition does not strengthen to the desire condition (`no_strengthening`). The formula set is our encoding of the case. The paper's sequent calculus, cut admissibility, completeness and decidability are cited, not mechanized. The later logics LPr and LKu [@vanberkel2023deontic] are not formalized, because their axioms could not be read from the build environment.

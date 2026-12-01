@@ -69,6 +69,20 @@ def test_domain_summary_matches_theorems(root: Path) -> None:
     assert sum(dom["sandhi"]["by_sutra"].values()) == 144
     # rank-certified frameworks always have exactly one stable extension (acyclic_unique_stable)
     assert dom["af_census"]["stable_counts"]["acyclic"] == {"1": dom["af_census"]["acyclic"]}
+    # census_three: CF2 is never empty and contains every stable extension
+    census = dom["af_census"]
+    assert census["no_cf2"] == 0 and census["frameworks"] == 512
+    assert sum(sum(v.values()) for v in census["cf2_counts"].values()) == 512
+    assert census["cf2_counts"]["acyclic"] == {"1": census["acyclic"]}
+    # exact Menger certificates (Menger.intentionsCert, Menger.azizCert)
+    assert dom["menger"]["intentions"]["corroboration"] == len(dom["menger"]["intentions"]["cut"]) == 1
+    assert dom["menger"]["aziz"]["corroboration"] == len(dom["menger"]["aziz"]["cut"]) == 2
+    # the verified OSHB parser covers every distinct code of the committed shard
+    cov = dom["oshb_coverage"]
+    assert cov["codes_roundtrip"] == cov["codes"] == cov["hebrew_codes"] + cov["aramaic_codes"]
+    assert cov["tokens_roundtrip"] == cov["tokens"]
+    assert cov["stems_attested"] == sum(cov["stems_attested_by_lang"].values()) <= 27 + 26
+    assert cov["verb_tokens"] == sum(r["tokens"] for r in cov["stem_tokens"]) < cov["tokens"]
     assert dom["logic_profile"]["valid_per_logic"]["CL"] == dom["logic_profile"]["laws"]
     assert dom["syadvada"]["non_compositional_classes"] > 0
 

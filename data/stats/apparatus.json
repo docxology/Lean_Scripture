@@ -1,0 +1,517 @@
+{
+  "agree_percent": {
+    "NA28": 92.0,
+    "NIV": 90.9,
+    "RP": 14.1,
+    "Treg": 82.3,
+    "WH": 87.3
+  },
+  "agree_rate": {
+    "NA28": 0.9197,
+    "NIV": 0.909,
+    "RP": 0.1406,
+    "Treg": 0.8228,
+    "WH": 0.8729
+  },
+  "agree_with_sblgnt": {
+    "NA28": 6377,
+    "NIV": 6303,
+    "RP": 975,
+    "Treg": 5705,
+    "WH": 6053
+  },
+  "alone": {
+    "NA28": 78,
+    "RP": 4888,
+    "Treg": 158,
+    "WH": 368
+  },
+  "book_order": [
+    "Matt",
+    "Mark",
+    "Luke",
+    "John",
+    "Acts",
+    "Rom",
+    "1Cor",
+    "2Cor",
+    "Gal",
+    "Eph",
+    "Phil",
+    "Col",
+    "1Thess",
+    "2Thess",
+    "1Tim",
+    "2Tim",
+    "Titus",
+    "Phlm",
+    "Heb",
+    "Jas",
+    "1Pet",
+    "2Pet",
+    "1John",
+    "2John",
+    "3John",
+    "Jude",
+    "Rev"
+  ],
+  "books": {
+    "1Cor": {
+      "agree": {
+        "NA28": 303,
+        "NIV": 303,
+        "RP": 46,
+        "Treg": 292,
+        "WH": 279
+      },
+      "niv_cited": 12,
+      "units": 335
+    },
+    "1John": {
+      "agree": {
+        "NA28": 57,
+        "NIV": 57,
+        "RP": 14,
+        "Treg": 52,
+        "WH": 58
+      },
+      "niv_cited": 0,
+      "units": 67
+    },
+    "1Pet": {
+      "agree": {
+        "NA28": 77,
+        "NIV": 78,
+        "RP": 17,
+        "Treg": 81,
+        "WH": 71
+      },
+      "niv_cited": 3,
+      "units": 88
+    },
+    "1Thess": {
+      "agree": {
+        "NA28": 42,
+        "NIV": 44,
+        "RP": 12,
+        "Treg": 46,
+        "WH": 43
+      },
+      "niv_cited": 4,
+      "units": 52
+    },
+    "1Tim": {
+      "agree": {
+        "NA28": 45,
+        "NIV": 45,
+        "RP": 6,
+        "Treg": 40,
+        "WH": 41
+      },
+      "niv_cited": 0,
+      "units": 46
+    },
+    "2Cor": {
+      "agree": {
+        "NA28": 166,
+        "NIV": 167,
+        "RP": 25,
+        "Treg": 150,
+        "WH": 160
+      },
+      "niv_cited": 7,
+      "units": 177
+    },
+    "2John": {
+      "agree": {
+        "NA28": 11,
+        "NIV": 10,
+        "RP": 1,
+        "Treg": 12,
+        "WH": 13
+      },
+      "niv_cited": 1,
+      "units": 14
+    },
+    "2Pet": {
+      "agree": {
+        "NA28": 39,
+        "NIV": 36,
+        "RP": 14,
+        "Treg": 37,
+        "WH": 35
+      },
+      "niv_cited": 3,
+      "units": 48
+    },
+    "2Thess": {
+      "agree": {
+        "NA28": 26,
+        "NIV": 24,
+        "RP": 3,
+        "Treg": 26,
+        "WH": 24
+      },
+      "niv_cited": 4,
+      "units": 30
+    },
+    "2Tim": {
+      "agree": {
+        "NA28": 33,
+        "NIV": 33,
+        "RP": 7,
+        "Treg": 33,
+        "WH": 31
+      },
+      "niv_cited": 0,
+      "units": 39
+    },
+    "3John": {
+      "agree": {
+        "NA28": 9,
+        "NIV": 9,
+        "RP": 1,
+        "Treg": 10,
+        "WH": 9
+      },
+      "niv_cited": 0,
+      "units": 10
+    },
+    "Acts": {
+      "agree": {
+        "NA28": 1004,
+        "NIV": 1002,
+        "RP": 126,
+        "Treg": 987,
+        "WH": 979
+      },
+      "niv_cited": 18,
+      "units": 1084
+    },
+    "Col": {
+      "agree": {
+        "NA28": 66,
+        "NIV": 64,
+        "RP": 11,
+        "Treg": 58,
+        "WH": 61
+      },
+      "niv_cited": 4,
+      "units": 72
+    },
+    "Eph": {
+      "agree": {
+        "NA28": 81,
+        "NIV": 80,
+        "RP": 11,
+        "Treg": 75,
+        "WH": 79
+      },
+      "niv_cited": 2,
+      "units": 90
+    },
+    "Gal": {
+      "agree": {
+        "NA28": 82,
+        "NIV": 80,
+        "RP": 20,
+        "Treg": 72,
+        "WH": 70
+      },
+      "niv_cited": 2,
+      "units": 87
+    },
+    "Heb": {
+      "agree": {
+        "NA28": 126,
+        "NIV": 126,
+        "RP": 20,
+        "Treg": 113,
+        "WH": 121
+      },
+      "niv_cited": 4,
+      "units": 150
+    },
+    "Jas": {
+      "agree": {
+        "NA28": 86,
+        "NIV": 86,
+        "RP": 12,
+        "Treg": 82,
+        "WH": 83
+      },
+      "niv_cited": 0,
+      "units": 95
+    },
+    "John": {
+      "agree": {
+        "NA28": 708,
+        "NIV": 696,
+        "RP": 121,
+        "Treg": 656,
+        "WH": 665
+      },
+      "niv_cited": 29,
+      "units": 773
+    },
+    "Jude": {
+      "agree": {
+        "NA28": 18,
+        "NIV": 17,
+        "RP": 2,
+        "Treg": 16,
+        "WH": 17
+      },
+      "niv_cited": 3,
+      "units": 20
+    },
+    "Luke": {
+      "agree": {
+        "NA28": 1064,
+        "NIV": 1055,
+        "RP": 130,
+        "Treg": 901,
+        "WH": 1022
+      },
+      "niv_cited": 35,
+      "units": 1142
+    },
+    "Mark": {
+      "agree": {
+        "NA28": 885,
+        "NIV": 867,
+        "RP": 101,
+        "Treg": 704,
+        "WH": 839
+      },
+      "niv_cited": 32,
+      "units": 930
+    },
+    "Matt": {
+      "agree": {
+        "NA28": 763,
+        "NIV": 744,
+        "RP": 162,
+        "Treg": 652,
+        "WH": 698
+      },
+      "niv_cited": 54,
+      "units": 827
+    },
+    "Phil": {
+      "agree": {
+        "NA28": 43,
+        "NIV": 41,
+        "RP": 6,
+        "Treg": 44,
+        "WH": 38
+      },
+      "niv_cited": 2,
+      "units": 47
+    },
+    "Phlm": {
+      "agree": {
+        "NA28": 16,
+        "NIV": 16,
+        "RP": 3,
+        "Treg": 14,
+        "WH": 16
+      },
+      "niv_cited": 0,
+      "units": 17
+    },
+    "Rev": {
+      "agree": {
+        "NA28": 406,
+        "NIV": 404,
+        "RP": 51,
+        "Treg": 350,
+        "WH": 401
+      },
+      "niv_cited": 6,
+      "units": 441
+    },
+    "Rom": {
+      "agree": {
+        "NA28": 198,
+        "NIV": 197,
+        "RP": 49,
+        "Treg": 182,
+        "WH": 180
+      },
+      "niv_cited": 9,
+      "units": 229
+    },
+    "Titus": {
+      "agree": {
+        "NA28": 23,
+        "NIV": 22,
+        "RP": 4,
+        "Treg": 20,
+        "WH": 20
+      },
+      "niv_cited": 1,
+      "units": 24
+    }
+  },
+  "conventions": {
+    "core_missing": [],
+    "core_multiple": [
+      "John 7:52#1 RP"
+    ],
+    "editor_only_units": 45,
+    "implicit": {
+      "NA27": {
+        "books": [
+          "Jas",
+          "1Pet",
+          "2Pet",
+          "1John",
+          "2John",
+          "3John",
+          "Jude"
+        ],
+        "cited_units": 34,
+        "with_na28": 0
+      },
+      "NIV": {
+        "books": [
+          "Matt",
+          "Mark",
+          "Luke",
+          "John",
+          "Acts",
+          "Rom",
+          "1Cor",
+          "2Cor",
+          "Gal",
+          "Eph",
+          "Phil",
+          "Col",
+          "1Thess",
+          "2Thess",
+          "Titus",
+          "Heb",
+          "1Pet",
+          "2Pet",
+          "2John",
+          "Jude",
+          "Rev"
+        ],
+        "cited_units": 235,
+        "with_na28": 0
+      }
+    }
+  },
+  "john": {
+    "pairwise": {
+      "NA28": {
+        "NA28": 773,
+        "NIV": 744,
+        "RP": 113,
+        "SBLGNT": 708,
+        "Treg": 618,
+        "WH": 645
+      },
+      "NIV": {
+        "NA28": 744,
+        "NIV": 773,
+        "RP": 114,
+        "SBLGNT": 696,
+        "Treg": 606,
+        "WH": 630
+      },
+      "RP": {
+        "NA28": 113,
+        "NIV": 114,
+        "RP": 773,
+        "SBLGNT": 121,
+        "Treg": 127,
+        "WH": 40
+      },
+      "SBLGNT": {
+        "NA28": 708,
+        "NIV": 696,
+        "RP": 121,
+        "SBLGNT": 773,
+        "Treg": 656,
+        "WH": 665
+      },
+      "Treg": {
+        "NA28": 618,
+        "NIV": 606,
+        "RP": 127,
+        "SBLGNT": 656,
+        "Treg": 773,
+        "WH": 640
+      },
+      "WH": {
+        "NA28": 645,
+        "NIV": 630,
+        "RP": 40,
+        "SBLGNT": 665,
+        "Treg": 640,
+        "WH": 773
+      }
+    },
+    "units": 773
+  },
+  "pairwise": {
+    "NA28": {
+      "NA28": 6934,
+      "NIV": 6699,
+      "RP": 1000,
+      "SBLGNT": 6377,
+      "Treg": 5564,
+      "WH": 5926
+    },
+    "NIV": {
+      "NA28": 6699,
+      "NIV": 6934,
+      "RP": 989,
+      "SBLGNT": 6303,
+      "Treg": 5522,
+      "WH": 5868
+    },
+    "RP": {
+      "NA28": 1000,
+      "NIV": 989,
+      "RP": 6934,
+      "SBLGNT": 975,
+      "Treg": 1252,
+      "WH": 411
+    },
+    "SBLGNT": {
+      "NA28": 6377,
+      "NIV": 6303,
+      "RP": 975,
+      "SBLGNT": 6934,
+      "Treg": 5705,
+      "WH": 6053
+    },
+    "Treg": {
+      "NA28": 5564,
+      "NIV": 5522,
+      "RP": 1252,
+      "SBLGNT": 5705,
+      "Treg": 6934,
+      "WH": 5496
+    },
+    "WH": {
+      "NA28": 5926,
+      "NIV": 5868,
+      "RP": 411,
+      "SBLGNT": 6053,
+      "Treg": 5496,
+      "WH": 6934
+    }
+  },
+  "rule": "NIV and NA27 are cited only where they depart from NA28; uncited => NA28 reading",
+  "schema": "lean-scripture-apparatus-v1",
+  "source": {
+    "commit": "d7f35adca9ec410e1d1499c63b4dd989d76c8d4d",
+    "jsonl_sha256": "d8eeb2611fc0c64817fe0e7d569fc68d2994ee54d7fa322ced4583feada43e00",
+    "repo": "LogosBible/SBLGNT"
+  },
+  "units": 6934
+}

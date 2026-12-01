@@ -15,3 +15,6 @@ coverage.xml
 # Packaging bundles (see SHIP.md)
 *.tar.gz
 *.zip
+
+# Agda interface files (scripts/agda_check.py)
+/agda/_build/

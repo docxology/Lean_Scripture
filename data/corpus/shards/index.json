@@ -1,0 +1,53 @@
+{
+  "schema": "lean-scripture-shards-v1",
+  "shards": [
+    {
+      "blob_sha256": "9d4476bb77b6bea53d60c1f0308ada609dbba8119090551e7f71319bb3a8cca9",
+      "duplicate_texts": 281,
+      "morph_codes": 3464,
+      "name": "oshb",
+      "nfc_changes": 23011,
+      "source_units": 23213,
+      "tradition": "biblical/tanakh",
+      "units": 22932
+    },
+    {
+      "apparatus_units": 6934,
+      "blob_sha256": "d96df41f1efa952d4d979e59740ceda130085f7bd295adb91f5c2d451f64e435",
+      "duplicate_texts": 14,
+      "name": "sblgnt",
+      "nfc_changes": 27,
+      "source_units": 7939,
+      "tradition": "biblical/protestant66",
+      "units": 7925
+    },
+    {
+      "blob_sha256": "8d68f2c371dc6dd2946d1a2a502df106d44839b94dc5b97177bce6cbe58301e7",
+      "duplicate_texts": 0,
+      "name": "dhp",
+      "nfc_changes": 0,
+      "source_units": 423,
+      "tradition": "buddhist/paliTipitaka",
+      "units": 423
+    },
+    {
+      "blob_sha256": "0b00445ce8c1788795c818775f072fb8cbf6d8f7f0b66350ea67d39ee9d21451",
+      "duplicate_texts": 0,
+      "name": "mishnah_berakhot",
+      "nfc_changes": 57,
+      "source_units": 57,
+      "tradition": "talmudic/mishnah",
+      "units": 57
+    },
+    {
+      "blob_sha256": "b2aed9787d8b244799404c2c76bf6ac318dd63ba044fa40f49d823c6fedbb6ab",
+      "duplicate_texts": 179,
+      "name": "quran",
+      "nfc_changes": 5657,
+      "source_units": 6236,
+      "tradition": "quranic/hafs",
+      "units": 6057
+    }
+  ],
+  "total_units": 37394
+}
