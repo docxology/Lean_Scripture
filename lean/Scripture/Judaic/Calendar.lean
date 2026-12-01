@@ -187,4 +187,95 @@ theorem core_leap (w r : Nat) (hw : w < 7) (hr : r < 25920) :
     repeat' split
     all_goals omega
 
+/-! ## From the core to every year -/
+
+theorem leapPrev_succ (j : Nat) : LeapPrev (j + 1) = LeapJ j := by
+  unfold LeapPrev LeapJ
+  have : 7 * (j + 1) + 1 = 7 * j + 8 := by omega
+  rw [this]
+
+theorem post_le (w r : Nat) (lp lt : Bool) : post w r lp lt ≤ 2 := by
+  unfold post; repeat' split
+  all_goals omega
+
+/-- The next Rosh Hashanah, from this year's molad weekday and parts. -/
+theorem rosh_succ (j : Nat) :
+    rosh (j + 1) = rosh j + lengthCore (molad j / 25920 % 7) (molad j % 25920)
+      (if LeapJ j = true then 13 else 12) (LeapPrev j) (LeapJ j) (LeapJ (j + 1)) := by
+  have hm : molad (j + 1) = molad j + 765433 * (if LeapJ j = true then 13 else 12) := by
+    unfold molad; rw [monthsBefore_succ]; split <;> omega
+  have hd := Nat.div_add_mod (molad j) 25920
+  have hr := Nat.mod_lt (molad j) (show 25920 > 0 by decide)
+  generalize hk : (if LeapJ j = true then 13 else 12) = k at *
+  have hk' : k = 12 ∨ k = 13 := by split at hk <;> omega
+  have e : molad (j + 1) = (molad j % 25920 + 13753 * k) + 25920 * (molad j / 25920 + 29 * k) := by omega
+  have q1 : molad (j + 1) / 25920 = (molad j % 25920 + 13753 * k) / 25920 + (molad j / 25920 + 29 * k) := by
+    rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 25920)]
+  have q2 : molad (j + 1) % 25920 = (molad j % 25920 + 13753 * k) % 25920 := by
+    rw [e, Nat.add_mul_mod_self_left]
+  unfold rosh lengthCore
+  rw [q1, q2, leapPrev_succ]
+  generalize molad j / 25920 = D at *
+  generalize molad j % 25920 = r at *
+  have hmod : ((r + 13753 * k) / 25920 + (D + 29 * k)) % 7 = (D % 7 + 29 * k + (r + 13753 * k) / 25920) % 7 := by
+    omega
+  rw [hmod]
+  have p1 := post_le ((D % 7 + 29 * k + (r + 13753 * k) / 25920) % 7) ((r + 13753 * k) % 25920) (LeapJ j) (LeapJ (j + 1))
+  have p2 := post_le (D % 7) r (LeapPrev j) (LeapJ j)
+  omega
+
+/-- The year length is the core length of its molad. -/
+theorem yearLength_eq (j : Nat) :
+    yearLength j = lengthCore (molad j / 25920 % 7) (molad j % 25920)
+      (if LeapJ j = true then 13 else 12) (LeapPrev j) (LeapJ j) (LeapJ (j + 1)) := by
+  unfold yearLength; rw [rosh_succ]; omega
+
+/-- The weekday of Rosh Hashanah: the molad's weekday plus the postponement. -/
+theorem rosh_weekday (j : Nat) :
+    rosh j % 7 = (molad j / 25920 % 7 + post (molad j / 25920 % 7) (molad j % 25920) (LeapPrev j) (LeapJ j)) % 7 := by
+  unfold rosh; omega
+
+/-- **Lo ADU rosh.** Rosh Hashanah never falls on Sunday (0), Wednesday (3) or Friday (5). -/
+theorem lo_adu_rosh (j : Nat) : rosh j % 7 ≠ 0 ∧ rosh j % 7 ≠ 3 ∧ rosh j % 7 ≠ 5 := by
+  rw [rosh_weekday]; exact post_not_adu _ _ _ _ (Nat.mod_lt _ (by decide))
+
+/-- **Year lengths.** Every common year has 353, 354 or 355 days; every leap year 383,
+384 or 385; and (weekday of Rosh Hashanah, length) is one of the 14 keviyot. -/
+theorem yearLength_mem (j : Nat) :
+    ((LeapJ j = false → yearLength j = 353 ∨ yearLength j = 354 ∨ yearLength j = 355) ∧
+      (LeapJ j = true → yearLength j = 383 ∨ yearLength j = 384 ∨ yearLength j = 385)) ∧
+    Keviah (rosh j % 7) (yearLength j) := by
+  rw [yearLength_eq, rosh_weekday]
+  have hw := Nat.mod_lt (molad j / 25920) (show 7 > 0 by decide)
+  have hr := Nat.mod_lt (molad j) (show 25920 > 0 by decide)
+  obtain ⟨n1, n2⟩ := no_consecutive_leaps j
+  cases hl : LeapJ j
+  · obtain ⟨a, b⟩ := core_common _ _ hw hr (LeapPrev j) (LeapJ (j + 1))
+    simp only [Bool.false_eq_true, ↓reduceIte]
+    exact ⟨⟨fun _ => a, fun h => absurd h (by decide)⟩, b⟩
+  · have hp : LeapPrev j = false := by cases h : LeapPrev j <;> simp_all
+    have hn : LeapJ (j + 1) = false := by cases h : LeapJ (j + 1) <;> simp_all
+    rw [hp, hn]
+    obtain ⟨a, b⟩ := core_leap _ _ hw hr
+    simp only [↓reduceIte]
+    exact ⟨⟨fun h => absurd h (by decide), fun _ => a⟩, b⟩
+
+/-- **The 14 keviyot are all attained** (years AM 5701–5736; year `j + 1`). -/
+theorem keviyot_attained :
+    (rosh 5725 % 7, yearLength 5725) = (1, 353) ∧ (rosh 5701 % 7, yearLength 5701) = (1, 355) ∧
+    (rosh 5718 % 7, yearLength 5718) = (1, 383) ∧ (rosh 5707 % 7, yearLength 5707) = (1, 385) ∧
+    (rosh 5714 % 7, yearLength 5714) = (2, 354) ∧ (rosh 5710 % 7, yearLength 5710) = (2, 384) ∧
+    (rosh 5700 % 7, yearLength 5700) = (4, 354) ∧ (rosh 5733 % 7, yearLength 5733) = (4, 355) ∧
+    (rosh 5713 % 7, yearLength 5713) = (4, 383) ∧ (rosh 5716 % 7, yearLength 5716) = (4, 385) ∧
+    (rosh 5709 % 7, yearLength 5709) = (6, 353) ∧ (rosh 5712 % 7, yearLength 5712) = (6, 355) ∧
+    (rosh 5702 % 7, yearLength 5702) = (6, 383) ∧ (rosh 5735 % 7, yearLength 5735) = (6, 385) := by
+  decide
+
+/-- Anchors: AM 1 began on a Monday (BaHaRaD, no postponement); Rosh Hashanah 5785 was
+Thursday 3 October 2024 and 5786 Tuesday 23 September 2025, so 5785 had 355 days. -/
+theorem anchors :
+    rosh 0 = 1 ∧ jdn (rosh 5784) = gregorian 2024 10 3 ∧ jdn (rosh 5785) = gregorian 2025 9 23 ∧
+      yearLength 5784 = 355 ∧ weekday (jdn (rosh 5784)) = 4 := by
+  decide
+
 end Scripture.Judaic.Calendar
