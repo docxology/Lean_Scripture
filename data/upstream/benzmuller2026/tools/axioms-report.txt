@@ -1,0 +1,320 @@
+== EvilDerivable
+  T1               A1 A2 P R e existsAt i
+  T2               A1 A2 A4 P R e existsAt i
+  NegOfEvil        A1 P e i
+  T3               A1 A3 P R e existsAt i
+  T4               A1 A3 A5 P R Rsymm e existsAt i
+  T5               A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  MC               A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  PosProps         A1 A2 P R e existsAt i
+  NegProps         A1 A2 P R e existsAt i
+  UniqueEss1       R e existsAt i
+  Monoevilism      A1 P e i
+  NegP             A1 A2 A3 A4 P R e existsAt i
+  NisFilter        A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  NisUFilter       A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+== GoedelVariantHOML1
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e existsAt i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  EmptyEssL        R e existsAt i
+  Inconsistency    Ax2a Ax3 Ax4 P R e existsAt i iNonempty
+== GoedelVariantHOML1AndersonQuant
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  EmptyEssL        R e i
+  Inconsistency    Ax2a Ax3 Ax4 P R e existsAt i iNonempty
+== GoedelVariantHOML1inS4
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e existsAt i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+  EmptyEssL        R e existsAt i
+  Th3              Ax3 P R Rrefl e existsAt i
+== GoedelVariantHOML1poss
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e i
+  EmptyEssL        R e i
+  Inconsistency    Ax2a Ax3 Ax4 P R e i iNonempty
+== GoedelVariantHOML2
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e existsAt i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  L                Ax1Gen P R e existsAt i
+  Th4              Ax1Gen Ax2a P R e existsAt i
+  Th5              Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  MC               Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  PosTop           Ax2a Ax4 P R e existsAt i
+  PosProps'        Ax2a Ax4 P R e existsAt i
+  NegProps         Ax2a Ax4 P R e existsAt i
+  UniqueEss1       R e existsAt i
+  UniqueEss3       R e existsAt i
+  Monotheism       Ax2a P e i
+  PisFilter        Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+  PisUFilter       Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+== GoedelVariantHOML2AndersonQuant
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  L                Ax1Gen P R e i
+  Th4              Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+  Th5              Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+  MC               Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+  PosTop           Ax2a Ax4 P R e i
+  PosProps'        Ax2a Ax4 P R e i
+  NegProps         Ax2a Ax4 P R e i
+  UniqueEss1       R e i
+  UniqueEss3       R e i
+  Monotheism       Ax2a P e i
+  PisFilter        Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+  PisUFilter       Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+== GoedelVariantHOML2inS4
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e existsAt i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+== GoedelVariantHOML2poss
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e i
+  L                Ax1Gen P R e i
+  Th4              Ax1Gen Ax2a P R e i
+  Th5              Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e i
+  MC               Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e i
+  PosTop           Ax2a Ax4 P R e i
+  PosProps'        Ax2a Ax4 P R e i
+  NegProps         Ax2a Ax4 P R e i
+  UniqueEss1       R e i
+  UniqueEss3       R e i
+  Monotheism       Ax2a P e i
+  PisFilterP       Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e i
+  PisUFilterP      Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e i
+== GoedelVariantHOML2possInS4
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e i
+== GoedelVariantHOML3
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e existsAt i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  L                Ax1Gen P R e existsAt i
+  Th4              Ax1Gen Ax2a P R e existsAt i
+  Th5              Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  MC               Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  GNonempty        Ax1Gen Ax2a P R e existsAt i
+  PosIncl          Ax1Gen Ax2a Ax4 P R e existsAt i
+  PosProps'        Ax1Gen Ax2a Ax4 P R e existsAt i
+  NegProps         Ax1Gen Ax2a Ax4 P R e existsAt i
+  UniqueEss3       R e existsAt i
+  Monotheism       Ax2a P e i
+  PisFilter        Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+  PisUFilter       Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+== GoedelVariantHOML3AndersonQuant
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  L                Ax1Gen P R e existsAt i
+  Th4              Ax1Gen Ax2a P R e existsAt i
+  Th5              Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  MC               Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e existsAt i
+  GNonempty        Ax1Gen Ax2a P R e existsAt i
+  PosIncl          Ax1Gen Ax2a Ax4 P R e existsAt i
+  PosProps'        Ax1Gen Ax2a Ax4 P R e existsAt i
+  NegProps         Ax1Gen Ax2a Ax4 P R e existsAt i
+  UniqueEss3       R e i
+  Monotheism       Ax2a P e i
+  PisFilter        Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+  PisUFilter       Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e existsAt i
+== GoedelVariantHOML3inS4
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e existsAt i
+  Th2              Ax2a Ax2b Ax3 P R e existsAt i
+== GoedelVariantHOML3poss
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e i
+  Th3              Ax2a Ax2b Ax3 P R Rsymm e i
+  L                Ax1Gen P R e i
+  Th4              Ax1Gen Ax2a P R e i
+  Th5              Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e i
+  MC               Ax1Gen Ax2a Ax2b Ax3 P R Rsymm e i
+  GNonempty        Ax1Gen Ax2a P R e i
+  PosIncl          Ax1Gen Ax2a Ax4 P R e i
+  PosProps'        Ax1Gen Ax2a Ax4 P R e i
+  NegProps         Ax1Gen Ax2a Ax4 P R e i
+  UniqueEss3       R e i
+  Monotheism       Ax2a P e i
+  PisFilterP       Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e i
+  PisUFilterP      Ax1 Ax1Gen Ax2a Ax2b Ax3 Ax4 P R Rsymm e i
+== GoedelVariantHOML3possInS4
+  Ax2a'            Ax2a P e i
+  Ax2b'            Ax2a Ax2b P R e i
+  PosOfGod         Ax2a P e i
+  Th1              Ax2a Ax2b P R e i
+  Th2              Ax2a Ax2b Ax3 P R e i
+== ScottVariantHOML
+  T1               A1 A2 P R e existsAt i
+  Coro             A1 A2 A3 P R e existsAt i
+  PosOfGod         A1 P e i
+  T2               A1 A4 P R e existsAt i
+  T3               A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  MC               A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  PosProps         A1 A2 P R e existsAt i
+  NegProps         A1 A2 P R e existsAt i
+  UniqueEss1       R e existsAt i
+  UniqueEss3       R e existsAt i
+  Monotheism       A1 P e i
+  Pos              A1 A2 A3 A4 P R e existsAt i
+  PisFilter        A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  PisUFilter       A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+== ScottVariantHOMLAndersonQuant
+  T1               A1 A2 P R e i
+  Coro             A1 A2 A3 P R e i
+  PosOfGod         A1 P e i
+  T2               A1 A4 P R e i
+  T3               A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  MC               A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  PosProps         A1 A2 P R e i
+  NegProps         A1 A2 P R e i
+  UniqueEss1       R e i
+  UniqueEss3       R e i
+  Monotheism       A1 P e i
+  Pos              A1 A2 A3 A4 P R e i
+  PisFilter        A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+  PisUFilter       A1 A2 A3 A4 A5 P R Rsymm e existsAt i
+== ScottVariantHOMLinK
+  T1               A1 A2 P R e existsAt i
+  Coro             A1 A2 A3 P R e existsAt i
+  PosOfGod         A1 P e i
+  T2               A1 A4 P R e existsAt i
+== ScottVariantHOMLinS4
+  T1               A1 A2 P R e existsAt i
+  Coro             A1 A2 A3 P R e existsAt i
+  PosOfGod         A1 P e i
+  T2               A1 A4 P R e existsAt i
+== ScottVariantHOMLposs
+  T1               A1 A2 P R e i
+  Coro             A1 A2 A3 P R e i
+  PosOfGod         A1 P e i
+  T2               A1 A4 P R e i
+  T3               A1 A2 A3 A4 A5 P R Rsymm e i
+  MC               A1 A2 A3 A4 A5 P R Rsymm e i
+  PosProps         A1 A2 P R e i
+  NegProps         A1 A2 P R e i
+  UniqueEss1       R e i
+  UniqueEss3       R e i
+  Monotheism       A1 P e i
+  Pos              A1 A2 A3 A4 P R e i
+  PisFilterP       A1 A2 A3 A4 A5 P R Rsymm e i
+  PisUFilterP      A1 A2 A3 A4 A5 P R Rsymm e i
+== ScottVariantHOMLpossInS4
+  T1               A1 A2 P R e i
+  Coro             A1 A2 A3 P R e i
+  PosOfGod         A1 P e i
+  T2               A1 A4 P R e i
+== SurjectiveCantor
+  noFixpoint       
+  SurjectiveCantor 
+  SurjectiveCantor' 
+== TestsHOML
+  axM              R Rrefl i
+  axD              R Rrefl i
+  axB              R Rsymm i
+  ax4              R Rtrans i
+  ax5              R Rsymm Rtrans i
+  BarcanPoss       R i
+  ConvBarcanPoss   R i
+  Hilbert_A1       i
+  Hilbert_A2       i
+  Hilbert_MP       i
+  Quant_1          i
+  ExImPossibilist1 e eNonempty i
+  ExImPossibilist2 e eNonempty i
+  ExImPossibilist3 e i
+  ExImPossibilist4 i
+  ExImPossibilist  i
+  Quant_2          e existsAt i
+  EqRefl           i
+  EqSym            i
+  EqTrans          i
+  EQCong           i
+  EQFuncExt        i
+  EQBoolExt1       i
+  EQBoolExt3       i
+  EqPrimLeib       i
+  Comprehension1   i
+  Comprehension2   i
+  Comprehension3   i
+  TruePropertyAndSelfIdentity e i
+  EmptyPropertyAndSelfDifference e i
+  EmptyProperty2   e i
+  EmptyProperty3   e existsAt i
+== TestsHOMLinS4
+  axM              R Rrefl i
+  axD              R Rrefl i
+  ax4              R Rtrans i
+  BarcanPoss       R i
+  ConvBarcanPoss   R i
+  Hilbert_A1       i
+  Hilbert_A2       i
+  Hilbert_MP       i
+  Quant_1          i
+  ExImPossibilist1 e eNonempty i
+  ExImPossibilist2 e eNonempty i
+  ExImPossibilist3 e i
+  ExImPossibilist4 i
+  ExImPossibilist  i
+  Quant_2          e existsAt i
+  EqRefl           i
+  EqSym            i
+  EqTrans          i
+  EQCong           i
+  EQFuncExt        i
+  EQBoolExt1       i
+  EQBoolExt3       i
+  EqPrimLeib       i
+  Comprehension1   i
+  Comprehension2   i
+  Comprehension3   i
+  TruePropertyAndSelfIdentity e i
+  EmptyPropertyAndSelfDifference e i
+  EmptyProperty2   e i
+  EmptyProperty3   e existsAt i
+== ThereIsNoEvil1
+  NecNoEvil        Ax2a Ax4 P R e existsAt i
+== ThereIsNoEvil2
+  NecNoEvil        Ax1Gen Ax2a P R e existsAt i

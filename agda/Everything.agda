@@ -6,3 +6,4 @@ import NavyaNyaya.Padartha
 import NavyaNyaya.Vyapti
 import NavyaNyaya.Cognition
 import NavyaNyaya.Tadatmya
+import PandayGhosh
