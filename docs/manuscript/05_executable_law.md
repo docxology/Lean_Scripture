@@ -1,6 +1,6 @@
 # Executable law and ritual (Layer 3) {#sec:law}
 
-## Horn chapters collapse to automata
+## Horn-clause legal chapters collapse to finite automata
 
 Suppose a closed legal chapter is a finite set of propositional Horn clauses over *n* atomic facts. `Scripture.Core.Logic.Horn` proves four properties of such a chapter. Each holds for every theory, not only for examples:
 
@@ -11,7 +11,7 @@ Suppose a closed legal chapter is a finite set of propositional Horn clauses ove
 
 These are the formal content of the claim that closed fiqh chapters collapse to finite-state machines under Horn theories [@abdelwahab2026alghasali]. Here the claim is proved for all finite Horn theories at once.
 
-## Fiqh
+## Fiqh: the validity of prayer and elimination of candidate causes
 
 The **validity of prayer** is a Horn chapter. The four acts of *wuḍūʾ* named in Q 5:6 (washing the face, washing the arms to the elbows, wiping the head, washing the feet) yield *wuḍūʾ*. *Wuḍūʾ*, the *qibla*, the entry of the prayer time, covering of the *ʿawra* and intention yield validity. Dropping the wiping of the head makes the prayer invalid (`invalid_without_wiping_head`). Facts presented in any order are accepted by the derived automaton.
 
@@ -19,7 +19,7 @@ The **ritual-purity automaton** has three states: *ṭāhir*, minor impurity and
 
 ***Al-sabr wa al-taqsīm*** (probing and division) [@hallaq1997history] enumerates candidate ratios legis and eliminates every candidate that is not present exactly in the prohibited cases. With the classical case base and the majority view on intoxicating date-wine, only intoxication survives (`illa_is_intoxication`). With only grape wine and water on record, grape-origin survives alongside intoxication (`underdetermined_with_two_cases`). The inference is only as strong as its case base, and the theorem says so.
 
-## Levitical purity as a guarded state monad
+## Levitical purity as a guarded state monad with proof-carrying access
 
 `LeviticalM` is a state monad over a sanctuary state, with transitions for:
 
@@ -35,7 +35,7 @@ Access is guarded by **proof arguments**. Entering the holy of holies requires p
 - without the third-day sprinkling there is no cleanness on the seventh day (Num 19:12);
 - the bar for a daughter is twice that for a son.
 
-## Argumentation: loops and time stamps
+## Talmudic argumentation: odd loops, time stamps and CF2
 
 Dung's abstract argumentation frameworks [@dung1995acceptability] are encoded over `Fin n`, with Boolean checkers proved sound and complete for stable extensions. The central theorem (`acyclic_unique_stable`) is stated for a **rank-certified** framework, one in which every attack goes from lower to higher rank. Such a framework has **exactly one** stable extension, computed by a fuel-indexed labelling whose value is independent of the fuel. Uniqueness is proved by strong induction on rank.
 
@@ -53,7 +53,7 @@ Stable semantics leaves an odd loop with no resolution at all, which misdescribe
 
 Rabbinic uncertainty is handled by rules, not probabilities [@gabbay2011uncertainty]. A doubt in a Torah-level matter is resolved stringently: an action is permitted only if every possible state permits it (`deoraita_conservative`). A doubt in a rabbinic matter is resolved leniently. A Torah-level permission implies the rabbinic one whenever some state is possible (`deoraita_implies_derabbanan`). In monetary law, majority never dislodges possession (`monetary_ignores_rov`).
 
-## Kinyan: modes of acquisition
+## Kinyan: modes of acquisition, with the dispute located exactly
 
 Mishnah Kiddushin 1:3–5 lists the acts that transfer ownership. Land and a Canaanite slave pass by money, deed or possession. Movables pass by pulling. A large animal passes by handing over. For a small animal the text records a dispute: R. Meir and R. Eliezer require lifting, and the Sages accept pulling. `Scripture.Talmudic.Kinyan` encodes only what the text lists, as a decidable `acquires : Opinion → Asset → Mode → Bool`, and proves one theorem per clause against the Hebrew and English of the Sefaria export.
 
@@ -61,7 +61,7 @@ Mishnah Kiddushin 1:3–5 lists the acts that transfer ownership. Land and a Can
 - **Specificity is non-monotonic.** Animals are movables, so the general rule of 1:5 ("only by pulling") and the animal rules of 1:4 overlap. The specific rules win, and refining "movable" to "animal" retracts conclusions (`specificity_defeats_general`).
 - ***Agav* is monotone in the bundle.** Movables pass together with land acquired by money, deed or possession in the same act, never without land and never the other way round (`agav_requires_land`). Adding items to a deal never undoes an acquisition (`acquiredIn_mono`, a general proof).
 
-## Mīmāṃsā deontics and the *śyena*
+## Mīmāṃsā deontics: the *śyena*, bMDL and a decidable sequent calculus
 
 The Veda enjoins the *śyena* rite on one who desires to harm an enemy, and it also commands *na hiṃsyāt sarvā bhūtāni*: harm no living being. In Standard Deontic Logic with factual detachment, the two commands are jointly **inconsistent** on every serial frame (`sdl_syena_collapse`, a direct consequence of axiom D).
 
