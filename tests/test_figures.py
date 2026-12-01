@@ -16,8 +16,10 @@ def test_label_ink() -> None:
 
 def test_module_graph_respects_layers(root: Path) -> None:
     layers, edges = fg.module_graph(root / "lean")
-    ev = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))["measured"]
-    assert len(layers) == ev["lean"]["registered_modules"] and edges
+    from premises import registry_from_lean
+
+    reg = registry_from_lean((root / "lean/Scripture/Audit/Layers.lean").read_text(encoding="utf-8"))
+    assert len(layers) == len(reg.layers) and edges
     assert all(layers[a] <= layers[b] for a, b in edges)
     assert fg.short("Scripture.Core.Logic.FDE") == "Core·Logic.FDE"
 
@@ -52,6 +54,16 @@ def test_frontmatter_pages_and_cover_are_wired(root: Path) -> None:
     assert 0 < config["rendering"]["front_matter_figure_height_fraction"] <= 1
 
 
+def test_new_domain_figures(root: Path, tmp_path: Path) -> None:
+    from stats import load_domain
+
+    domain = load_domain(root / "data/stats/domain.jsonl")
+    for fn, name in [(fg.fig_faraid, "faraid.png"), (fg.fig_syllogistic, "syllogistic.png"),
+                     (fg.fig_hetucakra, "hetucakra.png")]:
+        assert fn(domain, tmp_path / name).stat().st_size > 20_000
+    assert fg._frac(12, 24) == "1/2" and fg._words("fullSisters") == "full sisters"
+
+
 def test_tradition_and_profile_helpers() -> None:
     assert fg.tradition_of("Scripture.Biblical.Theology.Notes.ScottVariantHOML") == "Biblical"
     assert fg.tradition_order({"Zoroastrian", "Biblical", "Core"}) == ["Core", "Biblical", "Zoroastrian"]
@@ -70,5 +82,11 @@ def test_script_shaping_and_fitting() -> None:
 
 
 def test_corpus_openings_read_from_shards(root: Path) -> None:
-    refs = dict(fg.corpus_openings(root))
-    assert refs["Gen 1:1"].startswith("בְּ") and refs["Q 1:1"] and "Lunyu 1.1" in refs
+    openings = fg.corpus_openings(root)
+    refs = dict(openings)
+    index = json.loads((root / "data/corpus/shards/index.json").read_text(encoding="utf-8"))
+    assert len(openings) >= len(index["shards"])
+    assert refs["Gen.1.1"].startswith("בְּ") and refs["Q 1:1"] and "Lunyu 1.1" in refs
+    shards = fg.shard_summary(root)
+    assert shards["total_units"] == index.get("total_units", shards["total_units"])
+    assert len(shards["by_shard"]) == len(index["shards"])
