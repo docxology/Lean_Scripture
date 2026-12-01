@@ -22,6 +22,18 @@ claims:
   kind: citation
   value: prop:psalms
   source: 'docs/manuscript/03_corpus_and_grammars.md: proposition (Psalm numbering); Lean: psalms_bijective_count'
+- claim_id: thm:easter
+  kind: citation
+  value: thm:easter
+  source: 'docs/manuscript/03_corpus_and_grammars.md: theorem (Easter is a Sunday between 22 March and 25 April); Lean: gregorianEaster_range, gregorianEaster_sunday, julianEaster_range, julianEaster_sunday'
+- claim_id: thm:hillel
+  kind: citation
+  value: thm:hillel
+  source: 'docs/manuscript/03_corpus_and_grammars.md: theorem (Lo ADU rosh and the fourteen keviyot); Lean: lo_adu_rosh, no_consecutive_leaps, yearLength_mem'
+- claim_id: thm:hijri
+  kind: citation
+  value: thm:hijri
+  source: 'docs/manuscript/03_corpus_and_grammars.md: theorem (The tabular Hijri calendar is a certified bijection); Lean: cycle, fromDays_toDays, toDays_fromDays, yearLength'
 - claim_id: thm:parse-print
   kind: citation
   value: thm:parse-print
@@ -42,6 +54,14 @@ claims:
   kind: citation
   value: thm:optional
   source: 'docs/manuscript/03_corpus_and_grammars.md: theorem (Optional rules extend, never replace, the obligatory derivation); Lean: mem_optScan_self, natvaC_nonsamjna, obligatory_mem_derive'
+- claim_id: thm:prastara
+  kind: citation
+  value: thm:prastara
+  source: 'docs/manuscript/03_corpus_and_grammars.md: theorem (The prastāra is binary counting); Lean: mem_prastara, nasta_uddista, prastara_length, prastara_nodup, uddista_nasta'
+- claim_id: thm:meru
+  kind: citation
+  value: thm:meru
+  source: 'docs/manuscript/03_corpus_and_grammars.md: theorem (The meru and Hemacandra''s count); Lean: matra_complete, matra_count, matra_sound, meru_count, meru_row_sum'
 - claim_id: prop:tajwid
   kind: citation
   value: prop:tajwid
@@ -50,6 +70,18 @@ claims:
   kind: citation
   value: prop:hexagrams
   source: 'docs/manuscript/03_corpus_and_grammars.md: proposition (Hexagram symmetries and nuclear dynamics); Lean: nuclear_two_steps, reversal_symmetric_count'
+- claim_id: def:place-value
+  kind: citation
+  value: def:place-value
+  source: 'docs/manuscript/03_corpus_and_grammars.md: definition (Units, tens and hundreds); Lean: placeValue'
+- claim_id: thm:letter-numerals
+  kind: citation
+  value: thm:letter-numerals
+  source: 'docs/manuscript/03_corpus_and_grammars.md: theorem (One law for three alphabets); Lean: abjad_hebrew, abjad_place, abjad_thousand, greek_place, hebrew_prefix, hechrachi_append, value_place'
+- claim_id: prop:atbash
+  kind: citation
+  value: prop:atbash
+  source: 'docs/manuscript/03_corpus_and_grammars.md: proposition (Atbash is an involution); Lean: atbash_atbash, atbash_atbash_word, jeremiah_atbash'
 - claim_id: prop:yetzirah-classes
   kind: citation
   value: prop:yetzirah-classes

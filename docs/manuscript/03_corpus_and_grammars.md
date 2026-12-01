@@ -95,6 +95,10 @@ The postponements GaTaRaD and BeTUTaKPaT exist precisely to exclude 356 and 382 
 The closed-form conversions between Hijri dates and day counts are mutually inverse for every valid date and every day count (`fromDays_toDays`, `toDays_fromDays`); a year has 355 days exactly when it is a leap year and 354 otherwise (`yearLength`); and every 30 years add 10,631 days (`cycle`).
 :::
 
+The exported tables, plotted below, run the verified functions themselves. Over the {{dom.easter.years}} Gregorian years {{dom.easter.first_year}}–{{dom.easter.last_year}}, Easter falls on {{dom.easter.distinct_dates.words}} distinct dates, every day from {{dom.easter.earliest}} to {{dom.easter.latest}}; the most frequent, {{dom.easter.most_frequent}}, occurs in {{dom.easter.most_frequent_count}} years. Over the {{dom.hebrew_years.years}} Hebrew years AM {{dom.hebrew_years.first_am}}–{{dom.hebrew_years.last_am}}, the new year falls on exactly {{dom.hebrew_years.weekday_count.words}} weekdays, {{dom.hebrew_years.weekdays}}; {{dom.hebrew_years.leap_years}} years are leap years, and all {{dom.hebrew_years.year_types.words}} *keviyot* occur, from {{dom.hebrew_years.most_common.type}} days ({{dom.hebrew_years.most_common.count}} years) down to {{dom.hebrew_years.least_common.type}} days ({{dom.hebrew_years.least_common.count}} years).
+
+![Easter dates (Gregorian and Julian, each in its own calendar) and Hebrew year types, computed by the verified calendar modules.](../../output/figures/calendars.png){#fig:calendars width=100%}
+
 Observed calendars, other tabular schemes and the month structure of the Hebrew year are not modelled.
 
 ## Hebrew and Aramaic morphology with a round-trip theorem
