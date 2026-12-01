@@ -44,12 +44,14 @@ The repository follows the docxology template's standalone-project convention:
 lean/                  Lake package (lakefile.lean, lean-toolchain = v4.35.0)
   Scripture/Core/      Corpus/, Provenance/, Logic/  — generic engines
   Scripture/{Biblical,Talmudic,Islamic,Vedic,NavyaNyaya,Buddhist,Jain,Chinese,Oral}/
-  Scripture/Audit/     Layers.lean, Gate.lean, Check.lean, Ledger.lean
+  Scripture/Audit/     Layers.lean, Gate.lean, Check.lean
+lean/Reports/          Ledger, Stats, Export (report printers; lake env lean)
 data/upstream/         pinned public-domain sample snapshot
 data/corpus/           sample.bin + MANIFEST.sha256 (generated, checked)
+data/stats/            declaration statistics, domain exports, summary (generated, checked)
 src/ scripts/ tests/   Python orchestration (no theorem content)
 docs/                  PREMISES, AXIOM_LEDGER, FORMALIZATION_MAP, CITATION_AUDIT
 docs/manuscript/       this paper (rendered by the docxology template)
 ```
 
-The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger and the formalization map, and checks proposed formalizations. Its 65 tests reach 99.6% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.
+The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 81 tests reach 99.5% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.
