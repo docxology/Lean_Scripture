@@ -23,6 +23,17 @@ def test_lean_stats(root: Path) -> None:
     assert s["theorems"] > 200 and s["lean_lines"] > 4000
 
 
+def test_comments_are_not_declarations(tmp_path: Path) -> None:
+    (tmp_path / "Scripture" / "Audit").mkdir(parents=True)
+    (tmp_path / "Scripture" / "Audit" / "Layers.lean").write_text("(`Scripture.X, 1)\n", encoding="utf-8")
+    (tmp_path / "Scripture" / "X.lean").write_text(
+        "/-! module doc\ntheorem in prose\n-/\n/-- doc\nexample in prose -/\ntheorem a : True := trivial\n"
+        "-- theorem commented out\nexample : True := trivial\n", encoding="utf-8")
+    (tmp_path / "Scripture.lean").write_text("", encoding="utf-8")
+    s = ev.lean_stats(tmp_path)
+    assert s["theorems"] == 1 and s["examples"] == 1
+
+
 def test_gate_stats() -> None:
     assert ev.gate_stats(BUILD) == {"gate0_registered_modules": 37, "declarations_audited": 4397}
     with pytest.raises(ValueError):

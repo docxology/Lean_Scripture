@@ -22,6 +22,9 @@ AUDIT_RE = re.compile(r"Gates 2.3 ok: (\d+) declarations audited")
 LAYER_RE = re.compile(r"\(`(Scripture(?:\.\w+)+),\s*(\d)\)")
 THEOREM_RE = re.compile(r"^\s*theorem ", re.M)
 EXAMPLE_RE = re.compile(r"^\s*example", re.M)
+# Doc and block comments (`/- … -/`, `/-- … -/`, `/-! … -/`) and line comments: prose that
+# happens to start a line with "theorem" must not be counted as a declaration.
+COMMENT_RE = re.compile(r"/-.*?-/|--[^\n]*", re.S)
 LEDGER_ROW_RE = re.compile(r"^\| `[^`]+` \| `[^`]+` \| (.*) \|$", re.M)
 AUDIT_ROW_RE = re.compile(r"^\| ([0-9]+)[a-z]? \| .*? \| (VERIFIED|PARTIAL)\b", re.M)
 
@@ -34,10 +37,11 @@ def lean_stats(lean_root: Path) -> dict:
     per_layer = {str(k): {"modules": 0, "theorems": 0, "examples": 0, "lines": 0} for k in range(5)}
     for mod, layer in layers.items():
         text = (lean_root / (mod.replace(".", "/") + ".lean")).read_text(encoding="utf-8")
+        code = COMMENT_RE.sub("", text)
         row = per_layer[str(layer)]
         row["modules"] += 1
-        row["theorems"] += len(THEOREM_RE.findall(text))
-        row["examples"] += len(EXAMPLE_RE.findall(text))
+        row["theorems"] += len(THEOREM_RE.findall(code))
+        row["examples"] += len(EXAMPLE_RE.findall(code))
         row["lines"] += len(text.splitlines())
     return {
         "registered_modules": len(layers),

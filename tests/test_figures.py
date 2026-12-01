@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+
+import pytest
 import re
 from pathlib import Path
 
@@ -90,3 +92,11 @@ def test_corpus_openings_read_from_shards(root: Path) -> None:
     shards = fg.shard_summary(root)
     assert shards["total_units"] == index.get("total_units", shards["total_units"])
     assert len(shards["by_shard"]) == len(index["shards"])
+
+
+def test_mosaic_geometry_never_empty() -> None:
+    # many traditions with wide labels: the layout tightens until it fits
+    cell, rows = fg._mosaic_geometry([40] * 16, 7.1, 2.0, 0.16, [0.8] * 16)
+    assert cell > 0 and rows >= 4
+    with pytest.raises(ValueError):
+        fg._mosaic_geometry([10**6], 0.01, 0.01, 0.16, [5.0])
