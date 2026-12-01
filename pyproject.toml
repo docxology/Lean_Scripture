@@ -1,0 +1,43 @@
+# Lean_Scripture — Python orchestration for the Lake package.
+# Template-style standalone project: src/ + tests/ + scripts/, manuscript in docs/manuscript/.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lean-scripture"
+version = "0.1.0"
+description = "Five-layer Lean 4 formalization of scriptural and philosophical-logical traditions, with kernel-audited premise ledger"
+authors = [{ name = "Daniel Ari Friedman" }]
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "pyyaml>=6.0"]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["tests/*", "*/__init__.py", "*/test_*.py"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+precision = 2
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
