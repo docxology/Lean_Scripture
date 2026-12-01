@@ -48,6 +48,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Biblical.Apparatus, 2),
   (`Scripture.Biblical.Generated.ApparatusJohn, 2),
   (`Scripture.Islamic.Isnad, 2),
+  (`Scripture.Islamic.Generated.IsnadCerts, 2),
   -- L3: executable deontic, ritual and legal semantics
   (`Scripture.Core.Logic.Horn, 3),
   (`Scripture.Core.Logic.Argumentation, 3),
