@@ -129,6 +129,26 @@ and fails on any difference.
 | L4 | Jain | Exactly seven predications, all realized | `bhanga_surjective` | [`lean/Scripture/Core/Logic/Syadvada.lean:96`](../lean/Scripture/Core/Logic/Syadvada.lean#L96) |
 | L4 | Jain | Bhaṅgas are not compositional | `not_compositional` | [`lean/Scripture/Core/Logic/Syadvada.lean:110`](../lean/Scripture/Core/Logic/Syadvada.lean#L110) |
 | L4 | Jain | The pot argument yields the seventh bhaṅga | `pot_all_three` | [`lean/Scripture/Jain/Saptabhangi.lean:35`](../lean/Scripture/Jain/Saptabhangi.lean#L35) |
+| L4 | Jain | The bhaṅga of any compound is a function of the joint standpoint pattern | `compound_of_joint` | [`lean/Scripture/Jain/Nayavada.lean:114`](../lean/Scripture/Jain/Nayavada.lean#L114) |
+| L4 | Jain | Negation is compositional on bhaṅgas (t and f swap) | `neg_compositional` | [`lean/Scripture/Jain/Nayavada.lean:135`](../lean/Scripture/Jain/Nayavada.lean#L135) |
+| L4 | Jain | The conjuncts' bhaṅgas determine the conjunction exactly for 35 of 49 pairs (one single-valued conjunct, or {asti-avaktavya, nāsti-avaktavya}) | `conj_determined_iff` | [`lean/Scripture/Jain/Nayavada.lean:232`](../lean/Scripture/Jain/Nayavada.lean#L232) |
+| L4 | Jain | The determination table holds for every standpoint family | `determined_sound` | [`lean/Scripture/Jain/Nayavada.lean:263`](../lean/Scripture/Jain/Nayavada.lean#L263) |
+| L4 | Jain | An asti conjunct is neutral for every standpoint family | `conj_asti_left` | [`lean/Scripture/Jain/Nayavada.lean:299`](../lean/Scripture/Jain/Nayavada.lean#L299) |
+| L4 | Chinese | The Daxue's regressive and progressive chains together make the eight steps equivalent | `both_equiv` | [`lean/Scripture/Chinese/Daxue.lean:82`](../lean/Scripture/Chinese/Daxue.lean#L82) |
+| L4 | Chinese | Neither chain alone makes the steps equivalent (countermodel) | `regressive_alone` | [`lean/Scripture/Chinese/Daxue.lean:144`](../lean/Scripture/Chinese/Daxue.lean#L144) |
+| L4 | Chinese | A root in disorder leaves no branch in order (其本亂而末治者否矣) | `root_disorder` | [`lean/Scripture/Chinese/Daxue.lean:77`](../lean/Scripture/Chinese/Daxue.lean#L77) |
+| L4 | Chinese | Lunyu 13.3: the rectification sorites is valid and is the contrapositive chain | `negChain_iff` | [`lean/Scripture/Chinese/Daxue.lean:172`](../lean/Scripture/Chinese/Daxue.lean#L172) |
+| L4 | Chinese | Correct names are necessary, not sufficient, for the people's ease | `rectification_not_sufficient` | [`lean/Scripture/Chinese/Daxue.lean:189`](../lean/Scripture/Chinese/Daxue.lean#L189) |
+| L4 | Buddhist | The asati clause is the contrapositive of dependence (paccayā) | `asati_iff_requires` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:66`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L66) |
+| L4 | Buddhist | Under dependence, the cessation of a link stops every later link | `cessation_forward` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:99`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L99) |
+| L4 | Buddhist | Idappaccayatā on a linear chain = global arising + global cessation | `idappaccayata_iff` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:104`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L104) |
+| L4 | Buddhist | On conjunctive conditionality graphs cessation propagates along every path | `requires_reach` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:137`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L137) |
+| L4 | Buddhist | With disjunctive conditions, cessation of one condition need not stop the result | `disjunctive_branch` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:149`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L149) |
+| L4 | Sikh | Ik (੧) is a substantive premise: satisfiable, and false with no creator or two | `ik_not_valid` | [`lean/Scripture/Sikh/Mulmantar.lean:95`](../lean/Scripture/Sikh/Mulmantar.lean#L95) |
+| L4 | Sikh | Under Ik, an attribute of the creator holds of whatever is the creator | `ik_transfer` | [`lean/Scripture/Sikh/Mulmantar.lean:78`](../lean/Scripture/Sikh/Mulmantar.lean#L78) |
+| L4 | Sikh | The opening slok: true at the four named times iff true at every time | `slok_iff_always` | [`lean/Scripture/Sikh/Mulmantar.lean:107`](../lean/Scripture/Sikh/Mulmantar.lean#L107) |
+| L4 | Sikh | Akāl (time-invariance) plus truth now gives truth always | `akal_now_always` | [`lean/Scripture/Sikh/Mulmantar.lean:118`](../lean/Scripture/Sikh/Mulmantar.lean#L118) |
+| L4 | Sikh | Pauṛī 1: repetition of an invariant-preserving method never reaches the goal (ਲਖ ਵਾਰ) | `lakh_var` | [`lean/Scripture/Sikh/Mulmantar.lean:146`](../lean/Scripture/Sikh/Mulmantar.lean#L146) |
 | L4 | Navya-Nyāya | Prop-level witnesses collapse (UIP) | `uip` | [`lean/Scripture/Core/Logic/Intensional.lean:31`](../lean/Scripture/Core/Logic/Intensional.lean#L31) |
 | L4 | Navya-Nyāya | Type-level relational routes stay distinct | `routes_distinct` | [`lean/Scripture/Core/Logic/Intensional.lean:53`](../lean/Scripture/Core/Logic/Intensional.lean#L53) |
 | L4 | Navya-Nyāya | Coextension without identity | `coextension_without_identity` | [`lean/Scripture/NavyaNyaya/Padartha.lean:51`](../lean/Scripture/NavyaNyaya/Padartha.lean#L51) |

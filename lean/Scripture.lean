@@ -43,6 +43,10 @@ import Scripture.Buddhist.Hetucakra
 import Scripture.Stoic.Indemonstrables
 import Scripture.Buddhist.Catuskoti
 import Scripture.Jain.Saptabhangi
+import Scripture.Jain.Nayavada
+import Scripture.Chinese.Daxue
+import Scripture.Buddhist.Paticcasamuppada
+import Scripture.Sikh.Mulmantar
 import Scripture.NavyaNyaya.Padartha
 import Scripture.NavyaNyaya.Vyapti
 import Scripture.Chinese.Mohist
