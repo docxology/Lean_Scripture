@@ -58,3 +58,10 @@ facts:
   - {statement: "GbMDL finite model property: at most 4^n worlds for n subformulas", values: [4], lean: Scripture.Vedic.GbMDL.fmp}
   - {statement: "Panday & Ghosh, arXiv 2605.12548, numbered theorems 4.1, 5.1, 6.1, 7.1, 7.2, 8.1, 9.1, 10.1, 11.1, 14.1-14.6 (fifteen)", values: [4.1, 5.1, 6.1, 7.1, 7.2, 8.1, 9.1, 10.1, 11.1, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 15, 6, 2605.12548], cite: panday2026cubical}
   - {statement: "Benzmuller (2026), arXiv 2609.26806: 30 theories of the AFP Notes entry; Godel 1970", values: [30, 1970, 2609.26806], cite: benzmuller2026lean}
+  # --- Round 5: farāʾiḍ, syllogistic, hetucakra, Stoic logic, gates ---
+  - {statement: "Q 4:11, 4:12, 4:176 fix the shares; every Quranic denominator divides the base 24", values: [4, 11, 12, 176, 24], lean: Scripture.Islamic.Faraid.quranic_denominators_divide_24}
+  - {statement: "al-minbariyya: fixed shares total 27/24; the wife's eighth (3/24) becomes a ninth", values: [27, 24, 8, 3, 9], lean: Scripture.Islamic.Faraid.minbariyya_awl}
+  - {statement: "Syllogistic: eight Venn regions; 256 occupancy patterns decide validity", values: [8, 256], lean: Scripture.Core.Logic.Syllogistic.validB_iff}
+  - {statement: "Dignaga's wheel of reasons has nine cells", values: [9], lean: Scripture.Buddhist.Hetucakra.wheel_counts}
+  - {statement: "Chrysippus's five indemonstrables (the fourth needs exclusive disjunction)", values: [5, 4], lean: Scripture.Stoic.Indemonstrables.ind4}
+  - {statement: "Five layers L0-L4; Layers 0-3 admit only the foundational axioms", values: [0, 4, 3, 2], lean: Scripture.Audit.layers}

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -164,7 +165,34 @@ def domain_section(summary: dict, syadvada_rows: list[dict] | None = None) -> di
                  "hebrew_stems_attested": num(cov["stems_attested_by_lang"]["hebrew"]),
                  "aramaic_stems_attested": num(cov["stems_attested_by_lang"]["aramaic"]), "stems": stems},
         "isnad": {"chains": num(dom["isnad"]["chains"]), "narrators": num(dom["isnad"]["distinct_narrators"])},
+        **logic_census_section(dom),
     }
+
+
+def _slug(name: str) -> str:
+    """ASCII key for a named case: ``ʿumariyya (wife)`` -> ``umariyya_wife``."""
+    folded = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    return "_".join(re.findall(r"[a-z0-9]+", folded.lower().replace("al-", "")))
+
+
+def logic_census_section(dom: dict) -> dict:
+    """Syllogistic and hetucakra censuses and the named farāʾiḍ cases, when exported."""
+    out: dict = {}
+    if "syllogistic" in dom:
+        sy = dom["syllogistic"]
+        out["syllogistic"] = {"forms": num(sy["forms"]), "valid_import": num(sy["valid_import"]),
+                              "valid_no_import": num(sy["valid_no_import"]),
+                              "import_dependent": num(sy["import_dependent"]),
+                              "by_figure": {k: num(v) for k, v in sy["valid_by_figure"].items()}}
+    if "hetucakra" in dom:
+        out["hetucakra"] = {k: num(v) for k, v in dom["hetucakra"].items()}
+        out["hetucakra"]["cells"] = num(sum(dom["hetucakra"].values()))
+    if "faraid" in dom:
+        out["faraid"] = {_slug(name): {"den": num(case["den"]),
+                                       **{h: num(v) for h, v in case["parts"].items()},
+                                       "heirs": counted(len(case["parts"]))}
+                         for name, case in dom["faraid"].items()}
+    return out
 
 
 def shards_table(index: dict, sources: dict) -> str:
