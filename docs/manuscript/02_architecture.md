@@ -23,8 +23,15 @@ A module may import only modules of the same or a lower layer. Generic engines l
 
 The design brief calls for four CI gates. We moved three of them *into the kernel build*, so a violation is a build failure rather than a lint warning. `Scripture.Audit.Check` imports every content module and runs two commands written as Lean metaprograms:
 
-- `#scripture_dag_gate` (Gate 0) reads the module headers in the environment. It requires every `Scripture.*` module to be registered in a layer, and no import to reach a higher layer.
-- `#scripture_axiom_gate` (Gates 2–3) runs `Lean.collectAxioms` on every declaration of every registered module. Lean's foundational axioms (`propext`, `Quot.sound`, `Classical.choice`) are allowed everywhere. A registered confessional axiom is allowed only in Layer 4. `sorryAx` is allowed only in the one declaration named in the registry. That declaration must keep using it, so the open goal cannot be closed or moved without updating the ledger. Anything else fails the build.
+::: {.definition #def:layer-discipline title="Layer discipline, Gate 0"}
+Let $\ell(M)\in\{0,\dots,4\}$ be the layer that `Scripture/Audit/Layers.lean` assigns to module $M$. The library satisfies *layer discipline* when every `Scripture.*` module has a layer and every import $M \to N$ satisfies $\ell(N) \le \ell(M)$. `#scripture_dag_gate` decides this from the module headers in the environment.
+:::
+
+::: {.definition #def:axiom-gate title="Premise discipline, Gates 2–3"}
+Let $\mathcal{F} = \{$`propext`, `Quot.sound`, `Classical.choice`$\}$, let $\mathcal{R}$ be the registered confessional axioms and $s$ the one declaration allowed to use `sorryAx`. A declaration $d$ in layer $\ell$ satisfies *premise discipline* when $\mathrm{axioms}(d) \subseteq \mathcal{F}$ for $\ell \le 3$, and $\mathrm{axioms}(d) \subseteq \mathcal{F} \cup \mathcal{R} \cup \{\mathtt{sorryAx} \mid d = s\}$ for $\ell = 4$; moreover $s$ must still use `sorryAx`, so the open goal cannot be closed or moved without updating the ledger. `#scripture_axiom_gate` computes $\mathrm{axioms}(d)$ with `Lean.collectAxioms` for every declaration of every registered module.
+:::
+
+Both gates run on every build (Definitions [@def:layer-discipline] and [@def:axiom-gate]); anything else fails it.
 
 On the release described here, the gates report:
 

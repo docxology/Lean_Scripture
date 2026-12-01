@@ -34,8 +34,8 @@ citations:
 corpus:
   sample_units: '17'
 decl:
-  audited: 8,767
-  authored: 3,480
+  audited: 9,701
+  authored: 3,882
   axiom_free_rank:
     first:
       layer: '2'
@@ -44,28 +44,28 @@ decl:
       theorems: '53'
     rest_layers: 0, 1 and 3
     rest_max: 23.1%
-    rest_min: 10.5%
+    rest_min: 13.6%
     second:
       layer: '4'
-      n: '141'
-      pct: 35.9%
-      theorems: '393'
+      n: '150'
+      pct: 33.6%
+      theorems: '447'
   axiom_profile:
     choice:
-      n: '317'
-      pct: 39.3%
+      n: '326'
+      pct: 36.6%
     none:
-      n: '208'
-      pct: 25.8%
+      n: '228'
+      pct: 25.6%
     premise:
       n: '2'
       pct: 0.2%
     propext:
-      n: '155'
-      pct: 19.2%
+      n: '179'
+      pct: 20.1%
     quot:
-      n: '124'
-      pct: 15.4%
+      n: '154'
+      pct: 17.3%
     sorry:
       n: '1'
       pct: 0.1%
@@ -86,26 +86,26 @@ decl:
       proof_median: '50'
       theorems: '53'
     l3:
-      axiom_free: '24'
-      axiom_free_pct: 10.5%
-      proof_median: '130'
-      theorems: '228'
+      axiom_free: '35'
+      axiom_free_pct: 13.6%
+      proof_median: '132'
+      theorems: '257'
     l4:
-      axiom_free: '141'
-      axiom_free_pct: 35.9%
-      proof_median: '110'
-      theorems: '393'
-  constructors: '589'
-  definitions: 1,815
-  generated: 5,287
-  inductives: '267'
+      axiom_free: '150'
+      axiom_free_pct: 33.6%
+      proof_median: '111'
+      theorems: '447'
+  constructors: '657'
+  definitions: 2,046
+  generated: 5,819
+  inductives: '287'
   proof_size:
     max: 6,007
-    median: '99'
-    q1: '52'
-    q3: '198.5'
-  spearman: '0.423'
-  theorems: '807'
+    median: '101'
+    q1: '52.25'
+    q3: '205.5'
+  spearman: '0.403'
+  theorems: '890'
 dom:
   af:
     acyclic: '25'
@@ -122,6 +122,58 @@ dom:
       '1': '171'
       '2': '33'
       '3': '1'
+  faraid:
+    minbariyya:
+      daughters: '16'
+      den: '27'
+      father: '4'
+      heirs:
+        Words: Four
+        n: '4'
+        words: four
+      mother: '4'
+      wives: '3'
+    mubahala:
+      den: '32'
+      fullSisters: '12'
+      heirs:
+        Words: Three
+        n: '3'
+        words: three
+      husband: '12'
+      mother: '8'
+    radd_with_a_wife:
+      daughters: '252'
+      den: '384'
+      heirs:
+        Words: Three
+        n: '3'
+        words: three
+      mother: '84'
+      wives: '48'
+    umariyya_husband:
+      den: '24'
+      father: '8'
+      heirs:
+        Words: Three
+        n: '3'
+        words: three
+      husband: '12'
+      mother: '4'
+    umariyya_wife:
+      den: '24'
+      father: '12'
+      heirs:
+        Words: Three
+        n: '3'
+        words: three
+      mother: '6'
+      wives: '6'
+  hetucakra:
+    cells: '9'
+    contradictory: '2'
+    inconclusive: '5'
+    valid: '2'
   isnad:
     chains: '5'
     narrators: '11'
@@ -220,6 +272,16 @@ dom:
     mixed_non_compositional: '7'
     non_compositional: '7'
     pairs: '81'
+  syllogistic:
+    by_figure:
+      four: '6'
+      one: '6'
+      three: '6'
+      two: '6'
+    forms: '256'
+    import_dependent: '9'
+    valid_import: '24'
+    valid_no_import: '15'
   yijing:
     basin_size: '16'
     basins:
