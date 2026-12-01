@@ -58,3 +58,38 @@ facts:
   - {statement: "GbMDL finite model property: at most 4^n worlds for n subformulas", values: [4], lean: Scripture.Vedic.GbMDL.fmp}
   - {statement: "Panday & Ghosh, arXiv 2605.12548, numbered theorems 4.1, 5.1, 6.1, 7.1, 7.2, 8.1, 9.1, 10.1, 11.1, 14.1-14.6 (fifteen)", values: [4.1, 5.1, 6.1, 7.1, 7.2, 8.1, 9.1, 10.1, 11.1, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 15, 6, 2605.12548], cite: panday2026cubical}
   - {statement: "Benzmuller (2026), arXiv 2609.26806: 30 theories of the AFP Notes entry; Godel 1970", values: [30, 1970, 2609.26806], cite: benzmuller2026lean}
+  # --- Round 5: farāʾiḍ, syllogistic, hetucakra, Stoic logic, gates ---
+  - {statement: "Q 4:11, 4:12, 4:176 fix the shares; every Quranic denominator divides the base 24", values: [4, 11, 12, 176, 24], lean: Scripture.Islamic.Faraid.quranic_denominators_divide_24}
+  - {statement: "al-minbariyya: fixed shares total 27/24; the wife's eighth (3/24) becomes a ninth", values: [27, 24, 8, 3, 9], lean: Scripture.Islamic.Faraid.minbariyya_awl}
+  - {statement: "Syllogistic: eight Venn regions; 256 occupancy patterns decide validity", values: [8, 256], lean: Scripture.Core.Logic.Syllogistic.validB_iff}
+  - {statement: "Dignaga's wheel of reasons has nine cells", values: [9], lean: Scripture.Buddhist.Hetucakra.wheel_counts}
+  - {statement: "Chrysippus's five indemonstrables (the fourth needs exclusive disjunction)", values: [5, 4], lean: Scripture.Stoic.Indemonstrables.ind4}
+  - {statement: "Five layers L0-L4; Layers 0-3 admit only the foundational axioms", values: [0, 4, 3, 2], lean: Scripture.Audit.layers}
+  - {statement: "Num 12:14: 7 days by the rule, 14 without dayyo", values: [12, 14, 7], lean: Scripture.Talmudic.Middot.miriam_dayyo}
+  - {statement: "Lev 1:2 (kelal u-ferat)", values: [1, 2], lean: Scripture.Talmudic.Middot.lev_1_2}
+  - {statement: "Exod 22:9 Hebrew numbering (perat u-khelal)", values: [22, 9], lean: Scripture.Talmudic.Middot.exod_22_9}
+  - {statement: "Sefer Yetzirah: 22 letters = 3 mothers + 7 doubles + 12 simples", values: [22, 3, 7, 12], lean: Scripture.Judaic.SeferYetzirah.partition_counts}
+  - {statement: "Sefer Yetzirah: 231 gates", values: [231], lean: Scripture.Judaic.SeferYetzirah.gates_231}
+  - {statement: "Sefer Yetzirah: 14 articulations of the doubles; 14 qualities", values: [14], lean: Scripture.Judaic.SeferYetzirah.articulations_14}
+  - {statement: "Nayavada: 7 bhanga x 7 = 49 pairs, 35 determined; 9 value pairs, 511 non-empty joint patterns (masks below 512)", values: [49, 35, 9, 511, 512, 7], lean: Scripture.Jain.Nayavada.conj_determined_count}
+  - {statement: "Daxue: eight steps (indices 0-7); Lunyu 13.3, six stages", values: [8, 0, 7, 13, 3, 13.3, 6], lean: Scripture.Chinese.Daxue.eight_steps}
+  - {statement: "Paticcasamuppada: twelve links; Udana 1.1-1.3", values: [12, 1, 2, 3], lean: Scripture.Buddhist.Paticcasamuppada.twelve}
+  - {statement: "Mul Mantar: 9 attributes, 3 privative; four named times; lakh = 100,000; 38 paurris, 41 parts", values: [9, 3, 4, 100000, 38, 41, 1], lean: Scripture.Sikh.Mulmantar.japji_outline_shape}
+  # --- Round 5, group A: calendars, prosody, letter-numerals ---
+  - {statement: "Gregorian reform: Julian 4 October 1582 -> Gregorian 15 October 1582", values: [4, 15, 1582], lean: Scripture.Core.Calendar.JDN.reform_1582}
+  - {statement: "Easter between 22 March and 25 April; 22 March in 1818 and 2285, 25 April in 2038; 2024 31 March, 2025 20 April, 2000 23 April", values: [22, 25, 1818, 2285, 2038, 2024, 31, 2025, 20, 2000, 23], lean: Scripture.Christian.Computus.gregorian_examples}
+  - {statement: "Gauss agrees with the anonymous algorithm for 1583-4099", values: [1583, 4099], lean: Scripture.Christian.Computus.gauss_agrees}
+  - {statement: "Orthodox Easter 2024: 22 April Julian = 5 May Gregorian; 2025: 7 April Julian = 20 April Gregorian", values: [2024, 22, 5, 2025, 7, 20], lean: Scripture.Christian.Computus.julian_examples}
+  - {statement: "Hillel II: 1080 parts per hour; 19-year cycle with leap years 3, 6, 8, 11, 14, 17, 19", values: [1080, 19, 3, 6, 8, 11, 14, 17], lean: Scripture.Judaic.Calendar.molad}
+  - {statement: "Year lengths 353, 354, 355 / 383, 384, 385 (356 and 382 excluded); 14 keviyot", values: [353, 354, 355, 383, 384, 385, 356, 382, 14], lean: Scripture.Judaic.Calendar.yearLength_mem}
+  - {statement: "All 14 keviyot occur in AM 5701-5736", values: [5701, 5736, 14], lean: Scripture.Judaic.Calendar.keviyot_attained}
+  - {statement: "Rosh Hashanah 5785 = 3 October 2024; 5786 = 23 September 2025", values: [5785, 3, 2024, 5786, 23, 2025], lean: Scripture.Judaic.Calendar.anchors}
+  - {statement: "Hijri: 30-year cycle, eleven leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29", values: [30, 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29], lean: Scripture.Islamic.Hijri.leap_years}
+  - {statement: "Hijri year length 354 or 355; 30 years = 10,631 days", values: [354, 355, 30, 10631], lean: Scripture.Islamic.Hijri.cycle}
+  - {statement: "Hijri civil epoch Friday 16 July 622 (Julian), JDN 1948440", values: [16, 622, 1948440], lean: Scripture.Islamic.Hijri.epoch_julian}
+  - {statement: "Pingala: fifth meru row 1, 5, 10, 10, 5, 1; metres by morae 1, 2, 3, 5, 8, 13, 21, 34", values: [1, 5, 10, 2, 3, 8, 13, 21, 34], lean: Scripture.Vedic.Pingala.matra_counts}
+  - {statement: "Letter-numerals: place value 10^floor(i/9) (i mod 9 + 1); 22 Hebrew letters", values: [10, 9, 1, 22, 0], lean: Scripture.Judaic.Gematria.value_place}
+  - {statement: "Greek: 27 numeral letters, stigma 6, koppa 90, sampi 900; iesous = 888", values: [27, 6, 90, 900, 888, 22], lean: Scripture.Christian.Isopsephy.greek_place}
+  - {statement: "Abjad: 28 letters, the last 1000; basmala = 786", values: [28, 27, 1000, 786, 22], lean: Scripture.Islamic.Abjad.abjad_place}
+  - {statement: "Gematria: echad = ahava = 13, YHWH = 26, Eliezer = 318 (Gen 14:14; Nedarim 32a)", values: [13, 26, 318, 14, 32], lean: Scripture.Judaic.Gematria.gematria_examples}
+  - {statement: "Atbash (i <-> 21 - i): Jer 25:26, 51:41, 51:1", values: [21, 25, 26, 51, 41, 1], lean: Scripture.Judaic.Gematria.jeremiah_atbash}

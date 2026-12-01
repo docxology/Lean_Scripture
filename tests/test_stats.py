@@ -83,6 +83,19 @@ def test_domain_summary_matches_theorems(root: Path) -> None:
     assert cov["tokens_roundtrip"] == cov["tokens"]
     assert cov["stems_attested"] == sum(cov["stems_attested_by_lang"].values()) <= 27 + 26
     assert cov["verb_tokens"] == sum(r["tokens"] for r in cov["stem_tokens"]) < cov["tokens"]
+    # Syllogistic.census and Hetucakra.wheel_counts
+    syl = dom["syllogistic"]
+    assert syl["forms"] == 256 and syl["valid_import"] == 24 and syl["valid_no_import"] == 15
+    assert syl["import_dependent"] == syl["valid_import"] - syl["valid_no_import"]
+    assert dom["hetucakra"] == {"valid": 2, "contradictory": 2, "inconclusive": 5}
+    # Computus.gregorian_range and Calendar.lo_adu / keviyot over the exported years
+    assert dom["easter"]["earliest"] == "22 March" and dom["easter"]["latest"] == "25 April"
+    heb = dom["hebrew_years"]
+    assert heb["weekdays"] == ["Monday", "Tuesday", "Thursday", "Saturday"]
+    assert heb["lengths"] == [353, 354, 355, 383, 384, 385] and heb["year_types"] == 14
+    assert st._easter_summary([]) == {} and st._hebrew_summary([]) == {}
+    # Faraid.sum_eq_den: every named case distributes the estate exactly
+    assert all(sum(c["parts"].values()) == c["den"] for c in dom["faraid"].values())
     assert dom["logic_profile"]["valid_per_logic"]["CL"] == dom["logic_profile"]["laws"]
     assert dom["syadvada"]["non_compositional_classes"] > 0
 

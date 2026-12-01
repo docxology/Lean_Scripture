@@ -52,7 +52,10 @@ def git_fetch(repo: str, commit: str, patterns: list[str], dest: Path) -> list[P
     run("git", "remote", "add", "origin", f"https://github.com/{repo}")
     run("git", "fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit)
     names = run("git", "ls-tree", "-r", "--name-only", "FETCH_HEAD").stdout.split("\n")
-    wanted = sorted({n for n in names for p in patterns if Path(n).match(p) and n.count("/") == p.count("/")})
+    literal = {p for p in patterns if not any(ch in p for ch in "*?[")}
+    globs = [p for p in patterns if p not in literal]
+    wanted = sorted({n for n in names if n in literal}
+                    | {n for n in names for p in globs if Path(n).match(p) and n.count("/") == p.count("/")})
     run("git", "sparse-checkout", "set", "--no-cone", *wanted)
     run("git", "checkout", "-q", "FETCH_HEAD")
     out = []
@@ -74,6 +77,9 @@ def fetch() -> int:
         dest.mkdir(parents=True, exist_ok=True)
         if "repo" in shard:
             files = git_fetch(shard["repo"], shard["commit"], expand_braces(shard["files"]), dest)
+            if shard.get("follow") == "shabados-bani-lines":  # the bani lists its line records
+                lines = [cs.shabados_line_path(i) for i in cs.shabados_bani_lines(files[0])]
+                files += git_fetch(shard["repo"], shard["commit"], lines, dest)
         else:
             target = dest / Path(shard["url"]).name
             with urllib.request.urlopen(shard["url"].replace(" ", "%20"), timeout=120) as r:  # noqa: S310
@@ -113,6 +119,38 @@ def build(out: Path) -> dict:
         cs.build_shard("mishnah_kiddushin", "talmudic/mishnah",
                        cs.parse_mishnah(p / "mishnah_kiddushin" / "merged.json", 30, "Mishnah Kiddushin"), out),
         cs.build_shard("lunyu", "chinese/lunyu", cs.parse_chinese_poetry(p / "lunyu" / "论语" / "lunyu.json", "Lunyu"),
+                       out),
+        cs.build_shard("mengzi", "chinese/mengzi",
+                       cs.parse_chinese_poetry(p / "mengzi" / "四书五经" / "mengzi.json", "Mengzi"), out),
+        cs.build_shard("daxue", "chinese/daxue",
+                       cs.parse_chinese_poetry(p / "daxue" / "四书五经" / "daxue.json", "Daxue"), out),
+        cs.build_shard("zhongyong", "chinese/zhongyong",
+                       cs.parse_chinese_poetry(p / "zhongyong" / "四书五经" / "zhongyong.json", "Zhongyong"), out),
+        cs.build_shard("shijing", "chinese/shijing", cs.parse_shijing(p / "shijing" / "诗经" / "shijing.json"), out),
+        cs.build_shard("udana", "buddhist/paliTipitaka",
+                       cs.parse_pali_book(p / "udana" / "root" / "pli" / "ms" / "sutta" / "kn" / "ud", "ud", "Ud", 3), out),
+        cs.build_shard("itivuttaka", "buddhist/paliTipitaka",
+                       cs.parse_pali_book(p / "itivuttaka" / "root" / "pli" / "ms" / "sutta" / "kn" / "iti", "iti", "Iti", 4),
+                       out),
+        cs.build_shard("suttanipata", "buddhist/paliTipitaka",
+                       cs.parse_pali_book(p / "suttanipata" / "root" / "pli" / "ms" / "sutta" / "kn" / "snp", "snp", "Snp", 5),
+                       out),
+        cs.build_shard("mishnah_avot", "talmudic/mishnah",
+                       cs.parse_mishnah(p / "mishnah_avot" / "merged.json", 39, "Mishnah Avot"), out),
+        cs.build_shard("mishnah_sanhedrin", "talmudic/mishnah",
+                       cs.parse_mishnah(p / "mishnah_sanhedrin" / "merged.json", 34, "Mishnah Sanhedrin"), out),
+        cs.build_shard("mmk", "buddhist/sanskrit",
+                       cs.parse_gretil_marked(p / "mmk" / "1_sanskr" / "sa_nAgArjuna-mUlamadhyamakakArikA.xml", "MMK", "MMK"),
+                       out),
+        cs.build_shard("yogasutra", "darsana/yoga",
+                       cs.parse_gretil_marked(p / "yogasutra" / "1_sanskr" / "sa_pataJjali-yogasUtra.xml", "YS", "YS"), out),
+        cs.build_shard("katha_upanishad", "vedic/upanisad",
+                       cs.parse_gretil_marked(p / "katha_upanishad" / "1_sanskr" / "sa_kathopaniSad.xml", "KaU", "KaU"), out),
+        cs.build_shard("book_of_mormon", "restoration/bookOfMormon",
+                       cs.parse_lds(p / "book_of_mormon" / "book-of-mormon.json"), out),
+        cs.build_shard("japji", "sikh/guruGranthSahib", cs.parse_shabados_bani(p / "japji", "JAPJ", "SGGS"), out),
+        cs.build_shard("vulgate_clementine", "biblical/catholic73",
+                       cs.parse_scrollmapper(p / "vulgate_clementine" / "formats" / "json" / "VulgClementine.json", "Vg"),
                        out),
     ]
     (out / "oshb_morph_codes.tsv").write_text("".join(f"{c}\t{n}\n" for c, n in codes.items()), encoding="utf-8")

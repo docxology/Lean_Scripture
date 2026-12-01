@@ -16,6 +16,10 @@ The roadmap follows `docs/manuscript/09_limits_and_future_work.md`. Done items w
 - [x] **Talmud.** CF2 with the 512-relation census; kinyan (Kiddushin 1:3–5).
 - [x] **Ontological arguments.** Gödel's original inconsistency; the 30-theory Benzmüller (2026) dataset with all 159 axioms as hypotheses.
 - [x] **Navya-Nyāya.** Cubical Agda bridge; Panday–Ghosh theorems ported (6 of 15 refuted as stated, with corrections).
-  - [ ] Standpoint-indexed connectives for compound *bhaṅga*s.
+- [x] **Jain.** Standpoint-indexed connectives for compound *bhaṅga*s (`Jain.Nayavada`): the conjuncts' bhaṅgas determine the compound for exactly 35 of the 49 pairs.
+- [x] **Calendars, prosody, numerals.** Easter computus (all years), Hillel II's calendar (lo ADU, 14 keviyot), tabular Hijri (certified bijection), Piṅgala/meru/Hemacandra, gematria/abjad/isopsephy with one place-value law.
+  - [ ] Observed calendars; Hebrew month lengths; other tabular Hijri schemes; Piṅgala's saṅkhyā and adhvan.
+- [x] **Further traditions.** Farāʾiḍ, the syllogistic census, Dignāga's wheel, the Stoic indemonstrables, Rabbi Ishmael's middot, Anselm (one premise suffices), the First Way and the kalām, Sefer Yetzirah, dependent origination, the Daxue and Lunyu 13.3, the Mūl Mantar.
+- [x] **Manuscript.** Every measured number injected from data (`manuscript_vars.yaml`); every formal result a numbered formalism (`formalism.lua`), with its label recorded in `data/formalism_claim_ledger.yaml`.
 - [x] **Gate 4.** Hand-written log (14) and blind single-shot language-model run (10).
   - [ ] Iterated loops in which the proposer sees the gate's verdicts.

@@ -4,9 +4,16 @@
 # (docs/manuscript/ is supported natively by resolve_source_manuscript_dir).
 paper:
   title: "Lean Scripture"
-  subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Eight Scriptural and Philosophical-Logical Traditions"
+  subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
   version: "0.1.0"
   date: ""
+  cover:
+    image: "output/figures/cover.png"
+    alt: "Cover mosaic generated from the project data. Top: the opening unit of each corpus in its own script (Genesis 1:1 in Hebrew, John 1:1 in Greek, Qur'an 1:1 in Arabic, Mishnah Berakhot 1:1, Rgveda 1.1.1, Dhammapada 1, Lunyu 1.1, Tattvarthasutra 1.1, Daodejing 1, Yijing hexagram 1). Below: one small square per authored theorem, grouped by tradition and layer and shaded by the strongest axiom it uses, from pale blue for no axioms to deep blue for Classical.choice, with orange for the registered premise and red for the tracked sorry."
+  frontmatter:
+    - "GA1_library_at_a_glance.md"
+    - "GA2_text_to_theorem.md"
+    - "GA3_results_atlas.md"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -58,3 +65,7 @@ llm:
     enabled: false
   translations:
     enabled: false
+
+rendering:
+  cover_height_fraction: 0.58
+  front_matter_figure_height_fraction: 0.8

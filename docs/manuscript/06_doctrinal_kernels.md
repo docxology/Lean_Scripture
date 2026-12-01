@@ -2,7 +2,7 @@
 
 Layer 4 is permanently fragmentary by design. Every result either states its premises as explicit arguments (structures of axioms, frame conditions, model parameters) or depends on one of exactly two ledger entries (see *Verification and cognitive security*).
 
-## Higher-order modal metaphysics: Scott and Anderson
+## Ontological arguments with every premise in the type
 
 We use a shallow embedding of higher-order modal logic in the style of Benzmüller and Woltzenlogel Paleo [@benzmuller2013afp; @benzmuller2014ecai]:
 
@@ -12,6 +12,14 @@ We use a shallow embedding of higher-order modal logic in the style of Benzmüll
 - the accessibility relation `R` is an explicit argument of every theorem.
 
 Scott's axioms form a structure, `ScottAxioms R P`, taken as a hypothesis, so the premise set Γ is part of every statement [@sobel2004logic].
+
+::: {.theorem #thm:scott title="Scott's argument in KB, with its collapse"}
+For every accessibility relation $R$ that is symmetric and every positivity $P$ satisfying Scott's axioms: $\Box\exists x\,G(x)$ holds at every world (`scott_T3`), and so does $p \to \Box p$ for every proposition $p$ (`scott_modal_collapse`). The axioms have a model (`scott_consistent`).
+:::
+
+::: {.theorem #thm:anderson title="Anderson's emendation in KTB"}
+For every reflexive and symmetric $R$ and every positivity satisfying Anderson's axioms, $\Box\exists x\,G(x)$ holds (`anderson_T3`); and there is a two-world model of all of them in which some proposition is true but not necessary (`anderson_avoids_collapse`).
+:::
 
 | Result | Frame condition | Declaration |
 |---|---|---|
@@ -27,50 +35,147 @@ Scott's axioms form a structure, `ScottAxioms R P`, taken as a hypothesis, so th
 
 The first two KB rows reproduce, in Lean 4, the Isabelle/HOL finding that S5 is not needed [@benzmuller2014ecai], and they agree with @benzmuller2026lean. They also confirm Sobel's objection: on the same frames Scott's premises remove all contingency. Anderson's emendation [@anderson1990emendations] keeps necessary existence on KTB frames. We construct a two-world model of all his axioms in which a contingent proposition is true but not necessary. That model is the precise sense in which the emendation "leaves room for free will". `Scripture.Biblical.Theology.Ontological` restates these results as the doctrinal claims they are usually taken to support, with the premises left visible.
 
-**Gödel's original axioms are inconsistent.** Gödel's 1970 notes define an essence of $x$ without the conjunct that $x$ has it. The empty property is then vacuously an essence of everything (`empty_is_original_essence`), and necessary existence of a Godlike being would require something to have the empty property. Benzmüller and Woltzenlogel Paleo found this inconsistency with the prover LEO-II [@benzmuller2016ijcai]. `GodelOriginal.godel_original_inconsistent` proves it as an ordinary theorem: axioms A1, A2, A3 and A5 with the original definition, taken as hypotheses over an arbitrary model, yield `False` at every world. No frame condition is assumed, so the argument holds in K. The one structural fact it needs, that no world is a dead end, is itself derived from the axioms (`no_dead_end`). The proof is constructive and depends on no axioms at all. Scott's corrected essence never admits the empty property (`empty_not_scott_essence`), and his axioms have a model. Gödel's original axioms are satisfied only by the model with no worlds.
+**Gödel's original axioms are inconsistent.** Gödel's 1970 notes define an essence of $x$ without the conjunct that $x$ has it. The empty property is then vacuously an essence of everything (`empty_is_original_essence`), and necessary existence of a Godlike being would require something to have the empty property. Benzmüller and Woltzenlogel Paleo found this inconsistency with the prover LEO-II [@benzmuller2016ijcai].
 
-**The 30-theory dataset with its premises made explicit.** @benzmuller2026lean renders in Lean 4 the 30 theories of the AFP entry *Notes on Gödel's Ontological Argument*: Gödel's 1970 axioms, Scott's and Anderson's variants, S5, S4 and K bases, possibilist and actualist quantifiers, and the "no evil" corollaries, with 294 theorems. Every premise there is a Lean `axiom`, 159 in all, which our Gate 2–3 would reject. `scripts/notes_port_check.py` ports the dataset mechanically into `Scripture.Biblical.Theology.Notes`. A signature constant (worlds, entities, accessibility, positivity) becomes a class held as a section variable. Each of the 120 premises becomes a `Prop` class. A theorem takes a premise class as an instance binder exactly when the original theorem's `#print axioms` lists it. The 45 statements the original leaves to a countermodel or open become type-checked statements without proofs. Proofs are copied verbatim, the kernel accepts all 294 with no axiom beyond Lean's three, and the authors' own 399 parse-agreement checks pass against the port. The gain is that Γ now sits in each theorem's type, where the gate can read it. The inconsistency of Gödel's 1970 axioms carries no frame condition, so it holds in K, which agrees with `GodelOriginal`. Scott's necessary existence and modal collapse name symmetry as their only frame premise. In the S4 variant, ◇∃G → □∃G needs reflexivity and one axiom. CI regenerates the port from the vendored sources and requires byte equality.
+::: {.theorem #thm:godel-original title="Gödel's original axioms are inconsistent"}
+In every model of higher-order modal logic, on any accessibility relation whatever, axioms A1, A2, A3 and A5 with Gödel's original definition of essence yield `False` at every world (`godel_original_inconsistent`). The proof is constructive, uses no axioms at all, and derives the one structural fact it needs, that no world is a dead end (`no_dead_end`).
+:::
 
-## Four values, a fifth, and emptiness
+So the argument fails already in K. Scott's corrected essence never admits the empty property (`empty_not_scott_essence`), and his axioms have a model ([@thm:scott]); Gödel's original axioms are satisfied only by the model with no worlds.
 
-**FDE.** Belnap–Dunn values are pairs (told true, told false) [@belnap1977useful; @dunn1976intuitive]. Negation swaps the pair, conjunction and disjunction act componentwise, and the values *t* and *b* are designated. We prove the following:
+**The {{notes.modules}}-theory dataset with its premises made explicit.** @benzmuller2026lean renders in Lean 4 the {{notes.modules}} theories of the AFP entry *Notes on Gödel's Ontological Argument*: Gödel's 1970 axioms, Scott's and Anderson's variants, S5, S4 and K bases, possibilist and actualist quantifiers, and the "no evil" corollaries, with {{notes.theorems}} theorems. Every premise there is a Lean `axiom`, {{notes.axioms}} in all, which our Gate 2–3 would reject. `scripts/notes_port_check.py` ports the dataset mechanically into `Scripture.Biblical.Theology.Notes`. A signature constant (worlds, entities, accessibility, positivity) becomes a class held as a section variable. Each of the {{notes.premise_classes}} premises becomes a `Prop` class. A theorem takes a premise class as an instance binder exactly when the original theorem's `#print axioms` lists it. The {{notes.statements_only}} statements the original leaves to a countermodel or open become type-checked statements without proofs. Proofs are copied verbatim, the kernel accepts all {{notes.theorems}} with no axiom beyond Lean's three, and the authors' own {{notes.parse_examples}} parse-agreement checks pass against the port. The gain is that Γ now sits in each theorem's type, where the gate can read it. The inconsistency of Gödel's 1970 axioms carries no frame condition, so it holds in K, which agrees with `GodelOriginal`. Scott's necessary existence and modal collapse name symmetry as their only frame premise. In the S4 variant, ◇∃G → □∃G needs reflexivity and one axiom. CI regenerates the port from the vendored sources and requires byte equality.
 
-- explosion fails;
-- excluded middle fails;
-- disjunctive syllogism fails;
-- **modus tollens for the material conditional fails** (countermodel *p = t*, *q = b*);
-- double negation, addition and simplification hold;
-- strong Kleene K3 is the non-glut sub-matrix and LP the non-gap sub-matrix, each closed under all connectives (`k3_submatrix`, `lp_submatrix`).
+## Anselm, Aquinas and the kalām: what each premise does
 
-**The fifth value.** Priest adds an *ineffable* value *e* that is infectious: any compound with an *e* component takes the value *e* [@priest2010catuskoti]. The design brief claimed that this value "maps onto an existing corner". We prove that this holds **only at the designation level**: *e*, like *n*, is undesignated (`e_like_n_at_designation`), which is also the content of the corresponding theorem in @ariake2026buddhist. It is false for the logic: addition $p \models p \lor q$ holds in FDE and fails in FDEₑ (`fifth_value_changes_logic`). FDEₑ is conservative over FDE on valuations free of *e* (`eval5_embeds`).
+`Scripture.Biblical.Theology.Anselm` reconstructs *Proslogion* II in the free logic with definite descriptions of @oppenheimer2011simplification, with the semantics of the description stated explicitly: "that than which none greater can be conceived" denotes only if exactly one thing fits, and an atomic formula with an empty description is false.
 
-**Modal emptiness.** The four corners of the tetralemma (*is*, *is not*, *both*, *neither*) are exactly the four values (`koti_bijective`). Following the modal reading of Madhyamaka rejection of all four corners [@garfield1995fundamental; @chapman2026modal], a thesis is *empty* at a world when no corner holds of it necessarily:
+::: {.theorem #thm:anselm title="One premise suffices"}
+The premise "if that than which none greater can be conceived does not exist, then something greater than it is conceivable" alone implies that it exists (`exists_from_P2_alone`). It does so by forcing the description to denote (`P2_implies_denotes`), which already contains the claims that such a thing is conceivable and that it is unique (`P2_implies_P1`).
+:::
 
-$$T(\varphi) \;\triangleq\; \neg\Box(v\varphi{=}t)\wedge\neg\Box(v\varphi{=}f)\wedge\neg\Box(v\varphi{=}b)\wedge\neg\Box(v\varphi{=}n).$$
+::: {.proposition #prop:anselm-other title="The other premises do not carry the conclusion"}
+The premises that such a thing is conceivable and that it is unique, without the one above, have a one-object model in which the description denotes a non-existent (`P1_P3_without_P2`); read *de re* ("every non-existent such thing has a greater conceivable thing"), the premise above holds in a model with nothing conceivable and yields neither denotation nor existence (`P2_de_re_insufficient`). All three premises together have a model (`premises_consistent`).
+:::
 
-Emptiness is internalized as an object-language operator *śūnya*, so it can be iterated. On a five-world model:
+The computationally discovered simplification is therefore a theorem about the description's semantics, which is where the argument's whole weight rests.
 
-- emptiness varies across worlds (`sunya_varies`);
-- **the emptiness of emptiness is satisfiable** (`sunya_sunya_consistent`);
-- an empty thesis coexists with an undesignated one, so emptiness does not explode (`empty_not_explosive`).
+`Scripture.Biblical.Theology.FirstWay` states Aquinas's First Way over an arbitrary domain, with its premises as hypotheses.
+
+::: {.theorem #thm:first-way title="An unmoved mover"}
+If something is moved and the relation "moves" is well-founded, then there is an unmoved mover at the head of the chain of every moved thing (`first_mover_of`, `first_mover`). Read as "causes to begin to exist", the same theorem is al-Ghazālī's kalām argument for an uncaused cause (`kalam_first_cause`).
+:::
+
+::: {.proposition #prop:first-way-premises title="What each premise of the First Way does"}
+(i) Well-foundedness already implies that nothing moves itself, so "whatever is moved is moved by another" is a consequence, not an independent premise (`regress_gives_other`). (ii) The no-regress premise is indispensable: on the natural numbers with each number moved by its successor, every other premise holds and there is no unmoved mover (`regress_indispensable`). (iii) The premises do not give one first mover: a finite well-founded model has two (`not_unique`).
+:::
+
+The identification "and this everyone understands to be God" thus needs a uniqueness premise that the argument as stated does not supply.
+
+## Four truth values, a fifth, and the emptiness of emptiness
+
+::: {.definition #def:fde title="First-degree entailment"}
+Belnap–Dunn values are pairs (told true, told false) [@belnap1977useful; @dunn1976intuitive]. Negation swaps the pair, conjunction and disjunction act componentwise, and $t$ and $b$ are designated; $\Gamma \models \varphi$ when every valuation designating all of $\Gamma$ designates $\varphi$.
+:::
+
+::: {.proposition #prop:fde title="What FDE gives up"}
+Explosion, excluded middle and disjunctive syllogism fail; modus tollens for the material conditional fails (countermodel $p = t$, $q = b$); double negation, addition and simplification hold (`explosion_fails` and companions). Strong Kleene K3 is the non-glut sub-matrix and LP the non-gap sub-matrix, each closed under all connectives (`k3_submatrix`, `lp_submatrix`).
+:::
+
+**The fifth value.** Priest adds an *ineffable* value *e* that is infectious: any compound with an *e* component takes the value *e* [@priest2010catuskoti]. The design brief claimed that this value "maps onto an existing corner".
+
+::: {.theorem #thm:fifth-value title="The fifth value changes the logic"}
+The ineffable value $e$, like $n$, is undesignated (`e_like_n_at_designation`), which is also the content of the corresponding theorem in @ariake2026buddhist. But addition $p \models p \lor q$ holds in FDE and fails in FDEₑ (`fifth_value_changes_logic`), while FDEₑ is conservative over FDE on valuations free of $e$ (`eval5_embeds`).
+:::
+
+So the brief's claim holds **only at the designation level**.
+
+**Modal emptiness.** The four corners of the tetralemma (*is*, *is not*, *both*, *neither*) are exactly the four values (`koti_bijective`). Following the modal reading of Madhyamaka rejection of all four corners [@garfield1995fundamental; @chapman2026modal]:
+
+::: {.definition #def:emptiness title="Emptiness"}
+A thesis $\varphi$ is *empty* at a world when no corner holds of it necessarily:
+
+\begin{equation}
+\label{eq:emptiness}
+T(\varphi) \;\triangleq\; \neg\Box(v\varphi{=}t)\wedge\neg\Box(v\varphi{=}f)\wedge\neg\Box(v\varphi{=}b)\wedge\neg\Box(v\varphi{=}n).
+\end{equation}
+
+Emptiness is internalized as an object-language operator *śūnya*, so it can be iterated.
+:::
+
+::: {.proposition #prop:sunya title="The emptiness of emptiness"}
+On a five-world model, emptiness varies across worlds (`sunya_varies`); $T(T(\varphi))$ is satisfiable (`sunya_sunya_consistent`); and an empty thesis coexists with an undesignated one, so emptiness does not explode (`empty_not_explosive`).
+:::
 
 Modus tollens fails in object-level FDE, but it holds for reasoning *about* emptiness, because that reasoning takes place in Lean's classical metalanguage (`meta_modus_tollens`). This is the formal sense in which a modal catuṣkoṭi "keeps modus tollens".
 
-## Sevenfold predication
+## Dependent origination: cessation, conditionality and where linearity is used
 
-In the Jain theory each standpoint (*naya*) assigns *true*, *false* or *non-assertible* (*avaktavya*). The *bhaṅga* of a proposition is the **set of values attained** over a non-empty family of standpoints. That set is a non-empty subset of three values, so there are exactly 2³ − 1 = 7 predications (`seven`), and all seven are realized (`bhanga_surjective`) [@ganeri2002jaina; @priest2008jaina; @schang2013onevalued; @matilal1981jainism].
+`Scripture.Buddhist.Paticcasamuppada` formalizes the twelve links (*nidāna*) from ignorance to ageing-and-death and the specific-conditionality formula of Udāna 1.1–1.3: *imasmiṃ sati idaṃ hoti … imassa nirodhā idaṃ nirujjhati*, "when this is, that is … from the cessation of this, that ceases".
 
-The central result is **non-compositionality** (`not_compositional`). Two pairs of propositions can have the same component *bhaṅga*s, both *asti-nāsti*, while their conjunctions have different *bhaṅga*s, *asti-nāsti* and *nāsti*. A seven-valued truth table therefore cannot replace the standpoint semantics: compounds must be evaluated standpoint by standpoint. *Syāt* is a possibility operator indexed by standpoints. It is not "anything goes": a proposition false from every standpoint is not "arguably true", and no standpoint is inconsistent (`syat_nontrivial`). The textbook pot argument evaluates three perspectives: the pot's own substance, place, time and form; another's; and both together. It yields the seventh *bhaṅga* (`pot_all_three`).
+::: {.proposition #prop:asati title="The cessation clause is contraposition"}
+For every family of links, the *asati* clause ("when this is not, that is not") is exactly the contrapositive of dependence ("that requires this") (`asati_iff_requires`).
+:::
 
-## Navya-Nyāya outside `Prop`
+::: {.theorem #thm:cessation title="Cessation propagates forward"}
+If each link requires its condition, the cessation of any link stops every later link (`cessation_forward`); in particular, with the cessation of ignorance, ageing-and-death ceases (`avijja_nirodha`). On a linear chain, the formula holding on every edge is equivalent to global arising together with global cessation (`idappaccayata_iff`).
+:::
+
+::: {.proposition #prop:conjunctive title="Where linearity is used"}
+On an arbitrary conditionality graph, cessation propagates along every path whenever each result requires all of its conditions (`requires_reach`); it fails as soon as a result can arise from either of two conditions (`disjunctive_branch`).
+:::
+
+The doctrine's linear, or conjunctive, reading of *paccaya* is therefore a premise, and the kernel shows exactly where it is used.
+
+## Sevenfold predication is not truth-functional
+
+::: {.definition #def:bhanga title="Bhaṅga"}
+Each standpoint (*naya*) assigns *true*, *false* or *non-assertible* (*avaktavya*). The *bhaṅga* of a proposition over a non-empty family of standpoints is the set of values it attains [@ganeri2002jaina; @priest2008jaina; @schang2013onevalued; @matilal1981jainism].
+:::
+
+::: {.proposition #prop:seven title="Seven predications"}
+There are exactly $2^3 - 1 = 7$ *bhaṅga*s (`seven`), and all seven are realized (`bhanga_surjective`).
+:::
+
+::: {.theorem #thm:not-compositional title="Sevenfold predication is not truth-functional"}
+There are two pairs of propositions with the same component *bhaṅga*s, both *asti-nāsti*, whose conjunctions have different *bhaṅga*s, *asti-nāsti* and *nāsti* (`not_compositional`).
+:::
+
+A seven-valued truth table therefore cannot replace the standpoint semantics: compounds must be evaluated standpoint by standpoint. *Syāt* is a possibility operator indexed by standpoints. It is not "anything goes": a proposition false from every standpoint is not "arguably true", and no standpoint is inconsistent (`syat_nontrivial`). The textbook pot argument evaluates three perspectives: the pot's own substance, place, time and form; another's; and both together. It yields the seventh *bhaṅga* (`pot_all_three`).
+
+## Standpoint-indexed connectives: when the conjuncts' bhaṅgas suffice
+
+`Scripture.Jain.Nayavada` resolves the non-compositionality of [@thm:not-compositional] by moving the connectives from *bhaṅga*s to standpoints: negation, conjunction and disjunction act *naya* by *naya*.
+
+::: {.definition #def:joint title="Joint pattern"}
+For propositions $p$ and $q$ evaluated over a family of standpoints, the *joint pattern* is the set of value pairs $(p(s), q(s))$ that occur at some standpoint $s$; the component *bhaṅga*s are its two projections (`bhanga_eq_marg₁`, `bhanga_eq_marg₂`).
+:::
+
+::: {.theorem #thm:joint title="Compounds are functions of the joint pattern"}
+For every binary connective applied standpoint by standpoint, the *bhaṅga* of the compound is a function of the joint pattern (`compound_of_joint`), and negation is compositional on *bhaṅga*s, swapping true and false (`neg_compositional`). The two-standpoint families of [@thm:not-compositional] have equal projections and different joint patterns (`projection_forgets`).
+:::
+
+::: {.theorem #thm:determined title="When the conjuncts suffice"}
+Over all 49 pairs of component *bhaṅga*s and all 511 non-empty joint patterns, the *bhaṅga* of a conjunction, and likewise of a disjunction, is determined by the components if and only if one component is single-valued (*asti*, *nāsti* or *avaktavya*) or the pair is {*asti-avaktavya*, *nāsti-avaktavya*}: 35 of the 49 pairs (`conj_determined_iff`, `disj_determined_iff`, `conj_determined_count`). The table holds for every family of standpoints (`determined_sound`), and every joint pattern is realized, so it is exact (`joint_realize`).
+:::
+
+An *asti* conjunct is neutral and a *nāsti* conjunct absorbing, for every family (`conj_asti_left`, `conj_nasti_left`).
+
+## Navya-Nyāya outside `Prop`, and across a cubical bridge
 
 Lean's `Prop` is proof-irrelevant: all proofs of a proposition are definitionally equal, so all identity proofs coincide (`uip`). For Navya-Nyāya, *how* two things are related is part of the content [@ingalls1951materials; @matilal1968negation]. Panday and Ghosh therefore move to cubical type theory [@panday2026cubical; @cohen2018cubical]. Inside Lean we keep intensional structure in `Type`:
 
-- **Routes stay distinct.** `Type`-valued relational paths through different relations are different objects (`routes_distinct`). The corresponding `Prop`-level reachability statements cannot be distinguished (`prop_routes_collapse`).
+::: {.proposition #prop:uip title="Prop collapses routes; Type keeps them"}
+All proofs of an equality in `Prop` coincide (`uip`), so `Prop`-level reachability through different relations cannot be distinguished (`prop_routes_collapse`), while `Type`-valued relational paths through different relations are different objects (`routes_distinct`).
+:::
+
 - **Coextension without identity.** Cowness (*gotva*) and possessing a dewlap and the rest (*sāsnādimattva*) agree on the whole domain but are different properties (`coextension_without_identity`).
 - **Delimited absence.** On ground that holds a red pot, "no pot *qua* pot" is false and "no pot *qua* blue pot" is true (`delimitor_matters`). The relation matters too: the pot is present by contact, not by inherence (`relation_matters`).
 - **Double absence.** The absence of an absence holds exactly where its counterpositive holds (`double_absence`). A normalization that cancels paired absences preserves truth at every locus (`norm_sound`).
-- **Inference.** Pervasion plus the reason's presence in the subject yields the conclusion (`anumana_valid`). Pervasion is asymmetric, as the red-hot iron ball shows (`vyapti_asymmetric`). The deviating reason is exactly the failure of pervasion (`savyabhicara_iff_not_vyapti`). For a universally present property such as knowability, negative concomitance holds vacuously for *every* reason and so cannot establish anything (`kevalanvayi_vyatireka_vacuous`).
+- **Inference.** Pervasion plus the reason's presence in the subject yields the conclusion (`anumana_valid`).
+
+::: {.proposition #prop:vyapti title="Pervasion"}
+Pervasion is asymmetric, as the red-hot iron ball shows (`vyapti_asymmetric`); a reason deviates exactly when pervasion fails (`savyabhicara_iff_not_vyapti`); and for a universally present property such as knowability, negative concomitance holds vacuously for every reason, so it cannot establish anything (`kevalanvayi_vyatireka_vacuous`).
+:::
 
 **A cubical bridge.** `Type` blocks the collapse but is not univalent, so an equivalence of two encodings is still not an equality. The `agda/` tree restates the Navya-Nyāya modules in Cubical Agda (Agda 2.8.0 with the cubical library at tag v0.9, every module under `--cubical --safe`, no postulates) and proves what Lean cannot state:
 
@@ -92,7 +197,25 @@ The last item is identity of structure without h-set collapse, the point that Le
 
 The port also shows that the paper's NoUpādhi condition follows from the pervasion, and that its similarity type is uninhabitable under univalence. The paper's soundness, faithfulness and decidability theorems refer to semantics or proof systems it does not define, so they are not ported. These findings concern the statements as written. They do not touch the project of reading Navya-Nyāya in cubical type theory, which the corrected versions carry out.
 
-## Mohist *móu* as monotonicity
+## Dignāga's wheel of reasons: two valid cells out of nine
+
+`Scripture.Buddhist.Hetucakra` formalizes Dignāga's wheel of reasons. A reason is classified by whether it is present in all, some or none of the similar instances (*sapakṣa*) and of the dissimilar instances (*vipakṣa*).
+
+::: {.theorem #thm:hetucakra title="The wheel of reasons"}
+Of the nine cells of the wheel, exactly {{dom.hetucakra.valid}} are valid, {{dom.hetucakra.contradictory}} contradictory and {{dom.hetucakra.inconclusive}} inconclusive (`wheel_counts`), and every cell is realized by some finite inference.
+:::
+
+A semantics over finite inferences explains the wheel.
+
+::: {.proposition #prop:trairupya title="Valid and contradictory reasons"}
+Over the known loci of a finite inference, a reason is valid exactly when it co-occurs with the property to be proved somewhere and every locus bearing the reason bears the property, the *anvaya* and *vyatireka* of the triple mark (`valid_iff`); it is contradictory exactly when it is pervaded by the property's absence (`contradictory_iff`).
+:::
+
+The textbook reasons about sound (produced, effort-born, knowable, audible) land in their traditional cells, and on the loci of the Navya-Nyāya module smoke proves fire while fire does not prove smoke (`agrees_with_vyapti`), in agreement with [@prop:vyapti].
+
+![Dignāga's nine cells by verdict: presence of the reason in the similar and in the dissimilar instances, each cell marked valid, contradictory or inconclusive.](../../output/figures/hetucakra.png){#fig:hetucakra width=70%}
+
+## Mohist *móu*: when parallel inference holds, and when it fails
 
 The *Xiǎoqǔ* (*Mozi* 45) contrasts two inferences [@graham1978later]:
 
@@ -105,14 +228,92 @@ Following @liu2011ancient and @sun2020mou, validity tracks the monotonicity of t
 - *shā rén* ("killing people"), read as the lexicalized, norm-laden category of homicide, is not monotone. Executing a robber was lawful, so it is not homicide, and the parallel inference fails (`robber_case`, `killLex_not_plain`);
 - *zhōu* (comprehensiveness) appears as polarity. Loving people requires loving all of them and is antitone (`love_antitone`), while riding horses requires riding only some.
 
-## Trinitarian grammar
+## The Daxue's eight steps and the rectification of names
 
-If "the Father is God" and "the Son is God" are read as identities, transitivity makes the Father and the Son identical, contradicting the distinction of persons (`naive_identity_collapse`). On the quotient reading, "is God" maps a person into the quotient of the hypostases by consubstantiality. Then each person is God (`each_is_God`), there is exactly one God (`one_God`), and the persons remain three. This uses only Lean's built-in `Quot.sound`, and it excludes both modalism and Arianism (cf. @vaninwagen1988three).
+`Scripture.Chinese.Daxue` takes the logical form of two Confucian chains, whose texts are in the committed `daxue` and `lunyu` shards. The *Daxue* states its eight steps twice: regressively, whoever would bring peace to the world must first order the state, and so on down to the investigation of things; progressively, things investigated, then knowledge extended, and so on up to the world at peace.
 
-The *filioque* is an explicit Boolean parameter. Under the Thomist premise that persons are distinguished only by *opposed* relations of origin (*ST* I q.36 a.2), the eastern model fails to distinguish Son and Spirit and the western model succeeds (`opposed_relations_need_filioque`). Under the weaker premise that differing origin profiles suffice, both models succeed (`profiles_distinguish`). Which premise to adopt is the theological question. The formalization makes the choice visible; it does not decide it.
+::: {.theorem #thm:daxue title="Both chains are needed"}
+For chains of any length, the regressive form makes every step require the root, so a root in disorder leaves no branch in order (`regressive_reach`, `root_disorder`), and the progressive form makes the root suffice for every branch (`progressive_reach`). Together they make all steps pairwise equivalent (`both_equiv`, `daxue_equiv`), and neither does alone: a model with only the investigation of things achieved satisfies the regressive chain, and a model with only the world at peace satisfies the progressive one (`regressive_alone`, `progressive_alone`).
+:::
 
-## The two ledger entries
+::: {.proposition #prop:names title="Lunyu 13.3"}
+The sorites on the rectification of names ("if names are not correct, speech does not accord …") is valid by transitivity (`sorites`) and is exactly the contrapositive of the regressive chain (`negChain_iff`); correct names are necessary for the people's ease but not sufficient, by a countermodel (`people_at_ease_needs_names`, `rectification_not_sufficient`).
+:::
 
-**Creation.** Gen 1:1 is admitted as the single custom axiom, `fiat_creation : {F : CreationFrame // ExNihilo F}` (registered as P-BIB-CREATION). Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admitting it is consistent relative to Lean's foundations. Every theorem that uses it, such as `in_the_beginning` and `creator_uncreated`, shows the axiom under `#print axioms`. An axiom-free conditional form that takes `ExNihilo F` as a hypothesis is also provided.
+## The categorical syllogism and the Stoic indemonstrables
 
-**Eschatology.** Rev 22:20 ("Surely I come quickly") is the single `sorry`, `revelation_22_20` (registered as P-BIB-ESCHATON). It is stated over an `opaque` frame that the kernel cannot unfold. The gate requires that no other declaration depend on it, and `lake build` warns about it on every build. On its own terms an eschatological promise has no derivation yet, and the library does not fake one.
+The categorical syllogism is the shared logic of scholastic, Avicennan and comparative debate. `Scripture.Core.Logic.Syllogistic` settles it by a complete census. The kernel cannot range over all models, so the module first proves a small-model property.
+
+::: {.theorem #thm:venn title="Eight regions decide the syllogism"}
+The truth of a categorical proposition about $S$, $M$ and $P$ depends only on which of the eight Venn regions are occupied, and every occupancy pattern is realized by a model; hence a syllogistic form is valid over all finite models if and only if it is valid on all 256 occupancy patterns (`validB_iff`).
+:::
+
+::: {.theorem #thm:syllogistic-census title="The syllogistic census"}
+Of the {{dom.syllogistic.forms}} mood–figure forms, exactly {{dom.syllogistic.valid_import}} are valid when terms are non-empty (existential import) and {{dom.syllogistic.valid_no_import}} without it (`census`). The valid ones are exactly the named moods from Barbara to Calemos, and the {{dom.syllogistic.import_dependent}} that need import, among them Darapti and Felapton, are recovered by name (`named_valid`, `darapti_needs_import`).
+:::
+
+![The mood–figure forms by validity: each cell is one mood in one figure, marked valid without import, valid only with existential import, or invalid.](../../output/figures/syllogistic.png){#fig:syllogistic width=100%}
+
+`Scripture.Stoic.Indemonstrables` formalizes Chrysippus's five indemonstrable argument forms, the base of the Stoic logic of propositions that Patristic authors inherited.
+
+::: {.theorem #thm:indemonstrables title="The five indemonstrables"}
+Each of the five indemonstrables is valid for every substitution of formulas in two-valued semantics (`ind1`–`ind5`); the fourth (either $p$ or $q$; $p$; therefore not $q$) is valid only when "either … or" is read exclusively (`fourth_needs_exclusive`); and affirming the consequent has a countermodel (`affirming_consequent_invalid`).
+:::
+
+::: {.theorem #thm:first-thema title="Chrysippus's first thema"}
+If premises $\Gamma, \varphi$ entail $\psi$, then $\Gamma$ and $\neg\psi$ entail $\neg\varphi$ (`first_thema`); applied to the first indemonstrable it yields the second (`ind2_from_ind1`).
+:::
+
+Validity of concrete arguments is decided by enumerating the valuations of their atoms (`validB_iff`).
+
+## Trinitarian grammar: relations of origin under a quotient
+
+::: {.proposition #prop:naive-trinity title="Naive identity collapses"}
+If "the Father is God" and "the Son is God" are read as identities, the Father and the Son are identical, contradicting the distinction of persons (`naive_identity_collapse`).
+:::
+
+::: {.theorem #thm:one-god title="One God under the quotient"}
+If "is God" maps a person into the quotient of the hypostases by consubstantiality, then each person is God (`each_is_God`), there is exactly one God (`one_God`), and the persons remain three.
+:::
+
+This uses only Lean's built-in `Quot.sound`, and it excludes both modalism and Arianism (cf. @vaninwagen1988three).
+
+The *filioque* is an explicit Boolean parameter.
+
+::: {.proposition #prop:filioque title="Opposed relations need the filioque"}
+If persons are distinguished only by opposed relations of origin (*ST* I q.36 a.2), the eastern model fails to distinguish Son and Spirit and the western model succeeds (`opposed_relations_need_filioque`).
+:::
+
+Under the weaker premise that differing origin profiles suffice, both models succeed (`profiles_distinguish`). Which premise to adopt is the theological question. The formalization makes the choice visible; it does not decide it.
+
+## The Mūl Mantar: oneness as a premise, timelessness as invariance
+
+`Scripture.Sikh.Mulmantar` formalizes the opening of the Japji Sahib, whose text is the first unit of the committed `japji` shard. The numeral ੧ of ੴ is read as *exactly one* creator. It is a hypothesis of the theorems that use it, never an axiom.
+
+::: {.proposition #prop:ik title="Ik is a substantive premise"}
+The premise that there is exactly one creator has a model (`ik_satisfiable`), and it fails both in a model with no creator and in one with two (`ik_not_valid`); so it is not a logical truth. Under it, every attribute of the creator holds of whatever is the creator (`ik_unique`, `ik_transfer`).
+:::
+
+::: {.theorem #thm:akal title="Timelessness as invariance"}
+The opening slok, true in the beginning, through the ages, now and hereafter, is equivalent to truth at every time (`slok_iff_always`). For any type of times, reading *akāl* as invariance under change of time, truth now gives truth always (`akal_now_always`), and conversely (`always_akal`).
+:::
+
+::: {.proposition #prop:lakh title="Pauṛī 1: repetition and invariants"}
+If a method preserves an invariant that excludes the goal, no number of repetitions of it reaches the goal (`repetition_never_reaches`); "though one think a hundred thousand times" is the instance (`lakh_var`).
+:::
+
+The nine attributes of the Mūl Mantar are recorded in textual order, three of them privative (`mul_mantar_shape`); the traditional outline of the Japji Sahib is recorded but, since the shard addresses lines by page, not checked against it.
+
+## The only two ledger entries: one axiom, one open goal
+
+::: {.axiom #ax:creation title="Creation, Gen 1:1"}
+`fiat_creation : {F : CreationFrame // ExNihilo F}`, registered as P-BIB-CREATION.
+:::
+
+Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admitting [@ax:creation] is consistent relative to Lean's foundations. Every theorem that uses it, such as `in_the_beginning` and `creator_uncreated`, shows the axiom under `#print axioms`. An axiom-free conditional form that takes `ExNihilo F` as a hypothesis is also provided.
+
+::: {.claim #claim:eschaton title="Eschatology, Rev 22:20"}
+"Surely I come quickly": `revelation_22_20`, the single `sorry`, registered as P-BIB-ESCHATON.
+:::
+
+[@claim:eschaton] is stated over an `opaque` frame that the kernel cannot unfold. The gate requires that no other declaration depend on it, and `lake build` warns about it on every build. On its own terms an eschatological promise has no derivation yet, and the library does not fake one.

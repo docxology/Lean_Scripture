@@ -1,25 +1,40 @@
 # Executable law and ritual (Layer 3) {#sec:law}
 
-## Horn chapters collapse to automata
+## Horn-clause legal chapters collapse to finite automata
 
-Suppose a closed legal chapter is a finite set of propositional Horn clauses over *n* atomic facts. `Scripture.Core.Logic.Horn` proves four properties of such a chapter. Each holds for every theory, not only for examples:
+Suppose a closed legal chapter is a finite set of propositional Horn clauses over *n* atomic facts. `Scripture.Core.Logic.Horn` proves four properties of such a chapter, each for every theory, not only for examples.
 
-1. **Bounded forward chaining.** Within *n* rounds a fixpoint is reached (`close_closed`). The proof counts established facts: a round either changes nothing or adds at least one fact, and at most *n* facts exist.
-2. **Closure operator.** The closure contains its input (`close_extensive`) and lies below every closed superset (`close_least`).
-3. **Order independence.** Establishing *a* and then *b*, closing after each step, gives the same state as the reverse order (`close_add_comm`). The verdict depends only on the set of established facts.
-4. **Finite-automaton collapse.** The chapter is a deterministic automaton (`toDFA`) whose reachable states are closed fact sets (`toDFA_run_closed`), so at most 2ⁿ states matter.
+::: {.theorem #thm:horn title="Horn chapters"}
+Let $H$ be a finite Horn theory over $n$ atoms and $\mathrm{cl}_H$ its forward-chaining closure. Then:
+(i) *bounded chaining*: a fixpoint is reached within $n$ rounds (`close_closed`);
+(ii) *closure operator*: $X \subseteq \mathrm{cl}_H(X)$ and $\mathrm{cl}_H(X)$ lies below every closed superset of $X$ (`close_extensive`, `close_least`);
+(iii) *order independence*: establishing $a$ and then $b$, closing after each step, gives the same state as the reverse order (`close_add_comm`);
+(iv) *finite-automaton collapse*: $H$ is a deterministic automaton whose reachable states are closed fact sets (`toDFA`, `toDFA_run_closed`), so at most $2^n$ states matter.
+:::
 
-These are the formal content of the claim that closed fiqh chapters collapse to finite-state machines under Horn theories [@abdelwahab2026alghasali]. Here the claim is proved for all finite Horn theories at once.
+Part (i) counts established facts: a round either changes nothing or adds at least one fact, and at most *n* facts exist. Part (iii) says that a verdict depends only on the set of established facts.
 
-## Fiqh
+[@thm:horn] is the formal content of the claim that closed fiqh chapters collapse to finite-state machines under Horn theories [@abdelwahab2026alghasali], proved here for all finite Horn theories at once.
+
+## Fiqh: the validity of prayer and elimination of candidate causes
 
 The **validity of prayer** is a Horn chapter. The four acts of *wuḍūʾ* named in Q 5:6 (washing the face, washing the arms to the elbows, wiping the head, washing the feet) yield *wuḍūʾ*. *Wuḍūʾ*, the *qibla*, the entry of the prayer time, covering of the *ʿawra* and intention yield validity. Dropping the wiping of the head makes the prayer invalid (`invalid_without_wiping_head`). Facts presented in any order are accepted by the derived automaton.
 
-The **ritual-purity automaton** has three states: *ṭāhir*, minor impurity and *janāba*. Whether *ghusl* also lifts minor impurity is a madhhab parameter, and it is load-bearing (`ghusl_alone_depends_on_madhhab`). The invariant `wudu_never_lifts_janaba` holds by induction over all event sequences: after a major nullifier, *wuḍūʾ* alone never permits prayer.
+The **ritual-purity automaton** has three states: *ṭāhir*, minor impurity and *janāba*. Whether *ghusl* also lifts minor impurity is a madhhab parameter, and it is load-bearing (`ghusl_alone_depends_on_madhhab`).
 
-***Al-sabr wa al-taqsīm*** (probing and division) [@hallaq1997history] enumerates candidate ratios legis and eliminates every candidate that is not present exactly in the prohibited cases. With the classical case base and the majority view on intoxicating date-wine, only intoxication survives (`illa_is_intoxication`). With only grape wine and water on record, grape-origin survives alongside intoxication (`underdetermined_with_two_cases`). The inference is only as strong as its case base, and the theorem says so.
+::: {.proposition #prop:janaba title="Wuḍūʾ never lifts janāba"}
+For every sequence of purity events, after a major nullifier no number of *wuḍūʾ* events alone reaches a state that permits prayer (`wudu_never_lifts_janaba`, by induction on the sequence).
+:::
 
-## Levitical purity as a guarded state monad
+***Al-sabr wa al-taqsīm*** (probing and division) [@hallaq1997history] enumerates candidate ratios legis and eliminates every candidate that is not present exactly in the prohibited cases.
+
+::: {.proposition #prop:illa title="Probing and division"}
+With the classical case base and the majority view on intoxicating date-wine, intoxication is the only candidate *ʿilla* that survives elimination (`illa_is_intoxication`); with only grape wine and water on record, grape-origin survives alongside it (`underdetermined_with_two_cases`).
+:::
+
+The inference is only as strong as its case base, and [@prop:illa] says so.
+
+## Levitical purity as a guarded state monad with proof-carrying access
 
 `LeviticalM` is a state monad over a sanctuary state, with transitions for:
 
@@ -28,44 +43,125 @@ The **ritual-purity automaton** has three states: *ṭāhir*, minor impurity and
 - corpse contact, with sprinklings on the third and seventh days (Num 19);
 - exclusion from the camp (Num 12:14).
 
-Access is guarded by **proof arguments**. Entering the holy of holies requires proofs of purity, of the high-priestly role and that the date is the tenth of the seventh month (Lev 16), so an unauthorized entry is an ill-typed term. Incense fire must come from the altar, and Nadab and Abihu's "strange fire" (Lev 10:1) is *unrepresentable* (`strange_fire_untypable`). The following regressions are checked by `decide`:
+Access is guarded by **proof arguments**. Entering the holy of holies requires proofs of purity, of the high-priestly role and that the date is the tenth of the seventh month (Lev 16), so an unauthorized entry is an ill-typed term. Incense fire must come from the altar.
+
+::: {.proposition #prop:strange-fire title="Strange fire is untypable"}
+No term of the incense-offering type has a fire source other than the altar, so Nadab and Abihu's "strange fire" (Lev 10:1) is unrepresentable (`strange_fire_untypable`).
+:::
+
+The following regressions are checked by `decide`:
 
 - Miriam is outside the camp on day 6 and readmissible on day 7;
 - a carcass defiles until evening;
 - without the third-day sprinkling there is no cleanness on the seventh day (Num 19:12);
 - the bar for a daughter is twice that for a son.
 
-## Argumentation: loops and time stamps
+## Talmudic argumentation: odd loops, time stamps and CF2
 
-Dung's abstract argumentation frameworks [@dung1995acceptability] are encoded over `Fin n`, with Boolean checkers proved sound and complete for stable extensions. The central theorem (`acyclic_unique_stable`) is stated for a **rank-certified** framework, one in which every attack goes from lower to higher rank. Such a framework has **exactly one** stable extension, computed by a fuel-indexed labelling whose value is independent of the fuel. Uniqueness is proved by strong induction on rank.
+Dung's abstract argumentation frameworks [@dung1995acceptability] are encoded over `Fin n`, with Boolean checkers proved sound and complete for stable extensions.
+
+::: {.definition #def:stable title="Stable extension"}
+For an attack relation $R \subseteq A \times A$, a set $S \subseteq A$ is *stable* when no two members of $S$ attack each other and every argument outside $S$ is attacked by a member of $S$. $R$ is *rank-certified* when some $r : A \to \mathbb{N}$ makes every attack go from lower to higher rank.
+:::
+
+::: {.theorem #thm:unique-stable title="Rank-certified frameworks resolve uniquely"}
+Every rank-certified framework has exactly one stable extension (`acyclic_unique_stable`), computed by a fuel-indexed labelling whose value is independent of the fuel; uniqueness is proved by strong induction on rank.
+:::
 
 For Talmudic disputes [@abraham2011loops; @abraham2014handling]:
 
-- an **odd loop** (three positions in a cycle) has *no* stable resolution (`oddLoop_no_stable`), by exhaustive enumeration;
-- an **even loop** (mutual invalidation) has exactly the two one-sided resolutions (`evenLoop_two_stable`);
-- **temporal stamping** under *hilkheta ke-vatrai* ("the law follows the later authorities") keeps only attacks by a later authority on an earlier one. Every stamped dispute is rank-certified by reverse time and therefore has a unique ruling (`stamped_unique`).
+::: {.proposition #prop:loops title="Loops and time stamps"}
+(i) An odd loop (three positions in a cycle) has no stable extension (`oddLoop_no_stable`); (ii) an even loop (mutual invalidation) has exactly the two one-sided ones (`evenLoop_two_stable`); (iii) under *hilkheta ke-vatrai* ("the law follows the later authorities") only attacks by a later authority on an earlier one are kept, so every stamped dispute is rank-certified by reverse time and, by [@thm:unique-stable], has a unique ruling (`stamped_unique`).
+:::
 
 Stable semantics leaves an odd loop with no resolution at all, which misdescribes a *sugya* that leaves a circular dispute open. The SCC-recursive semantics CF2 [@baroni2005scc] treats odd and even loops alike. On a single strongly connected component its extensions are the maximal conflict-free sets. Otherwise it recurses component by component, each restricted to the arguments that the choice made upstream leaves unattacked. `Scripture.Core.Logic.CF2` implements it over bitmasks with explicit fuel, so the kernel can enumerate:
 
 - the odd loop has exactly three CF2 extensions, one per position, where stable semantics has none (`oddLoop_cf2`);
-- the even loop keeps its two resolutions, and an acyclic chain its single grounded one (`evenLoop_cf2`, `chain_cf2`);
-- over **all 512** attack relations on three arguments, self-attacks included, CF2 is never empty and contains every stable extension (`census_three`, decided by the kernel).
+- the even loop keeps its two resolutions, and an acyclic chain its single grounded one (`evenLoop_cf2`, `chain_cf2`).
 
-Rabbinic uncertainty is handled by rules, not probabilities [@gabbay2011uncertainty]. A doubt in a Torah-level matter is resolved stringently: an action is permitted only if every possible state permits it (`deoraita_conservative`). A doubt in a rabbinic matter is resolved leniently. A Torah-level permission implies the rabbinic one whenever some state is possible (`deoraita_implies_derabbanan`). In monetary law, majority never dislodges possession (`monetary_ignores_rov`).
+::: {.theorem #thm:cf2-census title="CF2 census on three arguments"}
+For every one of the 512 attack relations on three arguments, self-attacks included, the set of CF2 extensions is non-empty and contains every stable extension (`census_three`, decided by the kernel).
+:::
 
-## Kinyan: modes of acquisition
+Rabbinic uncertainty is handled by rules, not probabilities [@gabbay2011uncertainty].
+
+::: {.proposition #prop:safek title="Rules for doubt"}
+A doubt in a Torah-level matter is resolved stringently: an action is permitted only if every possible state permits it (`deoraita_conservative`). A doubt in a rabbinic matter is resolved leniently, and a Torah-level permission implies the rabbinic one whenever some state is possible (`deoraita_implies_derabbanan`). In monetary law, majority never dislodges possession (`monetary_ignores_rov`).
+:::
+
+## Kinyan: modes of acquisition, with the dispute located exactly
 
 Mishnah Kiddushin 1:3–5 lists the acts that transfer ownership. Land and a Canaanite slave pass by money, deed or possession. Movables pass by pulling. A large animal passes by handing over. For a small animal the text records a dispute: R. Meir and R. Eliezer require lifting, and the Sages accept pulling. `Scripture.Talmudic.Kinyan` encodes only what the text lists, as a decidable `acquires : Opinion → Asset → Mode → Bool`, and proves one theorem per clause against the Hebrew and English of the Sefaria export.
 
-- **The dispute is exactly where the text puts it.** Over all inputs, the two opinions differ precisely on a small animal by pulling or by lifting (`dispute_literal`). Sefaria's English renders the Sages as "by pulling *also*", while the Hebrew names only pulling. The reading is therefore a parameter, and under the inclusive reading the disagreement shrinks to the pulling cell alone (`dispute_inclusive`).
-- **Specificity is non-monotonic.** Animals are movables, so the general rule of 1:5 ("only by pulling") and the animal rules of 1:4 overlap. The specific rules win, and refining "movable" to "animal" retracts conclusions (`specificity_defeats_general`).
-- ***Agav* is monotone in the bundle.** Movables pass together with land acquired by money, deed or possession in the same act, never without land and never the other way round (`agav_requires_land`). Adding items to a deal never undoes an acquisition (`acquiredIn_mono`, a general proof).
+::: {.theorem #thm:kinyan-dispute title="The dispute is exactly where the text puts it"}
+For all assets $a$ and modes $m$, R. Meir's and the Sages' verdicts differ if and only if $a$ is a small animal and $m$ is pulling or lifting (`dispute_literal`). Under the inclusive reading of the Sages ("by pulling *also*", as in Sefaria's English) they differ only on pulling (`dispute_inclusive`).
+:::
 
-## Mīmāṃsā deontics and the *śyena*
+::: {.proposition #prop:specificity title="Specificity is non-monotonic"}
+Animals are movables, so the general rule of 1:5 ("only by pulling") and the animal rules of 1:4 overlap; the specific rules win, and refining "movable" to "animal" retracts conclusions (`specificity_defeats_general`).
+:::
 
-The Veda enjoins the *śyena* rite on one who desires to harm an enemy, and it also commands *na hiṃsyāt sarvā bhūtāni*: harm no living being. In Standard Deontic Logic with factual detachment, the two commands are jointly **inconsistent** on every serial frame (`sdl_syena_collapse`, a direct consequence of axiom D).
+::: {.proposition #prop:agav title="Agav"}
+Movables pass together with land acquired by money, deed or possession in the same act, never without land and never the other way round (`agav_requires_land`); adding items to a deal never undoes an acquisition (`acquiredIn_mono`).
+:::
 
-Following the Mīmāṃsā analysis [@ciabattoni2015mimamsa; @vanberkel2023deontic], we use preference-based dyadic obligation [@hansson1969deontic]. O(A/B) holds when every best B-world is an A-world. On finite ranked models the following hold:
+## Rabbi Ishmael's middot as inference schemes
+
+`Scripture.Talmudic.Middot` formalizes five of Rabbi Ishmael's thirteen hermeneutical rules as inference schemes over explicit data.
+
+::: {.theorem #thm:dayyo title="Dayyo is exact"}
+*Kal va-ḥomer* projects a known penalty from a lighter to a weightier case. With the *dayyo* restriction ("it suffices that the derived be like its source") the projection is capped, and the cap is exact: for every weightier case the capped inference returns precisely the source's penalty (`dayyo_exact`), whereas without the cap the derived penalty can exceed it (`no_dayyo_exceeds`).
+:::
+
+::: {.example #ex:miriam title="Miriam, Num 12:14"}
+A father's rebuke carries 7 days of exclusion; for the doubled severity of a divine rebuke the uncapped projection gives 14 days and the capped one 7, which is the Torah's own verdict (`miriam_uncapped`, `miriam_dayyo`).
+:::
+
+::: {.proposition #prop:gezerah title="Gezerah shavah links do not compose"}
+For a fixed shared term, transferring a law between verses that contain it is a congruence (`transfer_congr`) that never removes a law (`transfer_extends`); but "shares some term" is not transitive across different terms, so two links do not compose into one (`sharesSome_not_transitive`).
+:::
+
+*Binyan av* is a conservative extension, antitone in the paradigm's relevant features, and it adds nothing when the paradigm lacks the law (`binyan_extends`, `binyan_antitone`, `binyan_needs_paradigm`).
+
+::: {.theorem #thm:kelal title="General and particular"}
+*Kelal u-ferat* (general then particular) and *perat u-khelal* (particular then general) give the same extension if and only if the particular exhausts the general (`orders_coincide_iff`); in every case the former is contained in the latter (`kelal_le_perat`). On the standard examples, Lev 1:2 excludes the wild animal and Exod 22:9 includes it (`lev_1_2`, `exod_22_9`).
+:::
+
+## Farāʾiḍ: Qurʾānic inheritance, distributed exactly
+
+`Scripture.Islamic.Faraid` makes Qurʾānic inheritance executable for the principal heirs: spouses, sons and daughters, parents, full brothers and sisters, and uterine siblings. Fixed shares follow Q 4:11, 4:12 and 4:176, exclusion (*ḥajb*) removes uterine siblings in the presence of children or the father and full siblings in the presence of sons or the father, and the agnatic residue (*ʿaṣaba*) passes in order of priority, with a son taking twice a daughter. When the fixed shares exceed the estate they are reduced proportionally (*ʿawl*); when they fall short and no residuary remains, the surplus is returned (*radd*), to every fixed-share heir in ʿUthmān's view and to all but the spouse in the majority view, which is a parameter.
+
+::: {.definition #def:faraid-base title="The jurists' base"}
+Every Qurʾānic share denominator divides 24 (`quranic_denominators_divide_24`), so every fixed share is an exact numerator over the base (*aṣl*) of 24; a distribution is a list of numerators over a common denominator $D$.
+:::
+
+::: {.theorem #thm:faraid title="Exact and proportional distribution"}
+For every configuration of the modelled heirs and either *radd* opinion: (i) the final numerators sum exactly to the common denominator, so the whole estate is distributed (`sum_eq_den`); (ii) under *ʿawl* every heir's share $k/D$ is at most its Qurʾānic $k/24$, and all shares are rescaled by one common factor (`awl_never_increases`, `awl_proportional`); (iii) under majority *radd* the eligible heirs' shares rise in the ratio of their Qurʾānic shares while the spouse keeps exactly its own (`radd_never_decreases`, `radd_proportional`, `radd_spouse_unchanged`); and (iv) whenever sons and daughters inherit together, each son receives exactly twice a daughter (`son_double_daughter`).
+:::
+
+::: {.example #ex:minbariyya title="al-minbariyya"}
+A wife, two daughters and both parents: the fixed shares total 27/24, so the base rises to {{dom.faraid.minbariyya.den}} and the wife's eighth becomes {{dom.faraid.minbariyya.wives}}/{{dom.faraid.minbariyya.den}}, a ninth; the daughters receive {{dom.faraid.minbariyya.daughters}}/{{dom.faraid.minbariyya.den}} and each parent {{dom.faraid.minbariyya.father}}/{{dom.faraid.minbariyya.den}} (`minbariyya_awl`).
+:::
+
+The kernel also reproduces the two *ʿumariyyatān*, in which the mother takes a third of what remains after the spouse (`umariyyatan`), *al-mubāhala* with its base of {{dom.faraid.mubahala.den}} (`mubahala_awl`), and *radd* with a wife, whose majority-view base is {{dom.faraid.radd_with_a_wife.den}} (`radd_wife`). Grandparents, grandchildren and consanguine siblings are not modelled, so *al-akdariyya* and the *mushtaraka* are out of scope; neither are bequests, debts or impediments.
+
+![Named inheritance cases as share bars: each bar is one case, divided into the heirs' exact shares of the estate after ʿawl or radd.](../../output/figures/faraid.png){#fig:faraid width=90%}
+
+## Mīmāṃsā deontics: the *śyena*, bMDL and a decidable sequent calculus
+
+The Veda enjoins the *śyena* rite on one who desires to harm an enemy, and it also commands *na hiṃsyāt sarvā bhūtāni*: harm no living being.
+
+::: {.proposition #prop:sdl-collapse title="SDL cannot hold the śyena"}
+In Standard Deontic Logic with factual detachment, the two commands are jointly inconsistent on every serial frame (`sdl_syena_collapse`, a direct consequence of axiom D).
+:::
+
+Following the Mīmāṃsā analysis [@ciabattoni2015mimamsa; @vanberkel2023deontic], we use preference-based dyadic obligation [@hansson1969deontic].
+
+::: {.definition #def:dyadic title="Dyadic obligation"}
+On a finite ranked model, $O(A/B)$ holds when every best $B$-world is an $A$-world.
+:::
+
+On finite ranked models the following hold:
 
 - best worlds exist (`best_exists`), and D holds for each condition (`obl_D`);
 - the two commands are jointly satisfiable, and there is no obligation of the absurd (`syena_consistent`);
@@ -75,18 +171,53 @@ Following the Mīmāṃsā analysis [@ciabattoni2015mimamsa; @vanberkel2023deont
 
 Specificity separates the *śyena* from the *agnīṣomīya* animal sacrifice. A *duty* (*nitya*) restricts a general prohibition within its own domain, but an optional, desire-based rite (*kāmya*) does not. The kernel checks both verdicts (`agnisomiya_no_violation`, `syena_violation`). This module is a semantic reconstruction in the spirit of the cited calculi, not a port of them.
 
-**bMDL as a deep embedding.** `Scripture.Vedic.BMDL` ports the logic itself. Basic Mīmāṃsā deontic logic extends S4 with a dyadic $O(\varphi/\theta)$ and three schemata drawn from Mīmāṃsā hermeneutics [@ciabattoni2015mimamsa]:
+**bMDL as a deep embedding.** `Scripture.Vedic.BMDL` ports the logic itself.
 
-1. $(\Box(\varphi \to \psi) \wedge O(\varphi/\theta)) \to O(\psi/\theta)$, closure under necessary consequence;
-2. $\Box(\psi \to \neg\varphi) \to \neg(O(\varphi/\theta) \wedge O(\psi/\theta))$, the "half-hen" principle that incompatible acts are not both enjoined under one condition;
-3. $(\Box(\psi \leftrightarrow \theta) \wedge O(\varphi/\psi)) \to O(\varphi/\theta)$, substitution of necessarily equivalent conditions.
+::: {.definition #def:bmdl title="Basic Mīmāṃsā deontic logic"}
+bMDL extends S4 with a dyadic operator $O(\varphi/\theta)$ and three schemata drawn from Mīmāṃsā hermeneutics [@ciabattoni2015mimamsa]: closure under necessary consequence, the "half-hen" principle that incompatible acts are not both enjoined under one condition, and substitution of necessarily equivalent conditions:
 
-Formulas are a deep embedding. Models are the paper's m-frames, an S4 relation with a neighbourhood function satisfying five conditions, over `Fin n`. The Hilbert system is proved sound for every finite m-model (`soundness`), and the D-form $\neg O(\bot/\theta)$ is derived syntactically from axiom (2) (`deriv_D`). Kernel-checked deciders for the m-frame conditions, for tautologies and for validity in a finite model are each proved correct. On the *śyena*, $O(\neg\mathit{harm}/\top)$, $O(\mathit{\acute{s}yena}/\mathit{desire})$ and $\Box(\mathit{\acute{s}yena} \to \mathit{harm})$ are refuted by an actual bMDL derivation once the desire is necessary (`syena_conflict`). Without $\Box\mathit{desire}$, a two-world m-model satisfies all three, so bMDL does not refute them (`syena_consistent`), and the prohibition does not strengthen to the desire condition (`no_strengthening`). The formula set is our encoding of the case.
+\begin{equation}
+\label{eq:bmdl-1}
+(\Box(\varphi \to \psi) \wedge O(\varphi/\theta)) \to O(\psi/\theta),
+\end{equation}
 
-**The sequent calculus GbMDL.** `Scripture.Vedic.GbMDL` adds the paper's cut-free sequent calculus: the G3 propositional rules and the rules 4, T, Mon, D₁ and D₂, with sequents read as sets, so weakening and contraction are admissible. Every rule, cut included, is sound for finite m-models. Completeness of the *cut-free* calculus is proved with a canonical countermodel whose worlds are the saturated underivable sequents over the subformulas. Its neighbourhood function satisfies the five m-frame conditions precisely because Mon, D₁ and D₂ do not apply. Three consequences follow:
+\begin{equation}
+\label{eq:bmdl-2}
+\Box(\psi \to \neg\varphi) \to \neg(O(\varphi/\theta) \wedge O(\psi/\theta)),
+\end{equation}
 
-- cut is admissible (`cut_admissible`), proved semantically rather than by syntactic cut elimination;
-- every Hilbert theorem has a cut-free derivation (`hilbert_embedding`);
-- a non-theorem fails in a model with at most $4^n$ worlds for $n$ subformulas (`fmp`).
+\begin{equation}
+\label{eq:bmdl-3}
+(\Box(\psi \leftrightarrow \theta) \wedge O(\varphi/\psi)) \to O(\varphi/\theta).
+\end{equation}
 
-A saturation procedure over those finitely many sequents is proved sound and complete (`dec_iff`), so derivability and validity are decidable, and the kernel runs it on axioms T and 4 and on $\neg O(\bot/p)$. The translation from sequents back to the Hilbert system and the paper's EXPTIME bound are not mechanized. The later logics LPr and LKu [@vanberkel2023deontic] are not formalized, because their axioms could not be read from the build environment.
+Its models are the paper's m-frames: an S4 relation with a neighbourhood function satisfying five conditions, here over `Fin n`.
+:::
+
+::: {.theorem #thm:bmdl-sound title="bMDL is sound"}
+Every bMDL theorem is valid in every finite m-model (`soundness`), and the D-form $\neg O(\bot/\theta)$ is derivable syntactically from the half-hen schema of [@def:bmdl] (`deriv_D`).
+:::
+
+Kernel-checked deciders for the m-frame conditions, for tautologies and for validity in a finite model are each proved correct.
+
+::: {.proposition #prop:syena-bmdl title="The śyena in bMDL"}
+The set $\{O(\neg\mathit{harm}/\top),\ O(\mathit{\acute{s}yena}/\mathit{desire}),\ \Box(\mathit{\acute{s}yena} \to \mathit{harm}),\ \Box\mathit{desire}\}$ is refuted by a bMDL derivation (`syena_conflict`); without $\Box\mathit{desire}$ a two-world m-model satisfies the first three, so bMDL does not refute them (`syena_consistent`); and $O(\neg\mathit{harm}/\top) \to O(\neg\mathit{harm}/\mathit{desire})$ is not a theorem (`no_strengthening`).
+:::
+
+The formula set is our encoding of the case.
+
+**The sequent calculus GbMDL.** `Scripture.Vedic.GbMDL` adds the paper's cut-free sequent calculus: the G3 propositional rules and the rules 4, T, Mon, D₁ and D₂, with sequents read as sets, so weakening and contraction are admissible. Every rule, cut included, is sound for finite m-models.
+
+::: {.theorem #thm:gbmdl-complete title="Completeness of cut-free GbMDL"}
+A sequent is derivable in cut-free GbMDL if and only if it is valid in every finite m-model (`gderiv_iff_svalid`). The proof builds a canonical countermodel whose worlds are the saturated underivable sequents over the subformulas; its neighbourhood function satisfies the five m-frame conditions precisely because Mon, D₁ and D₂ do not apply.
+:::
+
+::: {.corollary #cor:gbmdl title="Cut admissibility, embedding and finite models"}
+(i) Cut is admissible in GbMDL (`cut_admissible`), proved semantically rather than by syntactic cut elimination; (ii) every Hilbert theorem of bMDL has a cut-free derivation (`hilbert_embedding`); (iii) a non-theorem with $n$ subformulas fails in an m-model with at most $4^n$ worlds (`fmp`).
+:::
+
+::: {.theorem #thm:gbmdl-dec title="Decidability"}
+A saturation procedure over the finitely many subformula sequents is sound and complete for cut-free derivability (`dec_iff`), so derivability in GbMDL and validity in finite m-models are decidable.
+:::
+
+The kernel runs the procedure of [@thm:gbmdl-dec] on axioms T and 4 and on $\neg O(\bot/p)$. The translation from sequents back to the Hilbert system and the paper's EXPTIME bound are not mechanized. The later logics LPr and LKu [@vanberkel2023deontic] are not formalized, because their axioms could not be read from the build environment.
