@@ -1,6 +1,6 @@
 {
   "measured": {
-    "bibliography_entries": 56,
+    "bibliography_entries": 58,
     "citations": {
       "items": 28,
       "partial_items": 10,
@@ -9,49 +9,49 @@
       "verified_items": 18
     },
     "corpus_units": 17,
-    "formalization_map_claims": 63,
+    "formalization_map_claims": 85,
     "gates": {
-      "declarations_audited": 4397,
-      "gate0_registered_modules": 37
+      "declarations_audited": 5777,
+      "gate0_registered_modules": 44
     },
     "lean": {
-      "examples": 32,
-      "lean_files": 41,
-      "lean_lines": 5077,
+      "examples": 33,
+      "lean_files": 48,
+      "lean_lines": 7949,
       "per_layer": {
         "0": {
           "examples": 5,
-          "lines": 841,
+          "lines": 859,
           "modules": 8,
-          "theorems": 25
+          "theorems": 26
         },
         "1": {
           "examples": 20,
-          "lines": 898,
-          "modules": 5,
-          "theorems": 53
+          "lines": 1469,
+          "modules": 6,
+          "theorems": 76
         },
         "2": {
-          "examples": 4,
-          "lines": 537,
-          "modules": 4,
-          "theorems": 21
+          "examples": 5,
+          "lines": 1692,
+          "modules": 6,
+          "theorems": 51
         },
         "3": {
           "examples": 3,
-          "lines": 1124,
-          "modules": 7,
-          "theorems": 62
+          "lines": 2126,
+          "modules": 10,
+          "theorems": 122
         },
         "4": {
           "examples": 0,
-          "lines": 1383,
-          "modules": 13,
-          "theorems": 92
+          "lines": 1488,
+          "modules": 14,
+          "theorems": 99
         }
       },
-      "registered_modules": 37,
-      "theorems": 253
+      "registered_modules": 44,
+      "theorems": 374
     },
     "ledger": {
       "axiom_usage": {
@@ -61,12 +61,50 @@
         "propext": 50,
         "sorryAx": 1
       },
-      "layer4_theorems": 93
+      "layer4_theorems": 100
+    },
+    "shards": {
+      "by_shard": {
+        "dhp": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 423,
+          "units": 423
+        },
+        "mishnah_berakhot": {
+          "duplicate_texts": 0,
+          "nfc_changes": 57,
+          "source_units": 57,
+          "units": 57
+        },
+        "oshb": {
+          "duplicate_texts": 281,
+          "morph_codes": 3464,
+          "nfc_changes": 23011,
+          "source_units": 23213,
+          "units": 22932
+        },
+        "quran": {
+          "duplicate_texts": 179,
+          "nfc_changes": 5657,
+          "source_units": 6236,
+          "units": 6057
+        },
+        "sblgnt": {
+          "apparatus_units": 6934,
+          "duplicate_texts": 14,
+          "nfc_changes": 27,
+          "source_units": 7939,
+          "units": 7925
+        }
+      },
+      "total_source_units": 37868,
+      "total_units": 37394
     }
   },
   "python": {
     "coverage_percent": 99.5,
-    "tests_passed": 81
+    "tests_passed": 133
   },
   "schema": "lean-scripture-evidence-v1"
 }

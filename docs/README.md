@@ -51,8 +51,8 @@ uv run --locked --extra dev pytest tests/ --cov=src --cov-fail-under=90
 A successful `lake build` prints both gate reports:
 
 ```
-Gate 0 ok: 37 registered modules, imports respect the layer order
-Gates 2–3 ok: 4397 declarations audited; sorryAx confined to [...revelation_22_20]
+Gate 0 ok: 44 registered modules, imports respect the layer order
+Gates 2–3 ok: 5777 declarations audited; sorryAx confined to [...revelation_22_20]
 ```
 
 It also prints exactly one warning, `declaration uses 'sorry'`, for `revelation_22_20`. That `sorry` is the one tracked open goal.

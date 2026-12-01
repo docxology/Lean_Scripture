@@ -24,6 +24,26 @@ Elaborating each verse of a large corpus as a top-level definition exhausts the 
 
 The committed sample is deliberately small and in the public domain. It holds Genesis, John, Psalms and Malachi in the KJV, the consonantal Leningrad text of Genesis 1:1, a Mishnah incipit, unvocalized Qurʾān 1:1 and al-Bukhārī 1, Ṛgveda 1.1.1, Dhammapada 1, Tattvārthasūtra 1.1, and passages from the Daodejing, Mozi 45 and Yijing hexagram 1. Full corpora go through the same pipeline under their own licences and are not committed.
 
+## Pinned-upstream shards
+
+Five larger corpora are fetched at pinned commits (or, for object storage, pinned by the SHA-256 of every file in `data/upstream/sources.lock.json`) and packed by `scripts/corpora.py` into one `SCRB` shard each. Each shard comes with a manifest and a locus table that maps every source reference to its content address.
+
+| Shard | Upstream | Source units | Content addresses |
+|---|---|---:|---:|
+| `oshb` | Westminster Leningrad Codex with OSHB morphology [@oshb] | 23,213 | 22,932 |
+| `sblgnt` | SBL Greek New Testament | 7,939 | 7,925 |
+| `quran` | Tanzil *simple* text, stored verbatim | 6,236 | 6,057 |
+| `dhp` | Dhammapada, Mahāsaṅgīti root (SuttaCentral) | 423 | 423 |
+| `mishnah_berakhot` | Mishnah Berakhot (Sefaria export) | 57 | 57 |
+
+Together the shards hold 37,394 distinct addresses for 37,868 source units. A repeated verse is one text and therefore one address, and the locus table still resolves every reference. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of 23,011 of the 23,213 Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil licence forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered 5,657 of its verses.
+
+The shards are too large to elaborate, so their invariants are discharged by a checker whose soundness is a kernel theorem:
+
+$$\mathtt{verify}\ b = \mathtt{true} \implies \text{uids pairwise distinct} \wedge \forall i,\ \mathrm{uid64}(\mathrm{text}_i) = \mathrm{uid}_i \qquad (\texttt{verify\_sound}).$$
+
+CI fetches the pinned upstreams, rebuilds every shard byte for byte and runs the compiled checker over all of them. GRETIL and CText were unreachable from the build environment and are not yet sharded.
+
 `Blob.lookup` shows the `@[implemented_by]` pattern. The kernel sees a linear-scan specification, while compiled code runs a binary search. Because `implemented_by` is a trusted compiler pragma, we do not claim it is verified. The `verify` executable re-checks the sample instead.
 
 ## Certified alignments
@@ -46,7 +66,9 @@ Open Scriptures Hebrew Bible tags such as `HVqp3ms` (Hebrew, verb, qal, perfect,
 
 $$\forall m,\ \mathtt{parse}(\mathtt{print}(m)) = \mathtt{some}\ m \qquad (\texttt{parse\_print}),$$
 
-and hence `print_injective`: distinct analyses never share a code. The proof is compositional. Each one-character field code has a proven inverse, each segment parses from the front of the stream (`parseSeg_toChars`), and a fuel argument handles `/`-separated sequences. Coverage includes the seven major stems, all eleven verb-form letters, nouns, adjectives, pronouns, particles and suffixes. Rarer stems are *rejected* rather than mis-tagged (`parse "HVop3ms" = none`). The Genesis 1:1 tags are kernel-checked regression examples.
+and hence `print_injective`: distinct analyses never share a code. The proof is compositional. Each one-character field code has a proven inverse, each segment parses from the front of the stream (`parseSeg_toChars`), and a fuel argument handles `/`-separated sequences. The abstract syntax covers the full OSHB tag set: all 27 Hebrew and 26 Aramaic stems (`Stem.ofCode_code`), every verb-form letter, nouns, proper names, adjectives, pronouns, particles, prepositions with and without the article, and the suffix types. Optional fields absent from a code are typed `none` and printed as OSHB's placeholder.
+
+Coverage is measured, not asserted. `Reports/Export.lean` runs the verified parser over every distinct morphology code in the committed `oshb` shard. All 3,464 codes (2,946 Hebrew, 518 Aramaic), covering all 306,774 tagged words of the codex, parse, print back to the identical string, and pass the well-formedness check. The same run counts 74,101 verbal forms in 42 attested stems, of which the qal accounts for 50,430 (see *Statistics and visualizations*).
 
 ## Pāṇinian vowel sandhi
 
@@ -70,7 +92,25 @@ The rewrite system is **total** on vowel junctions (`rewrite_total`) and **termi
 - *ne + anam → nayanam*;
 - *po + anam → pavanam*.
 
-Rule priority is observable: for *i + i*, 6.1.101 pre-empts 6.1.77, and for *a + e*, 6.1.88 pre-empts 6.1.87. This is a fragment. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and this module is its template.
+Rule priority is observable: for *i + i*, 6.1.101 pre-empts 6.1.77, and for *a + e*, 6.1.88 pre-empts 6.1.87.
+
+## The tripādī: retroflexion, contact assimilation and accent
+
+`Scripture.Vedic.Tripadi` continues into the last three quarters of book 8, where rules apply strictly in sūtra order. It models nine sūtras over a phoneme stream with pada and compound boundaries:
+
+- 8.3.34 *visarjanīyasya saḥ* (visarga to *s* before a voiceless consonant);
+- 8.4.1–2 *raṣābhyāṃ no ṇaḥ samānapade* and *aṭkupvāṅnumvyavāye 'pi* (retroflexion of *n* after *r*, *ṛ* or *ṣ* in the same pada, across vowels, *h y v r*, velars, labials, *ā* and *num*), with 8.4.37 *padāntasya* (never at pada end);
+- 8.4.40 *stoḥ ścunā ścuḥ* and 8.4.41 *ṣṭunā ṣṭuḥ* (palatal and retroflex contact assimilation), with 8.4.44 *śāt* (no palatalization after *ś*);
+- 6.1.158 *anudāttaṃ padam ekavarjam* and 8.4.66 *udāttād anudāttasya svaritaḥ* (one udātta per pada; svarita after it).
+
+Every derivation returns the trace of sūtras that fired. *rāmaḥ ca* passes through 8.3.34 and then 8.4.40 to *rāmaś ca* (`ramas_ca`). Feeding the vowel-sandhi output *rāma + ina* into the tripādī yields *rāmeṇa*, so 6.1.87 feeds ṇatva (`ramena`). Blocking is checked as well: *arcanā*, *darśana* and *rathena* keep their dental *n*, and *praśna* keeps its *n* only because of 8.4.44 (`prasna_without_8_4_44` shows the form the pass would produce without it). Four results hold for every input, not just the examples:
+
+- ṇatva changes nothing but *n* to *ṇ* (`natva_neutral`);
+- without a trigger it is the identity (`natva_untriggered`);
+- it never touches the final phoneme (`natva_padanta`);
+- a pada accented by 6.1.158 and 8.4.66 keeps exactly one udātta (`accent_one_udatta`), as in Ṛgveda 1.1.1 *agním īḷe* (`agnim_ile`).
+
+Not modelled: the optional visarga forms of 8.3.35–37, ṇatva across compound members (8.4.3 ff.; the name *rāmāyaṇa* is given as one unit), 8.4.42–43, 8.4.63, pracaya, and the lexical placement of the accent, which is input. Both modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
 
 ## Tajwīd: *nūn sākinah* and *tanwīn*
 

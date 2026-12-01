@@ -8,14 +8,21 @@ and fails on any difference.
 |---|---|---|---|---|
 | L0 | All | Content uids are strictly ordered, hence collision-free | `uids_nodup` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:50`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L50) |
 | L0 | All | Every generated row is a well-formed locus of its tradition | `all_wellFormed` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:54`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L54) |
+| L0 | All | An accepted shard is collision-free and every payload re-hashes to its uid | `verify_sound` | [`lean/Scripture/Core/Corpus/Blob.lean:165`](../lean/Scripture/Core/Corpus/Blob.lean#L165) |
 | L0 | All | Partial isomorphisms compose | `trans` | [`lean/Scripture/Core/Corpus/PartialIso.lean:41`](../lean/Scripture/Core/Corpus/PartialIso.lean#L41) |
 | L0 | Biblical | MT↔LXX psalm numbering is a certified partial bijection (144 of 150 psalms align one-to-one) | `psalms_bijective_count` | [`lean/Scripture/Biblical/Versification.lean:77`](../lean/Scripture/Biblical/Versification.lean#L77) |
 | L0 | Biblical | English Malachi 4:5 = Hebrew Malachi 3:23 | `elijah_verse` | [`lean/Scripture/Biblical/Versification.lean:119`](../lean/Scripture/Biblical/Versification.lean#L119) |
-| L1 | Biblical | OSHB morphology codes round-trip (parse ∘ print = some) | `parse_print` | [`lean/Scripture/Biblical/Morphology.lean:309`](../lean/Scripture/Biblical/Morphology.lean#L309) |
-| L1 | Biblical | Distinct morphological analyses never share a code | `print_injective` | [`lean/Scripture/Biblical/Morphology.lean:314`](../lean/Scripture/Biblical/Morphology.lean#L314) |
+| L1 | Biblical | OSHB morphology codes round-trip (parse ∘ print = some) | `parse_print` | [`lean/Scripture/Biblical/Morphology.lean:454`](../lean/Scripture/Biblical/Morphology.lean#L454) |
+| L1 | Biblical | Distinct morphological analyses never share a code | `print_injective` | [`lean/Scripture/Biblical/Morphology.lean:459`](../lean/Scripture/Biblical/Morphology.lean#L459) |
+| L1 | Biblical | Every Hebrew and Aramaic stem letter decodes back to its stem | `ofCode_code` | [`lean/Scripture/Biblical/Morphology.lean:119`](../lean/Scripture/Biblical/Morphology.lean#L119) |
 | L1 | Vedic | Pāṇinian vowel sandhi covers every vowel junction | `rewrite_total` | [`lean/Scripture/Vedic/Panini.lean:127`](../lean/Scripture/Vedic/Panini.lean#L127) |
 | L1 | Vedic | Every sandhi step strictly decreases a well-founded measure | `step_decreases` | [`lean/Scripture/Vedic/Panini.lean:172`](../lean/Scripture/Vedic/Panini.lean#L172) |
 | L1 | Vedic | Every derivation ends in a hiatus-free normal form | `derive_normal` | [`lean/Scripture/Vedic/Panini.lean:217`](../lean/Scripture/Vedic/Panini.lean#L217) |
+| L1 | Vedic | Tripādī ṇatva rewrites nothing but n ↦ ṇ | `natva_neutral` | [`lean/Scripture/Vedic/Tripadi.lean:263`](../lean/Scripture/Vedic/Tripadi.lean#L263) |
+| L1 | Vedic | 8.4.37 padāntasya: the final phoneme is never retroflexed | `natva_padanta` | [`lean/Scripture/Vedic/Tripadi.lean:288`](../lean/Scripture/Vedic/Tripadi.lean#L288) |
+| L1 | Vedic | 8.4.44 śāt blocks palatalization in praśna | `prasna_without_8_4_44` | [`lean/Scripture/Vedic/Tripadi.lean:410`](../lean/Scripture/Vedic/Tripadi.lean#L410) |
+| L1 | Vedic | 8.3.34 feeds 8.4.40: rāmaḥ ca → rāmaś ca | `ramas_ca` | [`lean/Scripture/Vedic/Tripadi.lean:400`](../lean/Scripture/Vedic/Tripadi.lean#L400) |
+| L1 | Vedic | 6.1.158 + 8.4.66 leave exactly one udātta per pada | `accent_one_udatta` | [`lean/Scripture/Vedic/Tripadi.lean:363`](../lean/Scripture/Vedic/Tripadi.lean#L363) |
 | L1 | Islamic | Nūn-sākinah rules partition the 28 consonants (6+6+1+15) | `partition_exact` | [`lean/Scripture/Islamic/Tajwid.lean:67`](../lean/Scripture/Islamic/Tajwid.lean#L67) |
 | L1 | Chinese | Nuclear-hexagram map reaches {Qian, Kun, Jiji, Weiji} in two steps | `nuclear_two_steps` | [`lean/Scripture/Chinese/Yijing.lean:101`](../lean/Scripture/Chinese/Yijing.lean#L101) |
 | L1 | Chinese | Exactly 8 hexagrams are reversal-symmetric | `reversal_symmetric_count` | [`lean/Scripture/Chinese/Yijing.lean:94`](../lean/Scripture/Chinese/Yijing.lean#L94) |
@@ -23,6 +30,8 @@ and fails on any difference.
 | L2 | All | Rank-certified transmission graphs are acyclic | `no_cycle` | [`lean/Scripture/Core/Provenance/Graph.lean:89`](../lean/Scripture/Core/Provenance/Graph.lean#L89) |
 | L2 | All | Weak Menger duality: disjoint chains ≤ any hitting set | `disjoint_le_cut` | [`lean/Scripture/Core/Provenance/Corroboration.lean:48`](../lean/Scripture/Core/Provenance/Corroboration.lean#L48) |
 | L2 | Islamic | A shared bottleneck narrator caps corroboration at 1 | `bottleneck` | [`lean/Scripture/Core/Provenance/Corroboration.lean:71`](../lean/Scripture/Core/Provenance/Corroboration.lean#L71) |
+| L2 | All | The reachability cut checker is sound | `cut_sound` | [`lean/Scripture/Core/Provenance/Menger.lean:183`](../lean/Scripture/Core/Provenance/Menger.lean#L183) |
+| L2 | All | An exact Menger certificate bounds every disjoint chain family | `maximal` | [`lean/Scripture/Core/Provenance/Menger.lean:225`](../lean/Scripture/Core/Provenance/Menger.lean#L225) |
 | L2 | Islamic | The ḥadīth of intentions is gharīb at its narrowest point | `intentions_corroboration_le_one` | [`lean/Scripture/Islamic/Isnad.lean:142`](../lean/Scripture/Islamic/Isnad.lean#L142) |
 | L2 | Islamic | A temporally impossible link refutes the chain (inqiṭāʿ) | `forged_link_refuted` | [`lean/Scripture/Islamic/Isnad.lean:85`](../lean/Scripture/Islamic/Isnad.lean#L85) |
 | L2 | Biblical | Earliest Greek witness lacking the Pericope Adulterae (c. 200) | `pa_earliest_lacking` | [`lean/Scripture/Biblical/Apparatus.lean:104`](../lean/Scripture/Biblical/Apparatus.lean#L104) |
@@ -38,14 +47,27 @@ and fails on any difference.
 | L3 | Talmudic | Even loops admit exactly two | `evenLoop_two_stable` | [`lean/Scripture/Talmudic/Sugya.lean:58`](../lean/Scripture/Talmudic/Sugya.lean#L58) |
 | L3 | Talmudic | Temporal stamping yields a unique ruling | `stamped_unique` | [`lean/Scripture/Talmudic/Sugya.lean:90`](../lean/Scripture/Talmudic/Sugya.lean#L90) |
 | L3 | Talmudic | Torah-level doubt is resolved conservatively | `deoraita_conservative` | [`lean/Scripture/Talmudic/Sugya.lean:129`](../lean/Scripture/Talmudic/Sugya.lean#L129) |
+| L3 | Talmudic | CF2 resolves the odd loop three ways where stable semantics has none | `oddLoop_cf2` | [`lean/Scripture/Core/Logic/CF2.lean:99`](../lean/Scripture/Core/Logic/CF2.lean#L99) |
+| L3 | All | Over all 512 three-argument frameworks CF2 is non-empty and contains every stable extension | `census_three` | [`lean/Scripture/Core/Logic/CF2.lean:113`](../lean/Scripture/Core/Logic/CF2.lean#L113) |
+| L3 | Talmudic | Kiddushin 1:4: R. Meir and the Sages differ exactly on a small animal by pulling or lifting | `dispute_literal` | [`lean/Scripture/Talmudic/Kinyan.lean:145`](../lean/Scripture/Talmudic/Kinyan.lean#L145) |
+| L3 | Talmudic | Kiddushin 1:4–5: the animal rules defeat the general movables rule (non-monotonic) | `specificity_defeats_general` | [`lean/Scripture/Talmudic/Kinyan.lean:168`](../lean/Scripture/Talmudic/Kinyan.lean#L168) |
+| L3 | Talmudic | Agav: movables pass by money, deed or possession only with land acquired by the same act | `agav_requires_land` | [`lean/Scripture/Talmudic/Kinyan.lean:191`](../lean/Scripture/Talmudic/Kinyan.lean#L191) |
+| L3 | Talmudic | Agav is monotone: adding items never undoes an acquisition | `acquiredIn_mono` | [`lean/Scripture/Talmudic/Kinyan.lean:201`](../lean/Scripture/Talmudic/Kinyan.lean#L201) |
 | L3 | Vedic | SDL with detachment makes the śyena commands inconsistent | `sdl_syena_collapse` | [`lean/Scripture/Vedic/Mimamsa.lean:38`](../lean/Scripture/Vedic/Mimamsa.lean#L38) |
 | L3 | Vedic | Dyadic preference semantics keeps them consistent | `syena_consistent` | [`lean/Scripture/Vedic/Mimamsa.lean:62`](../lean/Scripture/Vedic/Mimamsa.lean#L62) |
 | L3 | Vedic | Specific duties restrict prohibitions; optional rites do not | `syena_violation` | [`lean/Scripture/Vedic/Mimamsa.lean:115`](../lean/Scripture/Vedic/Mimamsa.lean#L115) |
+| L3 | Vedic | bMDL (S4 + axioms 1–3) is sound for finite m-models | `soundness` | [`lean/Scripture/Vedic/BMDL.lean:330`](../lean/Scripture/Vedic/BMDL.lean#L330) |
+| L3 | Vedic | bMDL derives the D-form ¬O(⊥/θ) from the half-hen axiom | `deriv_D` | [`lean/Scripture/Vedic/BMDL.lean:344`](../lean/Scripture/Vedic/BMDL.lean#L344) |
+| L3 | Vedic | With □desire, bMDL refutes the śyena commands | `syena_conflict` | [`lean/Scripture/Vedic/BMDL.lean:492`](../lean/Scripture/Vedic/BMDL.lean#L492) |
+| L3 | Vedic | Without □desire, bMDL does not refute them (two-world m-model) | `syena_consistent` | [`lean/Scripture/Vedic/BMDL.lean:557`](../lean/Scripture/Vedic/BMDL.lean#L557) |
+| L3 | Vedic | The general prohibition does not strengthen to the desire condition | `no_strengthening` | [`lean/Scripture/Vedic/BMDL.lean:567`](../lean/Scripture/Vedic/BMDL.lean#L567) |
 | L4 | Biblical | Scott: necessary existence in KB | `scott_T3` | [`lean/Scripture/Core/Logic/Modal.lean:109`](../lean/Scripture/Core/Logic/Modal.lean#L109) |
 | L4 | Biblical | Scott: modal collapse in KB | `scott_modal_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:114`](../lean/Scripture/Core/Logic/Modal.lean#L114) |
 | L4 | Biblical | Scott's axioms are satisfiable | `scott_consistent` | [`lean/Scripture/Core/Logic/Modal.lean:123`](../lean/Scripture/Core/Logic/Modal.lean#L123) |
 | L4 | Biblical | Anderson: necessary existence in KTB | `anderson_T3` | [`lean/Scripture/Core/Logic/Modal.lean:187`](../lean/Scripture/Core/Logic/Modal.lean#L187) |
 | L4 | Biblical | Anderson avoids modal collapse | `anderson_avoids_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:196`](../lean/Scripture/Core/Logic/Modal.lean#L196) |
+| L4 | Biblical | Gödel's original axioms are inconsistent on every frame (K), with no axioms used | `godel_original_inconsistent` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:88`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L88) |
+| L4 | Biblical | The empty property is an original essence of everything, never a Scott essence | `empty_not_scott_essence` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:64`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L64) |
 | L4 | Buddhist | FDE: explosion fails | `explosion_fails` | [`lean/Scripture/Core/Logic/FDE.lean:73`](../lean/Scripture/Core/Logic/FDE.lean#L73) |
 | L4 | Buddhist | K3 is the non-glut sub-matrix of FDE | `k3_submatrix` | [`lean/Scripture/Core/Logic/FDE.lean:116`](../lean/Scripture/Core/Logic/FDE.lean#L116) |
 | L4 | Buddhist | The fifth value changes the consequence relation | `fifth_value_changes_logic` | [`lean/Scripture/Core/Logic/FDE.lean:170`](../lean/Scripture/Core/Logic/FDE.lean#L170) |
