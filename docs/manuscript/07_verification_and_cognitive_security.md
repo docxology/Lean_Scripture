@@ -12,7 +12,7 @@
 
 : CI gates. Gates 0, 2 and 3 run inside the kernel build.
 
-The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rather than written by hand. On this release it lists 108 Layer-4 theorems. The only axioms outside Lean's foundational three are `fiat_creation`, used by the axiom itself and by two theorems, and `sorryAx`, used by exactly one declaration. CI regenerates the ledger and the formalization map and fails on any difference.
+The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rather than written by hand. On this release it lists 93 Layer-4 entries: 92 authored theorems and the one registered axiom. Structure-field projections and elaborator-generated lemmas are audited by the gate but omitted from the ledger. The only axioms outside Lean's foundational three are `fiat_creation`, used by the axiom itself and by two theorems, and `sorryAx`, used by exactly one declaration. CI regenerates the ledger and the formalization map and fails on any difference.
 
 **Gate 4** realizes the brief's autoformalization loop [@jana2026proofbridge; @sathish2026pramana] with the kernel as the only judge. A language model, or a person, may propose a Lean rendering of a commentary, a legal derivation or a debate. The gate elaborates the proposal against the built library and appends `#print axioms` for every declared theorem. It rejects the proposal if elaboration fails, if any theorem uses `sorry`, or if any theorem depends on an axiom outside the standard three and an explicit allowance. Four fixtures exercise the gate:
 

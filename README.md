@@ -28,7 +28,7 @@ The work is organized as a strict **five-layer** dependency graph, and the axiom
 | **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, Mīmāṃsā deontics | 7 |
 | **L4** | Scott/Anderson modal metaphysics, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 13 |
 
-The release contains 5,075 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 253 named theorems and 32 kernel-checked examples. The audit covers 4,397 declarations. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
+The release contains 5,077 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 253 named theorems and 32 kernel-checked examples. The audit covers 4,397 declarations. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
 
 ## Quick start
 
@@ -71,6 +71,23 @@ Each claim below links to its declaration through [`docs/FORMALIZATION_MAP.md`](
 - **FDE and catuṣkoṭi**: the emptiness of emptiness is satisfiable. Priest's fifth value collapses only at the designation level, not at the level of consequence. This corrects the design brief.
 - **Syādvāda**: exactly seven predications, and they are *not* truth-functional.
 - **Navya-Nyāya**: delimited absence and coextension without identity, both kept out of proof-irrelevant `Prop`.
+
+## Statistics and figures
+
+`lean/Reports/Stats.lean` and `lean/Reports/Export.lean` print, from inside Lean:
+
+- per-declaration statistics: kind, axioms, sharing-aware proof sizes;
+- evaluations of the formal definitions: the psalm map, hexagram dynamics, sandhi junctions, a census of all 512 three-argument attack relations, syādvāda pairs, and the validity of ten inference forms in five logics.
+
+`scripts/stats.py` aggregates them into [`data/stats/`](data/stats/). `scripts/figures.py` draws ten figures, which appear in section 8 of the paper.
+
+```bash
+uv run --locked python scripts/stats.py            # needs a built lean/ package
+```
+
+```bash
+uv run --locked --extra dev python scripts/figures.py
+```
 
 ## Manuscript
 

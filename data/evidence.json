@@ -16,8 +16,8 @@
     },
     "lean": {
       "examples": 32,
-      "lean_files": 42,
-      "lean_lines": 5075,
+      "lean_files": 41,
+      "lean_lines": 5077,
       "per_layer": {
         "0": {
           "examples": 5,
@@ -61,12 +61,12 @@
         "propext": 50,
         "sorryAx": 1
       },
-      "layer4_theorems": 108
+      "layer4_theorems": 93
     }
   },
   "python": {
-    "coverage_percent": 99.6,
-    "tests_passed": 65
+    "coverage_percent": 99.5,
+    "tests_passed": 81
   },
   "schema": "lean-scripture-evidence-v1"
 }
