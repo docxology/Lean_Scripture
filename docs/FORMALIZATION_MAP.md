@@ -12,6 +12,8 @@ and fails on any difference.
 | L0 | All | Partial isomorphisms compose | `trans` | [`lean/Scripture/Core/Corpus/PartialIso.lean:41`](../lean/Scripture/Core/Corpus/PartialIso.lean#L41) |
 | L0 | Biblical | MT↔LXX psalm numbering is a certified partial bijection (144 of 150 psalms align one-to-one) | `psalms_bijective_count` | [`lean/Scripture/Biblical/Versification.lean:77`](../lean/Scripture/Biblical/Versification.lean#L77) |
 | L0 | Biblical | English Malachi 4:5 = Hebrew Malachi 3:23 | `elijah_verse` | [`lean/Scripture/Biblical/Versification.lean:119`](../lean/Scripture/Biblical/Versification.lean#L119) |
+| L0 | All | JDN day arithmetic: adding n days adds n; March 32 is 1 April | `gregorian_overflow` | [`lean/Scripture/Core/Calendar/JDN.lean:75`](../lean/Scripture/Core/Calendar/JDN.lean#L75) |
+| L0 | All | The 1582 reform: Julian 4 October + 1 = Gregorian 15 October | `reform_1582` | [`lean/Scripture/Core/Calendar/JDN.lean:86`](../lean/Scripture/Core/Calendar/JDN.lean#L86) |
 | L1 | Biblical | OSHB morphology codes round-trip (parse ∘ print = some) | `parse_print` | [`lean/Scripture/Biblical/Morphology.lean:454`](../lean/Scripture/Biblical/Morphology.lean#L454) |
 | L1 | Biblical | Distinct morphological analyses never share a code | `print_injective` | [`lean/Scripture/Biblical/Morphology.lean:459`](../lean/Scripture/Biblical/Morphology.lean#L459) |
 | L1 | Biblical | Every Hebrew and Aramaic stem letter decodes back to its stem | `ofCode_code` | [`lean/Scripture/Biblical/Morphology.lean:119`](../lean/Scripture/Biblical/Morphology.lean#L119) |
@@ -23,6 +25,26 @@ and fails on any difference.
 | L1 | Vedic | 8.4.44 śāt blocks palatalization in praśna | `prasna_without_8_4_44` | [`lean/Scripture/Vedic/Tripadi.lean:409`](../lean/Scripture/Vedic/Tripadi.lean#L409) |
 | L1 | Vedic | 8.3.34 feeds 8.4.40: rāmaḥ ca → rāmaś ca | `ramas_ca` | [`lean/Scripture/Vedic/Tripadi.lean:399`](../lean/Scripture/Vedic/Tripadi.lean#L399) |
 | L1 | Vedic | 6.1.158 + 8.4.66 leave exactly one udātta per pada | `accent_one_udatta` | [`lean/Scripture/Vedic/Tripadi.lean:362`](../lean/Scripture/Vedic/Tripadi.lean#L362) |
+| L1 | Christian | Gregorian Easter always falls between 22 March and 25 April | `gregorianEaster_range` | [`lean/Scripture/Christian/Computus.lean:136`](../lean/Scripture/Christian/Computus.lean#L136) |
+| L1 | Christian | Gregorian Easter is always a Sunday (independent JDN weekday) | `gregorianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:173`](../lean/Scripture/Christian/Computus.lean#L173) |
+| L1 | Christian | Julian (Orthodox) Easter is always a Sunday | `julianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:206`](../lean/Scripture/Christian/Computus.lean#L206) |
+| L1 | Christian | Gauss's algorithm agrees with the anonymous algorithm, 1583–4099 | `gauss_agrees` | [`lean/Scripture/Christian/Computus.lean:245`](../lean/Scripture/Christian/Computus.lean#L245) |
+| L1 | Judaic | Lo ADU rosh: Rosh Hashanah never falls on Sunday, Wednesday or Friday | `lo_adu_rosh` | [`lean/Scripture/Judaic/Calendar.lean:239`](../lean/Scripture/Judaic/Calendar.lean#L239) |
+| L1 | Judaic | Every Hebrew year has 353–355 or 383–385 days and is one of 14 keviyot | `yearLength_mem` | [`lean/Scripture/Judaic/Calendar.lean:244`](../lean/Scripture/Judaic/Calendar.lean#L244) |
+| L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:264`](../lean/Scripture/Judaic/Calendar.lean#L264) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 1) | `fromDays_toDays` | [`lean/Scripture/Islamic/Hijri.lean:155`](../lean/Scripture/Islamic/Hijri.lean#L155) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:178`](../lean/Scripture/Islamic/Hijri.lean#L178) |
+| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:61`](../lean/Scripture/Vedic/Pingala.lean#L61) |
+| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:195`](../lean/Scripture/Vedic/Pingala.lean#L195) |
+| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:268`](../lean/Scripture/Vedic/Pingala.lean#L268) |
+| L1 | Judaic | Atbash is an involution (up to final forms) | `atbash_atbash` | [`lean/Scripture/Judaic/Gematria.lean:110`](../lean/Scripture/Judaic/Gematria.lean#L110) |
+| L1 | Islamic | The first 22 abjad values are the 22 Hebrew values | `abjad_hebrew` | [`lean/Scripture/Islamic/Abjad.lean:57`](../lean/Scripture/Islamic/Abjad.lean#L57) |
+| L1 | Christian | Greek isopsephy follows the units–tens–hundreds law (27 letters) | `greek_place` | [`lean/Scripture/Christian/Isopsephy.lean:45`](../lean/Scripture/Christian/Isopsephy.lean#L45) |
+| L1 | Judaic | Sefer Yetzirah: 3 mothers, 7 doubles, 12 simples partition the 22 letters | `partition_counts` | [`lean/Scripture/Judaic/SeferYetzirah.lean:66`](../lean/Scripture/Judaic/SeferYetzirah.lean#L66) |
+| L1 | Judaic | Unordered pairs of any list number n(n−1)/2 | `pairs_length_mul` | [`lean/Scripture/Judaic/SeferYetzirah.lean:99`](../lean/Scripture/Judaic/SeferYetzirah.lean#L99) |
+| L1 | Judaic | The 231 gates, each joining two distinct letters | `gates_231` | [`lean/Scripture/Judaic/SeferYetzirah.lean:120`](../lean/Scripture/Judaic/SeferYetzirah.lean#L120) |
+| L1 | Judaic | The seven contraries form a fixed-point-free involution | `contrary_ne` | [`lean/Scripture/Judaic/SeferYetzirah.lean:168`](../lean/Scripture/Judaic/SeferYetzirah.lean#L168) |
+| L1 | Judaic | The three mothers correspond one-to-one to air, water and fire | `mother_element_bijective` | [`lean/Scripture/Judaic/SeferYetzirah.lean:198`](../lean/Scripture/Judaic/SeferYetzirah.lean#L198) |
 | L1 | Vedic | The obligatory form is always among the derived forms (any rule list) | `obligatory_mem_derive` | [`lean/Scripture/Vedic/Tripadi2.lean:297`](../lean/Scripture/Vedic/Tripadi2.lean#L297) |
 | L1 | Vedic | Outside names, 8.4.3-aware ṇatva coincides with 8.4.1–2 | `natvaC_nonsamjna` | [`lean/Scripture/Vedic/Tripadi2.lean:308`](../lean/Scripture/Vedic/Tripadi2.lean#L308) |
 | L1 | Vedic | 8.4.3 agaḥ: ṛc-ayana → ṛgayana, the g blocks ṇatva | `rgayana` | [`lean/Scripture/Vedic/Tripadi2.lean:388`](../lean/Scripture/Vedic/Tripadi2.lean#L388) |
@@ -47,6 +69,11 @@ and fails on any difference.
 | L3 | All | Horn closure reaches a fixpoint within n rounds | `close_closed` | [`lean/Scripture/Core/Logic/Horn.lean:148`](../lean/Scripture/Core/Logic/Horn.lean#L148) |
 | L3 | All | Closed-chapter verdicts are order-independent | `close_add_comm` | [`lean/Scripture/Core/Logic/Horn.lean:181`](../lean/Scripture/Core/Logic/Horn.lean#L181) |
 | L3 | Islamic | Wuḍūʾ alone never lifts janāba | `wudu_never_lifts_janaba` | [`lean/Scripture/Islamic/Fiqh.lean:101`](../lean/Scripture/Islamic/Fiqh.lean#L101) |
+| L3 | Islamic | Farāʾiḍ: the estate is distributed exactly in every configuration (ʿawl, radd, residue) | `sum_eq_den` | [`lean/Scripture/Islamic/Faraid.lean:190`](../lean/Scripture/Islamic/Faraid.lean#L190) |
+| L3 | Islamic | ʿAwl never increases a Qurʾānic share | `awl_never_increases` | [`lean/Scripture/Islamic/Faraid.lean:230`](../lean/Scripture/Islamic/Faraid.lean#L230) |
+| L3 | Islamic | Q 4:11: a son receives exactly twice a daughter | `son_double_daughter` | [`lean/Scripture/Islamic/Faraid.lean:302`](../lean/Scripture/Islamic/Faraid.lean#L302) |
+| L3 | Islamic | Al-minbariyya: ʿawl from 24 to 27, the wife's eighth becomes a ninth | `minbariyya_awl` | [`lean/Scripture/Islamic/Faraid.lean:349`](../lean/Scripture/Islamic/Faraid.lean#L349) |
+| L3 | Islamic | Majority radd raises eligible heirs proportionally and leaves the spouse unchanged | `radd_never_decreases` | [`lean/Scripture/Islamic/Faraid.lean:255`](../lean/Scripture/Islamic/Faraid.lean#L255) |
 | L3 | Islamic | Al-sabr wa al-taqsīm isolates intoxication as the ʿilla | `illa_is_intoxication` | [`lean/Scripture/Islamic/Fiqh.lean:148`](../lean/Scripture/Islamic/Fiqh.lean#L148) |
 | L3 | Biblical | Nadab and Abihu's strange fire is unrepresentable | `strange_fire_untypable` | [`lean/Scripture/Biblical/Levitical.lean:114`](../lean/Scripture/Biblical/Levitical.lean#L114) |
 | L3 | Biblical | Num 19:12 — no cleanness on day 7 without the day-3 sprinkling | `corpse_missing_third_day` | [`lean/Scripture/Biblical/Levitical.lean:143`](../lean/Scripture/Biblical/Levitical.lean#L143) |
@@ -61,6 +88,11 @@ and fails on any difference.
 | L3 | Talmudic | Kiddushin 1:4–5: the animal rules defeat the general movables rule (non-monotonic) | `specificity_defeats_general` | [`lean/Scripture/Talmudic/Kinyan.lean:168`](../lean/Scripture/Talmudic/Kinyan.lean#L168) |
 | L3 | Talmudic | Agav: movables pass by money, deed or possession only with land acquired by the same act | `agav_requires_land` | [`lean/Scripture/Talmudic/Kinyan.lean:191`](../lean/Scripture/Talmudic/Kinyan.lean#L191) |
 | L3 | Talmudic | Agav is monotone: adding items never undoes an acquisition | `acquiredIn_mono` | [`lean/Scripture/Talmudic/Kinyan.lean:201`](../lean/Scripture/Talmudic/Kinyan.lean#L201) |
+| L3 | Talmudic | Dayyo is exact: a capped kal va-ḥomer returns precisely the source's penalty | `dayyo_exact` | [`lean/Scripture/Talmudic/Middot.lean:75`](../lean/Scripture/Talmudic/Middot.lean#L75) |
+| L3 | Talmudic | Num 12:14: seven days with dayyo, fourteen without | `miriam_dayyo` | [`lean/Scripture/Talmudic/Middot.lean:88`](../lean/Scripture/Talmudic/Middot.lean#L88) |
+| L3 | Talmudic | Gezerah shavah is a congruence for each shared term | `transfer_congr` | [`lean/Scripture/Talmudic/Middot.lean:116`](../lean/Scripture/Talmudic/Middot.lean#L116) |
+| L3 | Talmudic | Links through different terms do not compose | `sharesSome_not_transitive` | [`lean/Scripture/Talmudic/Middot.lean:151`](../lean/Scripture/Talmudic/Middot.lean#L151) |
+| L3 | Talmudic | Kelal u-ferat and perat u-khelal coincide iff the particular exhausts the general | `orders_coincide_iff` | [`lean/Scripture/Talmudic/Middot.lean:217`](../lean/Scripture/Talmudic/Middot.lean#L217) |
 | L3 | Vedic | SDL with detachment makes the śyena commands inconsistent | `sdl_syena_collapse` | [`lean/Scripture/Vedic/Mimamsa.lean:38`](../lean/Scripture/Vedic/Mimamsa.lean#L38) |
 | L3 | Vedic | Dyadic preference semantics keeps them consistent | `syena_consistent` | [`lean/Scripture/Vedic/Mimamsa.lean:62`](../lean/Scripture/Vedic/Mimamsa.lean#L62) |
 | L3 | Vedic | Specific duties restrict prohibitions; optional rites do not | `syena_violation` | [`lean/Scripture/Vedic/Mimamsa.lean:115`](../lean/Scripture/Vedic/Mimamsa.lean#L115) |
@@ -81,6 +113,27 @@ and fails on any difference.
 | L4 | Biblical | Anderson avoids modal collapse | `anderson_avoids_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:196`](../lean/Scripture/Core/Logic/Modal.lean#L196) |
 | L4 | Biblical | Gödel's original axioms are inconsistent on every frame (K), with no axioms used | `godel_original_inconsistent` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:88`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L88) |
 | L4 | Biblical | The empty property is an original essence of everything, never a Scott essence | `empty_not_scott_essence` | [`lean/Scripture/Biblical/Theology/GodelOriginal.lean:64`](../lean/Scripture/Biblical/Theology/GodelOriginal.lean#L64) |
+| L4 | Biblical | Proslogion II: the 'greater would be conceivable' premise alone yields existence (Oppenheimer–Zalta) | `exists_from_P2_alone` | [`lean/Scripture/Biblical/Theology/Anselm.lean:89`](../lean/Scripture/Biblical/Theology/Anselm.lean#L89) |
+| L4 | Biblical | That premise forces the description to denote | `P2_implies_denotes` | [`lean/Scripture/Biblical/Theology/Anselm.lean:75`](../lean/Scripture/Biblical/Theology/Anselm.lean#L75) |
+| L4 | Biblical | Without it, the description can denote a non-existent | `P1_P3_without_P2` | [`lean/Scripture/Biblical/Theology/Anselm.lean:101`](../lean/Scripture/Biblical/Theology/Anselm.lean#L101) |
+| L4 | Biblical | Read de re, the premise no longer forces denotation | `P2_de_re_insufficient` | [`lean/Scripture/Biblical/Theology/Anselm.lean:127`](../lean/Scripture/Biblical/Theology/Anselm.lean#L127) |
+| L4 | Biblical | First Way: motion and a well-founded movers' relation give an unmoved mover | `first_mover` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:55`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L55) |
+| L4 | Biblical | The no-regress premise is indispensable (ℕ with successor) | `regress_indispensable` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:74`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L74) |
+| L4 | Biblical | The premises do not give a unique first mover | `not_unique` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:104`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L104) |
+| L4 | Biblical | Well-foundedness already implies 'moved by another' | `regress_gives_other` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:63`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L63) |
+| L4 | Islamic | Kalām: no infinite regress of causes gives an uncaused cause | `kalam_first_cause` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:120`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L120) |
+| L4 | All | Syllogistic: the 8-region Venn pattern decides validity over all finite models | `validB_iff` | [`lean/Scripture/Core/Logic/Syllogistic.lean:279`](../lean/Scripture/Core/Logic/Syllogistic.lean#L279) |
+| L4 | All | Of the 256 syllogistic forms exactly 24 are valid with existential import and 15 without | `census` | [`lean/Scripture/Core/Logic/Syllogistic.lean:360`](../lean/Scripture/Core/Logic/Syllogistic.lean#L360) |
+| L4 | All | The 24 valid forms are exactly the named moods; nine need existential import | `named_valid` | [`lean/Scripture/Core/Logic/Syllogistic.lean:367`](../lean/Scripture/Core/Logic/Syllogistic.lean#L367) |
+| L4 | All | Darapti is valid only under existential import | `darapti_needs_import` | [`lean/Scripture/Core/Logic/Syllogistic.lean:379`](../lean/Scripture/Core/Logic/Syllogistic.lean#L379) |
+| L4 | Buddhist | Dignāga's wheel: 2 valid, 2 contradictory, 5 inconclusive reasons | `wheel_counts` | [`lean/Scripture/Buddhist/Hetucakra.lean:74`](../lean/Scripture/Buddhist/Hetucakra.lean#L74) |
+| L4 | Buddhist | A reason is valid iff anvaya and vyatireka hold over the known loci | `valid_iff` | [`lean/Scripture/Buddhist/Hetucakra.lean:136`](../lean/Scripture/Buddhist/Hetucakra.lean#L136) |
+| L4 | Buddhist | A contradictory reason is pervaded by the absence of the sādhya | `contradictory_iff` | [`lean/Scripture/Buddhist/Hetucakra.lean:161`](../lean/Scripture/Buddhist/Hetucakra.lean#L161) |
+| L4 | Buddhist | The wheel agrees with Navya-Nyāya pervasion on smoke and fire | `agrees_with_vyapti` | [`lean/Scripture/Buddhist/Hetucakra.lean:239`](../lean/Scripture/Buddhist/Hetucakra.lean#L239) |
+| L4 | Stoic | Chrysippus's five indemonstrables are schematically valid | `ind4` | [`lean/Scripture/Stoic/Indemonstrables.lean:96`](../lean/Scripture/Stoic/Indemonstrables.lean#L96) |
+| L4 | Stoic | The fourth indemonstrable needs exclusive disjunction | `fourth_needs_exclusive` | [`lean/Scripture/Stoic/Indemonstrables.lean:115`](../lean/Scripture/Stoic/Indemonstrables.lean#L115) |
+| L4 | Stoic | Chrysippus's first thema, as a general metatheorem | `first_thema` | [`lean/Scripture/Stoic/Indemonstrables.lean:124`](../lean/Scripture/Stoic/Indemonstrables.lean#L124) |
+| L4 | Stoic | Affirming the consequent is invalid | `affirming_consequent_invalid` | [`lean/Scripture/Stoic/Indemonstrables.lean:109`](../lean/Scripture/Stoic/Indemonstrables.lean#L109) |
 | L4 | Biblical | Benzmüller's Gödel 1970 axioms are inconsistent with no frame premise (K) | `Inconsistency` | [`lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean:98`](../lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean#L98) |
 | L4 | Biblical | Scott: necessary existence needs only symmetry among frame conditions | `T3` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:82`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L82) |
 | L4 | Biblical | Scott: modal collapse with A1–A5 and symmetry | `MC` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:89`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L89) |
@@ -93,6 +146,26 @@ and fails on any difference.
 | L4 | Jain | Exactly seven predications, all realized | `bhanga_surjective` | [`lean/Scripture/Core/Logic/Syadvada.lean:96`](../lean/Scripture/Core/Logic/Syadvada.lean#L96) |
 | L4 | Jain | Bhaṅgas are not compositional | `not_compositional` | [`lean/Scripture/Core/Logic/Syadvada.lean:110`](../lean/Scripture/Core/Logic/Syadvada.lean#L110) |
 | L4 | Jain | The pot argument yields the seventh bhaṅga | `pot_all_three` | [`lean/Scripture/Jain/Saptabhangi.lean:35`](../lean/Scripture/Jain/Saptabhangi.lean#L35) |
+| L4 | Jain | The bhaṅga of any compound is a function of the joint standpoint pattern | `compound_of_joint` | [`lean/Scripture/Jain/Nayavada.lean:114`](../lean/Scripture/Jain/Nayavada.lean#L114) |
+| L4 | Jain | Negation is compositional on bhaṅgas (t and f swap) | `neg_compositional` | [`lean/Scripture/Jain/Nayavada.lean:135`](../lean/Scripture/Jain/Nayavada.lean#L135) |
+| L4 | Jain | The conjuncts' bhaṅgas determine the conjunction exactly for 35 of 49 pairs (one single-valued conjunct, or {asti-avaktavya, nāsti-avaktavya}) | `conj_determined_iff` | [`lean/Scripture/Jain/Nayavada.lean:232`](../lean/Scripture/Jain/Nayavada.lean#L232) |
+| L4 | Jain | The determination table holds for every standpoint family | `determined_sound` | [`lean/Scripture/Jain/Nayavada.lean:263`](../lean/Scripture/Jain/Nayavada.lean#L263) |
+| L4 | Jain | An asti conjunct is neutral for every standpoint family | `conj_asti_left` | [`lean/Scripture/Jain/Nayavada.lean:299`](../lean/Scripture/Jain/Nayavada.lean#L299) |
+| L4 | Chinese | The Daxue's regressive and progressive chains together make the eight steps equivalent | `both_equiv` | [`lean/Scripture/Chinese/Daxue.lean:82`](../lean/Scripture/Chinese/Daxue.lean#L82) |
+| L4 | Chinese | Neither chain alone makes the steps equivalent (countermodel) | `regressive_alone` | [`lean/Scripture/Chinese/Daxue.lean:144`](../lean/Scripture/Chinese/Daxue.lean#L144) |
+| L4 | Chinese | A root in disorder leaves no branch in order (其本亂而末治者否矣) | `root_disorder` | [`lean/Scripture/Chinese/Daxue.lean:77`](../lean/Scripture/Chinese/Daxue.lean#L77) |
+| L4 | Chinese | Lunyu 13.3: the rectification sorites is valid and is the contrapositive chain | `negChain_iff` | [`lean/Scripture/Chinese/Daxue.lean:172`](../lean/Scripture/Chinese/Daxue.lean#L172) |
+| L4 | Chinese | Correct names are necessary, not sufficient, for the people's ease | `rectification_not_sufficient` | [`lean/Scripture/Chinese/Daxue.lean:189`](../lean/Scripture/Chinese/Daxue.lean#L189) |
+| L4 | Buddhist | The asati clause is the contrapositive of dependence (paccayā) | `asati_iff_requires` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:66`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L66) |
+| L4 | Buddhist | Under dependence, the cessation of a link stops every later link | `cessation_forward` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:99`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L99) |
+| L4 | Buddhist | Idappaccayatā on a linear chain = global arising + global cessation | `idappaccayata_iff` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:104`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L104) |
+| L4 | Buddhist | On conjunctive conditionality graphs cessation propagates along every path | `requires_reach` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:137`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L137) |
+| L4 | Buddhist | With disjunctive conditions, cessation of one condition need not stop the result | `disjunctive_branch` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:149`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L149) |
+| L4 | Sikh | Ik (੧) is a substantive premise: satisfiable, and false with no creator or two | `ik_not_valid` | [`lean/Scripture/Sikh/Mulmantar.lean:95`](../lean/Scripture/Sikh/Mulmantar.lean#L95) |
+| L4 | Sikh | Under Ik, an attribute of the creator holds of whatever is the creator | `ik_transfer` | [`lean/Scripture/Sikh/Mulmantar.lean:78`](../lean/Scripture/Sikh/Mulmantar.lean#L78) |
+| L4 | Sikh | The opening slok: true at the four named times iff true at every time | `slok_iff_always` | [`lean/Scripture/Sikh/Mulmantar.lean:107`](../lean/Scripture/Sikh/Mulmantar.lean#L107) |
+| L4 | Sikh | Akāl (time-invariance) plus truth now gives truth always | `akal_now_always` | [`lean/Scripture/Sikh/Mulmantar.lean:118`](../lean/Scripture/Sikh/Mulmantar.lean#L118) |
+| L4 | Sikh | Pauṛī 1: repetition of an invariant-preserving method never reaches the goal (ਲਖ ਵਾਰ) | `lakh_var` | [`lean/Scripture/Sikh/Mulmantar.lean:146`](../lean/Scripture/Sikh/Mulmantar.lean#L146) |
 | L4 | Navya-Nyāya | Prop-level witnesses collapse (UIP) | `uip` | [`lean/Scripture/Core/Logic/Intensional.lean:31`](../lean/Scripture/Core/Logic/Intensional.lean#L31) |
 | L4 | Navya-Nyāya | Type-level relational routes stay distinct | `routes_distinct` | [`lean/Scripture/Core/Logic/Intensional.lean:53`](../lean/Scripture/Core/Logic/Intensional.lean#L53) |
 | L4 | Navya-Nyāya | Coextension without identity | `coextension_without_identity` | [`lean/Scripture/NavyaNyaya/Padartha.lean:51`](../lean/Scripture/NavyaNyaya/Padartha.lean#L51) |
