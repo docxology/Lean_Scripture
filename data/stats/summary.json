@@ -1,27 +1,27 @@
 {
   "declarations": {
-    "authored": 3480,
-    "authored_theorems": 807,
-    "axiom_free_theorems": 208,
+    "authored": 3882,
+    "authored_theorems": 890,
+    "axiom_free_theorems": 228,
     "axiom_profile": {
-      "no axioms": 208,
-      "propext + Quot.sound": 124,
-      "propext only": 155,
+      "no axioms": 228,
+      "propext + Quot.sound": 154,
+      "propext only": 179,
       "registered premise": 2,
       "tracked sorry": 1,
-      "uses Classical.choice": 317
+      "uses Classical.choice": 326
     },
     "axiom_profile_percent": {
-      "no axioms": 25.8,
-      "propext + Quot.sound": 15.4,
-      "propext only": 19.2,
+      "no axioms": 25.6,
+      "propext + Quot.sound": 17.3,
+      "propext only": 20.1,
       "registered premise": 0.2,
       "tracked sorry": 0.1,
-      "uses Classical.choice": 39.3
+      "uses Classical.choice": 36.6
     },
     "by_layer": {
       "0": {
-        "authored": 254,
+        "authored": 321,
         "axiom_free_percent": 23.1,
         "axiom_profile": {
           "no axioms": 6,
@@ -31,10 +31,10 @@
           "tracked sorry": 0,
           "uses Classical.choice": 9
         },
-        "declarations": 749,
-        "definitions": 174,
+        "declarations": 819,
+        "definitions": 218,
         "proof_size": {
-          "max": 1073,
+          "max": 1589,
           "median": 55.0,
           "min": 9,
           "n": 26,
@@ -50,7 +50,7 @@
           "q3": 41.75
         },
         "theorems": 26,
-        "types": 13
+        "types": 16
       },
       "1": {
         "authored": 789,
@@ -117,79 +117,79 @@
         "types": 17
       },
       "3": {
-        "authored": 667,
-        "axiom_free_percent": 10.5,
+        "authored": 765,
+        "axiom_free_percent": 13.6,
         "axiom_profile": {
-          "no axioms": 24,
-          "propext + Quot.sound": 68,
-          "propext only": 84,
+          "no axioms": 35,
+          "propext + Quot.sound": 81,
+          "propext only": 89,
           "registered premise": 0,
           "tracked sorry": 0,
           "uses Classical.choice": 52
         },
-        "declarations": 1574,
-        "definitions": 333,
+        "declarations": 1794,
+        "definitions": 384,
         "proof_size": {
           "max": 3655,
-          "median": 130.0,
+          "median": 132.0,
           "min": 1,
-          "n": 228,
-          "q1": 67.75,
-          "q3": 330.0
+          "n": 257,
+          "q1": 69.0,
+          "q3": 323.0
+        },
+        "statement_size": {
+          "max": 109,
+          "median": 37.0,
+          "min": 9,
+          "n": 257,
+          "q1": 27.0,
+          "q3": 52.0
+        },
+        "theorems": 257,
+        "types": 33
+      },
+      "4": {
+        "authored": 1595,
+        "axiom_free_percent": 33.6,
+        "axiom_profile": {
+          "no axioms": 150,
+          "propext + Quot.sound": 41,
+          "propext only": 42,
+          "registered premise": 2,
+          "tracked sorry": 1,
+          "uses Classical.choice": 211
+        },
+        "declarations": 4005,
+        "definitions": 682,
+        "proof_size": {
+          "max": 2688,
+          "median": 111.0,
+          "min": 1,
+          "n": 447,
+          "q1": 64.0,
+          "q3": 183.0
         },
         "statement_size": {
           "max": 105,
-          "median": 35.5,
-          "min": 9,
-          "n": 228,
-          "q1": 26.0,
-          "q3": 49.0
-        },
-        "theorems": 228,
-        "types": 29
-      },
-      "4": {
-        "authored": 1358,
-        "axiom_free_percent": 35.9,
-        "axiom_profile": {
-          "no axioms": 141,
-          "propext + Quot.sound": 24,
-          "propext only": 23,
-          "registered premise": 2,
-          "tracked sorry": 1,
-          "uses Classical.choice": 202
-        },
-        "declarations": 3361,
-        "definitions": 546,
-        "proof_size": {
-          "max": 2688,
-          "median": 110.0,
-          "min": 1,
-          "n": 393,
-          "q1": 65.0,
-          "q3": 176.0
-        },
-        "statement_size": {
-          "max": 97,
-          "median": 55.0,
+          "median": 53.0,
           "min": 3,
-          "n": 393,
-          "q1": 36.0,
-          "q3": 64.0
+          "n": 447,
+          "q1": 33.0,
+          "q3": 63.0
         },
-        "theorems": 393,
-        "types": 182
+        "theorems": 447,
+        "types": 195
       }
     },
-    "declarations": 8767,
-    "generated": 5287,
+    "declarations": 9701,
+    "generated": 5819,
     "kinds": {
       "axiom": 1,
-      "constructor": 589,
-      "def": 1815,
-      "inductive": 267,
+      "constructor": 657,
+      "def": 2046,
+      "inductive": 287,
       "opaque": 1,
-      "theorem": 807
+      "theorem": 890
     },
     "largest_proofs": [
       {
@@ -220,19 +220,19 @@
     ],
     "proof_size": {
       "max": 6007,
-      "median": 99.0,
+      "median": 101.0,
       "min": 1,
-      "n": 807,
-      "q1": 52.0,
-      "q3": 198.5
+      "n": 890,
+      "q1": 52.25,
+      "q3": 205.5
     },
-    "spearman_statement_vs_proof": 0.423,
+    "spearman_statement_vs_proof": 0.403,
     "statement_size": {
       "max": 453,
-      "median": 40.0,
+      "median": 39.0,
       "min": 3,
-      "n": 807,
-      "q1": 26.0,
+      "n": 890,
+      "q1": 25.0,
       "q3": 58.0
     }
   },
@@ -265,6 +265,54 @@
           "3": 1
         }
       }
+    },
+    "faraid": {
+      "al-minbariyya": {
+        "den": 27,
+        "parts": {
+          "daughters": 16,
+          "father": 4,
+          "mother": 4,
+          "wives": 3
+        }
+      },
+      "al-mubāhala": {
+        "den": 32,
+        "parts": {
+          "fullSisters": 12,
+          "husband": 12,
+          "mother": 8
+        }
+      },
+      "radd with a wife": {
+        "den": 384,
+        "parts": {
+          "daughters": 252,
+          "mother": 84,
+          "wives": 48
+        }
+      },
+      "ʿumariyya (husband)": {
+        "den": 24,
+        "parts": {
+          "father": 8,
+          "husband": 12,
+          "mother": 4
+        }
+      },
+      "ʿumariyya (wife)": {
+        "den": 24,
+        "parts": {
+          "father": 12,
+          "mother": 6,
+          "wives": 6
+        }
+      }
+    },
+    "hetucakra": {
+      "contradictory": 2,
+      "inconclusive": 5,
+      "valid": 2
     },
     "isnad": {
       "chains": 5,
@@ -560,6 +608,18 @@
       "max_outcomes": 2,
       "non_compositional_classes": 7,
       "pairs": 81
+    },
+    "syllogistic": {
+      "forms": 256,
+      "import_dependent": 9,
+      "valid_by_figure": {
+        "four": 6,
+        "one": 6,
+        "three": 6,
+        "two": 6
+      },
+      "valid_import": 24,
+      "valid_no_import": 15
     },
     "yijing": {
       "basin_sizes": {

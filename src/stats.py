@@ -214,6 +214,16 @@ def summarize_domain(dom: dict) -> dict:
         "menger": {c["graph"]: {"vertices": c["vertices"], "edges": c["edges"],
                                 "corroboration": c["disjoint_chains"], "cut": c["cut"]}
                    for c in dom["menger"]},
+        "faraid": {c["case"]: {"den": c["den"], "parts": {p["heir"]: p["num"] for p in c["parts"]}}
+                   for c in dom.get("faraid", [])},
+        "syllogistic": {
+            "forms": len(dom.get("syllogistic", [])),
+            "valid_import": sum(r["valid_import"] for r in dom.get("syllogistic", [])),
+            "valid_no_import": sum(r["valid_no_import"] for r in dom.get("syllogistic", [])),
+            "import_dependent": sum(r["valid_import"] and not r["valid_no_import"] for r in dom.get("syllogistic", [])),
+            "valid_by_figure": dict(Counter(r["figure"] for r in dom.get("syllogistic", []) if r["valid_import"])),
+        },
+        "hetucakra": dict(Counter(r["verdict"] for r in dom.get("hetucakra", []))),
         "oshb_coverage": {**dom["oshb_coverage"],
                           "stems_attested": len(dom["oshb_coverage"]["stem_tokens"]),
                           "verb_tokens": sum(r["tokens"] for r in dom["oshb_coverage"]["stem_tokens"]),
