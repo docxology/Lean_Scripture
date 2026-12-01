@@ -1,0 +1,322 @@
+{
+  "declarations": {
+    "authored": 1712,
+    "authored_theorems": 253,
+    "axiom_free_theorems": 79,
+    "axiom_profile": {
+      "no axioms": 79,
+      "propext + Quot.sound": 55,
+      "propext only": 64,
+      "registered premise": 2,
+      "tracked sorry": 1,
+      "uses Classical.choice": 52
+    },
+    "axiom_profile_percent": {
+      "no axioms": 31.2,
+      "propext + Quot.sound": 21.7,
+      "propext only": 25.3,
+      "registered premise": 0.8,
+      "tracked sorry": 0.4,
+      "uses Classical.choice": 20.6
+    },
+    "by_layer": {
+      "0": {
+        "authored": 253,
+        "axiom_free_percent": 24.0,
+        "axiom_profile": {
+          "no axioms": 6,
+          "propext + Quot.sound": 0,
+          "propext only": 11,
+          "registered premise": 0,
+          "tracked sorry": 0,
+          "uses Classical.choice": 8
+        },
+        "declarations": 741,
+        "definitions": 174,
+        "proof_size": {
+          "max": 1073,
+          "median": 51.0,
+          "min": 9,
+          "n": 25,
+          "q1": 38.0,
+          "q3": 100.0
+        },
+        "statement_size": {
+          "max": 49,
+          "median": 27.0,
+          "min": 10,
+          "n": 25,
+          "q1": 19.0,
+          "q3": 41.0
+        },
+        "theorems": 25,
+        "types": 13
+      },
+      "1": {
+        "authored": 438,
+        "axiom_free_percent": 32.1,
+        "axiom_profile": {
+          "no axioms": 17,
+          "propext + Quot.sound": 18,
+          "propext only": 11,
+          "registered premise": 0,
+          "tracked sorry": 0,
+          "uses Classical.choice": 7
+        },
+        "declarations": 1144,
+        "definitions": 273,
+        "proof_size": {
+          "max": 4944,
+          "median": 80.0,
+          "min": 9,
+          "n": 53,
+          "q1": 48.0,
+          "q3": 126.0
+        },
+        "statement_size": {
+          "max": 102,
+          "median": 16.0,
+          "min": 5,
+          "n": 53,
+          "q1": 15.0,
+          "q3": 28.0
+        },
+        "theorems": 53,
+        "types": 18
+      },
+      "2": {
+        "authored": 255,
+        "axiom_free_percent": 23.8,
+        "axiom_profile": {
+          "no axioms": 5,
+          "propext + Quot.sound": 3,
+          "propext only": 9,
+          "registered premise": 0,
+          "tracked sorry": 0,
+          "uses Classical.choice": 4
+        },
+        "declarations": 674,
+        "definitions": 167,
+        "proof_size": {
+          "max": 807,
+          "median": 67.0,
+          "min": 38,
+          "n": 21,
+          "q1": 44.0,
+          "q3": 130.0
+        },
+        "statement_size": {
+          "max": 67,
+          "median": 31.0,
+          "min": 17,
+          "n": 21,
+          "q1": 28.0,
+          "q3": 41.0
+        },
+        "theorems": 21,
+        "types": 15
+      },
+      "3": {
+        "authored": 283,
+        "axiom_free_percent": 24.2,
+        "axiom_profile": {
+          "no axioms": 15,
+          "propext + Quot.sound": 17,
+          "propext only": 10,
+          "registered premise": 0,
+          "tracked sorry": 0,
+          "uses Classical.choice": 20
+        },
+        "declarations": 677,
+        "definitions": 170,
+        "proof_size": {
+          "max": 1293,
+          "median": 79.5,
+          "min": 18,
+          "n": 62,
+          "q1": 59.0,
+          "q3": 255.25
+        },
+        "statement_size": {
+          "max": 69,
+          "median": 37.5,
+          "min": 16,
+          "n": 62,
+          "q1": 27.0,
+          "q3": 46.0
+        },
+        "theorems": 62,
+        "types": 18
+      },
+      "4": {
+        "authored": 483,
+        "axiom_free_percent": 39.1,
+        "axiom_profile": {
+          "no axioms": 36,
+          "propext + Quot.sound": 17,
+          "propext only": 23,
+          "registered premise": 2,
+          "tracked sorry": 1,
+          "uses Classical.choice": 13
+        },
+        "declarations": 1161,
+        "definitions": 280,
+        "proof_size": {
+          "max": 2688,
+          "median": 72.0,
+          "min": 1,
+          "n": 92,
+          "q1": 40.5,
+          "q3": 176.5
+        },
+        "statement_size": {
+          "max": 70,
+          "median": 22.0,
+          "min": 3,
+          "n": 92,
+          "q1": 14.75,
+          "q3": 41.0
+        },
+        "theorems": 92,
+        "types": 28
+      }
+    },
+    "declarations": 4397,
+    "generated": 2685,
+    "kinds": {
+      "axiom": 1,
+      "constructor": 301,
+      "def": 1064,
+      "inductive": 92,
+      "opaque": 1,
+      "theorem": 253
+    },
+    "largest_proofs": [
+      {
+        "layer": 1,
+        "name": "Scripture.Vedic.Panini.mem_vowels",
+        "value_size": 4944
+      },
+      {
+        "layer": 1,
+        "name": "Scripture.Biblical.Morphology.parseSeg_toChars",
+        "value_size": 4427
+      },
+      {
+        "layer": 1,
+        "name": "Scripture.Vedic.Panini.rewrite_total",
+        "value_size": 4423
+      },
+      {
+        "layer": 4,
+        "name": "Scripture.Core.Logic.FDE.k3_submatrix",
+        "value_size": 2688
+      },
+      {
+        "layer": 4,
+        "name": "Scripture.Core.Logic.FDE.lp_submatrix",
+        "value_size": 2446
+      }
+    ],
+    "proof_size": {
+      "max": 4944,
+      "median": 74.0,
+      "min": 1,
+      "n": 253,
+      "q1": 45.0,
+      "q3": 157.0
+    },
+    "spearman_statement_vs_proof": 0.289,
+    "statement_size": {
+      "max": 102,
+      "median": 27.0,
+      "min": 3,
+      "n": 253,
+      "q1": 17.0,
+      "q3": 41.0
+    }
+  },
+  "domain": {
+    "af_census": {
+      "acyclic": 25,
+      "cyclic": 487,
+      "frameworks": 512,
+      "stable_counts": {
+        "acyclic": {
+          "1": 25
+        },
+        "cyclic": {
+          "0": 282,
+          "1": 171,
+          "2": 33,
+          "3": 1
+        }
+      }
+    },
+    "isnad": {
+      "chains": 5,
+      "distinct_narrators": 11
+    },
+    "logic_profile": {
+      "laws": 10,
+      "valid_per_logic": {
+        "CL": 10,
+        "FDE": 4,
+        "FDEe": 3,
+        "K3": 8,
+        "LP": 6
+      }
+    },
+    "psalms": {
+      "aligned": 144,
+      "offsets": {
+        "-1": 133,
+        "0": 11
+      },
+      "refused": [
+        9,
+        10,
+        114,
+        115,
+        116,
+        147
+      ],
+      "total": 150
+    },
+    "sandhi": {
+      "by_sutra": {
+        "6.1.101": 16,
+        "6.1.77": 60,
+        "6.1.78": 48,
+        "6.1.87": 12,
+        "6.1.88": 8
+      },
+      "junctions": 144,
+      "weight_drop": {
+        "1": 56,
+        "2": 88
+      }
+    },
+    "syadvada": {
+      "component_classes": 36,
+      "max_outcomes": 2,
+      "non_compositional_classes": 7,
+      "pairs": 81
+    },
+    "yijing": {
+      "basin_sizes": {
+        "0": 16,
+        "21": 16,
+        "42": 16,
+        "63": 16
+      },
+      "fixed_points": [
+        0,
+        63
+      ],
+      "hexagrams": 64,
+      "reversal_symmetric": 8
+    }
+  },
+  "schema": "lean-scripture-stats-v1"
+}

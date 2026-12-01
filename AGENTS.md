@@ -23,10 +23,12 @@ Five-layer Lean 4 formalization of scriptural and philosophical-logical traditio
    | `data/corpus/*`, `lean/Scripture/Core/Corpus/Generated/Sample.lean` | `scripts/ingest.py` |
    | `docs/AXIOM_LEDGER.md` | `scripts/axiom_ledger.py` |
    | `docs/FORMALIZATION_MAP.md` | `scripts/formalization_map.py` |
+   | `data/stats/*` (declaration statistics, domain exports, summary) | `scripts/stats.py` |
+   | `output/figures/*` (not committed) | `scripts/figures.py` |
    | `data/evidence.json` | `scripts/evidence.py --with-tests` |
    | `MANIFEST_SHA256.txt` | `scripts/build_manifest.py` |
 
-5. **Manuscript numbers.** Every number in `docs/manuscript/` must be backed by `data/evidence.json` (measured) or `data/domain_facts.yaml` (a Lean declaration or a citation). Template Stage 04 rejects unsupported numbers.
+5. **Manuscript numbers.** Every number in `docs/manuscript/` must be backed by `data/evidence.json` (measured), `data/stats/summary.json` (computed from the Lean reports) or `data/domain_facts.yaml` (a Lean declaration or a citation). Template Stage 04 rejects unsupported numbers.
 6. **Tests.** Tests use no mocks and call the real `lake` when it is available. Coverage of `src/` must stay at or above 90%.
 
 ## Commands
@@ -52,7 +54,15 @@ uv run --locked python scripts/formalization_map.py --check
 ```
 
 ```bash
+uv run --locked python scripts/stats.py --check
+```
+
+```bash
 uv run --locked --extra dev python scripts/evidence.py --check
+```
+
+```bash
+uv run --locked --extra dev python scripts/figures.py
 ```
 
 ## Adding a tradition module

@@ -41,7 +41,8 @@
 | `Scripture/Biblical/Theology/Trinity.lean` | L4 | `naive_identity_collapse`, `one_God`, `opposed_relations_need_filioque` |
 | `Scripture/Biblical/Theology/Creation.lean` | L4 | **axiom** `fiat_creation`, `exNihilo_satisfiable` |
 | `Scripture/Biblical/Theology/Eschatology.lean` | L4 | **open goal** `revelation_22_20` |
-| `Scripture/Audit/*.lean` | — | registry, gates, check, ledger printer |
+| `Scripture/Audit/*.lean` | — | registry, gates, check |
+| `Reports/{Ledger,Stats,Export}.lean` | — | report printers run with `lake env lean` (ledger, per-declaration statistics, domain exports) |
 
 ## Python (`../src/`)
 
@@ -54,4 +55,6 @@
 | `candidate_gate.py` | Gate 4 (kernel-anchored acceptance) |
 | `formalization_map.py` | `CLAIMS` → `file:line` anchors |
 | `evidence.py` | measured facts for the manuscript (`data/evidence.json`) |
+| `stats.py` | parse `Reports/Stats.lean` and `Reports/Export.lean`; quantiles, Spearman ρ, axiom profiles, domain census (`data/stats/`) |
+| `figures.py` | ten matplotlib figures and `figure_registry.json` from `data/stats/` |
 | `manifest.py` | `MANIFEST_SHA256.txt` |
