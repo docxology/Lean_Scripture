@@ -36,22 +36,28 @@ def layers : List (Name × Nat) := [
   -- L1: grammars, morphology, recitation, combinatorial indices
   (`Scripture.Biblical.Morphology, 1),
   (`Scripture.Vedic.Panini, 1),
+  (`Scripture.Vedic.Tripadi, 1),
   (`Scripture.Islamic.Tajwid, 1),
   (`Scripture.Chinese.Yijing, 1),
   (`Scripture.Oral.Ifa, 1),
   -- L2: transmission and apparatus graphs
   (`Scripture.Core.Provenance.Graph, 2),
   (`Scripture.Core.Provenance.Corroboration, 2),
+  (`Scripture.Core.Provenance.Menger, 2),
   (`Scripture.Biblical.Apparatus, 2),
+  (`Scripture.Biblical.Generated.ApparatusJohn, 2),
   (`Scripture.Islamic.Isnad, 2),
   -- L3: executable deontic, ritual and legal semantics
   (`Scripture.Core.Logic.Horn, 3),
   (`Scripture.Core.Logic.Argumentation, 3),
+  (`Scripture.Core.Logic.CF2, 3),
   (`Scripture.Core.Logic.Deontic, 3),
   (`Scripture.Islamic.Fiqh, 3),
   (`Scripture.Biblical.Levitical, 3),
   (`Scripture.Talmudic.Sugya, 3),
+  (`Scripture.Talmudic.Kinyan, 3),
   (`Scripture.Vedic.Mimamsa, 3),
+  (`Scripture.Vedic.BMDL, 3),
   -- L4: non-classical logics and doctrinal kernels
   (`Scripture.Core.Logic.Modal, 4),
   (`Scripture.Core.Logic.FDE, 4),
@@ -63,6 +69,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.NavyaNyaya.Vyapti, 4),
   (`Scripture.Chinese.Mohist, 4),
   (`Scripture.Biblical.Theology.Ontological, 4),
+  (`Scripture.Biblical.Theology.GodelOriginal, 4),
   (`Scripture.Biblical.Theology.Trinity, 4),
   (`Scripture.Biblical.Theology.Creation, 4),
   (`Scripture.Biblical.Theology.Eschatology, 4)]

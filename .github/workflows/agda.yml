@@ -1,0 +1,49 @@
+# Cubical Agda bridge for Navya-Nyāya (agda/): type-checks agda/Everything.agda
+# under --cubical --safe with the official Agda 2.8.0 static binary and the
+# agda/cubical library at tag v0.9, both pinned (checksum / commit).
+name: Agda bridge
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cubical-bridge:
+    runs-on: ubuntu-latest
+    env:
+      AGDA_VERSION: "2.8.0"
+      AGDA_SHA256: 824081b8dcbe431289a50ac6bd83e451f390c51c3884ac7a8c4a5c0df2632faf
+      CUBICAL_TAG: v0.9
+      CUBICAL_COMMIT: b150186d2544e7efeddd31e5d14a8b9ecbb100f7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Cache Agda binary, cubical library and its interface files
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/agda-bin
+            ~/.cache/agda-cubical
+          key: agda-${{ env.AGDA_VERSION }}-cubical-${{ env.CUBICAL_COMMIT }}
+      - name: Install Agda (official static release binary, checksum-pinned)
+        run: |
+          if [ ! -x ~/.cache/agda-bin/agda ]; then
+            mkdir -p ~/.cache/agda-bin
+            curl -sSfL -o "$RUNNER_TEMP/agda.tar.xz" \
+              "https://github.com/agda/agda/releases/download/v${AGDA_VERSION}/Agda-v${AGDA_VERSION}-linux.tar.xz"
+            echo "${AGDA_SHA256}  $RUNNER_TEMP/agda.tar.xz" | sha256sum -c -
+            tar -xJf "$RUNNER_TEMP/agda.tar.xz" -C ~/.cache/agda-bin
+          fi
+          ~/.cache/agda-bin/agda --version
+      - name: Fetch the cubical library (pinned tag and commit)
+        run: |
+          if [ ! -f ~/.cache/agda-cubical/cubical.agda-lib ]; then
+            git clone -q --depth 1 --branch "$CUBICAL_TAG" https://github.com/agda/cubical ~/.cache/agda-cubical
+          fi
+          test "$(git -C ~/.cache/agda-cubical rev-parse HEAD)" = "$CUBICAL_COMMIT"
+      - name: Type-check the bridge (--cubical --safe)
+        run: python3 scripts/agda_check.py --agda ~/.cache/agda-bin/agda --cubical ~/.cache/agda-cubical

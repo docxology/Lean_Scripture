@@ -34,6 +34,10 @@ def test_parse_axioms() -> None:
         ("'N.a' depends on axioms: [sorryAx]", 0, ["N.a"], False, "uses sorry"),
         ("'N.a' depends on axioms: [N.x]", 0, ["N.a"], False, "unregistered"),
         ("error: boom", 1, ["N.a"], False, "does not elaborate"),
+        # Lean 4.35 format, even when the exit code is 0
+        ("C.lean:3:2: error(lean.unknownIdentifier): x\n'N.a' depends on axioms: [propext]", 0, ["N.a"], False,
+         "does not elaborate"),
+        ("'N.a' depends on axioms: [propext]\n-- terror: not an error marker", 0, ["N.a"], True, None),
         ("", 0, [], False, "no theorem"),
         ("", 0, ["N.a"], False, "no axiom report"),
         ("", 127, ["N.a"], False, "lake not available"),

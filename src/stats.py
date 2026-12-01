@@ -176,8 +176,10 @@ def summarize_domain(dom: dict) -> dict:
     sandhi = Counter(j["sutra"] for j in dom["sandhi"])
     drops = Counter(j["drop"] for j in dom["sandhi"])
     census = defaultdict(Counter)
+    cf2 = defaultdict(Counter)
     for r in dom["af_census"]:
         census["acyclic" if r["acyclic"] else "cyclic"][r["stable"]] += 1
+        cf2["acyclic" if r["acyclic"] else "cyclic"][r["cf2"]] += 1
     groups: dict[tuple[str, str], set[str]] = defaultdict(set)
     for r in dom["syadvada"]:
         groups[(r["p"], r["q"])].add(r["conj"])
@@ -197,13 +199,25 @@ def summarize_domain(dom: dict) -> dict:
                       "acyclic": sum(census["acyclic"].values()),
                       "cyclic": sum(census["cyclic"].values()),
                       "stable_counts": {k: {str(n): c for n, c in sorted(v.items())}
-                                        for k, v in sorted(census.items())}},
+                                        for k, v in sorted(census.items())},
+                      "cf2_counts": {k: {str(n): c for n, c in sorted(v.items())}
+                                     for k, v in sorted(cf2.items())},
+                      "no_stable": sum(1 for r in dom["af_census"] if r["stable"] == 0),
+                      "no_cf2": sum(1 for r in dom["af_census"] if r["cf2"] == 0),
+                      "cf2_exceeds_stable": sum(1 for r in dom["af_census"] if r["cf2"] > r["stable"])},
         "syadvada": {"pairs": len(dom["syadvada"]), "component_classes": len(groups),
                      "non_compositional_classes": sum(1 for v in groups.values() if len(v) > 1),
                      "max_outcomes": max(len(v) for v in groups.values())},
         "logic_profile": {"laws": len(dom["logic_profile"]), "valid_per_logic": valid},
         "isnad": {"chains": len(dom["isnad"]),
                   "distinct_narrators": len({n for c in dom["isnad"] for n in c})},
+        "menger": {c["graph"]: {"vertices": c["vertices"], "edges": c["edges"],
+                                "corroboration": c["disjoint_chains"], "cut": c["cut"]}
+                   for c in dom["menger"]},
+        "oshb_coverage": {**dom["oshb_coverage"],
+                          "stems_attested": len(dom["oshb_coverage"]["stem_tokens"]),
+                          "verb_tokens": sum(r["tokens"] for r in dom["oshb_coverage"]["stem_tokens"]),
+                          "stems_attested_by_lang": dict(Counter(r["lang"] for r in dom["oshb_coverage"]["stem_tokens"]))},
     }
 
 

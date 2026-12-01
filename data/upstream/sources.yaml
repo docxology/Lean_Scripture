@@ -1,0 +1,41 @@
+# Pinned upstream snapshots for the sharded corpora (CI Gate 1, full-corpus mode).
+# `scripts/fetch_upstream.py` downloads every listed file at the pinned commit
+# (GitHub) or URL (object storage) and checks it against data/upstream/sources.lock.json.
+# GRETIL, CText, Tanzil.net and Mendeley Data were unreachable from the build
+# environment on 2026-12-01; Tanzil text is taken from a pinned GitHub mirror.
+schema: lean-scripture-sources-v1
+shards:
+  - name: oshb
+    title: Westminster Leningrad Codex with OSHB morphology
+    tradition: biblical/tanakh
+    repo: openscriptures/morphhb
+    commit: db6c5c9b46b8f39346f10915ddb1a70dcd429901
+    files: "wlc/{Gen,Exod,Lev,Num,Deut,Josh,Judg,Ruth,1Sam,2Sam,1Kgs,2Kgs,1Chr,2Chr,Ezra,Neh,Esth,Job,Ps,Prov,Eccl,Song,Isa,Jer,Lam,Ezek,Dan,Hos,Joel,Amos,Obad,Jonah,Mic,Nah,Hab,Zeph,Hag,Zech,Mal}.xml"
+    license: "WLC public domain; OSHB morphology CC BY 4.0 (Open Scriptures)"
+  - name: sblgnt
+    title: SBL Greek New Testament (text and apparatus)
+    tradition: biblical/protestant66
+    repo: LogosBible/SBLGNT
+    commit: d7f35adca9ec410e1d1499c63b4dd989d76c8d4d
+    files: "data/{sblgnt,sblgntapp}/text/{Matt,Mark,Luke,John,Acts,Rom,1Cor,2Cor,Gal,Eph,Phil,Col,1Thess,2Thess,1Tim,2Tim,Titus,Phlm,Heb,Jas,1Pet,2Pet,1John,2John,3John,Jude,Rev}.txt"
+    license: "CC BY 4.0, (c) 2010 Society of Biblical Literature and Logos Bible Software"
+  - name: dhp
+    title: Dhammapada (Mahasangiti root text)
+    tradition: buddhist/paliTipitaka
+    repo: suttacentral/bilara-data
+    commit: f6d46478c00fe266557f4520d0ca6cf3af7a9f05
+    files: "root/pli/ms/sutta/kn/dhp/*.json"
+    license: "SuttaCentral public-domain dedication (bilara-data LICENSE.md; suttacentral.net/licensing)"
+  - name: mishnah_berakhot
+    title: Mishnah Berakhot (Torat Emet 357, via Sefaria export)
+    tradition: talmudic/mishnah
+    url: "https://storage.googleapis.com/sefaria-export/json/Mishnah/Seder Zeraim/Mishnah Berakhot/Hebrew/merged.json"
+    license: "Torat Emet 357 text as distributed in the Sefaria public export"
+  - name: quran
+    title: The Qur'an, Tanzil simple text (Hafs), verbatim
+    tradition: quranic/hafs
+    repo: risan/quran-json
+    commit: 6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123
+    files: "data/tanzil/simple.json"
+    license: "Tanzil Quran Text (C) 2007-2021 Tanzil Project, CC BY 3.0; verbatim copies only, changing it is not allowed"
+    verbatim: true

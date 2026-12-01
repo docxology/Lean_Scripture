@@ -5,14 +5,14 @@
 | Gate | What it enforces | Where it runs | Failure mode |
 |---|---|---|---|
 | 0 — Layer DAG | every module registered; imports never climb layers | `#scripture_dag_gate` in `lake build`; source mirror `scripts/check_layers.py` | build fails |
-| 1 — Deterministic ingestion | blob, manifest and Lean stub regenerate byte-for-byte | `scripts/ingest.py --check`, `tests/test_corpus_ingest.py` | CI fails |
+| 1 — Deterministic ingestion | blob, manifest and Lean stub regenerate byte-for-byte; the pinned-upstream shards rebuild byte-for-byte and pass the kernel-proved checker | `scripts/ingest.py --check`, `scripts/corpora.py check`, `scripture-lookup verify` | CI fails |
 | 2 — Zero `sorry` / axiom in L0–L3 | `Lean.collectAxioms` ⊆ {`propext`, `Quot.sound`, `Classical.choice`} | `#scripture_axiom_gate` in `lake build` | build fails |
 | 3 — Layer-4 ledger | registered axioms only in L4; `sorryAx` only in `revelation_22_20`; `PREMISES.md` in sync | `#scripture_axiom_gate`; `scripts/check_layers.py`; `scripts/axiom_ledger.py --check` | build or CI fails |
-| 4 — Candidate acceptance | a proposed formalization must elaborate and use no `sorry` or unregistered axiom | `scripts/check_candidate.py` | candidate rejected |
+| 4 — Candidate acceptance | a proposed formalization must elaborate and use no `sorry` or unregistered axiom; in the logged run, also respect its claimed layer and quote its sources exactly | `scripts/check_candidate.py`; `scripts/gate4_log.py --check` | candidate rejected |
 
 : CI gates. Gates 0, 2 and 3 run inside the kernel build.
 
-The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rather than written by hand. On this release it lists 93 Layer-4 entries: 92 authored theorems and the one registered axiom. Structure-field projections and elaborator-generated lemmas are audited by the gate but omitted from the ledger. The only axioms outside Lean's foundational three are `fiat_creation`, used by the axiom itself and by two theorems, and `sorryAx`, used by exactly one declaration. CI regenerates the ledger and the formalization map and fails on any difference.
+The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rather than written by hand. On this release it lists 100 Layer-4 entries: 99 authored theorems and the one registered axiom. Structure-field projections and elaborator-generated lemmas are audited by the gate but omitted from the ledger. The only axioms outside Lean's foundational three are `fiat_creation`, used by the axiom itself and by two theorems, and `sorryAx`, used by exactly one declaration. CI regenerates the ledger and the formalization map and fails on any difference.
 
 **Gate 4** realizes the brief's autoformalization loop [@jana2026proofbridge; @sathish2026pramana] with the kernel as the only judge. A language model, or a person, may propose a Lean rendering of a commentary, a legal derivation or a debate. The gate elaborates the proposal against the built library and appends `#print axioms` for every declared theorem. It rejects the proposal if elaboration fails, if any theorem uses `sorry`, or if any theorem depends on an axiom outside the standard three and an explicit allowance. Four fixtures exercise the gate:
 
@@ -20,6 +20,10 @@ The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rathe
 - a hidden `sorry` is rejected;
 - a smuggled premise ("every number is zero") is rejected;
 - an ill-typed proof is rejected.
+
+**A logged run.** Fixtures show that the gate works; a log shows what it catches in practice. `scripts/gate4_log.py` runs 14 candidate formalizations of debates from the traditions through the gate and writes one record per candidate to `data/gate4/log.jsonl`: debate, quoted source, claimed layer, verdict, reasons and the axioms each theorem uses. The logged run adds two checks to the kernel judgment. Every `Scripture.*` import must sit at or below the claimed layer, and every quoted passage must occur at the cited locus of the pinned corpora. The accepted six include kal va-ḥomer with the *dayyo* restriction (Num 12:14), *naskh* over a dated ruling list for wine, a Mīmāṃsā specific-over-general case, the rabbinic fence around the evening Shema in the first mishnah of Berakhot, a catuṣkoṭi instance and a creation claim that uses the registered premise. The eight rejections each have a different cause, and two of them, a layer climb and a Qurʾān quotation cited one verse off, pass the kernel and are caught only by the added checks. CI re-runs the log and fails if any verdict changes. The candidates were written by hand for this log, with their expected verdicts, so the run shows that the gate catches the failure modes we built. It does not measure how a language model's proposals would fare.
+
+Writing the log exposed a defect in the gate itself. Lean 4.35 prints errors as `error(lean.<code>):`, which the gate's text match for `error:` missed. The non-zero exit code still rejected those files, but the match now accepts both formats, and a test pins the new one.
 
 ## Adversarial hermeneutics, structurally
 
