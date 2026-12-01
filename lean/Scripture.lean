@@ -19,6 +19,7 @@ import Scripture.Core.Provenance.Menger
 import Scripture.Biblical.Apparatus
 import Scripture.Biblical.Generated.ApparatusJohn
 import Scripture.Islamic.Isnad
+import Scripture.Islamic.Generated.IsnadCerts
 import Scripture.Core.Logic.Horn
 import Scripture.Core.Logic.Argumentation
 import Scripture.Core.Logic.CF2

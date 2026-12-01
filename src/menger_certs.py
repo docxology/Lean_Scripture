@@ -64,7 +64,7 @@ STATS_OUT = ROOT / "data" / "stats" / "menger.json"
 PROPHET = 1
 COLLECTOR = 0          # virtual collector (muslimscholars.info ids start at 1)
 TAWATUR = (4, 5, 10)   # illustrative mutawātir thresholds (the threshold is a parameter)
-MAX_LEAN_VERTICES = 60  # graphs above this size are reported but not elaborated
+MAX_LEAN_VERTICES = 30  # larger graphs are reported but not kernel-checked (the 106-vertex corpus graph exhausts memory)
 
 
 class IsnadError(ValueError):
@@ -324,6 +324,12 @@ def lean_module(certs: list[Cert], skipped: dict[int, str]) -> str:
     body = "\n".join(lean_cert(c) for c in shown)
     names = ", ".join(f"{c.name}.family.length" for c in shown)
     ks = ", ".join(str(c.k) for c in shown)
+    held = [c for c in certs if len(c.vertices) > MAX_LEAN_VERTICES]
+    corpus_line = "\n".join(
+        f"* not certified here: `{c.name}` ({len(c.vertices)} vertices, {len(c.edges)} edges) exceeds the "
+        f"kernel budget of {MAX_LEAN_VERTICES} vertices; its value ({c.k}) is computed in Python only "
+        "(`data/stats/menger.json`)." for c in held)
+    top = max(shown, key=lambda c: (len(c.vertices), c.name))
     return f'''import Scripture.Core.Provenance.Menger
 
 /-!
@@ -340,7 +346,7 @@ internally disjoint chains and a cut of the same size, checked by `decide`, so
 
 * {sum(c.kind == "hadith" for c in shown)} hadith bundles (reports with several chains, virtual collector `0`);
 * {sum(c.kind == "narrator" for c in shown)} narrator bundles (chain prefixes ending at the narrator);
-* the corpus graph, if within the elaboration bound of {MAX_LEAN_VERTICES} vertices.
+{corpus_line}
 
 {len(skipped)} narrators reached by several chains are adjacent to the Prophet in some chain
 (they heard directly), so no interior cut exists for them and they are omitted.
@@ -356,6 +362,13 @@ open Scripture.Core.Provenance.Corroboration
 {body}
 /-- The certified corroboration numbers, in the order above. -/
 theorem corroboration_numbers : [{names}] = [{ks}] := rfl
+
+/-- Exactness for the largest certified bundle: no interior-disjoint family of valid
+chains from the Prophet to the target is larger than {top.k}. -/
+theorem {top.name}_exact (fam : List Chain)
+    (hval : ∀ c ∈ fam, ∃ c', c = 0 :: c' ∧ Valid {top.name}_E c ∧ c'.getLast? = some {len(top.vertices) - 1})
+    (hd : DisjointFamily fam) : fam.length ≤ {top.k} :=
+  {top.name}.maximal fam hval hd
 
 end Scripture.Islamic.Generated.IsnadCerts
 '''
