@@ -1,0 +1,758 @@
+{
+  "certificates": [
+    {
+      "chains": 2,
+      "corroboration": 1,
+      "cut": [
+        56
+      ],
+      "edges": 5,
+      "grade": "gharib",
+      "in_lean": true,
+      "kind": "hadith",
+      "label": "abudawud:4101",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "hadith_abudawud_4101",
+      "vertices": 5
+    },
+    {
+      "chains": 2,
+      "corroboration": 1,
+      "cut": [
+        53
+      ],
+      "edges": 7,
+      "grade": "gharib",
+      "in_lean": true,
+      "kind": "hadith",
+      "label": "bukhari:427",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "hadith_bukhari_427",
+      "vertices": 7
+    },
+    {
+      "chains": 3,
+      "corroboration": 2,
+      "cut": [
+        53,
+        54
+      ],
+      "edges": 6,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "18",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_18",
+      "vertices": 5
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        56,
+        57
+      ],
+      "edges": 5,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "244",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_244",
+      "vertices": 5
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        53,
+        54
+      ],
+      "edges": 5,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "4109",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_4109",
+      "vertices": 5
+    },
+    {
+      "chains": 8,
+      "corroboration": 4,
+      "cut": [
+        53,
+        69,
+        70,
+        244
+      ],
+      "edges": 17,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "10511",
+      "mutawatir": {
+        "10": false,
+        "4": true,
+        "5": false
+      },
+      "name": "narrator_10511",
+      "vertices": 10
+    },
+    {
+      "chains": 3,
+      "corroboration": 2,
+      "cut": [
+        56,
+        70
+      ],
+      "edges": 6,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "10526",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_10526",
+      "vertices": 5
+    },
+    {
+      "chains": 2,
+      "corroboration": 1,
+      "cut": [
+        10535
+      ],
+      "edges": 5,
+      "grade": "gharib",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "10530",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_10530",
+      "vertices": 5
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        53,
+        69
+      ],
+      "edges": 4,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "10535",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_10535",
+      "vertices": 4
+    },
+    {
+      "chains": 5,
+      "corroboration": 3,
+      "cut": [
+        53,
+        56,
+        70
+      ],
+      "edges": 11,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "10567",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_10567",
+      "vertices": 8
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        56,
+        84
+      ],
+      "edges": 6,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "10644",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_10644",
+      "vertices": 6
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        53,
+        56
+      ],
+      "edges": 4,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "10737",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_10737",
+      "vertices": 4
+    },
+    {
+      "chains": 4,
+      "corroboration": 3,
+      "cut": [
+        18,
+        37,
+        59
+      ],
+      "edges": 11,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11011",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11011",
+      "vertices": 9
+    },
+    {
+      "chains": 13,
+      "corroboration": 4,
+      "cut": [
+        53,
+        54,
+        5250,
+        10511
+      ],
+      "edges": 32,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11013",
+      "mutawatir": {
+        "10": false,
+        "4": true,
+        "5": false
+      },
+      "name": "narrator_11013",
+      "vertices": 21
+    },
+    {
+      "chains": 7,
+      "corroboration": 4,
+      "cut": [
+        53,
+        54,
+        56,
+        59
+      ],
+      "edges": 18,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11014",
+      "mutawatir": {
+        "10": false,
+        "4": true,
+        "5": false
+      },
+      "name": "narrator_11014",
+      "vertices": 13
+    },
+    {
+      "chains": 3,
+      "corroboration": 1,
+      "cut": [
+        71
+      ],
+      "edges": 6,
+      "grade": "gharib",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11015",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11015",
+      "vertices": 5
+    },
+    {
+      "chains": 2,
+      "corroboration": 1,
+      "cut": [
+        10737
+      ],
+      "edges": 5,
+      "grade": "gharib",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11016",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11016",
+      "vertices": 5
+    },
+    {
+      "chains": 3,
+      "corroboration": 3,
+      "cut": [
+        37,
+        53,
+        71
+      ],
+      "edges": 10,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11019",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11019",
+      "vertices": 9
+    },
+    {
+      "chains": 2,
+      "corroboration": 1,
+      "cut": [
+        71
+      ],
+      "edges": 4,
+      "grade": "gharib",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11035",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11035",
+      "vertices": 4
+    },
+    {
+      "chains": 4,
+      "corroboration": 3,
+      "cut": [
+        19,
+        71,
+        5068
+      ],
+      "edges": 9,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11039",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11039",
+      "vertices": 7
+    },
+    {
+      "chains": 4,
+      "corroboration": 4,
+      "cut": [
+        37,
+        56,
+        59,
+        84
+      ],
+      "edges": 9,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11044",
+      "mutawatir": {
+        "10": false,
+        "4": true,
+        "5": false
+      },
+      "name": "narrator_11044",
+      "vertices": 7
+    },
+    {
+      "chains": 9,
+      "corroboration": 3,
+      "cut": [
+        71,
+        10511,
+        10526
+      ],
+      "edges": 18,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11065",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11065",
+      "vertices": 11
+    },
+    {
+      "chains": 8,
+      "corroboration": 6,
+      "cut": [
+        53,
+        56,
+        59,
+        69,
+        70,
+        2802
+      ],
+      "edges": 33,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11107",
+      "mutawatir": {
+        "10": false,
+        "4": true,
+        "5": true
+      },
+      "name": "narrator_11107",
+      "vertices": 27
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        53,
+        59
+      ],
+      "edges": 6,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11394",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11394",
+      "vertices": 6
+    },
+    {
+      "chains": 3,
+      "corroboration": 3,
+      "cut": [
+        53,
+        1259,
+        1264
+      ],
+      "edges": 6,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11455",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11455",
+      "vertices": 5
+    },
+    {
+      "chains": 3,
+      "corroboration": 3,
+      "cut": [
+        13,
+        37,
+        5250
+      ],
+      "edges": 6,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11457",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11457",
+      "vertices": 5
+    },
+    {
+      "chains": 3,
+      "corroboration": 3,
+      "cut": [
+        53,
+        54,
+        56
+      ],
+      "edges": 6,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11811",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11811",
+      "vertices": 5
+    },
+    {
+      "chains": 3,
+      "corroboration": 2,
+      "cut": [
+        53,
+        54
+      ],
+      "edges": 6,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "11818",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_11818",
+      "vertices": 5
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        53,
+        54
+      ],
+      "edges": 4,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "18400",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_18400",
+      "vertices": 4
+    },
+    {
+      "chains": 11,
+      "corroboration": 6,
+      "cut": [
+        53,
+        54,
+        56,
+        69,
+        71,
+        1264
+      ],
+      "edges": 36,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "20001",
+      "mutawatir": {
+        "10": false,
+        "4": true,
+        "5": true
+      },
+      "name": "narrator_20001",
+      "vertices": 27
+    },
+    {
+      "chains": 6,
+      "corroboration": 5,
+      "cut": [
+        53,
+        59,
+        71,
+        84,
+        5250
+      ],
+      "edges": 24,
+      "grade": "mashhur",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "20012",
+      "mutawatir": {
+        "10": false,
+        "4": true,
+        "5": true
+      },
+      "name": "narrator_20012",
+      "vertices": 20
+    },
+    {
+      "chains": 2,
+      "corroboration": 1,
+      "cut": [
+        71
+      ],
+      "edges": 6,
+      "grade": "gharib",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "20022",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_20022",
+      "vertices": 6
+    },
+    {
+      "chains": 2,
+      "corroboration": 2,
+      "cut": [
+        53,
+        70
+      ],
+      "edges": 12,
+      "grade": "aziz",
+      "in_lean": true,
+      "kind": "narrator",
+      "label": "30007",
+      "mutawatir": {
+        "10": false,
+        "4": false,
+        "5": false
+      },
+      "name": "narrator_30007",
+      "vertices": 12
+    },
+    {
+      "chains": 97,
+      "corroboration": 13,
+      "cut": [
+        13,
+        53,
+        54,
+        56,
+        59,
+        69,
+        70,
+        71,
+        84,
+        2802,
+        11039,
+        11455,
+        11457
+      ],
+      "edges": 231,
+      "grade": "mashhur",
+      "in_lean": false,
+      "kind": "corpus",
+      "label": "corpus",
+      "mutawatir": {
+        "10": true,
+        "4": true,
+        "5": true
+      },
+      "name": "corpus",
+      "vertices": 106
+    }
+  ],
+  "distribution": {
+    "corpus": {
+      "13": 1
+    },
+    "hadith": {
+      "1": 2
+    },
+    "narrator": {
+      "1": 5,
+      "2": 11,
+      "3": 8,
+      "4": 4,
+      "5": 1,
+      "6": 2
+    }
+  },
+  "in_lean": 33,
+  "largest_in_lean": "narrator_20001",
+  "narrator_bundles": 31,
+  "narrator_chains_total": 127,
+  "narrator_corroboration_total": 84,
+  "orientation": "teacher -> student; source = Prophet (id 1); collector 0 is virtual",
+  "schema": "lean-scripture-menger-v1",
+  "skipped_adjacent": {
+    "13": "heard directly from the Prophet in some chain (adjacent to the source)",
+    "2802": "heard directly from the Prophet in some chain (adjacent to the source)",
+    "53": "heard directly from the Prophet in some chain (adjacent to the source)",
+    "59": "heard directly from the Prophet in some chain (adjacent to the source)",
+    "70": "heard directly from the Prophet in some chain (adjacent to the source)",
+    "71": "heard directly from the Prophet in some chain (adjacent to the source)"
+  },
+  "source": {
+    "commit": "e7946d133a9d1e5b1a543d2921bc96e29702cafb",
+    "file": "data/hadiths.csv",
+    "repo": "muhaddithat/isnad-datasets",
+    "sha256": "74d53553ad65e972a592125215a01158640752a7dbc7d3c5ee66156cc206efc3",
+    "sha256_seen": "74d53553ad65e972a592125215a01158640752a7dbc7d3c5ee66156cc206efc3"
+  },
+  "thresholds": [
+    4,
+    5,
+    10
+  ]
+}
