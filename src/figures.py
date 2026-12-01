@@ -420,9 +420,8 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
                 ax.text(x0 + 0.17, y + 0.66, textwrap.fill(claim, 24, max_lines=4, placeholder=" …"),
                         fontsize=5.0, color=INK, va="top", linespacing=1.18)
     ax.plot([0, left + ncol], [nrow, nrow], color=BASELINE, linewidth=0.6)
-    _headline(fig, "The library at a glance: traditions × layers",
-              "Each cell: authored theorems (bar height ∝ √count), modules, and one certified result from the "
-              "formalization map", y=0.985)
+    fig.text(0.0, 0.975, "Each cell: authored theorems (bar height ∝ √count), modules, and one certified result "
+             "from the formalization map", fontsize=7.5, color=INK2, va="top")
     return _save(fig, out)
 
 
@@ -474,7 +473,7 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
         if i < len(stages) - 1:
             ax.annotate("", xy=(x0 + w + 0.2, 1.02), xytext=(x0 + w + 0.01, 1.02),
                         arrowprops=dict(arrowstyle="-|>", color=INK2, lw=0.8, mutation_scale=7))
-    ax.text(0.05, 2.12, "From pinned text to audited theorem", fontsize=10, fontweight="bold", color=INK)
+    ax.text(0.05, 2.12, "The pipeline", fontsize=9, fontweight="bold", color=INK)
 
     # --- Sankey: layers → axiom profiles (same unit on both sides: authored theorems)
     sx = fig.add_axes([0.0, 0.0, 1.0, 0.64])
@@ -528,7 +527,7 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
         sx.text(xr + nodew + 0.15, ly, f"{p}\n{n:,} theorem{'s' * (n != 1)} · {100 * n / total:.1f}%", ha="left",
                 va="center", fontsize=6.8, color=INK, linespacing=1.2)
     sx.text(0.05, total + 6 * gap + 0.05 * total, "Where each layer's theorems land on the axiom ledger",
-            fontsize=10, fontweight="bold", color=INK, va="bottom")
+            fontsize=9, fontweight="bold", color=INK, va="bottom")
     sx.text(0.05, total + 6 * gap + 0.012 * total,
             "Ribbons carry authored theorems from their layer to the strongest axiom they use "
             "(Lean.collectAxioms); width ∝ count", fontsize=7, color=INK2, va="bottom")
@@ -541,7 +540,7 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
                  notes: dict, out: Path) -> Path:
     """Six results, six small multiples, each with a computed headline."""
     fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.9, "wspace": 0.42})
-    fig.subplots_adjust(top=0.9, bottom=0.06)
+    fig.subplots_adjust(top=0.93, bottom=0.06)
     (a1, a2), (a3, a4), (a5, a6) = axes
 
     census = summary["domain"]["af_census"]
@@ -632,7 +631,6 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     _grid(a6, "x")
     _panel_title(a6, "Ontological arguments, premises explicit",
                  f"{notes['axioms_original']} axioms → hypotheses; {notes['theorems_ported']} theorems ported")
-    fig.text(0.0, 0.965, "Six results at a glance", fontsize=10, fontweight="bold", color=INK, va="bottom")
     return _save(fig, out)
 
 
