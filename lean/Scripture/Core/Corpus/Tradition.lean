@@ -30,14 +30,16 @@ inductive HadithCollection
   | bukhari | muslim | abuDawud | tirmidhi
   deriving DecidableEq, Repr, Inhabited
 
-/-- Vedic *saṃhitā*s. -/
+/-- Vedic *saṃhitā*s, and the Upaniṣads as a corpus of their own. -/
 inductive VedaShakha
   | rig | yajur | sama | atharva
+  | upanisad
   deriving DecidableEq, Repr, Inhabited
 
 /-- Buddhist canons. -/
 inductive BuddhistCanon
   | paliTipitaka | taisho | kangyur
+  | sanskrit  -- Sanskrit Buddhist śāstra (e.g. the Mūlamadhyamakakārikā)
   deriving DecidableEq, Repr, Inhabited
 
 /-- Jain canons. -/
@@ -48,6 +50,22 @@ inductive JainCanon
 /-- Chinese classics in scope. -/
 inductive ChineseClassic
   | mozi | yijing | lunyu | daodejing
+  | mengzi | daxue | zhongyong | shijing
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Brahmanical philosophical systems (*darśana*) with their root sūtras. -/
+inductive Darsana
+  | yoga | nyaya | vaisesika | samkhya | mimamsa | vedanta
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Sikh scripture. -/
+inductive SikhCanon
+  | guruGranthSahib | dasamGranth
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Latter-day Saint (Restoration) scripture. -/
+inductive RestorationCanon
+  | bookOfMormon | doctrineAndCovenants | pearlOfGreatPrice
   deriving DecidableEq, Repr, Inhabited
 
 /-- Oral-combinatorial corpora. -/
@@ -65,6 +83,9 @@ inductive Tradition
   | buddhist (b : BuddhistCanon)
   | jain     (j : JainCanon)
   | chinese  (c : ChineseClassic)
+  | darsana  (d : Darsana)
+  | sikh     (s : SikhCanon)
+  | restoration (r : RestorationCanon)
   | oral     (o : OralCorpus)
   deriving DecidableEq, Repr, Inhabited
 
@@ -77,11 +98,16 @@ def Tradition.unitDepth : Tradition → Nat
   | .quranic _ => 2    -- sūra, āya
   | .hadith _ => 2     -- book (kitāb), number
   | .vedic .rig => 3   -- maṇḍala, sūkta, ṛc
+  | .vedic .upanisad => 2 -- section (vallī/khaṇḍa), mantra
   | .vedic _ => 3
+  | .buddhist .sanskrit => 2 -- chapter, kārikā
   | .buddhist _ => 3   -- piṭaka/nikāya, sutta, section
   | .jain _ => 3
   | .chinese .yijing => 1 -- hexagram number
   | .chinese _ => 2    -- chapter, passage
+  | .darsana _ => 2    -- pāda (book), sūtra
+  | .sikh _ => 3       -- bani, pauri, tuk
+  | .restoration _ => 3 -- book, chapter, verse
   | .oral .ifa => 1    -- odù index
 
 /-- Every tradition has a non-empty unit path. -/

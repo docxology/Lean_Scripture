@@ -109,6 +109,90 @@ def test_parse_chinese_poetry_fixture(tmp_path: Path) -> None:
     assert units[1].text == "子曰：“为政以德”"
 
 
+def test_parse_chinese_poetry_single_chapter_and_shijing(tmp_path: Path) -> None:
+    f = tmp_path / "daxue.json"
+    f.write_text(json.dumps({"chapter": "大學", "paragraphs": ["大學之道，在明明德", "所謂誠其意者"]},
+                            ensure_ascii=False), encoding="utf-8")
+    assert [(u.path, u.ref) for u in cs.parse_chinese_poetry(f, "Daxue")] == [((1, 1), "Daxue 1.1"),
+                                                                             ((1, 2), "Daxue 1.2")]
+    g = tmp_path / "shijing.json"
+    g.write_text(json.dumps([{"title": "关雎", "chapter": "国风", "section": "周南",
+                              "content": ["关关雎鸠，在河之洲。", "参差荇菜，左右流之。"]},
+                             {"title": "葛覃", "chapter": "国风", "section": "周南", "content": ["葛之覃兮", " "]}],
+                            ensure_ascii=False), encoding="utf-8")
+    units = cs.parse_shijing(g)
+    assert [(u.path, u.ref) for u in units] == [((1, 1), "Shijing 1.1"), ((1, 2), "Shijing 1.2"),
+                                                ((2, 1), "Shijing 2.1")]
+
+
+def test_parse_pali_book_fixture(tmp_path: Path) -> None:
+    d = tmp_path / "snp" / "vagga1"
+    d.mkdir(parents=True)
+    (d / "snp1.2_root-pli-ms.json").write_text(json.dumps(
+        {"snp1.2:0.1": "Dhaniyasutta", "snp1.2:1.1": "Pakkodano duddhakhīrohamasmi,", "snp1.2:1.2": "anutīre mahiyā"}),
+        encoding="utf-8")
+    (d / "snp1.10_root-pli-ms.json").write_text(json.dumps({"snp1.10:1.1": "dasama", "snp1.10:2.1": " "}),
+                                                 encoding="utf-8")
+    (d / "snp1.1_root-pli-ms.json").write_text(json.dumps(
+        {"snp1.1:2.1": "dutiya", "snp1.1:1.2": "Visaṭaṁ sappavisaṁva osadhehi;",
+         "snp1.1:1.1": "Yo uppatitaṁ vineti kodhaṁ,"}), encoding="utf-8")
+    units = cs.parse_pali_book(tmp_path / "snp", "snp", "Snp", 5)
+    assert [(u.path, u.ref) for u in units] == [((5, 1, 1), "Snp 1.1:1"), ((5, 1, 2), "Snp 1.1:2"),
+                                                ((5, 2, 1), "Snp 1.2:1"), ((5, 3, 1), "Snp 1.10:1")]
+    assert units[0].text == "Yo uppatitaṁ vineti kodhaṁ, Visaṭaṁ sappavisaṁva osadhehi;"   # line order, header dropped
+
+
+MARKED_TEI = """<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div>
+<p>a title paragraph is ignored</p>
+<lg><l>na svato nāpi parato /</l>
+<l>utpannā jātu vidyante bhāvāḥ // MMK_1.1 //</l></lg>
+<l>yogaś cittavṛttinirodhaḥ || MMK_1.2 ||</l>
+<lg><l>uśan<orig>́</orig> ha vai /</l><l>tasya ha // MMK_2,1.3 //</l></lg>
+<l>a trailing line without a marker is not a unit</l>
+</div></body></text></TEI>"""
+
+
+def test_parse_gretil_marked_fixture(tmp_path: Path) -> None:
+    f = tmp_path / "mmk.xml"
+    f.write_text(MARKED_TEI, encoding="utf-8")
+    units = cs.parse_gretil_marked(f, "MMK", "MMK")
+    assert [(u.path, u.ref) for u in units] == [((1, 1), "MMK 1.1"), ((1, 2), "MMK 1.2"), ((2, 1, 3), "MMK 2.1.3")]
+    assert units[0].text == "na svato nāpi parato utpannā jātu vidyante bhāvāḥ"   # daṇḍas and marker removed
+    assert units[2].text == "uśan ha vai tasya ha"                                # <orig> dropped
+
+
+def test_parse_lds_and_scrollmapper_fixtures(tmp_path: Path) -> None:
+    f = tmp_path / "bom.json"
+    f.write_text(json.dumps({"books": [{"book": "1 Nephi", "chapters": [{"chapter": 1, "verses": [
+        {"reference": "1 Nephi 1:1", "text": "I, Nephi, ", "verse": 1},
+        {"reference": "1 Nephi 1:2", "text": " ", "verse": 2}]}]}]}), encoding="utf-8")
+    assert [(u.path, u.ref, u.text) for u in cs.parse_lds(f)] == [((1, 1, 1), "1 Nephi 1:1", "I, Nephi,")]
+    g = tmp_path / "vg.json"
+    g.write_text(json.dumps({"translation": "VulgClementine", "books": [
+        {"name": "Genesis", "chapters": [{"chapter": 1, "verses": [{"verse": 1, "text": "In principio"}]}]},
+        {"name": "Exodus", "chapters": [{"chapter": 2, "verses": [{"verse": 3, "text": "Haec"}]}]}]}),
+        encoding="utf-8")
+    assert [(u.path, u.ref) for u in cs.parse_scrollmapper(g, "Vg")] == [((1, 1, 1), "Vg Genesis 1:1"),
+                                                                         ((2, 2, 3), "Vg Exodus 2:3")]
+
+
+def test_parse_shabados_bani_fixture(tmp_path: Path) -> None:
+    (tmp_path / "collections" / "banis").mkdir(parents=True)
+    (tmp_path / "collections" / "banis" / "JAPJ.toml").write_text(
+        '[name]\nLatn = "Jap Ji Sahib"\n\n[[sections]]\nlines = [ "0NVY", "RBP6" ]\n', encoding="utf-8")
+    assert cs.shabados_line_path("0NVY") == "collections/lines/0/0N/0NVY.toml"
+    records = {"0NVY": ("ੴ ਸਤਿ ਨਾਮੁ", 1, 1), "RBP6": ("॥ ਜਪੁ ॥", 1, 1)}
+    for line_id, (data, page, line) in records.items():
+        path = tmp_path / cs.shabados_line_path(line_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f'[[content]]\nasset = "X"\ntype = "translation"\ndata = "t"\n\n'
+                        f'[[content]]\nasset = "SSA2"\ntype = "primary"\ndata = " {data} "\npage = {page}\n'
+                        f'line = {line}\n', encoding="utf-8")
+    units = cs.parse_shabados_bani(tmp_path, "JAPJ", "SGGS")
+    assert [(u.path, u.ref, u.text) for u in units] == [((1, 1, 1), "SGGS 1:1.1", "ੴ ਸਤਿ ਨਾਮੁ"),
+                                                        ((1, 1, 2), "SGGS 1:1.2", "॥ ਜਪੁ ॥")]   # tuks of one line
+
+
 def test_records_dedup_and_normalization() -> None:
     decomposed = unicodedata.normalize("NFD", "é")
     units = [cs.Unit((1,), "a", decomposed), cs.Unit((2,), "b", "é"), cs.Unit((3,), "c", "x")]
