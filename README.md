@@ -23,12 +23,12 @@ The work is organized as a strict **five-layer** dependency graph, and the axiom
 | Layer | Content | Modules |
 |---|---|---|
 | **L0** | Canon-parametric corpora, loci, certified versification alignments, SHA-256 content addressing | 8 |
-| **L1** | Full OSHB morphology (Hebrew and Aramaic), Pāṇinian sandhi and tripādī, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸ | 6 |
-| **L2** | Rank-certified transmission graphs, weak and exact Menger corroboration, isnād defects, critical apparatus, SBLGNT apparatus of John | 6 |
-| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, CF2, kinyan, Mīmāṃsā deontics, bMDL | 10 |
-| **L4** | Scott/Anderson modal metaphysics, Gödel's original inconsistency, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 14 |
+| **L1** | Full OSHB morphology (Hebrew and Aramaic), Pāṇinian sandhi and a 22-sūtra tripādī, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸ | 7 |
+| **L2** | Rank-certified transmission graphs, weak and exact Menger corroboration (33 certificates on real isnād data), isnād defects, critical apparatus, SBLGNT apparatus of John | 7 |
+| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, CF2, kinyan, Mīmāṃsā deontics, bMDL and its decidable sequent calculus | 11 |
+| **L4** | Scott/Anderson modal metaphysics, Gödel's original inconsistency, the 30-theory Benzmüller (2026) dataset with explicit premises, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 44 |
 
-The release contains 7,949 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 374 named theorems and 33 kernel-checked examples. The audit covers 5,777 declarations. Five pinned-upstream corpus shards (OSHB, SBLGNT, Tanzil, Dhammapada, Mishnah Berakhot) hold 37,394 content-addressed units, and a Cubical Agda bridge (`agda/`) restates the Navya-Nyāya modules. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
+The release contains 13,986 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 807 named theorems and 78 kernel-checked examples. The audit covers 8,767 declarations. Eight pinned-upstream corpus shards (OSHB, SBLGNT, Tanzil, Dhammapada, Mishnah Berakhot and Kiddushin, Ṛgveda, Lunyu) hold 48,392 content-addressed units, and a Cubical Agda tree (`agda/`) restates the Navya-Nyāya modules and ports the Panday–Ghosh theorems. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
 
 ## Quick start
 
@@ -86,7 +86,10 @@ Each claim below links to its declaration through [`docs/FORMALIZATION_MAP.md`](
 - **FDE and catuṣkoṭi**: the emptiness of emptiness is satisfiable. Priest's fifth value collapses only at the designation level, not at the level of consequence. This corrects the design brief.
 - **Syādvāda**: exactly seven predications, and they are *not* truth-functional.
 - **Navya-Nyāya**: delimited absence and coextension without identity, both kept out of proof-irrelevant `Prop`. A Cubical Agda bridge proves equal-by-univalence encodings and a frame whose self-identity is not a proposition.
-- **Gate 4 log**: 14 hand-written candidates; 6 accepted, 8 rejected, each for a distinct, logged reason.
+- **Gate 4 logs**: 14 hand-written candidates (6 accepted, 8 rejected, each for a distinct reason) and 10 blind language-model proposals (8 accepted; one type error, one misquotation caught).
+- **Benzmüller (2026) dataset**: 30 theories and 294 theorems ported with all 159 axioms turned into explicit hypotheses; the authors' 399 parse-agreement checks pass.
+- **GbMDL**: the bMDL sequent calculus is sound, complete and decidable; cut is admissible; finite model property with 4^n worlds.
+- **Panday–Ghosh port**: 15 theorems of arXiv:2605.12548 in Cubical Agda; six fail as stated and get counterexamples and corrected versions.
 
 ## Statistics and figures
 
