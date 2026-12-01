@@ -1,0 +1,17 @@
+# Lake build cache
+/lean/.lake/
+
+# Python environments, caches, local output
+.venv/
+output/
+.cache/
+.pytest_cache/
+__pycache__/
+*.egg-info/
+.coverage
+.coverage.*
+coverage.xml
+
+# Packaging bundles (see SHIP.md)
+*.tar.gz
+*.zip
