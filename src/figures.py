@@ -510,14 +510,23 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
     for l in range(5):
         a, b = yl[l]
         sx.add_patch(Rectangle((xl, a), nodew, b - a, facecolor=SERIES[l], edgecolor="none"))
-        sx.text(xl - 0.08, (a + b) / 2, f"{LAYER_NAMES[l]}\n{b - a:,} theorems", ha="right", va="center",
-                fontsize=6.8, color=INK, linespacing=1.2)
-    for p in profiles:
+        sx.text(xl - 0.08, (a + b) / 2, f"{LAYER_NAMES[l]}\n{int(round(b - a)):,} theorems", ha="right",
+                va="center", fontsize=6.8, color=INK, linespacing=1.2)
+    # right labels: centred on their node, pushed apart where small nodes crowd together
+    min_sep = 0.06 * total
+    ys = [(yr[p][0] + yr[p][1]) / 2 for p in profiles]
+    for k in range(len(ys) - 2, -1, -1):
+        ys[k] = max(ys[k], ys[k + 1] + min_sep)
+    for k in range(1, len(ys)):
+        ys[k] = min(ys[k], ys[k - 1] - min_sep)
+    for p, ly in zip(profiles, ys):
         a, b = yr[p]
-        sx.add_patch(Rectangle((xr, a), nodew, max(b - a, total * 0.003), facecolor=PROFILE_COLORS[p], edgecolor="none"))
-        share = 100 * (b - a) / total
-        sx.text(xr + nodew + 0.08, (a + b) / 2, f"{p}\n{b - a:,} theorems · {share:.1f}%", ha="left", va="center",
-                fontsize=6.8, color=INK, linespacing=1.2)
+        sx.add_patch(Rectangle((xr, a), nodew, max(b - a, total * 0.004), facecolor=PROFILE_COLORS[p], edgecolor="none"))
+        n = int(round(b - a))
+        if abs(ly - (a + b) / 2) > total * 0.01:
+            sx.plot([xr + nodew + 0.02, xr + nodew + 0.12], [(a + b) / 2, ly], color=BASELINE, linewidth=0.5)
+        sx.text(xr + nodew + 0.15, ly, f"{p}\n{n:,} theorem{'s' * (n != 1)} · {100 * n / total:.1f}%", ha="left",
+                va="center", fontsize=6.8, color=INK, linespacing=1.2)
     sx.text(0.05, total + 6 * gap + 0.05 * total, "Where each layer's theorems land on the axiom ledger",
             fontsize=10, fontweight="bold", color=INK, va="bottom")
     sx.text(0.05, total + 6 * gap + 0.012 * total,
@@ -531,7 +540,8 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
 def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gate4: dict, gate4_llm: dict,
                  notes: dict, out: Path) -> Path:
     """Six results, six small multiples, each with a computed headline."""
-    fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.95, "wspace": 0.42})
+    fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.9, "wspace": 0.42})
+    fig.subplots_adjust(top=0.9, bottom=0.06)
     (a1, a2), (a3, a4), (a5, a6) = axes
 
     census = summary["domain"]["af_census"]
@@ -545,8 +555,9 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     a1.set_xlabel("extensions per framework")
     a1.legend(frameon=False, loc="upper right")
     _grid(a1)
-    _panel_title(a1, "Argumentation", f"{census['no_stable']} of {census['frameworks']} frameworks lack a stable "
-                 f"extension; {census['no_cf2']} lack a CF2 one")
+    _panel_title(a1, "Argumentation, all three-argument frameworks",
+                 f"{census['no_stable']} of {census['frameworks']} lack a stable extension; "
+                 + ("none lacks a CF2 one" if census["no_cf2"] == 0 else f"{census['no_cf2']} lack a CF2 one"))
 
     eds = sorted(apparatus["agree_percent"], key=lambda e: -apparatus["agree_percent"][e])
     vals = [apparatus["agree_percent"][e] for e in eds]
@@ -559,7 +570,8 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     a2.set_xlim(0, 112)
     a2.set_xlabel("apparatus units where the edition prints the SBLGNT reading")
     _grid(a2, "x")
-    _panel_title(a2, "Greek New Testament apparatus", f"{apparatus['units']:,} variation units across 27 books")
+    _panel_title(a2, "Greek New Testament apparatus",
+                 f"{apparatus['units']:,} variation units across {len(apparatus['book_order'])} books")
 
     certs = [c for c in menger["certificates"] if c["in_lean"]]
     pts = Counter((c["chains"], c["corroboration"]) for c in certs)
@@ -592,7 +604,10 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
         a5.barh(i, acc, color=SERIES[2], height=0.55, edgecolor=SURFACE, linewidth=1.5)
         a5.barh(i, rej, left=acc, color=SERIES[7], height=0.55, edgecolor=SURFACE, linewidth=1.5)
         a5.text(acc / 2, i, f"{acc} accepted", ha="center", va="center", fontsize=6.3, color=label_ink(SERIES[2]))
-        a5.text(acc + rej / 2, i, f"{rej} rejected", ha="center", va="center", fontsize=6.3, color="#ffffff")
+        if rej >= 4:
+            a5.text(acc + rej / 2, i, f"{rej} rejected", ha="center", va="center", fontsize=6.3, color="#ffffff")
+        else:
+            a5.text(acc + rej + 0.3, i, f"{rej} rejected", ha="left", va="center", fontsize=6.3, color=INK)
     a5.set_yticks(range(len(sets)), [n for n, _ in sets])
     a5.invert_yaxis()
     a5.set_xlabel("candidate formalizations")
@@ -617,7 +632,7 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     _grid(a6, "x")
     _panel_title(a6, "Ontological arguments, premises explicit",
                  f"{notes['axioms_original']} axioms → hypotheses; {notes['theorems_ported']} theorems ported")
-    fig.text(0.0, 0.985, "Six results at a glance", fontsize=10, fontweight="bold", color=INK, va="bottom")
+    fig.text(0.0, 0.965, "Six results at a glance", fontsize=10, fontweight="bold", color=INK, va="bottom")
     return _save(fig, out)
 
 
@@ -644,7 +659,7 @@ def fig_architecture(lean_root: Path, summary: dict, out: Path) -> Path:
     total_h = sum(row_h[t] * slot + 0.3 for t in trads)
     colw = 2.25
     pos: dict[str, tuple[float, float]] = {}
-    fig, ax = plt.subplots(figsize=(10.4, 0.42 * total_h / slot * slot * 2.4 + 1.2))
+    fig, ax = plt.subplots(figsize=(10.4, 0.6 * (total_h + 0.6)))
     y = total_h
     for t in trads:
         h = row_h[t] * slot + 0.3
@@ -652,7 +667,8 @@ def fig_architecture(lean_root: Path, summary: dict, out: Path) -> Path:
         ax.text(-1.68, y - 0.18, TRADITION_LABEL.get(t, t), fontsize=7.6, fontweight="bold", va="top", color=INK)
         n_mod = sum(1 for m in layers if tradition_of(m) == t)
         n_thm = sum(len(thms.get(m, [])) for m in layers if tradition_of(m) == t)
-        ax.text(-1.68, y - 0.45, f"{n_mod} modules · {n_thm} thm", fontsize=6, va="top", color=INK2)
+        ax.text(-1.68, y - 0.45, f"{n_mod} module{'s' * (n_mod != 1)} · {n_thm} thm", fontsize=6, va="top",
+                color=INK2)
         for l in range(5):
             members = sorted(cells[(t, l)], key=lambda n: (n == cluster, n))
             for k, n in enumerate(members):
@@ -731,6 +747,7 @@ def fig_axiom_profile(summary: dict, out: Path) -> Path:
         total = sum(prof.values())
         left = 0.0
         y = 4 - row
+        narrow = []
         for name in PROFILE_ORDER:
             n = prof.get(name, 0)
             if not n:
@@ -740,7 +757,12 @@ def fig_axiom_profile(summary: dict, out: Path) -> Path:
             ax.barh(y, w, left=left, color=color, edgecolor=SURFACE, linewidth=1.5, height=0.66)
             if w > 0.055:
                 ax.text(left + w / 2, y, f"{n}", ha="center", va="center", fontsize=7, color=label_ink(color))
+            else:
+                narrow.append(f"{name} {n}")
             left += w
+        if narrow:
+            ax.annotate(" · ".join(narrow), (0.997, y + 0.33), xytext=(0.985, y + 0.5), ha="right", va="bottom",
+                        fontsize=6.4, color=INK, arrowprops=dict(arrowstyle="-", color=BASELINE, lw=0.5))
         ax.text(1.012, y, f"n = {total}", va="center", fontsize=7, color=INK2)
         ax.text(1.09, y, f"{by[str(layer)]['axiom_free_percent']:.0f}% axiom-free", va="center", fontsize=7,
                 color=INK)
@@ -774,8 +796,12 @@ def fig_proof_sizes(decls: list[dict], summary: dict, out: Path) -> Path:
                                linewidth=0.9, zorder=4))
         ax.plot([layer - 0.33, layer + 0.33], [q["median"]] * 2, color=INK, linewidth=1.8, zorder=5)
         ax.text(layer + 0.37, q["median"], f"{q['median']:g}", fontsize=6.6, color=INK, va="center", zorder=6)
+    stagger: Counter = Counter()
     for d in sorted(thms, key=lambda d: -d["value_size"])[:4]:
-        ax.annotate(d["name"].split(".")[-1], (d["layer"], d["value_size"]), xytext=(d["layer"] - 0.45, d["value_size"]),
+        k = stagger[d["layer"]]
+        stagger[d["layer"]] += 1
+        ax.annotate(d["name"].split(".")[-1], (d["layer"], d["value_size"]),
+                    xytext=(d["layer"] - 0.42, d["value_size"] * (1.35 if k == 0 else 0.62 ** (k - 0.4))),
                     fontsize=6, color=INK2, ha="right", va="center",
                     arrowprops=dict(arrowstyle="-", color=BASELINE, lw=0.5))
     ax.set_yscale("log")
@@ -917,6 +943,7 @@ def fig_apparatus(app: dict, out: Path) -> Path:
     books = app["book_order"]
     eds = [e for e in APP_EDITIONS if e in app["agree_rate"]]
     fig, ax = plt.subplots(figsize=(6.4, 8.4))
+    fig.subplots_adjust(top=0.93)
     n = len(books)
     for i, book in enumerate(books):
         row = app["books"][book]
@@ -940,7 +967,7 @@ def fig_apparatus(app: dict, out: Path) -> Path:
     ax.set_yticks([n - 1 - i + 0.5 for i in range(n)], books)
     _bare(ax)
     _headline(fig, "Agreement with the SBLGNT reading, by book and edition",
-              f"Percent of each book's apparatus units; {app['units']:,} units in all", y=1.025)
+              f"Percent of each book's apparatus units; {app['units']:,} units in all", y=0.985)
     return _save(fig, out)
 
 
@@ -1070,7 +1097,7 @@ def fig_yijing(domain: dict, out: Path) -> Path:
     ax.set_xlabel("upper trigram (Fu Xi order)")
     ax.set_ylabel("lower trigram (Fu Xi order)")
     _bare(ax)
-    label = {63: "Qian (fixed point)", 0: "Kun (fixed point)"}
+    label = {63: "Qian (fixed point)", 0: "Kun (fixed point)", 42: "Jiji (2-cycle)", 21: "Weiji (2-cycle)"}
     handles = [Rectangle((0, 0), 1, 1, facecolor=colors[k] + "33", edgecolor=colors[k]) for k in colors]
     labels = [f"{label.get(k, f'2-cycle member {k}')} · {basins[k]}" for k in colors]
     ax.legend(handles, labels, ncol=2, frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.07))
@@ -1095,6 +1122,7 @@ def fig_sandhi(domain: dict, out: Path) -> Path:
             vowels.append(r["left"])
     fired = Counter(r["sutra"] for r in rows)
     fig, ax = plt.subplots(figsize=(7.8, 7.7))
+    fig.subplots_adjust(top=0.9)
     nv = len(vowels)
     for r in rows:
         i, j = vowels.index(r["left"]), vowels.index(r["right"])
@@ -1115,7 +1143,7 @@ def fig_sandhi(domain: dict, out: Path) -> Path:
     ax.legend(handles, [f"{SUTRA_NAMES[s]} · {fired[s]}" for s in SUTRA_ORDER], ncol=5, frameon=False, fontsize=7,
               loc="upper center", bbox_to_anchor=(0.5, -0.01), handlelength=1.1, columnspacing=1.0)
     _headline(fig, f"The {len(rows)} vowel junctions of Pāṇinian sandhi",
-              "Cell = output; colour = the sūtra that fires under apavāda priority", y=1.06)
+              "Cell = output; colour = the sūtra that fires under apavāda priority", y=0.985)
     return _save(fig, out)
 
 
@@ -1165,6 +1193,7 @@ def fig_syadvada(domain: dict, out: Path) -> Path:
         outcomes[(r["p"], r["q"])].add(r["conj"])
     present = [b for b in BHANGA_ORDER if any(b in k for k in outcomes)]
     fig, ax = plt.subplots(figsize=(7.2, 6.0))
+    fig.subplots_adjust(top=0.84)
     multi_n = 0
     for i, bp in enumerate(present):
         for j, bq in enumerate(present):
@@ -1190,7 +1219,7 @@ def fig_syadvada(domain: dict, out: Path) -> Path:
     ax.set_xlabel("bhaṅga of q")
     ax.xaxis.set_label_position("top")
     _headline(fig, "Sevenfold predication is not truth-functional",
-              f"{multi_n} component pairs leave the conjunction's bhaṅga undetermined", y=1.1)
+              f"{multi_n} component pairs leave the conjunction's bhaṅga undetermined", y=0.985)
     return _save(fig, out)
 
 
