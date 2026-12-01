@@ -12,9 +12,10 @@ The design follows one rule. The kernel certifies derivability ($\Gamma \vdash \
 
 The release contains {{lean.lines}} lines of Mathlib-free Lean, with {{lean.theorems}} named theorems and {{lean.examples}} kernel-checked examples. Representative results:
 
-- a certified partial bijection between Masoretic and Septuagint psalm numbering;
+- a certified partial bijection between Masoretic and Septuagint psalm numbering, and three liturgical calendars on one day axis: Easter proved a Sunday between 22 March and 25 April for every year, Hillel II's calendar with *lo ADU rosh* and its fourteen year types, and the tabular Hijri calendar as a certified bijection;
 - a round-trip theorem for Open Scriptures Hebrew and Aramaic morphology codes, run over every code of the Westminster Leningrad Codex;
-- termination and normal forms for a rule-ordered fragment of Pāṇinian sandhi, and a tripādī fragment of {{sutras.tripadi_all.n}} sūtras with retroflexion, contact assimilation, optional rules and accent;
+- termination and normal forms for a rule-ordered fragment of Pāṇinian sandhi, and a tripādī fragment of {{sutras.tripadi_all.n}} sūtras with retroflexion, contact assimilation, optional rules and accent; Piṅgala's *prastāra* as binary counting and Hemacandra's metres as Fibonacci numbers;
+- one place-value law for Hebrew gematria, the Arabic *abjad* and Greek isopsephy, with Atbash proved an involution;
 - a weak Menger duality showing that a shared narrator caps the corroboration of a ḥadīth at one, however many chains are counted, and a verified cut checker that makes such bounds exact, run on a real isnād dataset;
 - kernel-counted agreement of five printed editions with the SBL Greek New Testament over all {{apparatus.john.units}} apparatus units of John;
 - order independence and finite-automaton collapse for Horn-clause legal chapters, and exact Qurʾānic inheritance shares with proportional *ʿawl* and *radd*;
