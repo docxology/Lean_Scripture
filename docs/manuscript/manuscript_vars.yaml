@@ -541,7 +541,7 @@ shards:
 
     | `yogasutra` | Patanjali, Yogasutra (GRETIL TEI) | `darsana/yoga` | 195 | 195 |
 
-    | `katha_upanishad` | Katha Upanisad (GRETIL TEI) | `vedic/yajur` | 119 | 119 |
+    | `katha_upanishad` | Katha Upanisad (GRETIL TEI) | `vedic/upanisad` | 119 | 119 |
 
     | `book_of_mormon` | The Book of Mormon (bcbooks/scriptures-json, bom-4) | `restoration/bookOfMormon` | 6,604 | 6,598 |
 
