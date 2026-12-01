@@ -134,56 +134,57 @@ def Keviah (d L : Nat) : Prop :=
   (d = 1 ∧ (L = 353 ∨ L = 355 ∨ L = 383 ∨ L = 385)) ∨ (d = 2 ∧ (L = 354 ∨ L = 384)) ∨
     (d = 4 ∧ (L = 354 ∨ L = 355 ∨ L = 383 ∨ L = 385)) ∨ (d = 6 ∧ (L = 353 ∨ L = 355 ∨ L = 383 ∨ L = 385))
 
+set_option linter.unusedSimpArgs false
+
 set_option maxHeartbeats 2000000 in
-/-- **The core theorem.** For every molad position (`w < 7`, `r < 25920`) and every
-admissible pattern of leap years, the year length is one of the six lengths and the
-pair (weekday, length) is a keviah. -/
-theorem length_core (w r : Nat) (hw : w < 7) (hr : r < 25920) (l0 l1 l2 : Bool)
-    (h01 : ¬(l0 = true ∧ l1 = true)) (h12 : ¬(l1 = true ∧ l2 = true)) :
-    let L := lengthCore w r (if l1 = true then 13 else 12) l0 l1 l2
-    ((l1 = false → L = 353 ∨ L = 354 ∨ L = 355) ∧ (l1 = true → L = 383 ∨ L = 384 ∨ L = 385)) ∧
-      Keviah ((w + post w r l0 l1) % 7) L := by
-  cases l1
-  · -- common year: 12 months; 13753·12 = 6·25920 + 9516
-    simp only [Bool.false_eq_true, ↓reduceIte, lengthCore]
-    have e : r + 13753 * 12 = (r + 9516) + 25920 * 6 := by omega
-    rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 25920), Nat.add_mul_mod_self_left]
-    by_cases hc : r < 16404
-    · have h1 : (r + 9516) / 25920 = 0 := by omega
-      have h2 : (r + 9516) % 25920 = r + 9516 := by omega
-      rw [h1, h2]
-      unfold post Keviah
-      cases l0 <;> cases l2 <;> simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false,
-        true_and, and_true, eq_self_iff_true, ↓reduceIte] <;> (repeat' split) <;> omega
-    · have h1 : (r + 9516) / 25920 = 1 := by omega
-      have h2 : (r + 9516) % 25920 = r - 16404 := by omega
-      rw [h1, h2]
-      unfold post Keviah
-      cases l0 <;> cases l2 <;> simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false,
-        true_and, and_true, eq_self_iff_true, ↓reduceIte] <;> (repeat' split) <;> omega
-  · -- leap year: 13 months; 13753·13 = 6·25920 + 23269
-    have hl0 : l0 = false := by cases l0 <;> simp_all
-    have hl2 : l2 = false := by cases l2 <;> simp_all
-    subst hl0; subst hl2
-    simp only [↓reduceIte, lengthCore]
-    have e : r + 13753 * 13 = (r + 23269) + 25920 * 6 := by omega
-    rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 25920), Nat.add_mul_mod_self_left]
-    by_cases hc : r < 2651
-    · have h1 : (r + 23269) / 25920 = 0 := by omega
-      have h2 : (r + 23269) % 25920 = r + 23269 := by omega
-      rw [h1, h2]
-      unfold post Keviah
-      simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false, true_and, and_true,
-        eq_self_iff_true, ↓reduceIte]
-      repeat' split
-      all_goals omega
-    · have h1 : (r + 23269) / 25920 = 1 := by omega
-      have h2 : (r + 23269) % 25920 = r - 2651 := by omega
-      rw [h1, h2]
-      unfold post Keviah
-      simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false, true_and, and_true,
-        eq_self_iff_true, ↓reduceIte]
-      repeat' split
-      all_goals omega
+/-- **Core, common year.** For every molad position (`w < 7`, `r < 25920`) and every
+leap status of the neighbouring years, a common year has 353, 354 or 355 days and
+(weekday of Rosh Hashanah, length) is a keviah. -/
+theorem core_common (w r : Nat) (hw : w < 7) (hr : r < 25920) (l0 l2 : Bool) :
+    let L := lengthCore w r 12 l0 false l2
+    (L = 353 ∨ L = 354 ∨ L = 355) ∧ Keviah ((w + post w r l0 false) % 7) L := by
+  simp only [lengthCore]
+  have e : r + 13753 * 12 = (r + 9516) + 25920 * 6 := by omega
+  rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 25920), Nat.add_mul_mod_self_left]
+  by_cases hc : r < 16404
+  · have h1 : (r + 9516) / 25920 = 0 := by omega
+    have h2 : (r + 9516) % 25920 = r + 9516 := by omega
+    rw [h1, h2]
+    unfold post Keviah
+    cases l0 <;> cases l2 <;> simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false,
+      true_and, and_true, eq_self_iff_true, ↓reduceIte] <;> (repeat' split) <;> omega
+  · have h1 : (r + 9516) / 25920 = 1 := by omega
+    have h2 : (r + 9516) % 25920 = r - 16404 := by omega
+    rw [h1, h2]
+    unfold post Keviah
+    cases l0 <;> cases l2 <;> simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false,
+      true_and, and_true, eq_self_iff_true, ↓reduceIte] <;> (repeat' split) <;> omega
+
+set_option maxHeartbeats 2000000 in
+/-- **Core, leap year.** A leap year (whose neighbours are common) has 383, 384 or 385
+days, and (weekday, length) is a keviah. -/
+theorem core_leap (w r : Nat) (hw : w < 7) (hr : r < 25920) :
+    let L := lengthCore w r 13 false true false
+    (L = 383 ∨ L = 384 ∨ L = 385) ∧ Keviah ((w + post w r false true) % 7) L := by
+  simp only [lengthCore]
+  have e : r + 13753 * 13 = (r + 23269) + 25920 * 6 := by omega
+  rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 25920), Nat.add_mul_mod_self_left]
+  by_cases hc : r < 2651
+  · have h1 : (r + 23269) / 25920 = 0 := by omega
+    have h2 : (r + 23269) % 25920 = r + 23269 := by omega
+    rw [h1, h2]
+    unfold post Keviah
+    simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false, true_and, and_true,
+      eq_self_iff_true, ↓reduceIte]
+    repeat' split
+    all_goals omega
+  · have h1 : (r + 23269) / 25920 = 1 := by omega
+    have h2 : (r + 23269) % 25920 = r - 2651 := by omega
+    rw [h1, h2]
+    unfold post Keviah
+    simp only [Bool.false_eq_true, Bool.true_eq_false, false_and, and_false, true_and, and_true,
+      eq_self_iff_true, ↓reduceIte]
+    repeat' split
+    all_goals omega
 
 end Scripture.Judaic.Calendar
