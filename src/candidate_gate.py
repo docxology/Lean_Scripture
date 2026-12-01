@@ -21,6 +21,8 @@ THEOREM_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+)?theorem\s+([^\s(
 NAMESPACE_RE = re.compile(r"^\s*namespace\s+(\S+)", re.M)
 AXIOM_LINE_RE = re.compile(r"'([^']+)' depends on axioms: \[(.*?)\]")
 CLEAN_RE = re.compile(r"'([^']+)' does not depend on any axioms")
+# Lean ≤ 4.2x prints ``error:``; Lean 4.35 prints ``error(lean.<code>):``.
+ERROR_RE = re.compile(r"\berror(?:\([^)]*\))?:")
 
 
 @dataclass
@@ -61,7 +63,7 @@ def judge(output: str, returncode: int, theorems: list[str], allowed: frozenset[
     if not theorems:
         v.accepted = False
         v.reasons.append("candidate declares no theorem")
-    if returncode != 0 or "error:" in output:
+    if returncode != 0 or ERROR_RE.search(output):
         v.accepted = False
         v.reasons.append("candidate does not elaborate")
     v.axioms = parse_axioms(output)

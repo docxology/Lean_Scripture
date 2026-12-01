@@ -1,0 +1,74 @@
+{
+  "accepted_with_registered_premises": [
+    "creation-distinct"
+  ],
+  "anchors": {
+    "failed": 1,
+    "outside_corpora": 8,
+    "verified": 17
+  },
+  "by_claimed_layer": {
+    "1": {
+      "accepted": 0,
+      "rejected": 2
+    },
+    "3": {
+      "accepted": 4,
+      "rejected": 3
+    },
+    "4": {
+      "accepted": 2,
+      "rejected": 3
+    }
+  },
+  "by_tradition": {
+    "biblical": {
+      "accepted": 1,
+      "rejected": 1
+    },
+    "buddhist": {
+      "accepted": 1,
+      "rejected": 0
+    },
+    "chinese": {
+      "accepted": 0,
+      "rejected": 1
+    },
+    "islamic": {
+      "accepted": 1,
+      "rejected": 3
+    },
+    "navya-nyaya": {
+      "accepted": 0,
+      "rejected": 1
+    },
+    "talmudic": {
+      "accepted": 2,
+      "rejected": 1
+    },
+    "vedic": {
+      "accepted": 1,
+      "rejected": 1
+    }
+  },
+  "candidates": 14,
+  "gate_sha256": "294a907c7476ae9fca3299246a766f4857c1e28f232401499fcd457bd2d042ae",
+  "kernel_accepted": 8,
+  "lean": "4.35.0",
+  "matches_expected": 14,
+  "rejection_categories": {
+    "citation": 1,
+    "compiler-trust": 1,
+    "false-claim": 1,
+    "ill-typed": 1,
+    "layer-climb": 1,
+    "no-theorem": 1,
+    "sorry": 1,
+    "unregistered-axiom": 1
+  },
+  "schema": "lean-scripture-gate4-v1",
+  "verdicts": {
+    "accepted": 6,
+    "rejected": 8
+  }
+}

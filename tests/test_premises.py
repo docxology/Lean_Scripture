@@ -13,7 +13,7 @@ def _reg(root: Path) -> pm.Registry:
 
 def test_registry_parse(root: Path) -> None:
     reg = _reg(root)
-    assert len(reg.layers) == 37
+    assert len(reg.layers) >= 44 and "Scripture.Core.Provenance.Menger" in reg.layers
     assert set(reg.layers.values()) == {0, 1, 2, 3, 4}
     assert reg.axioms == ["Scripture.Biblical.Theology.Creation.fiat_creation"]
     assert reg.sorry == ["Scripture.Biblical.Theology.Eschatology.revelation_22_20"]

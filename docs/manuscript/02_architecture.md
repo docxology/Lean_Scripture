@@ -29,8 +29,8 @@ The design brief calls for four CI gates. We moved three of them *into the kerne
 On the release described here, the gates report:
 
 ```
-Gate 0 ok: 37 registered modules, imports respect the layer order
-Gates 2–3 ok: 4397 declarations audited; sorryAx confined to
+Gate 0 ok: 44 registered modules, imports respect the layer order
+Gates 2–3 ok: 5777 declarations audited; sorryAx confined to
   [Scripture.Biblical.Theology.Eschatology.revelation_22_20]
 ```
 
@@ -46,12 +46,14 @@ lean/                  Lake package (lakefile.lean, lean-toolchain = v4.35.0)
   Scripture/{Biblical,Talmudic,Islamic,Vedic,NavyaNyaya,Buddhist,Jain,Chinese,Oral}/
   Scripture/Audit/     Layers.lean, Gate.lean, Check.lean
 lean/Reports/          Ledger, Stats, Export (report printers; lake env lean)
-data/upstream/         pinned public-domain sample snapshot
-data/corpus/           sample.bin + MANIFEST.sha256 (generated, checked)
+data/upstream/         pinned sample snapshot; sources.yaml + lock for the shards
+data/corpus/           sample.bin + MANIFEST.sha256; shards/ (five pinned-upstream blobs)
+data/gate4/            Gate 4 candidates, log.jsonl, summary.json (generated, checked)
 data/stats/            declaration statistics, domain exports, summary (generated, checked)
 src/ scripts/ tests/   Python orchestration (no theorem content)
+agda/                  Cubical Agda bridge for Navya-Nyāya (--cubical --safe)
 docs/                  PREMISES, AXIOM_LEDGER, FORMALIZATION_MAP, CITATION_AUDIT
 docs/manuscript/       this paper (rendered by the docxology template)
 ```
 
-The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 81 tests reach 99.5% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.
+The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 133 tests reach 99.5% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.

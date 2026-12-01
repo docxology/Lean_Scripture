@@ -1,0 +1,6 @@
+# Pinned toolchains (stated in the manuscript; CI uses exactly these).
+schema: lean-scripture-toolchain-v1
+lean: {version: "v4.35.0", file: lean/lean-toolchain}
+agda: {version: "2.8.0", release: "https://github.com/agda/agda/releases/download/v2.8.0/Agda-v2.8.0-linux.tar.xz",
+       sha256: 824081b8dcbe431289a50ac6bd83e451f390c51c3884ac7a8c4a5c0df2632faf, numbers: [2.8, 0]}
+cubical: {tag: "v0.9", commit: b150186d2544e7efeddd31e5d14a8b9ecbb100f7, numbers: [0.9]}

@@ -1,5 +1,6 @@
 # Lean_Scripture CI: the kernel build runs Gates 0, 2 and 3 (Scripture.Audit.Check);
-# the Python steps run Gate 1 (deterministic ingestion), registry/ledger/map drift
+# the Python steps run Gate 1 (deterministic ingestion, pinned-upstream shard rebuild
+# and kernel-proved shard verification), registry/ledger/map drift
 # checks, Gate 4 fixtures and the test suite with its coverage floor.
 name: Lean_Scripture CI
 
@@ -24,6 +25,17 @@ jobs:
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
       - name: Gate 1 — deterministic ingestion
         run: uv run --locked python scripts/ingest.py --check
+      - name: Gate 1 — pinned upstream corpora rebuild byte-for-byte into the committed shards
+        run: |
+          uv run --locked --extra dev python scripts/corpora.py fetch
+          uv run --locked --extra dev python scripts/corpora.py check
+      - name: Gate 1 — every shard verified by the kernel-proved checker (Blob.verify_sound)
+        working-directory: lean
+        run: for f in ../data/corpus/shards/*.bin; do lake exe scripture-lookup verify "$f"; done
+      - name: Generated apparatus module (John) and NT-wide agreement statistics are current
+        run: uv run --locked --extra dev python scripts/apparatus_gen.py --check
+      - name: Gate 4 — proposal–verification log re-runs with identical verdicts
+        run: uv run --locked --extra dev python scripts/gate4_log.py --check
       - name: Gate 0 source mirror and premise-registry sync
         run: uv run --locked python scripts/check_layers.py
       - name: Ledger, formalization map, statistics and evidence are current

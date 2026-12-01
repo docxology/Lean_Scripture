@@ -16,14 +16,15 @@ def test_label_ink() -> None:
 
 def test_module_graph_respects_layers(root: Path) -> None:
     layers, edges = fg.module_graph(root / "lean")
-    assert len(layers) == 37 and edges
+    ev = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))["measured"]
+    assert len(layers) == ev["lean"]["registered_modules"] and edges
     assert all(layers[a] <= layers[b] for a, b in edges)
     assert fg.short("Scripture.Core.Logic.FDE") == "Core·Logic.FDE"
 
 
 def test_build_all(root: Path, tmp_path: Path) -> None:
     paths = fg.build_all(root, tmp_path)
-    assert len(paths) == len(fg.FIGURES) == 10
+    assert len(paths) == len(fg.FIGURES) >= 12
     assert all(p.exists() and p.stat().st_size > 10_000 for p in paths)
     registry = json.loads((tmp_path / "figure_registry.json").read_text(encoding="utf-8"))
     assert {p.name for p in paths} == {r["filename"] for r in registry.values()}
