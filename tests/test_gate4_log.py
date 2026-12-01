@@ -46,6 +46,22 @@ def test_load_candidate_errors(tmp_path: Path, text: str, msg: str) -> None:
         g4.load_candidate(f)
 
 
+def test_load_candidate_without_expectation(tmp_path: Path) -> None:
+    f = tmp_path / "A.lean"
+    f.write_text(HEADER.format(id="a", expected="none"), encoding="utf-8")
+    assert g4.load_candidate(f).meta["expected"] == "none"
+
+
+def test_llm_set_is_well_formed_and_unregistered() -> None:
+    cands = g4.load_candidates(OUT / "llm" / "candidates")
+    assert len(cands) >= 10
+    assert {c.meta["expected"] for c in cands} == {"none"}
+    assert all("single-shot" in c.meta["proposer"] for c in cands)
+    summary = json.loads((OUT / "llm" / "summary.json").read_text(encoding="utf-8"))
+    assert summary["with_expectation"] == 0 and summary["matches_expected"] == 0
+    assert sum(summary["verdicts"].values()) == summary["candidates"] == len(cands)
+
+
 def test_duplicate_ids(tmp_path: Path) -> None:
     for name in ("A", "B"):
         (tmp_path / f"{name}.lean").write_text(HEADER.format(id="same", expected="accepted"), encoding="utf-8")

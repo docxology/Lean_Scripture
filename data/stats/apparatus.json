@@ -507,6 +507,7 @@
     }
   },
   "rule": "NIV and NA27 are cited only where they depart from NA28; uncited => NA28 reading",
+  "rule_source": "SBLGNT introduction, NA28 revision of the apparatus (sblgnt.com/about/introduction; ebible.org grcsbl introduction) and Logos, 'Updates to the SBLGNT Apparatus'; not included in the LogosBible/SBLGNT repository; consistent with the data (see conventions)",
   "schema": "lean-scripture-apparatus-v1",
   "source": {
     "commit": "d7f35adca9ec410e1d1499c63b4dd989d76c8d4d",

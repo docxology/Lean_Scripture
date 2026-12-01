@@ -44,7 +44,8 @@ facts:
   - {statement: "Rgveda 1.1.1; Tattvarthasutra 1.1; Dhammapada 1", values: [1.1], lean: Scripture.Core.Corpus.Generated.Sample.entries}
   - {statement: "SHA-256 per FIPS 180-4; Lean 4 toolchain v4.35.0", values: [180, 4, 4.35], lean: Scripture.Core.Corpus.SHA256.hexDigest}
   # --- Round 3: tripadi, OSHB stems, kinyan, CF2, bMDL, Godel, sources ---
-  - {statement: "Tripadi sutras 6.1.158, 8.3.34, 8.4.1-2, 8.4.37, 8.4.40-41, 8.4.44, 8.4.66; not modelled 8.3.35-37, 8.4.3, 8.4.42-43, 8.4.63", values: [6.1, 158, 8.3, 34, 8.4, 1, 2, 37, 40, 41, 44, 66, 35, 36, 3, 42, 43, 63], lean: Scripture.Vedic.Tripadi.sutras}
+  - {statement: "Tripadi sutras 6.1.158, 8.3.34, 8.4.1-2, 8.4.37, 8.4.40-41, 8.4.44, 8.4.66", values: [6.1, 158, 8.3, 34, 8.4, 1, 2, 37, 40, 41, 44, 66], lean: Scripture.Vedic.Tripadi.sutras}
+  - {statement: "Tripadi2 adds 8.2.30, 8.2.39, 8.3.23, 8.3.35-37, 8.4.3, 8.4.42-43, 8.4.45, 8.4.55-56, 8.4.63 (22 sutras in all); not modelled 8.2.36, 8.2.66, 8.4.4, 8.4.59, 8.4.62", values: [8.2, 30, 39, 8.3, 23, 35, 36, 37, 8.4, 3, 42, 43, 45, 55, 56, 63, 22, 66, 4, 59, 62], lean: Scripture.Vedic.Tripadi2.sutras}
   - {statement: "Rgveda 1.1.1 agnim ile", values: [1], lean: Scripture.Vedic.Tripadi.agnim_ile}
   - {statement: "OSHB stems: 27 Hebrew, 26 Aramaic (53)", values: [27, 26, 53], lean: Scripture.Biblical.Morphology.HebStem.count}
   - {statement: "Mishnah Kiddushin 1:3-5 (dispute in 1:4, agav in 1:5)", values: [1, 3, 4, 5], lean: Scripture.Talmudic.Kinyan.dispute_literal}
@@ -53,3 +54,7 @@ facts:
   - {statement: "bMDL source: TABLEAUX 2015, arXiv 1705.03211, Def. 1, Def. 5-6, Thm 1, Cor. 3", values: [2015, 1705.03211, 1, 5, 6, 3], cite: ciabattoni2015mimamsa}
   - {statement: "Godel's 1970 notes; axioms A1, A2, A3, A5; IJCAI 2016 paper 137, pp. 936-942", values: [1970, 1, 2, 3, 5, 2016, 137, 936, 942], cite: benzmuller2016ijcai}
   - {statement: "Baroni, Giacomin & Guida 2005, Artificial Intelligence 168(1-2):162-210", values: [2005, 168, 1, 2, 162, 210], cite: baroni2005scc}
+  # --- Round 4 ---
+  - {statement: "GbMDL finite model property: at most 4^n worlds for n subformulas", values: [4], lean: Scripture.Vedic.GbMDL.fmp}
+  - {statement: "Panday & Ghosh, arXiv 2605.12548, numbered theorems 4.1, 5.1, 6.1, 7.1, 7.2, 8.1, 9.1, 10.1, 11.1, 14.1-14.6 (fifteen)", values: [4.1, 5.1, 6.1, 7.1, 7.2, 8.1, 9.1, 10.1, 11.1, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 15, 6, 2605.12548], cite: panday2026cubical}
+  - {statement: "Benzmuller (2026), arXiv 2609.26806: 30 theories of the AFP Notes entry; Godel 1970", values: [30, 1970, 2609.26806], cite: benzmuller2026lean}

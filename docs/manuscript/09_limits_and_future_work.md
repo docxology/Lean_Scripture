@@ -26,17 +26,17 @@ The brief behind this project is itself a sacred-text-adjacent artefact, so it g
 
 ## Roadmap
 
-The previous release listed six roadmap items. This release delivers most of them; the rest are blocked by access, not by design.
+The design brief's roadmap has now been worked through twice. What remains is blocked by access, not by design.
 
 | Item | Delivered | Not delivered, and why |
 |---|---|---|
-| Corpora | Pinned, lock-verified shards of OSHB, SBLGNT, Tanzil (verbatim), the Dhammapada (SuttaCentral) and Mishnah Berakhot (Sefaria); CI rebuilds them byte for byte; `verify_sound` | GRETIL and CText were unreachable from the build environment |
-| Grammar | The tripādī fragment (ṇatva, contact assimilation, *śāt*, accent); all 27 Hebrew and 26 Aramaic stems, round-tripping every code of the codex | Pāṇinian internal sandhi beyond the tripādī; compound ṇatva |
-| Transmission | The exact Menger cut checker with `ExactCert.maximal`; the SBLGNT apparatus of John as kernel data, with NT-wide statistics | Multi-IsnadSet: its host was unreachable, so the checker has not been run on it |
-| Law | CF2 with an exhaustive three-argument census; kinyan; bMDL as a deep embedding, sound for finite m-models | bMDL's sequent calculus, cut admissibility and decidability; LKu and LPr, whose axioms could not be read; more fiqh chapters |
-| Doctrine | Gödel's original inconsistency, axiom-free; the Cubical Agda bridge | The 30-theory dataset of @benzmuller2026lean, which was not reachable as data; standpoint-indexed connectives for compound *bhaṅga*s |
-| Gate 4 | A logged, CI-checked run of 14 candidates with layer and citation checks | Proposals from a language model rather than by hand |
+| Corpora | Eight pinned, lock-verified shards: OSHB, SBLGNT, Tanzil (verbatim), the Dhammapada, Mishnah Berakhot and Kiddushin, the Ṛgveda (GRETIL, via a mirror) and the Lunyu; CI rebuilds them byte for byte; `verify_sound` | The Kanseki Repository's texts state no licence; GRETIL and CText themselves are unreachable |
+| Grammar | 22 tripādī sūtras including compound ṇatva and optional rules; all 27 Hebrew and 26 Aramaic stems, round-tripping every code of the codex | Pāṇinian internal sandhi beyond book 8; the vārttika on 8.4.45 |
+| Transmission | The exact Menger cut checker; 33 kernel-checked certificates on a real isnād dataset; the SBLGNT apparatus of John, with its citation rule now sourced | Multi-IsnadSet: the dataset could not be downloaded from the build environment, so it has a loader but no result |
+| Law | CF2 with an exhaustive census; kinyan; bMDL as a deep embedding; GbMDL with soundness, completeness, cut admissibility, the finite model property and decidability | Syntactic cut elimination and the EXPTIME bound; LKu and LPr, whose paper could not be read from the build environment |
+| Doctrine | Gödel's original inconsistency, axiom-free; the 30-theory dataset of @benzmuller2026lean with every premise a hypothesis; the Cubical Agda bridge and the Panday–Ghosh port | Standpoint-indexed connectives for compound *bhaṅga*s; the soundness and faithfulness theorems of @panday2026cubical, which refer to undefined semantics |
+| Gate 4 | A hand-written log of 14 candidates and a blind run of 10 language-model proposals, both CI-checked | Iterated proposal loops, in which the model sees the gate's verdicts and revises |
 
 : Roadmap status.
 
-The next steps follow from the right-hand column: run the Menger checker on Multi-IsnadSet once it is reachable, mechanize bMDL's cut admissibility over the existing embedding, extend the tripādī to compounds, and run Gate 4 on model-generated proposals with the same log.
+The two blocked items need only network access: the LKu/LPr paper and Multi-IsnadSet each have one open copy, and the code that would use them is in place.

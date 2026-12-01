@@ -36,6 +36,16 @@ jobs:
         run: uv run --locked --extra dev python scripts/apparatus_gen.py --check
       - name: Gate 4 — proposal–verification log re-runs with identical verdicts
         run: uv run --locked --extra dev python scripts/gate4_log.py --check
+      - name: Gate 4 — blind language-model proposals re-run with identical verdicts
+        run: uv run --locked --extra dev python scripts/gate4_log.py --set llm --check
+      - name: Benzmüller (2026) port regenerates from the vendored sources; the authors' parse-agreement files pass
+        run: |
+          uv run --locked python scripts/notes_port_check.py --check
+          uv run --locked python scripts/notes_port_check.py --lean
+      - name: Menger certificates regenerate from the pinned isnād dataset
+        run: |
+          uv run --locked --extra dev python scripts/menger_certs.py fetch
+          uv run --locked --extra dev python scripts/menger_certs.py --check
       - name: Gate 0 source mirror and premise-registry sync
         run: uv run --locked python scripts/check_layers.py
       - name: Ledger, formalization map, statistics and evidence are current

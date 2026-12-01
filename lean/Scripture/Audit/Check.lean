@@ -10,6 +10,7 @@ import Scripture.Biblical.Versification
 import Scripture.Biblical.Morphology
 import Scripture.Vedic.Panini
 import Scripture.Vedic.Tripadi
+import Scripture.Vedic.Tripadi2
 import Scripture.Islamic.Tajwid
 import Scripture.Chinese.Yijing
 import Scripture.Oral.Ifa
@@ -19,6 +20,7 @@ import Scripture.Core.Provenance.Menger
 import Scripture.Biblical.Apparatus
 import Scripture.Biblical.Generated.ApparatusJohn
 import Scripture.Islamic.Isnad
+import Scripture.Islamic.Generated.IsnadCerts
 import Scripture.Core.Logic.Horn
 import Scripture.Core.Logic.Argumentation
 import Scripture.Core.Logic.CF2
@@ -29,6 +31,7 @@ import Scripture.Talmudic.Sugya
 import Scripture.Talmudic.Kinyan
 import Scripture.Vedic.Mimamsa
 import Scripture.Vedic.BMDL
+import Scripture.Vedic.GbMDL
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
 import Scripture.Core.Logic.Syadvada
@@ -43,6 +46,36 @@ import Scripture.Biblical.Theology.GodelOriginal
 import Scripture.Biblical.Theology.Trinity
 import Scripture.Biblical.Theology.Creation
 import Scripture.Biblical.Theology.Eschatology
+import Scripture.Biblical.Theology.Notes.EvilDerivable
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML1
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML1AndersonQuant
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML1inS4
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML1poss
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML2
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML2AndersonQuant
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML2inS4
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML2poss
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML2possInS4
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML3
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML3AndersonQuant
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML3inS4
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML3poss
+import Scripture.Biblical.Theology.Notes.GoedelVariantHOML3possInS4
+import Scripture.Biblical.Theology.Notes.HOMLinHOL
+import Scripture.Biblical.Theology.Notes.HOMLinHOLonlyK
+import Scripture.Biblical.Theology.Notes.HOMLinHOLonlyS4
+import Scripture.Biblical.Theology.Notes.ModalFilter
+import Scripture.Biblical.Theology.Notes.ScottVariantHOML
+import Scripture.Biblical.Theology.Notes.ScottVariantHOMLAndersonQuant
+import Scripture.Biblical.Theology.Notes.ScottVariantHOMLinK
+import Scripture.Biblical.Theology.Notes.ScottVariantHOMLinS4
+import Scripture.Biblical.Theology.Notes.ScottVariantHOMLposs
+import Scripture.Biblical.Theology.Notes.ScottVariantHOMLpossInS4
+import Scripture.Biblical.Theology.Notes.SurjectiveCantor
+import Scripture.Biblical.Theology.Notes.TestsHOML
+import Scripture.Biblical.Theology.Notes.TestsHOMLinS4
+import Scripture.Biblical.Theology.Notes.ThereIsNoEvil1
+import Scripture.Biblical.Theology.Notes.ThereIsNoEvil2
 
 /-!
 # Audit — gates executed on every build

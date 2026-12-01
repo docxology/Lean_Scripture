@@ -81,6 +81,34 @@ def test_parse_tanzil_fixture(tmp_path: Path) -> None:
     assert [u.ref for u in units] == ["Q 1:1", "Q 2:1"]
 
 
+RV_TEI = """<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="maṇḍala" n="1">
+<div type="sūkta" n="001">
+<lg xml:id="RV_1.001.01"><l n="1.001.01a">a<orig>̱</orig>gnim ī<orig>̍</orig>ḻe |</l>
+<l n="1.001.01c">hotā<orig>̍</orig>raṁ  ratna<orig>̱</orig>dhātamam ||</l></lg>
+<lg xml:id="RV_1.001.02"><l>agniḥ <hi>pūrvebhir</hi> ||</l></lg>
+<lg><l>an untagged group is skipped</l></lg>
+</div></div></body></text></TEI>"""
+
+
+def test_parse_gretil_rv_fixture(tmp_path: Path) -> None:
+    f = tmp_path / "rv.xml"
+    f.write_text(RV_TEI, encoding="utf-8")
+    units = cs.parse_gretil_rv(f)
+    assert [(u.path, u.ref) for u in units] == [((1, 1, 1), "RV 1.1.1"), ((1, 1, 2), "RV 1.1.2")]
+    assert units[0].text == "agnim īḻe | hotāraṁ ratnadhātamam ||"   # accents in <orig> dropped, spaces collapsed
+    assert units[1].text == "agniḥ pūrvebhir ||"                       # other inline markup keeps its text
+
+
+def test_parse_chinese_poetry_fixture(tmp_path: Path) -> None:
+    f = tmp_path / "lunyu.json"
+    f.write_text(json.dumps([{"chapter": "学而篇", "paragraphs": ["子曰：“学而时习之”", " "]},
+                             {"chapter": "为政篇", "paragraphs": ["子曰：“为政以德”"]}], ensure_ascii=False),
+                 encoding="utf-8")
+    units = cs.parse_chinese_poetry(f, "Lunyu")
+    assert [(u.path, u.ref) for u in units] == [((1, 1), "Lunyu 1.1"), ((2, 1), "Lunyu 2.1")]
+    assert units[1].text == "子曰：“为政以德”"
+
+
 def test_records_dedup_and_normalization() -> None:
     decomposed = unicodedata.normalize("NFD", "é")
     units = [cs.Unit((1,), "a", decomposed), cs.Unit((2,), "b", "é"), cs.Unit((3,), "c", "x")]
