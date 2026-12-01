@@ -30,6 +30,7 @@ import Scripture.Talmudic.Sugya
 import Scripture.Talmudic.Kinyan
 import Scripture.Vedic.Mimamsa
 import Scripture.Vedic.BMDL
+import Scripture.Vedic.GbMDL
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
 import Scripture.Core.Logic.Syadvada
