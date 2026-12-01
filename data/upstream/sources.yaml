@@ -2,7 +2,11 @@
 # `scripts/fetch_upstream.py` downloads every listed file at the pinned commit
 # (GitHub) or URL (object storage) and checks it against data/upstream/sources.lock.json.
 # GRETIL, CText, Tanzil.net and Mendeley Data were unreachable from the build
-# environment on 2026-12-01; Tanzil text is taken from a pinned GitHub mirror.
+# environment on 2026-12-01; Tanzil text is taken from a pinned GitHub mirror, and
+# GRETIL from the sanskrit-texts/gretil-corpus GitHub mirror of its TEI files.
+# The Kanseki Repository (kanripo) GitHub texts were considered as a CText substitute
+# but carry no licence statement in any repository, so they are not sharded; the
+# Lunyu comes from chinese-poetry/chinese-poetry (MIT) instead.
 schema: lean-scripture-sources-v1
 shards:
   - name: oshb
@@ -39,3 +43,22 @@ shards:
     files: "data/tanzil/simple.json"
     license: "Tanzil Quran Text (C) 2007-2021 Tanzil Project, CC BY 3.0; verbatim copies only, changing it is not allowed"
     verbatim: true
+  - name: rigveda
+    title: Rgveda-Samhita (ed. Aufrecht; data entry van Nooten & Holland; GRETIL TEI)
+    tradition: vedic/rig
+    repo: sanskrit-texts/gretil-corpus
+    commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
+    files: "1_sanskr/sa_Rgveda-edAufrecht.xml"
+    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file); provided to GRETIL by Detlef Eichler"
+  - name: mishnah_kiddushin
+    title: Mishnah Kiddushin (Torat Emet 357, via Sefaria export)
+    tradition: talmudic/mishnah
+    url: "https://storage.googleapis.com/sefaria-export/json/Mishnah/Seder Nashim/Mishnah Kiddushin/Hebrew/merged.json"
+    license: "Torat Emet 357 text as distributed in the Sefaria public export"
+  - name: lunyu
+    title: Lunyu (Analects), chinese-poetry edition
+    tradition: chinese/lunyu
+    repo: chinese-poetry/chinese-poetry
+    commit: b8594f81a89752241442f2ce267d6f66f96704ee
+    files: "论语/lunyu.json"
+    license: "MIT, (c) 2016 JackeyGao (chinese-poetry repository LICENSE)"
