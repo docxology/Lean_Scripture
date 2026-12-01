@@ -1,0 +1,93 @@
+"""Statistics over the formalization: parsers, estimators, aggregates, drift."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+import stats as st
+from tests.conftest import requires_lake
+
+
+def test_block_and_parsers() -> None:
+    out = 'info: x: STATS-BEGIN\n{"a": 1}\n\nSTATS-END\nEXPORT-BEGIN\n{"b": 2}\nEXPORT-END\n'
+    assert st.parse_declarations(out) == [{"a": 1}]
+    assert st.parse_export(out) == {"b": 2}
+    with pytest.raises(st.StatsError):
+        st.block("nothing", "STATS-BEGIN", "STATS-END")
+    with pytest.raises(st.StatsError):
+        st.parse_export("EXPORT-BEGIN\n{}\n{}\nEXPORT-END")
+
+
+@pytest.mark.parametrize("axioms, profile", [
+    ([], "no axioms"), (["propext"], "propext only"), (["propext", "Quot.sound"], "propext + Quot.sound"),
+    (["Classical.choice", "propext"], "uses Classical.choice"), (["X.premise", "propext"], "registered premise"),
+    (["sorryAx", "X.premise"], "tracked sorry")])
+def test_axiom_profile(axioms: list[str], profile: str) -> None:
+    assert st.axiom_profile(axioms) == profile
+
+
+def test_quantiles() -> None:
+    assert st.quantiles([]) == {"n": 0}
+    q = st.quantiles([4, 1, 3, 2])
+    assert (q["min"], q["median"], q["max"], q["q1"], q["q3"]) == (1, 2.5, 4, 1.75, 3.25)
+
+
+def test_ranks_and_spearman() -> None:
+    assert st.ranks([10, 20, 20, 30]) == [1.0, 2.5, 2.5, 4.0]
+    assert st.spearman([1, 2, 3], [10, 20, 30]) == pytest.approx(1.0)
+    assert st.spearman([1, 2, 3], [3, 2, 1]) == pytest.approx(-1.0)
+    assert st.spearman([1, 1, 1], [1, 2, 3]) == 0.0
+    with pytest.raises(st.StatsError):
+        st.spearman([1], [1])
+
+
+def _committed(root: Path) -> tuple[list[dict], dict, dict]:
+    d = root / "data" / "stats"
+    return (st.load_declarations(d / "declarations.jsonl"), st.load_domain(d / "domain.jsonl"),
+            json.loads((d / "summary.json").read_text(encoding="utf-8")))
+
+
+def test_summary_consistent_with_evidence(root: Path) -> None:
+    decls, domain, summary = _committed(root)
+    ev = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))["measured"]
+    s = summary["declarations"]
+    assert s["declarations"] == ev["gates"]["declarations_audited"]
+    assert s["authored_theorems"] == ev["lean"]["theorems"]
+    assert sum(s["axiom_profile"].values()) == s["authored_theorems"]
+    assert sum(v["theorems"] for v in s["by_layer"].values()) == s["authored_theorems"]
+    assert all(d["layer"] in range(5) and not d["generated"] for d in decls)
+
+
+def test_domain_summary_matches_theorems(root: Path) -> None:
+    _, domain, summary = _committed(root)
+    dom = summary["domain"]
+    assert dom["psalms"]["aligned"] == 144 and dom["psalms"]["refused"] == [9, 10, 114, 115, 116, 147]
+    assert dom["yijing"]["fixed_points"] == [0, 63] and dom["yijing"]["reversal_symmetric"] == 8
+    assert sum(dom["sandhi"]["by_sutra"].values()) == 144
+    # rank-certified frameworks always have exactly one stable extension (acyclic_unique_stable)
+    assert dom["af_census"]["stable_counts"]["acyclic"] == {"1": dom["af_census"]["acyclic"]}
+    assert dom["logic_profile"]["valid_per_logic"]["CL"] == dom["logic_profile"]["laws"]
+    assert dom["syadvada"]["non_compositional_classes"] > 0
+
+
+def test_render_roundtrip(root: Path, tmp_path: Path) -> None:
+    decls, domain, _ = _committed(root)
+    files = st.render_outputs(decls + [{**decls[0], "generated": True, "name": "X.gen"}], domain)
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    assert st.load_domain(tmp_path / "domain.jsonl") == domain
+    assert st.load_declarations(tmp_path / "declarations.jsonl") == decls
+    summary = json.loads(files["summary.json"])
+    assert summary["declarations"]["generated"] == 1
+
+
+@requires_lake
+def test_committed_stats_current(built: Path) -> None:
+    stats_run, export_run = st.run_reports(built)
+    assert stats_run.ok and export_run.ok
+    files = st.render_outputs(st.parse_declarations(stats_run.output), st.parse_export(export_run.output))
+    for name, text in files.items():
+        assert (built / "data/stats" / name).read_text(encoding="utf-8") == text, name

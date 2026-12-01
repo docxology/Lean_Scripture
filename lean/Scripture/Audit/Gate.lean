@@ -92,19 +92,32 @@ elab "#scripture_axiom_gate" : command => do
     throwError m!"Gates 2–3 FAILED:\n{String.intercalate "\n" violations.toList}"
 
 /-- Compiler- and elaborator-generated companions (injectivity, `sizeOf`, equation
-lemmas, …) are audited by the gate but omitted from the human-facing ledger. -/
+lemmas, structural-recursion helpers, …) are audited by the gate but omitted from
+the human-facing ledger and statistics. -/
 def isGenerated (c : Name) : Bool :=
-  match c with
-  | .str _ s =>
-    ["inj", "injEq", "sizeOf_spec", "ofNat_ctorIdx", "eq_def", "induct", "ctorIdx",
-      "noConfusion", "noConfusionType", "recOn", "casesOn", "rec", "below", "brecOn"].contains s ||
-    s.startsWith "eq_" || s.startsWith "match_" || s.startsWith "proof_" || s.startsWith "_"
-  | _ => true
+  let auxInner := ["brecOn", "below", "recOn", "casesOn", "noConfusion", "noConfusionType",
+    "rec", "binductionOn", "ibelow"]
+  let auxLast := ["inj", "injEq", "sizeOf_spec", "ofNat_ctorIdx", "eq_def", "induct", "ctorIdx",
+    "eq"]
+  let inner := c.components.any fun n =>
+    match n with
+    | .str _ s => auxInner.contains s || s.startsWith "match_" || s.startsWith "proof_" ||
+        s.startsWith "_"
+    | _ => true
+  let last := match c with
+    | .str _ s => auxLast.contains s || s.startsWith "eq_"
+    | _ => true
+  inner || last
+
+/-- Generated companions and structure-field projections (authored as fields,
+not as theorems) are excluded from the human-facing reports. -/
+def isReportable (env : Environment) (c : Name) : Bool :=
+  !c.isInternal && !isGenerated c && (env.getProjectionFnInfo? c).isNone
 
 elab "#scripture_ledger" : command => do
   let env ← getEnv
   let decls := (registeredDecls env).filter fun (c, _, l) =>
-    l == 4 && !c.isInternal && !isGenerated c &&
+    l == 4 && isReportable env c &&
       (match env.find? c with | some (.thmInfo _) => true | some (.axiomInfo _) => true | _ => false)
   let sorted := decls.qsort fun a b => a.1.toString < b.1.toString
   let mut lines : Array String := #["| Theorem | Module | Axioms |", "|---|---|---|"]

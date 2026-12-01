@@ -1,6 +1,6 @@
 # TODO
 
-The roadmap follows `docs/manuscript/08_limits_and_future_work.md`.
+The roadmap follows `docs/manuscript/09_limits_and_future_work.md`.
 
 - [ ] **Corpora.** Add pinned OSHB, SBLGNT, Sefaria, Tanzil, GRETIL, SuttaCentral and CText snapshots, using sharded `SCRB` blobs with one metadata stub per shard.
 - [ ] **Pāṇini.** Add internal sandhi, retroflexion (8.4) and accent on the `Sutra` priority template, then work toward the full *Aṣṭādhyāyī*.
