@@ -245,3 +245,5 @@ Every theorem of LPr⁺ is valid in every LPr⁺-model (`Scripture.Vedic.LPr.sou
 ::: {.theorem #thm:lku-sound title="LKu⁺ is sound"}
 Kumārila's logic LKu⁺ extends LPr⁺ with an elective operator $E(\varphi/\theta)$ and the axioms AK7–AK8 (`Scripture.Vedic.LKu.soundness`); an enjoined elective content is possible (`ak8_valid`), and the completeness converse is likewise documented open.
 :::
+
+![The meta-theory proved for each Mīmāṃsā deontic calculus: bMDL, GbMDL, LPr⁺ and LKu⁺ as deep embeddings over the shared core, against soundness, completeness, cut admissibility and decidability. Filled cells are kernel-checked theorems; open cells are results recorded but not yet proved. `Scripture.Vedic.GbMDLCut` adds inner consistency, an explicit finite-model property and the EXPTIME bound, while syntactic cut elimination stays open behind `four_not_invertible`.](../../output/figures/deontic.png){#fig:deontic width=92%}
