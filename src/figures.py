@@ -173,33 +173,73 @@ def profile_of(axioms: list[str]) -> str:
 
 # ---------------------------------------------------------------- script text as images (RAQM shaping)
 
-_RTL = ((0x0590, 0x08FF),)
-_CJK = ((0x2E80, 0x9FFF), (0xF900, 0xFAFF), (0xFF00, 0xFFEF))
+_CJK = ((0x2E80, 0x9FFF), (0xAC00, 0xD7AF), (0xF900, 0xFAFF), (0xFF00, 0xFFEF))
+# Ranges DejaVu Sans draws directly, so Latin, Greek, Cyrillic and the IAST diacritics need no
+# special font and no shaping. A character outside these and outside _CJK belongs to a script
+# with its own glyphs — South and Southeast Asian, Middle Eastern, and the like.
+_SIMPLE = ((0x0000, 0x024F), (0x0250, 0x02AF), (0x02B0, 0x02FF), (0x0300, 0x036F), (0x0370, 0x03FF),
+           (0x0400, 0x04FF), (0x1E00, 0x1EFF), (0x2000, 0x206F), (0x20A0, 0x20CF), (0x2100, 0x214F),
+           (0x2190, 0x21FF), (0x2200, 0x22FF), (0x2500, 0x257F), (0x25A0, 0x25FF), (0x2600, 0x26FF))
 
 
 def _in(ranges, text: str) -> bool:
     return any(lo <= ord(ch) <= hi for ch in text for lo, hi in ranges)
 
 
-def _font_path(text: str) -> Path:
-    if _in(_CJK, text):
-        candidates = [Path("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"),
-                      Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")]
-    else:
-        candidates = [Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")]
-    candidates.append(Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans.ttf")
-    return next(p for p in candidates if p.is_file())
+def _plain(text: str) -> bool:
+    """True when every non-space character lies in a range DejaVu draws without shaping."""
+    return all(any(lo <= ord(ch) <= hi for lo, hi in _SIMPLE) for ch in text if not ch.isspace())
+
+
+def _font_candidates(cjk: bool) -> list[Path]:
+    """Fonts to try, in order, for a CJK or non-CJK string.
+
+    Chosen per script rather than per platform: the first installed candidate wins, so the same
+    code draws Chinese on the build image (Linux) and on a workstation (macOS, Windows)."""
+    if not cjk:
+        return [Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")]
+    return [Path(p) for p in (
+        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+        "/System/Library/Fonts/PingFang.ttc",
+        "/System/Library/Fonts/STHeiti Medium.ttc",
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
+        "/System/Library/Fonts/Supplemental/Songti.ttc",
+        "/Library/Fonts/Arial Unicode.ttf",
+        "C:/Windows/Fonts/msyh.ttc",
+        "C:/Windows/Fonts/simsun.ttc",
+    )]
+
+
+def _font_path(text: str) -> Path | None:
+    """The best installed font for ``text``, or ``None`` when nothing available can draw it."""
+    for cand in _font_candidates(_in(_CJK, text)):
+        if cand.is_file():
+            return cand
+    fallback = Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans.ttf"
+    return fallback if fallback.is_file() else None
 
 
 def script_image(text: str, points: float, color: str = INK, scale: float = 6.0):
-    """Shaped text rendered to an RGBA array (``None`` if it cannot be shaped here)."""
+    """Shaped text rendered to an RGBA array (``None`` if it cannot be drawn correctly here)."""
     from PIL import Image, ImageDraw, ImageFont, features
 
     raqm = features.check("raqm")
-    if _in(_RTL, text) and not raqm:
+    cjk = _in(_CJK, text)
+    # A script needing contextual shaping (Indic, Middle Eastern, …) is only correct under RAQM,
+    # so without it the line is dropped rather than mis-shaped. CJK needs a matching font but no
+    # shaping and draws glyph-per-glyph; with no such font installed it too is dropped, never tofu.
+    if not cjk and not _plain(text) and not raqm:
+        return None
+    font_path = _font_path(text)
+    if font_path is None:
         return None
     engine = ImageFont.Layout.RAQM if raqm else ImageFont.Layout.BASIC
-    font = ImageFont.truetype(str(_font_path(text)), max(8, int(points * scale)), layout_engine=engine)
+    try:
+        font = ImageFont.truetype(str(font_path), max(8, int(points * scale)), layout_engine=engine)
+    except OSError:
+        return None
     probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     left, top, right, bottom = probe.textbbox((0, 0), text, font=font)
     pad = int(points * scale * 0.15)
@@ -876,6 +916,55 @@ def fig_logic_profile(domain: dict, out: Path) -> Path:
     return _save(fig, out)
 
 
+# ---------------------------------------------------------------- deontic family metatheory
+
+# The Mīmāṃsā calculi formalised as deep embeddings over the shared bMDL core, and the meta-theoretic
+# results proved for each: a filled cell is a kernel-checked theorem, an open cell a result recorded
+# but not yet proved (open, or not the object of a Hilbert-style embedding). Per-cell status is
+# audited against Scripture.Vedic.{BMDL,GbMDL,GbMDLCut,LPr,LKu} and docs/AXIOM_LEDGER.md; the
+# per-calculus counts are read from the declaration export, never typed here.
+DEONTIC_CALCULI = [
+    ("bMDL", "BMDL", {"Soundness": True, "Completeness": True, "Cut admissibility": True, "Decidability": True}),
+    ("GbMDL", "GbMDL", {"Soundness": True, "Completeness": True, "Cut admissibility": True, "Decidability": True}),
+    ("LPr⁺", "LPr", {"Soundness": True, "Completeness": False, "Cut admissibility": False, "Decidability": False}),
+    ("LKu⁺", "LKu", {"Soundness": True, "Completeness": False, "Cut admissibility": False, "Decidability": False}),
+]
+DEONTIC_PROPS = ["Soundness", "Completeness", "Cut admissibility", "Decidability"]
+
+
+def fig_deontic(decls: list[dict], out: Path) -> Path:
+    """The meta-theory proved for each Mīmāṃsā deontic calculus, with authored-theorem counts."""
+    counts: Counter = Counter(d["module"].rsplit(".", 1)[-1] for d in decls
+                              if d["kind"] == "theorem" and not d.get("generated"))
+    nrow, ncol = len(DEONTIC_CALCULI), len(DEONTIC_PROPS)
+    fig, ax = plt.subplots(figsize=(7.2, 0.66 * nrow + 1.85))
+    fig.subplots_adjust(top=0.80)
+    for i, (name, mod, props) in enumerate(DEONTIC_CALCULI):
+        y = nrow - 1 - i
+        ax.text(-0.62, y + 0.5, name, ha="right", va="center", fontsize=9.5, fontweight="bold", color=INK)
+        ax.text(-0.12, y + 0.5, f"{counts[mod]:,}", ha="right", va="center", fontsize=7.5, color=INK2)
+        for j, prop in enumerate(DEONTIC_PROPS):
+            ok = props[prop]
+            ax.add_patch(FancyBboxPatch((j + 0.06, y + 0.12), 0.88, 0.76, boxstyle="round,pad=0,rounding_size=0.08",
+                                        facecolor=SERIES[2] if ok else NEUTRAL, linewidth=0))
+            ax.text(j + 0.5, y + 0.5, "✓ proved" if ok else "○ open", ha="center", va="center", fontsize=7.3,
+                    color="#ffffff" if ok else INK2)
+    ax.set_xlim(-2.2, ncol)
+    ax.set_ylim(-0.72, nrow)
+    ax.set_xticks([j + 0.5 for j in range(ncol)], DEONTIC_PROPS)
+    ax.xaxis.tick_top()
+    ax.tick_params(axis="x", length=0, pad=4, labelsize=8)
+    ax.set_yticks([])
+    _bare(ax)
+    for j, prop in enumerate(DEONTIC_PROPS):
+        t = sum(1 for _, _, p in DEONTIC_CALCULI if p[prop])
+        ax.text(j + 0.5, -0.4, f"{t} / {nrow}", ha="center", va="center", fontsize=8, fontweight="bold", color=INK)
+    ax.text(-0.62, -0.4, "proved", ha="right", va="center", fontsize=6.8, color=INK2)
+    _headline(fig, "What is proved about each Mīmāṃsā deontic calculus",
+              "Deep embeddings over the bMDL core; the counts are authored theorems.", y=0.9)
+    return _save(fig, out)
+
+
 # ---------------------------------------------------------------- argumentation census
 
 def fig_af_census(summary: dict, out: Path) -> Path:
@@ -1507,6 +1596,8 @@ FIGURES = [
      "Strip over the psalms showing where the Greek number equals the Hebrew, is one less, or where the certified alignment refuses a merge or split."),
     ("fig:syadvada", "syadvada.png", "Non-compositionality of sevenfold predication",
      "Grid of the bhaṅga of p against the bhaṅga of q listing the possible bhaṅgas of their conjunction; darker cells admit two outcomes."),
+    ("fig:deontic", "deontic.png", "What is proved about each Mīmāṃsā deontic calculus",
+     "Grid of bMDL, GbMDL, LPr⁺ and LKu⁺ against soundness, completeness, cut admissibility and decidability; filled cells are kernel-checked theorems and open cells results recorded but not yet proved, with each calculus's authored-theorem count."),
 ]
 
 
@@ -1571,6 +1662,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_sandhi(domain, out_dir / "sandhi.png"),
         fig_psalms(domain, out_dir / "psalms.png"),
         fig_syadvada(domain, out_dir / "syadvada.png"),
+        fig_deontic(decls, out_dir / "deontic.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
