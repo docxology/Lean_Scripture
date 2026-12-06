@@ -32,6 +32,12 @@ and fails on any difference.
 | L1 | Judaic | Lo ADU rosh: Rosh Hashanah never falls on Sunday, Wednesday or Friday | `lo_adu_rosh` | [`lean/Scripture/Judaic/Calendar.lean:239`](../lean/Scripture/Judaic/Calendar.lean#L239) |
 | L1 | Judaic | Every Hebrew year has 353–355 or 383–385 days and is one of 14 keviyot | `yearLength_mem` | [`lean/Scripture/Judaic/Calendar.lean:244`](../lean/Scripture/Judaic/Calendar.lean#L244) |
 | L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:264`](../lean/Scripture/Judaic/Calendar.lean#L264) |
+| L1 | Judaic | The leap-year rule is 19-periodic: LeapJ (j + 19) = LeapJ j | `leap_period` | [`lean/Scripture/Judaic/Cycle.lean:46`](../lean/Scripture/Judaic/Cycle.lean#L46) |
+| L1 | Judaic | Every window of 19 consecutive years contains exactly 7 leap years | `leap_count_cycle` | [`lean/Scripture/Judaic/Cycle.lean:75`](../lean/Scripture/Judaic/Cycle.lean#L75) |
+| L1 | Judaic | The leap years of the first cycle are AM years 3, 6, 8, 11, 14, 17, 19 | `leap_years_cycle` | [`lean/Scripture/Judaic/Cycle.lean:85`](../lean/Scripture/Judaic/Cycle.lean#L85) |
+| L1 | Judaic | Nineteen years contain exactly 235 months (12 × 19 + 7): the Metonic count | `months_cycle` | [`lean/Scripture/Judaic/Cycle.lean:93`](../lean/Scripture/Judaic/Cycle.lean#L93) |
+| L1 | Judaic | Per 19-year cycle the molad advances by 765433 × 235 parts = 6939 days 17875 parts | `molad_cycle` | [`lean/Scripture/Judaic/Cycle.lean:100`](../lean/Scripture/Judaic/Cycle.lean#L100) |
+| L1 | Judaic | 235 mean lunations fall 1565 parts short of 19 mean Julian years (6939 days 18 hours) | `metonic_drift` | [`lean/Scripture/Judaic/Cycle.lean:131`](../lean/Scripture/Judaic/Cycle.lean#L131) |
 | L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 1) | `fromDays_toDays` | [`lean/Scripture/Islamic/Hijri.lean:155`](../lean/Scripture/Islamic/Hijri.lean#L155) |
 | L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:178`](../lean/Scripture/Islamic/Hijri.lean#L178) |
 | L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:61`](../lean/Scripture/Vedic/Pingala.lean#L61) |

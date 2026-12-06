@@ -42,6 +42,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Judaic.SeferYetzirah, 1),
   (`Scripture.Christian.Computus, 1),
   (`Scripture.Judaic.Calendar, 1),
+  (`Scripture.Judaic.Cycle, 1),
   (`Scripture.Islamic.Hijri, 1),
   (`Scripture.Vedic.Pingala, 1),
   (`Scripture.Judaic.Gematria, 1),

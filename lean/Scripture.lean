@@ -14,6 +14,7 @@ import Scripture.Vedic.Tripadi2
 import Scripture.Judaic.SeferYetzirah
 import Scripture.Christian.Computus
 import Scripture.Judaic.Calendar
+import Scripture.Judaic.Cycle
 import Scripture.Islamic.Hijri
 import Scripture.Vedic.Pingala
 import Scripture.Judaic.Gematria

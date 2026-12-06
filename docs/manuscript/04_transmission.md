@@ -70,6 +70,8 @@ This formalizes the overlap-discounting idea of recent graph-based ḥadīth aut
 
 The same generator has a loader for Multi-IsnadSet [@farooqi2024multiisnadset]: {{mis.hadiths}} *Ṣaḥīḥ Muslim* hadiths with {{mis.narrators}} narrators, whose {{mis.edges}} transmission edges reconstruct {{mis.chains}} sanad chains. Of the {{mis.bundles}} hadiths carried by at least two sanads, {{mis.distribution.1}} have corroboration 1 (*gharīb*) and {{mis.distribution.2}} have corroboration 2 (*ʿazīz*); {{mis.kernel_checked}} are kernel-checked in `Scripture.Islamic.Generated.IsnadMIS`, and the remaining bundles are recorded in `data/stats/mis.json`.
 
+![The Multi-IsnadSet certification pipeline: transmission edges reduce through reconstructed sanad chains and hadiths to multi-sanad bundles, of which a subset are kernel-checked to an exact Menger bound. Almost every multi-sanad report stays single-stranded (*gharīb*) at its narrowest point.](../../output/figures/isnad.png){#fig:isnad width=92%}
+
 The whole-corpus value is kernel-certified as well. A checked flow decomposition of the Muhaddithat graph certifies its corroboration as exactly {{corpus_flow.corroboration}} — a {{corpus_flow.cut_size}}-narrator minimum cut over {{corpus_flow.vertices}} vertices — without deciding the reachability closure that exhausted memory at this size (`Scripture.Islamic.Generated.CorpusFlow`).
 
 ## Chain continuity from lifespans, and typed transmission defects

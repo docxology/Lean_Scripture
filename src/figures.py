@@ -1169,6 +1169,42 @@ def fig_menger(menger: dict, out: Path) -> Path:
     return _save(fig, out)
 
 
+# ---------------------------------------------------------------- Multi-IsnadSet corroboration
+
+def fig_isnad(mis: dict, out: Path) -> Path:
+    """The Multi-IsnadSet certification pipeline, read from ``data/stats/mis.json``."""
+    ds = mis["dataset"]
+    certs = mis["certificates"]
+    n_bundles = len(certs)
+    n_checked = sum(1 for c in certs if c.get("in_lean"))
+    corr = Counter(c["corroboration"] for c in certs)
+    stages = [
+        ("transmission edges", ds["edges"]),
+        ("sanad chains", ds["chains"]),
+        ("ḥadīths", ds["hadiths"]),
+        ("multi-sanad bundles", n_bundles),
+        ("kernel-checked certificates", n_checked),
+    ]
+    fig, ax = plt.subplots(figsize=(7.8, 0.62 * len(stages) + 1.75))
+    head_y = _top_band(fig, 0.72)
+    ys = list(range(len(stages)))[::-1]
+    ramp = [SEQ[5], SEQ[4], SEQ[3], SEQ[2], SEQ[1]]
+    for y, (name, n), col in zip(ys, stages, ramp):
+        ax.barh(y, n, color=col, height=0.64, edgecolor=SURFACE, linewidth=0.6)
+        ax.text(n * 1.15, y, f"{n:,}", va="center", fontsize=8, fontweight="bold", color=INK)
+    ax.set_xscale("log")
+    ax.set_xlim(right=max(n for _, n in stages) * 6)
+    ax.set_yticks(ys, [name for name, _ in stages])
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("count (log scale)")
+    _grid(ax, "x")
+    _headline(fig, "Certifying corroboration across Ṣaḥīḥ Muslim",
+              f"{ds['chains']:,} sanad chains over {ds['narrators']:,} narrators reduce to "
+              f"{n_checked:,} kernel-checked exact bounds; {corr.get(1, 0):,} bundles stay gharīb, "
+              f"{corr.get(2, 0)} reach ʿazīz.", y=head_y)
+    return _save(fig, out)
+
+
 # ---------------------------------------------------------------- Benzmüller (2026) port
 
 def fig_notes(notes: dict, out: Path) -> Path:
@@ -1578,6 +1614,8 @@ FIGURES = [
      "One row per single-shot model proposal with the gate's verdict, the claimed layer, the tradition and the reason for rejection, or kernel-clean for accepted proposals."),
     ("fig:menger", "menger.png", "Exact corroboration on a real isnād dataset",
      "Scatter of chains counted against the certified corroboration number for each kernel-checked certificate; the region above the diagonal is impossible; marker size and numbers count coincident bundles; the largest bundle is labelled."),
+    ("fig:isnad", "isnad.png", "Certifying corroboration across Ṣaḥīḥ Muslim",
+     "Log-scale pipeline of the Multi-IsnadSet certification: transmission edges, reconstructed sanad chains, hadiths, multi-sanad bundles and kernel-checked exact Menger bounds, each labelled with its count."),
     ("fig:notes", "notes.png", "The Benzmüller (2026) dataset with explicit premises",
      "Horizontal bars of theorems ported per module, with a dot whose area grows with the module's premise classes and a note of statements stated but not proved."),
     ("fig:faraid", "faraid.png", "Exact shares in classical farāʾiḍ cases",
@@ -1631,6 +1669,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
     evidence = json.loads((root / "data" / "evidence.json").read_text(encoding="utf-8"))
     apparatus = json.loads((stats_dir / "apparatus.json").read_text(encoding="utf-8"))
     menger = json.loads((stats_dir / "menger.json").read_text(encoding="utf-8"))
+    mis = json.loads((stats_dir / "mis.json").read_text(encoding="utf-8"))
     notes = json.loads((stats_dir / "notes_port.json").read_text(encoding="utf-8"))
     g4 = json.loads((root / "data/gate4/summary.json").read_text(encoding="utf-8"))
     g4l = json.loads((root / "data/gate4/llm/summary.json").read_text(encoding="utf-8"))
@@ -1653,6 +1692,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_gate4(_jsonl(root / "data/gate4/log.jsonl"), out_dir / "gate4.png"),
         fig_gate4(_jsonl(root / "data/gate4/llm/log.jsonl"), out_dir / "gate4_llm.png"),
         fig_menger(menger, out_dir / "menger.png"),
+        fig_isnad(mis, out_dir / "isnad.png"),
         fig_notes(notes, out_dir / "notes.png"),
         fig_faraid(domain, out_dir / "faraid.png"),
         fig_syllogistic(domain, out_dir / "syllogistic.png"),
