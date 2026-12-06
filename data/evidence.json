@@ -9,15 +9,15 @@
       "verified_items": 18
     },
     "corpus_units": 17,
-    "formalization_map_claims": 176,
+    "formalization_map_claims": 189,
     "gates": {
-      "declarations_audited": 11032,
-      "gate0_registered_modules": 97
+      "declarations_audited": 14402,
+      "gate0_registered_modules": 102
     },
     "lean": {
-      "examples": 79,
-      "lean_files": 101,
-      "lean_lines": 18358,
+      "examples": 81,
+      "lean_files": 106,
+      "lean_lines": 26695,
       "per_layer": {
         "0": {
           "examples": 5,
@@ -33,15 +33,15 @@
         },
         "2": {
           "examples": 5,
-          "lines": 2260,
-          "modules": 7,
-          "theorems": 53
+          "lines": 9310,
+          "modules": 9,
+          "theorems": 64
         },
         "3": {
-          "examples": 3,
-          "lines": 4156,
-          "modules": 13,
-          "theorems": 278
+          "examples": 5,
+          "lines": 5428,
+          "modules": 16,
+          "theorems": 346
         },
         "4": {
           "examples": 46,
@@ -50,8 +50,8 @@
           "theorems": 524
         }
       },
-      "registered_modules": 97,
-      "theorems": 1108
+      "registered_modules": 102,
+      "theorems": 1187
     },
     "ledger": {
       "axiom_usage": {
@@ -211,8 +211,8 @@
     }
   },
   "python": {
-    "coverage_percent": 98.9,
-    "tests_passed": 186
+    "coverage_percent": 98.6,
+    "tests_passed": 238
   },
   "schema": "lean-scripture-evidence-v1"
 }

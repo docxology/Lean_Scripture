@@ -8,11 +8,12 @@ The roadmap follows `docs/manuscript/09_limits_and_future_work.md`. Done items w
   - [ ] The vārttika making 8.4.45 obligatory before nasal suffixes; 8.2.36 ff., 8.2.66 ff., 8.4.4 ff., 8.4.59, 8.4.62; internal sandhi beyond book 8.
 - [x] **OSHB.** All 27 Hebrew and 26 Aramaic stems; every code of the WLC round-trips.
 - [x] **Menger.** Exact cut checker; certificate generator (`scripts/menger_certs.py`); 33 kernel-checked certificates on the Muhaddithat isnād dataset.
-  - [ ] Multi-IsnadSet: the loader hook exists (`chains_from_records`); the download from data.mendeley.com was refused in the build environment.
+  - [x] **Multi-IsnadSet.** `Generated/IsnadMIS.lean` reconstructs 14,155 sanad chains from 63,642 transmission edges over 7,748 Ṣaḥīḥ Muslim hadiths, with 400 kernel-checked Menger certificates on multi-sanad bundles; the whole-corpus Menger value is 13 by checked flow decomposition.
 - [x] **Apparatus.** SBLGNT apparatus of John; NIV/NA27 citation rule sourced (SBLGNT introduction via ebible.org; Logos notes).
 - [x] **Mīmāṃsā.** bMDL deep embedding; GbMDL sequent calculus with soundness, completeness, semantic cut admissibility, FMP (4^n) and decidability.
-  - [ ] Syntactic cut elimination; the EXPTIME bound.
-  - [ ] LKu / LPr: the open PDF on repositum.tuwien.at could not be downloaded in the build environment.
+  - [x] The EXPTIME bound (`GbMDLCut.exptime_bound`) and an explicit finite-model property (`fmp_bounded`).
+  - [ ] Syntactic cut elimination: the naive permutative route is blocked. `GbMDLCut.four_not_invertible` shows inversion fails on a derived premise, so the semantic cut-admissibility argument stands.
+  - [x] **LKu / LPr** (van Berkel et al., JLLI 2022). Deep embeddings over the bMDL core with neighbourhood semantics, the AP1–AP6 / AK7–AK8 Hilbert systems, per-axiom validity, soundness (Thms 2–3) and Lemma 1; the completeness converse is documented open.
 - [x] **Talmud.** CF2 with the 512-relation census; kinyan (Kiddushin 1:3–5).
 - [x] **Ontological arguments.** Gödel's original inconsistency; the 30-theory Benzmüller (2026) dataset with all 159 axioms as hypotheses.
 - [x] **Navya-Nyāya.** Cubical Agda bridge; Panday–Ghosh theorems ported (6 of 15 refuted as stated, with corrections).

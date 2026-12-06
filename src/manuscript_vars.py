@@ -281,6 +281,25 @@ def menger_section(m: dict) -> dict:
             "skipped_adjacent": counted(len(m["skipped_adjacent"])), "distribution": dist}
 
 
+def mis_section(m: dict) -> dict:
+    d = m["dataset"]
+    return {"hadiths": num(d["hadiths"]), "narrators": num(d["narrators"]),
+            "edges": num(d["edges"]), "chains": num(d["chains"]),
+            "bundles": num(d["multi_chain_hadiths"]),
+            "single_chain": num(d["single_chain_hadiths"]),
+            "kernel_checked": num(m["in_lean"]),
+            "distribution": {k: num(v) for k, v in m["distribution"]["hadith"].items()}}
+
+
+def corpus_flow_section(c: dict) -> dict:
+    g = c["graph"]
+    return {"corroboration": num(c["corroboration"]),
+            "chains": num(g["chains"]), "edges": num(g["edges"]),
+            "vertices": num(g["vertices"]),
+            "cut_size": num(len(c["decomposition"]["cut"])),
+            "grade": c["grade"]}
+
+
 def notes_section(n: dict) -> dict:
     return {"modules": num(n["modules"]), "theorems": num(n["theorems_ported"]),
             "axioms": num(n["axioms_original"]), "signature_classes": num(n["axioms_as_signature_classes"]),
@@ -344,6 +363,8 @@ def build(root: Path) -> dict:
                                  _load(data / "upstream" / "sources.yaml")),
         "apparatus": apparatus_section(_load(data / "stats" / "apparatus.json")),
         "menger": menger_section(_load(data / "stats" / "menger.json")),
+        "mis": mis_section(_load(data / "stats" / "mis.json")),
+        "corpus_flow": corpus_flow_section(_load(data / "stats" / "corpus_flow.json")),
         "notes": notes_section(_load(data / "stats" / "notes_port.json")),
         "gate4": gate4_section(_load(data / "gate4" / "summary.json")),
         "llm": gate4_section(_load(data / "gate4" / "llm" / "summary.json")),
