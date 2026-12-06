@@ -53,7 +53,7 @@ A successful `lake build` prints both gate reports:
 
 ```
 Gate 0 ok: 103 registered modules, imports respect the layer order
-Gates 2–3 ok: 14421 declarations audited; sorryAx confined to [...revelation_22_20]
+Gates 2–3 ok: 14430 declarations audited; sorryAx confined to [...revelation_22_20]
 ```
 
 It also prints exactly one warning, `declaration uses 'sorry'`, for `revelation_22_20`. That `sorry` is the one tracked open goal.

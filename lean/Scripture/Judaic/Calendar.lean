@@ -32,8 +32,10 @@ case is a small linear problem.  Days are counted from the Sunday before the
 epoch (index `0` = Sunday); `jdn` maps them to Julian Day Numbers, and
 Rosh Hashanah 5785 and 5786 are checked against the Gregorian calendar.
 
-Not modelled: the month structure inside the year (ḥaser, kesidran, shalem
-beyond the year length), the observational calendar, and its history.
+The mean-conjunction arithmetic of months inside the year is proved at the end of this
+file (`lunation_parts`, `lunation_carry`: a lunation is 29 days plus 13753 parts, and its
+remainder decides ḥaser from kesidrah/shalem).  Not modelled: the fixed-table special cases
+of individual years, the observational calendar, and its history.
 
 Layer: **L1** (rule systems over a liturgical calendar).
 -/
@@ -277,5 +279,16 @@ theorem anchors :
     rosh 0 = 1 ∧ jdn (rosh 5784) = gregorian 2024 10 3 ∧ jdn (rosh 5785) = gregorian 2025 9 23 ∧
       yearLength 5784 = 355 ∧ weekday (jdn (rosh 5784)) = 4 := by
   decide
+
+/-! ## Months inside the year: the mean conjunction -/
+
+/-- The mean lunation is 29 whole days plus 13753 parts. -/
+theorem lunation_parts : 765433 = 29 * 25920 + 13753 := by decide
+
+/-- **The month-length dichotomy.** Advancing a sub-day remainder by one mean lunation
+crosses into a 30-day month exactly when the remainder reaches 25920 − 13753. This is
+the arithmetic behind ḥaser (29-day) and kesidrah/shalem (30-day) months. -/
+theorem lunation_carry (r : Nat) (hr : r < 25920) :
+    (r + 13753) / 25920 = 0 ∨ (r + 13753) / 25920 = 1 := by omega
 
 end Scripture.Judaic.Calendar

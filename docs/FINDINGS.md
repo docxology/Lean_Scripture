@@ -10,12 +10,12 @@ proof the elaborator accepts.
 | Measure | Value |
 | --- | --- |
 | Registered Lean modules | 103 (L0 9 · L1 16 · L2 9 · L3 16 · L4 53) |
-| Declarations audited by the kernel gates | 14,421 |
-| Authored theorems | 1,198 |
+| Declarations audited by the kernel gates | 14,430 |
+| Authored theorems | 1,203 |
 | Registered axiom | 1 (`Scripture.Biblical.Theology.Creation.fiat_creation`) |
 | Tracked `sorry` | 1 (`revelation_22_20`) |
 | Pinned corpora | 23 shards, 96,267 content addresses |
-| Formalization-map claims | 195 |
+| Formalization-map claims | 199 |
 | Publication figures | 26, all computed from the Lean exports and generated summaries |
 | Python test suite | 238 passing, ≈98 % branch coverage of `src/` |
 

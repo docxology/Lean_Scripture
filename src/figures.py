@@ -31,6 +31,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib
+from matplotlib import font_manager as _fm  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -60,13 +61,26 @@ PROFILE_SHORT = {"no axioms": "no axioms", "propext only": "propext", "propext +
                  "uses Classical.choice": "+ choice", "registered premise": "premise", "tracked sorry": "sorry"}
 
 TRADITIONS = [("Core", "Core engines"), ("Biblical", "Biblical"), ("Talmudic", "Talmudic"),
-              ("Islamic", "Islamic"), ("Vedic", "Vedic"), ("NavyaNyaya", "Navya-Nyāya"),
-              ("Buddhist", "Buddhist"), ("Jain", "Jain"), ("Chinese", "Chinese"), ("Oral", "Ifá (oral)")]
+              ("Judaic", "Judaic"), ("Islamic", "Islamic"), ("Vedic", "Vedic"), ("NavyaNyaya", "Navya-Nyāya"),
+              ("Buddhist", "Buddhist"), ("Jain", "Jain"), ("Chinese", "Chinese"), ("Christian", "Christian"),
+              ("Stoic", "Stoic"), ("Sikh", "Sikh"), ("Oral", "Ifá (oral)")]
 TRADITION_LABEL = dict(TRADITIONS)
 NOTES_PREFIX = "Scripture.Biblical.Theology.Notes."
 
+
+def _fallback_families() -> list[str]:
+    """Families tried per glyph when DejaVu Sans lacks a character (Gurmukhi digits, etc.).
+
+    Only families actually installed are listed, so environments without them keep the
+    single-family behaviour instead of emitting findfont warnings.
+    """
+    have = {f.name for f in _fm.fontManager.ttflist}
+    preferred = ("Gurmukhi MN", "Gurmukhi Sangam MN", "Arial Unicode MS",
+                 "Noto Sans Gurmukhi", "FreeSerif")
+    return [name for name in preferred if name in have]
+
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": BASELINE, "axes.labelcolor": INK2,
+    "font.family": ["DejaVu Sans"] + _fallback_families(), "font.size": 8, "axes.edgecolor": BASELINE, "axes.labelcolor": INK2,
     "axes.labelsize": 7.5, "xtick.color": INK2, "ytick.color": INK2, "xtick.labelsize": 7,
     "ytick.labelsize": 7, "axes.titlesize": 9, "axes.titleweight": "bold", "axes.titlecolor": INK,
     "axes.titlepad": 6, "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": SURFACE,

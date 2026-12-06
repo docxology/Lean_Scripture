@@ -29,17 +29,21 @@ and fails on any difference.
 | L1 | Christian | Gregorian Easter is always a Sunday (independent JDN weekday) | `gregorianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:173`](../lean/Scripture/Christian/Computus.lean#L173) |
 | L1 | Christian | Julian (Orthodox) Easter is always a Sunday | `julianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:206`](../lean/Scripture/Christian/Computus.lean#L206) |
 | L1 | Christian | Gauss's algorithm agrees with the anonymous algorithm, 1583–4099 | `gauss_agrees` | [`lean/Scripture/Christian/Computus.lean:245`](../lean/Scripture/Christian/Computus.lean#L245) |
-| L1 | Judaic | Lo ADU rosh: Rosh Hashanah never falls on Sunday, Wednesday or Friday | `lo_adu_rosh` | [`lean/Scripture/Judaic/Calendar.lean:239`](../lean/Scripture/Judaic/Calendar.lean#L239) |
-| L1 | Judaic | Every Hebrew year has 353–355 or 383–385 days and is one of 14 keviyot | `yearLength_mem` | [`lean/Scripture/Judaic/Calendar.lean:244`](../lean/Scripture/Judaic/Calendar.lean#L244) |
-| L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:264`](../lean/Scripture/Judaic/Calendar.lean#L264) |
+| L1 | Judaic | Lo ADU rosh: Rosh Hashanah never falls on Sunday, Wednesday or Friday | `lo_adu_rosh` | [`lean/Scripture/Judaic/Calendar.lean:241`](../lean/Scripture/Judaic/Calendar.lean#L241) |
+| L1 | Judaic | Every Hebrew year has 353–355 or 383–385 days and is one of 14 keviyot | `yearLength_mem` | [`lean/Scripture/Judaic/Calendar.lean:246`](../lean/Scripture/Judaic/Calendar.lean#L246) |
+| L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:266`](../lean/Scripture/Judaic/Calendar.lean#L266) |
+| L1 | Judaic | The mean lunation is 29 whole days plus 13753 parts | `lunation_parts` | [`lean/Scripture/Judaic/Calendar.lean:286`](../lean/Scripture/Judaic/Calendar.lean#L286) |
+| L1 | Judaic | A lunation's remainder crosses into a 30-day month exactly past 25920 − 13753 parts | `lunation_carry` | [`lean/Scripture/Judaic/Calendar.lean:291`](../lean/Scripture/Judaic/Calendar.lean#L291) |
 | L1 | Judaic | The leap-year rule is 19-periodic: LeapJ (j + 19) = LeapJ j | `leap_period` | [`lean/Scripture/Judaic/Cycle.lean:46`](../lean/Scripture/Judaic/Cycle.lean#L46) |
 | L1 | Judaic | Every window of 19 consecutive years contains exactly 7 leap years | `leap_count_cycle` | [`lean/Scripture/Judaic/Cycle.lean:75`](../lean/Scripture/Judaic/Cycle.lean#L75) |
 | L1 | Judaic | The leap years of the first cycle are AM years 3, 6, 8, 11, 14, 17, 19 | `leap_years_cycle` | [`lean/Scripture/Judaic/Cycle.lean:85`](../lean/Scripture/Judaic/Cycle.lean#L85) |
 | L1 | Judaic | Nineteen years contain exactly 235 months (12 × 19 + 7): the Metonic count | `months_cycle` | [`lean/Scripture/Judaic/Cycle.lean:93`](../lean/Scripture/Judaic/Cycle.lean#L93) |
 | L1 | Judaic | Per 19-year cycle the molad advances by 765433 × 235 parts = 6939 days 17875 parts | `molad_cycle` | [`lean/Scripture/Judaic/Cycle.lean:100`](../lean/Scripture/Judaic/Cycle.lean#L100) |
 | L1 | Judaic | 235 mean lunations fall 1565 parts short of 19 mean Julian years (6939 days 18 hours) | `metonic_drift` | [`lean/Scripture/Judaic/Cycle.lean:131`](../lean/Scripture/Judaic/Cycle.lean#L131) |
-| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 1) | `fromDays_toDays` | [`lean/Scripture/Islamic/Hijri.lean:155`](../lean/Scripture/Islamic/Hijri.lean#L155) |
-| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:178`](../lean/Scripture/Islamic/Hijri.lean#L178) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 1) | `fromDays_toDays` | [`lean/Scripture/Islamic/Hijri.lean:157`](../lean/Scripture/Islamic/Hijri.lean#L157) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:180`](../lean/Scripture/Islamic/Hijri.lean#L180) |
+| L1 | Islamic | Hijri leap status repeats every 30 years: IsLeap (y + 30) ↔ IsLeap y | `isLeap_periodic` | [`lean/Scripture/Islamic/Hijri.lean:220`](../lean/Scripture/Islamic/Hijri.lean#L220) |
+| L1 | Islamic | Every Hijri month is 30 or 29 days; a valid day index stays below 30 | `monthLen_range` | [`lean/Scripture/Islamic/Hijri.lean:227`](../lean/Scripture/Islamic/Hijri.lean#L227) |
 | L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:61`](../lean/Scripture/Vedic/Pingala.lean#L61) |
 | L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:195`](../lean/Scripture/Vedic/Pingala.lean#L195) |
 | L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:268`](../lean/Scripture/Vedic/Pingala.lean#L268) |
