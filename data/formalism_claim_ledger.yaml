@@ -242,6 +242,26 @@ claims:
   kind: citation
   value: thm:gbmdl-dec
   source: 'docs/manuscript/05_executable_law.md: theorem (Decidability); Lean: dec_iff'
+- claim_id: thm:gbmdl-exptime
+  kind: citation
+  value: thm:gbmdl-exptime
+  source: 'docs/manuscript/05_executable_law.md: theorem (The EXPTIME bound); Lean: allSeq_length, exptime_bound, fmp_bounded, valid_bounded_depth'
+- claim_id: prop:gbmdl-blocker
+  kind: citation
+  value: prop:gbmdl-blocker
+  source: 'docs/manuscript/05_executable_law.md: proposition (Why syntactic cut elimination remains open); Lean: four_not_invertible'
+- claim_id: def:lpr
+  kind: citation
+  value: def:lpr
+  source: 'docs/manuscript/05_executable_law.md: definition (LPr⁺: Prābhākara''s deontic logic)'
+- claim_id: thm:lpr-sound
+  kind: citation
+  value: thm:lpr-sound
+  source: 'docs/manuscript/05_executable_law.md: theorem (LPr⁺ is sound); Lean: Scripture.Vedic.LPr.soundness, ap1_valid, ap6_valid, canonicalModelSketch, lemma1_1, lemma1_3'
+- claim_id: thm:lku-sound
+  kind: citation
+  value: thm:lku-sound
+  source: 'docs/manuscript/05_executable_law.md: theorem (LKu⁺ is sound); Lean: Scripture.Vedic.LKu.soundness, ak8_valid'
 - claim_id: thm:scott
   kind: citation
   value: thm:scott

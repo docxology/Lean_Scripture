@@ -64,6 +64,10 @@ and fails on any difference.
 | L2 | Islamic | Two chains of bukhari:427 meet at one companion: corroboration exactly 1 | `hadith_bukhari_427` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:52`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L52) |
 | L2 | Islamic | The ḥadīth of intentions is gharīb at its narrowest point | `intentions_corroboration_le_one` | [`lean/Scripture/Islamic/Isnad.lean:142`](../lean/Scripture/Islamic/Isnad.lean#L142) |
 | L2 | Islamic | A temporally impossible link refutes the chain (inqiṭāʿ) | `forged_link_refuted` | [`lean/Scripture/Islamic/Isnad.lean:85`](../lean/Scripture/Islamic/Isnad.lean#L85) |
+| L2 | Islamic | 400 exact corroboration certificates on Sahih Muslim hadith bundles, checked by the kernel | `corroboration_numbers` | [`lean/Scripture/Islamic/Generated/IsnadMIS.lean:6841`](../lean/Scripture/Islamic/Generated/IsnadMIS.lean#L6841) |
+| L2 | Islamic | The bundle muslim:2:1108 admits no two interior-disjoint valid chains (corroboration at most 1) | `hadith_muslim_2_1108_exact` | [`lean/Scripture/Islamic/Generated/IsnadMIS.lean:6845`](../lean/Scripture/Islamic/Generated/IsnadMIS.lean#L6845) |
+| L2 | Islamic | The whole-corpus corroboration of the Muhaddithat graph is exactly 13 (kernel-checked flow decomposition) | `corroboration` | [`lean/Scripture/Islamic/Generated/CorpusFlow.lean:190`](../lean/Scripture/Islamic/Generated/CorpusFlow.lean#L190) |
+| L2 | Islamic | No internally-disjoint family of Prophet→collector chains exceeds 13 (exactness) | `corpus_exact` | [`lean/Scripture/Islamic/Generated/CorpusFlow.lean:195`](../lean/Scripture/Islamic/Generated/CorpusFlow.lean#L195) |
 | L2 | Biblical | Earliest Greek witness lacking the Pericope Adulterae (c. 200) | `pa_earliest_lacking` | [`lean/Scripture/Biblical/Apparatus.lean:104`](../lean/Scripture/Biblical/Apparatus.lean#L104) |
 | L2 | Biblical | No pre-1300 Greek manuscript carries the Comma Johanneum in its text | `comma_absent_from_early_greek` | [`lean/Scripture/Biblical/Apparatus.lean:128`](../lean/Scripture/Biblical/Apparatus.lean#L128) |
 | L3 | All | Horn closure reaches a fixpoint within n rounds | `close_closed` | [`lean/Scripture/Core/Logic/Horn.lean:148`](../lean/Scripture/Core/Logic/Horn.lean#L148) |
@@ -106,6 +110,15 @@ and fails on any difference.
 | L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:853`](../lean/Scripture/Vedic/GbMDL.lean#L853) |
 | L3 | Vedic | Every bMDL theorem has a cut-free sequent derivation | `hilbert_embedding` | [`lean/Scripture/Vedic/GbMDL.lean:1278`](../lean/Scripture/Vedic/GbMDL.lean#L1278) |
 | L3 | Vedic | bMDL has the finite model property with a 4^n bound | `fmp` | [`lean/Scripture/Vedic/GbMDL.lean:1289`](../lean/Scripture/Vedic/GbMDL.lean#L1289) |
+| L3 | Vedic | LPr⁺ is sound: every theorem is valid in every LPr⁺-model | `soundness` | [`lean/Scripture/Vedic/LPr.lean:396`](../lean/Scripture/Vedic/LPr.lean#L396) |
+| L3 | Vedic | Lemma 1(1): U(φ→¬ψ) refutes the conjunction O(φ/θ) ∧ O(ψ/θ) | `lemma1_1` | [`lean/Scripture/Vedic/LPr.lean:445`](../lean/Scripture/Vedic/LPr.lean#L445) |
+| L3 | Vedic | Lemma 1(3): U(φ→ψ) refutes O(φ/θ) ∧ F(ψ/θ) | `lemma1_3` | [`lean/Scripture/Vedic/LPr.lean:467`](../lean/Scripture/Vedic/LPr.lean#L467) |
+| L3 | Vedic | LKu⁺ is sound: every theorem is valid in every LKu⁺-model | `soundness` | [`lean/Scripture/Vedic/LKu.lean:403`](../lean/Scripture/Vedic/LKu.lean#L403) |
+| L3 | Vedic | AK8: an enjoined elective content is possible (E(φ/ψ) → ◇φ) | `ak8_valid` | [`lean/Scripture/Vedic/LKu.lean:394`](../lean/Scripture/Vedic/LKu.lean#L394) |
+| L3 | Vedic | bMDL is consistent: ⊥ is not a theorem (syntactic inner consistency) | `not_deriv_bot` | [`lean/Scripture/Vedic/GbMDLCut.lean:111`](../lean/Scripture/Vedic/GbMDLCut.lean#L111) |
+| L3 | Vedic | Every cut-free derivable sequent has a cut-free derivation of depth ≤ 4^|univ|+1 (EXPTIME bound) | `exptime_bound` | [`lean/Scripture/Vedic/GbMDLCut.lean:246`](../lean/Scripture/Vedic/GbMDLCut.lean#L246) |
+| L3 | Vedic | A non-valid formula fails in an m-model with ≤ 4^|sub φ| worlds (explicit FMP) | `fmp_bounded` | [`lean/Scripture/Vedic/GbMDLCut.lean:267`](../lean/Scripture/Vedic/GbMDLCut.lean#L267) |
+| L3 | Vedic | The GbMDL rule 4 is not invertible (blocks the naive syntactic cut-elimination route) | `four_not_invertible` | [`lean/Scripture/Vedic/GbMDLCut.lean:307`](../lean/Scripture/Vedic/GbMDLCut.lean#L307) |
 | L4 | Biblical | Scott: necessary existence in KB | `scott_T3` | [`lean/Scripture/Core/Logic/Modal.lean:109`](../lean/Scripture/Core/Logic/Modal.lean#L109) |
 | L4 | Biblical | Scott: modal collapse in KB | `scott_modal_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:114`](../lean/Scripture/Core/Logic/Modal.lean#L114) |
 | L4 | Biblical | Scott's axioms are satisfiable | `scott_consistent` | [`lean/Scripture/Core/Logic/Modal.lean:123`](../lean/Scripture/Core/Logic/Modal.lean#L123) |

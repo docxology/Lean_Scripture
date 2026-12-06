@@ -220,4 +220,28 @@ A sequent is derivable in cut-free GbMDL if and only if it is valid in every fin
 A saturation procedure over the finitely many subformula sequents is sound and complete for cut-free derivability (`dec_iff`), so derivability in GbMDL and validity in finite m-models are decidable.
 :::
 
-The kernel runs the procedure of [@thm:gbmdl-dec] on axioms T and 4 and on $\neg O(\bot/p)$. The translation from sequents back to the Hilbert system and the paper's EXPTIME bound are not mechanized. The later logics LPr and LKu [@vanberkel2023deontic] are not formalized, because their axioms could not be read from the build environment.
+The kernel runs the procedure of [@thm:gbmdl-dec] on axioms T and 4 and on $\neg O(\bot/p)$.
+
+**Inner consistency and the exponential bound.** `Scripture.Vedic.GbMDLCut` completes the proof-theoretic picture of [@ciabattoni2015mimamsa]: bMDL is consistent because no rule derives the absurd from no premises, and every cut-free derivation compresses to exponential depth.
+
+::: {.theorem #thm:gbmdl-exptime title="The EXPTIME bound"}
+Every derivable sequent has a cut-free derivation of depth at most $4^{|\mathrm{univ}\,\Gamma\,\Delta|}+1$ (`exptime_bound`), and every valid formula one of depth at most $4^{|\mathrm{sub}\,\varphi|}+1$ (`valid_bounded_depth`); a non-theorem with $n$ subformulas fails in an m-model with at most $4^n$ worlds, now with the bound explicit (`fmp_bounded`). The saturation search space is exactly $4^n$ canonical sequents (`allSeq_length`).
+:::
+
+::: {.proposition #prop:gbmdl-blocker title="Why syntactic cut elimination remains open"}
+The G3c-style route — invert every rule, then permute cuts upward — does not apply to GbMDL as stated: rule 4 is not invertible (`four_not_invertible`), since $\Rightarrow \Box p,\ p\to p$ is derivable while its premise $\Rightarrow p$ is not. The semantic cut admissibility of [@cor:gbmdl] therefore remains the available cut result; a syntactic elimination would first require the duplication-free variant calculus.
+:::
+
+**Prābhākara's and Kumārila's logics.** `Scripture.Vedic.LPr` and `Scripture.Vedic.LKu` [@vanberkel2023deontic] formalize the two later Mīmāṃsā deontic logics as deep embeddings over the bMDL core.
+
+::: {.definition #def:lpr title="LPr⁺: Prābhākara's deontic logic"}
+LPr⁺ extends S5 for a global necessity modality $U$ with dyadic obligation $O(\varphi/\theta)$ and prohibition $F(\varphi/\theta)$, governed by the six schemata AP1–AP6: monotonicity in the consequent content, the half-hen principles for both operators, congruence in the condition, and a restricted aggregation of compatible fixed duties. Its models are neighbourhood frames $\langle W, N_O, N_F\rangle$ satisfying the five conditions of the paper's Definition 2.
+:::
+
+::: {.theorem #thm:lpr-sound title="LPr⁺ is sound"}
+Every theorem of LPr⁺ is valid in every LPr⁺-model (`Scripture.Vedic.LPr.soundness`); each axiom is valid on the matching frame conditions (`ap1_valid` through `ap6_valid`), and Lemma 1's formulas are derivable (`lemma1_1`, `lemma1_3`). The completeness converse is documented open (`canonicalModelSketch`), not asserted.
+:::
+
+::: {.theorem #thm:lku-sound title="LKu⁺ is sound"}
+Kumārila's logic LKu⁺ extends LPr⁺ with an elective operator $E(\varphi/\theta)$ and the axioms AK7–AK8 (`Scripture.Vedic.LKu.soundness`); an enjoined elective content is possible (`ak8_valid`), and the completeness converse is likewise documented open.
+:::

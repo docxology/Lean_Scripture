@@ -29,6 +29,8 @@ import Scripture.Biblical.Apparatus
 import Scripture.Biblical.Generated.ApparatusJohn
 import Scripture.Islamic.Isnad
 import Scripture.Islamic.Generated.IsnadCerts
+import Scripture.Islamic.Generated.IsnadMIS
+import Scripture.Islamic.Generated.CorpusFlow
 import Scripture.Core.Logic.Horn
 import Scripture.Core.Logic.Argumentation
 import Scripture.Core.Logic.CF2
@@ -42,6 +44,9 @@ import Scripture.Talmudic.Middot
 import Scripture.Vedic.Mimamsa
 import Scripture.Vedic.BMDL
 import Scripture.Vedic.GbMDL
+import Scripture.Vedic.LPr
+import Scripture.Vedic.LKu
+import Scripture.Vedic.GbMDLCut
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
 import Scripture.Core.Logic.Syadvada

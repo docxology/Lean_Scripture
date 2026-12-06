@@ -1,0 +1,159 @@
+{
+  "corroboration": 13,
+  "decomposition": {
+    "cut": [
+      13,
+      53,
+      54,
+      56,
+      59,
+      69,
+      70,
+      71,
+      84,
+      2802,
+      11039,
+      11455,
+      11457
+    ],
+    "cut_hits": [
+      13,
+      11039,
+      11457,
+      53,
+      54,
+      56,
+      59,
+      69,
+      70,
+      71,
+      84,
+      11455,
+      2802
+    ],
+    "paths": [
+      [
+        1,
+        13,
+        0
+      ],
+      [
+        1,
+        19,
+        11039,
+        0
+      ],
+      [
+        1,
+        37,
+        11457,
+        0
+      ],
+      [
+        1,
+        53,
+        0
+      ],
+      [
+        1,
+        54,
+        18,
+        0
+      ],
+      [
+        1,
+        56,
+        10567,
+        0
+      ],
+      [
+        1,
+        59,
+        11011,
+        0
+      ],
+      [
+        1,
+        69,
+        10535,
+        0
+      ],
+      [
+        1,
+        70,
+        10511,
+        0
+      ],
+      [
+        1,
+        71,
+        11035,
+        11015,
+        0
+      ],
+      [
+        1,
+        84,
+        11044,
+        0
+      ],
+      [
+        1,
+        1259,
+        11455,
+        0
+      ],
+      [
+        1,
+        2802,
+        0
+      ]
+    ],
+    "reachset": [
+      1,
+      3,
+      9,
+      19,
+      37,
+      57,
+      1259,
+      1264,
+      2805,
+      5068,
+      5250,
+      19958
+    ],
+    "reachset_size": 12
+  },
+  "grade": "mashhur",
+  "graph": {
+    "chains": 97,
+    "edges": 231,
+    "vertices": 106
+  },
+  "kernel_certificate": {
+    "exactness": "Scripture.Islamic.Generated.CorpusFlow.corpus_exact",
+    "method": "checked flow decomposition; reachability certified by a witness set, no decide on the n-round closure",
+    "module": "Scripture.Islamic.Generated.CorpusFlow",
+    "value": "Scripture.Islamic.Generated.CorpusFlow.corroboration"
+  },
+  "mutawatir": {
+    "10": true,
+    "4": true,
+    "5": true
+  },
+  "orientation": "teacher -> student; source = Prophet (id 1); collector 0 is virtual",
+  "schema": "lean-scripture-corpus-flow-v1",
+  "source": {
+    "commit": "e7946d133a9d1e5b1a543d2921bc96e29702cafb",
+    "file": "data/hadiths.csv",
+    "repo": "muhaddithat/isnad-datasets",
+    "sha256": "74d53553ad65e972a592125215a01158640752a7dbc7d3c5ee66156cc206efc3",
+    "sha256_seen": "74d53553ad65e972a592125215a01158640752a7dbc7d3c5ee66156cc206efc3"
+  },
+  "thresholds": [
+    4,
+    5,
+    10
+  ]
+}
