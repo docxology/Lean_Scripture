@@ -919,17 +919,24 @@ def fig_logic_profile(domain: dict, out: Path) -> Path:
 # ---------------------------------------------------------------- deontic family metatheory
 
 # The Mīmāṃsā calculi formalised as deep embeddings over the shared bMDL core, and the meta-theoretic
-# results proved for each: a filled cell is a kernel-checked theorem, an open cell a result recorded
-# but not yet proved (open, or not the object of a Hilbert-style embedding). Per-cell status is
-# audited against Scripture.Vedic.{BMDL,GbMDL,GbMDLCut,LPr,LKu} and docs/AXIOM_LEDGER.md; the
-# per-calculus counts are read from the declaration export, never typed here.
+# results proved for each. Cell states: "proved" is a kernel-checked theorem in that calculus's own module;
+# "via" is established through the GbMDL calculus into which bMDL embeds (hilbert_embedding, plus GbMDL's
+# completeness, cut admissibility and decision procedure) rather than re-proved in the bMDL module; "open"
+# is recorded but not yet proved. Status is audited against Scripture.Vedic.{BMDL,GbMDL,GbMDLCut,LPr,LKu}
+# and docs/AXIOM_LEDGER.md; the per-calculus counts are read from the declaration export, never typed here.
 DEONTIC_CALCULI = [
-    ("bMDL", "BMDL", {"Soundness": True, "Completeness": True, "Cut admissibility": True, "Decidability": True}),
-    ("GbMDL", "GbMDL", {"Soundness": True, "Completeness": True, "Cut admissibility": True, "Decidability": True}),
-    ("LPr⁺", "LPr", {"Soundness": True, "Completeness": False, "Cut admissibility": False, "Decidability": False}),
-    ("LKu⁺", "LKu", {"Soundness": True, "Completeness": False, "Cut admissibility": False, "Decidability": False}),
+    ("bMDL",  "BMDL",  {"Soundness": "proved", "Completeness": "via", "Cut admissibility": "via", "Decidability": "via"}),
+    ("GbMDL", "GbMDL", {"Soundness": "proved", "Completeness": "proved", "Cut admissibility": "proved", "Decidability": "proved"}),
+    ("LPr⁺",  "LPr",   {"Soundness": "proved", "Completeness": "open", "Cut admissibility": "open", "Decidability": "open"}),
+    ("LKu⁺",  "LKu",   {"Soundness": "proved", "Completeness": "open", "Cut admissibility": "open", "Decidability": "open"}),
 ]
 DEONTIC_PROPS = ["Soundness", "Completeness", "Cut admissibility", "Decidability"]
+# status -> (fill colour, fill alpha, cell label, text colour)
+DEONTIC_STYLE = {
+    "proved": (SERIES[2], 1.00, "✓ proved", "#ffffff"),
+    "via":    (SERIES[2], 0.28, "◇ via GbMDL", INK),
+    "open":   (NEUTRAL,    1.00, "○ open", INK2),
+}
 
 
 def fig_deontic(decls: list[dict], out: Path) -> Path:
@@ -944,11 +951,10 @@ def fig_deontic(decls: list[dict], out: Path) -> Path:
         ax.text(-0.62, y + 0.5, name, ha="right", va="center", fontsize=9.5, fontweight="bold", color=INK)
         ax.text(-0.12, y + 0.5, f"{counts[mod]:,}", ha="right", va="center", fontsize=7.5, color=INK2)
         for j, prop in enumerate(DEONTIC_PROPS):
-            ok = props[prop]
+            face, alpha, label, tcol = DEONTIC_STYLE[props[prop]]
             ax.add_patch(FancyBboxPatch((j + 0.06, y + 0.12), 0.88, 0.76, boxstyle="round,pad=0,rounding_size=0.08",
-                                        facecolor=SERIES[2] if ok else NEUTRAL, linewidth=0))
-            ax.text(j + 0.5, y + 0.5, "✓ proved" if ok else "○ open", ha="center", va="center", fontsize=7.3,
-                    color="#ffffff" if ok else INK2)
+                                        facecolor=face, alpha=alpha, linewidth=0))
+            ax.text(j + 0.5, y + 0.5, label, ha="center", va="center", fontsize=7.3, color=tcol)
     ax.set_xlim(-2.2, ncol)
     ax.set_ylim(-0.72, nrow)
     ax.set_xticks([j + 0.5 for j in range(ncol)], DEONTIC_PROPS)
@@ -957,11 +963,11 @@ def fig_deontic(decls: list[dict], out: Path) -> Path:
     ax.set_yticks([])
     _bare(ax)
     for j, prop in enumerate(DEONTIC_PROPS):
-        t = sum(1 for _, _, p in DEONTIC_CALCULI if p[prop])
+        t = sum(1 for _, _, p in DEONTIC_CALCULI if p[prop] != "open")
         ax.text(j + 0.5, -0.4, f"{t} / {nrow}", ha="center", va="center", fontsize=8, fontweight="bold", color=INK)
-    ax.text(-0.62, -0.4, "proved", ha="right", va="center", fontsize=6.8, color=INK2)
+    ax.text(-0.62, -0.4, "settled", ha="right", va="center", fontsize=6.8, color=INK2)
     _headline(fig, "What is proved about each Mīmāṃsā deontic calculus",
-              "Deep embeddings over the bMDL core; the counts are authored theorems.", y=0.9)
+              "Deep embeddings over the bMDL core; bMDL's completeness, cut and decidability ride on GbMDL; counts are authored theorems.", y=0.9)
     return _save(fig, out)
 
 
@@ -1635,7 +1641,7 @@ FIGURES = [
     ("fig:syadvada", "syadvada.png", "Non-compositionality of sevenfold predication",
      "Grid of the bhaṅga of p against the bhaṅga of q listing the possible bhaṅgas of their conjunction; darker cells admit two outcomes."),
     ("fig:deontic", "deontic.png", "What is proved about each Mīmāṃsā deontic calculus",
-     "Grid of bMDL, GbMDL, LPr⁺ and LKu⁺ against soundness, completeness, cut admissibility and decidability; filled cells are kernel-checked theorems and open cells results recorded but not yet proved, with each calculus's authored-theorem count."),
+     "Grid of bMDL, GbMDL, LPr⁺ and LKu⁺ against soundness, completeness, cut admissibility and decidability; solid cells are theorems proved in that calculus's own module, pale ◇ cells are established through the GbMDL embedding (bMDL's completeness, cut admissibility and decidability), and ○ cells are recorded but not yet proved, with each calculus's authored-theorem count."),
 ]
 
 

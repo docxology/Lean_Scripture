@@ -2,7 +2,7 @@
 
 The roadmap follows `docs/manuscript/09_limits_and_future_work.md`. Done items were delivered in rounds 3 and 4; open items say what blocks them.
 
-- [x] **Corpora.** Eight pinned, lock-verified shards: OSHB, SBLGNT, Tanzil (verbatim), Dhammapada, Mishnah Berakhot and Kiddushin, Ṛgveda (GRETIL via the `sanskrit-texts/gretil-corpus` mirror, CC BY-NC-SA) and Lunyu (`chinese-poetry`, MIT).
+- [x] **Corpora.** Twenty-three pinned, lock-verified shards spanning the Hebrew Bible (OSHB), the Greek New Testament (SBLGNT), the Tanzil Qurʾān, the Pāli canon, the Mishnah, Vedic and Purāṇic texts (GRETIL-derived, CC BY-NC-SA), the Confucian classics, Japji Sahib, the Vulgate and the Book of Mormon; CI rebuilds them byte for byte. Licences are itemised in `data/corpus/shards/NOTICE.md`.
   - [ ] Kanseki Repository texts (Mozi, Daodejing, Zhouyi): blocked until a licence is stated.
 - [x] **Pāṇini.** 22 tripādī sūtras (`Tripadi`, `Tripadi2`), including compound ṇatva 8.4.3, optional 8.3.35–37 / 8.4.45 / 8.4.56 / 8.4.63, and 8.4.42–43.
   - [ ] The vārttika making 8.4.45 obligatory before nasal suffixes; 8.2.36 ff., 8.2.66 ff., 8.4.4 ff., 8.4.59, 8.4.62; internal sandhi beyond book 8.

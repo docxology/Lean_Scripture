@@ -54,7 +54,7 @@ lean/                  Lake package (lakefile.lean, lean-toolchain = v4.35.0)
   Scripture/Audit/     Layers.lean, Gate.lean, Check.lean
 lean/Reports/          Ledger, Stats, Export (report printers; lake env lean)
 data/upstream/         pinned sample snapshot; sources.yaml + lock for the shards
-data/corpus/           sample.bin + MANIFEST.sha256; shards/ (five pinned-upstream blobs)
+data/corpus/           sample.bin + MANIFEST.sha256; shards/ (the pinned corpus blobs, each with .loci and .manifest)
 data/gate4/            Gate 4 candidates, log.jsonl, summary.json; llm/ (blind proposals)
 data/upstream/benzmuller2026/  vendored sources of the ported 30-theory dataset (CC BY 4.0)
 data/stats/            declaration statistics, domain exports, summary (generated, checked)
