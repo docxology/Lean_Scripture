@@ -34,10 +34,12 @@ Sequents are lists read as sets: every rule asks only that its principal formula
   sequents of subformulas, proved sound and complete for the cut-free calculus
   (`dec_iff`), whence `Decidable (GDeriv Γ Δ)` and `Decidable (Valid φ)`.
 
-Not mechanized: a *syntactic* cut-elimination procedure, the converse translation
-of sequent proofs into the Hilbert system (the other half of the paper's Thm 2),
-and the EXPTIME bound.  The decision procedure is exponential and recomputes
-naively, so only derivable sequents are evaluated by `decide` below.
+Not mechanized here: a *syntactic* cut-elimination procedure — `GbMDLCut.four_not_invertible`
+shows the naive permutative route fails, so the semantic cut-admissibility argument stands —
+and the converse translation of sequent proofs into the Hilbert system (the other half of the
+paper's Thm 2).  The EXPTIME bound and an explicit finite-model property are proved in
+`Scripture.Vedic.GbMDLCut`.  The decision procedure is exponential and recomputes naively, so
+only derivable sequents are evaluated by `decide` below.
 
 Layer: **L3**.
 -/

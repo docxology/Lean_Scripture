@@ -56,5 +56,5 @@
 | `formalization_map.py` | `CLAIMS` → `file:line` anchors |
 | `evidence.py` | measured facts for the manuscript (`data/evidence.json`) |
 | `stats.py` | parse `Reports/Stats.lean` and `Reports/Export.lean`; quantiles, Spearman ρ, axiom profiles, domain census (`data/stats/`) |
-| `figures.py` | ten matplotlib figures and `figure_registry.json` from `data/stats/` |
+| `figures.py` | the matplotlib publication figures and `figure_registry.json` from `data/stats/` |
 | `manifest.py` | `MANIFEST_SHA256.txt` |

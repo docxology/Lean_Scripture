@@ -106,16 +106,16 @@ and fails on any difference.
 | L3 | Vedic | SDL with detachment makes the śyena commands inconsistent | `sdl_syena_collapse` | [`lean/Scripture/Vedic/Mimamsa.lean:38`](../lean/Scripture/Vedic/Mimamsa.lean#L38) |
 | L3 | Vedic | Dyadic preference semantics keeps them consistent | `syena_consistent` | [`lean/Scripture/Vedic/Mimamsa.lean:62`](../lean/Scripture/Vedic/Mimamsa.lean#L62) |
 | L3 | Vedic | Specific duties restrict prohibitions; optional rites do not | `syena_violation` | [`lean/Scripture/Vedic/Mimamsa.lean:115`](../lean/Scripture/Vedic/Mimamsa.lean#L115) |
-| L3 | Vedic | bMDL (S4 + axioms 1–3) is sound for finite m-models | `soundness` | [`lean/Scripture/Vedic/BMDL.lean:330`](../lean/Scripture/Vedic/BMDL.lean#L330) |
-| L3 | Vedic | bMDL derives the D-form ¬O(⊥/θ) from the half-hen axiom | `deriv_D` | [`lean/Scripture/Vedic/BMDL.lean:344`](../lean/Scripture/Vedic/BMDL.lean#L344) |
-| L3 | Vedic | With □desire, bMDL refutes the śyena commands | `syena_conflict` | [`lean/Scripture/Vedic/BMDL.lean:492`](../lean/Scripture/Vedic/BMDL.lean#L492) |
-| L3 | Vedic | Without □desire, bMDL does not refute them (two-world m-model) | `syena_consistent` | [`lean/Scripture/Vedic/BMDL.lean:557`](../lean/Scripture/Vedic/BMDL.lean#L557) |
-| L3 | Vedic | The general prohibition does not strengthen to the desire condition | `no_strengthening` | [`lean/Scripture/Vedic/BMDL.lean:567`](../lean/Scripture/Vedic/BMDL.lean#L567) |
-| L3 | Vedic | Cut-free GbMDL is sound and complete for finite m-models | `gderiv_iff_svalid` | [`lean/Scripture/Vedic/GbMDL.lean:1270`](../lean/Scripture/Vedic/GbMDL.lean#L1270) |
-| L3 | Vedic | Cut is admissible in GbMDL | `cut_admissible` | [`lean/Scripture/Vedic/GbMDL.lean:1274`](../lean/Scripture/Vedic/GbMDL.lean#L1274) |
-| L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:853`](../lean/Scripture/Vedic/GbMDL.lean#L853) |
-| L3 | Vedic | Every bMDL theorem has a cut-free sequent derivation | `hilbert_embedding` | [`lean/Scripture/Vedic/GbMDL.lean:1278`](../lean/Scripture/Vedic/GbMDL.lean#L1278) |
-| L3 | Vedic | bMDL has the finite model property with a 4^n bound | `fmp` | [`lean/Scripture/Vedic/GbMDL.lean:1289`](../lean/Scripture/Vedic/GbMDL.lean#L1289) |
+| L3 | Vedic | bMDL (S4 + axioms 1–3) is sound for finite m-models | `soundness` | [`lean/Scripture/Vedic/BMDL.lean:331`](../lean/Scripture/Vedic/BMDL.lean#L331) |
+| L3 | Vedic | bMDL derives the D-form ¬O(⊥/θ) from the half-hen axiom | `deriv_D` | [`lean/Scripture/Vedic/BMDL.lean:345`](../lean/Scripture/Vedic/BMDL.lean#L345) |
+| L3 | Vedic | With □desire, bMDL refutes the śyena commands | `syena_conflict` | [`lean/Scripture/Vedic/BMDL.lean:493`](../lean/Scripture/Vedic/BMDL.lean#L493) |
+| L3 | Vedic | Without □desire, bMDL does not refute them (two-world m-model) | `syena_consistent` | [`lean/Scripture/Vedic/BMDL.lean:558`](../lean/Scripture/Vedic/BMDL.lean#L558) |
+| L3 | Vedic | The general prohibition does not strengthen to the desire condition | `no_strengthening` | [`lean/Scripture/Vedic/BMDL.lean:568`](../lean/Scripture/Vedic/BMDL.lean#L568) |
+| L3 | Vedic | Cut-free GbMDL is sound and complete for finite m-models | `gderiv_iff_svalid` | [`lean/Scripture/Vedic/GbMDL.lean:1272`](../lean/Scripture/Vedic/GbMDL.lean#L1272) |
+| L3 | Vedic | Cut is admissible in GbMDL | `cut_admissible` | [`lean/Scripture/Vedic/GbMDL.lean:1276`](../lean/Scripture/Vedic/GbMDL.lean#L1276) |
+| L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:855`](../lean/Scripture/Vedic/GbMDL.lean#L855) |
+| L3 | Vedic | Every bMDL theorem has a cut-free sequent derivation | `hilbert_embedding` | [`lean/Scripture/Vedic/GbMDL.lean:1280`](../lean/Scripture/Vedic/GbMDL.lean#L1280) |
+| L3 | Vedic | bMDL has the finite model property with a 4^n bound | `fmp` | [`lean/Scripture/Vedic/GbMDL.lean:1291`](../lean/Scripture/Vedic/GbMDL.lean#L1291) |
 | L3 | Vedic | LPr⁺ is sound: every theorem is valid in every LPr⁺-model | `soundness` | [`lean/Scripture/Vedic/LPr.lean:396`](../lean/Scripture/Vedic/LPr.lean#L396) |
 | L3 | Vedic | Lemma 1(1): U(φ→¬ψ) refutes the conjunction O(φ/θ) ∧ O(ψ/θ) | `lemma1_1` | [`lean/Scripture/Vedic/LPr.lean:445`](../lean/Scripture/Vedic/LPr.lean#L445) |
 | L3 | Vedic | Lemma 1(3): U(φ→ψ) refutes O(φ/θ) ∧ F(ψ/θ) | `lemma1_3` | [`lean/Scripture/Vedic/LPr.lean:467`](../lean/Scripture/Vedic/LPr.lean#L467) |

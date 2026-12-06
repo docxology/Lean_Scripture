@@ -30,7 +30,7 @@ The design brief's roadmap has now been worked through twice, and its two access
 
 | Item | Delivered | Not delivered, and why |
 |---|---|---|
-| Corpora | Eight pinned, lock-verified shards: OSHB, SBLGNT, Tanzil (verbatim), the Dhammapada, Mishnah Berakhot and Kiddushin, the Ṛgveda (GRETIL, via a mirror) and the Lunyu; CI rebuilds them byte for byte; `verify_sound` | The Kanseki Repository's texts state no licence; GRETIL and CText themselves are unreachable |
+| Corpora | The pinned, lock-verified shards — OSHB, SBLGNT, the Tanzil Qurʾān, the Pāli canon, the Mishnah, Vedic and Purāṇic texts (GRETIL-derived), the Confucian classics and more; CI rebuilds them byte for byte; `verify_sound` | The Kanseki Repository's texts state no licence; GRETIL and CText themselves are unreachable |
 | Calendars and numerals | Easter (Gregorian, Julian, Gauss), Hillel II's calendar, the tabular Hijri calendar on one day axis; gematria, *abjad* and isopsephy under one law; Piṅgala's prosody | Observed calendars; the month structure of the Hebrew year; other tabular Hijri schemes |
 | Grammar | {{sutras.tripadi_all.n}} tripādī sūtras including compound ṇatva and optional rules; all 27 Hebrew and 26 Aramaic stems, round-tripping every code of the codex | Pāṇinian internal sandhi beyond book 8; the vārttika on 8.4.45 |
 | Transmission | The exact Menger cut checker; {{menger.certificates}} kernel-checked certificates on a real isnād dataset; the kernel-certified whole-corpus corroboration; Multi-IsnadSet per-hadith certificates ({{mis.bundles}} bundles, {{mis.kernel_checked}} kernel-checked); the SBLGNT apparatus of John, with its citation rule now sourced | — |
