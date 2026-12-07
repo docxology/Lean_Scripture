@@ -10,14 +10,14 @@ proof the elaborator accepts.
 | Measure | Value |
 | --- | --- |
 | Registered Lean modules | 103 (L0 9 · L1 16 · L2 9 · L3 16 · L4 53) |
-| Declarations audited by the kernel gates | 14,430 |
-| Authored theorems | 1,203 |
+| Declarations audited by the kernel gates | 14,499 |
+| Authored theorems | 1,225 |
 | Registered axiom | 1 (`Scripture.Biblical.Theology.Creation.fiat_creation`) |
 | Tracked `sorry` | 1 (`revelation_22_20`) |
 | Pinned corpora | 23 shards, 96,267 content addresses |
-| Formalization-map claims | 199 |
+| Formalization-map claims | 207 |
 | Publication figures | 26, all computed from the Lean exports and generated summaries |
-| Python test suite | 238 passing, ≈98 % branch coverage of `src/` |
+| Python test suite | 240 passing, 98.5 % branch coverage of `src/` |
 
 ## Findings by tradition
 
@@ -26,11 +26,11 @@ Counts are authored (non-generated) theorems per registered module; flagships ar
 | Tradition | Modules | Thms | Flagship certified result |
 | --- | ---: | ---: | --- |
 | **Biblical** | 42 | 387 | The Benzmüller (2026) 30-theory dataset ported with all 159 of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
-| **Vedic** | 10 | 305 | The Mīmāṃsā deontic family — bMDL, the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut, explicit finite-model property and an EXPTIME bound), and LPr⁺/LKu⁺ (Prābhākara/Kumārila) with soundness; plus Pāṇinian sandhi and Piṅgala's prosody. |
+| **Vedic** | 10 | 312 | The Mīmāṃsā deontic family — bMDL, the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut, explicit finite-model property and an EXPTIME bound), and LPr⁺/LKu⁺ (Prābhākara/Kumārila) with soundness; plus Pāṇinian sandhi and Piṅgala's prosody. |
 | **Core** | 20 | 144 | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation/CF2/deontic/Horn cores. |
-| **Islamic** | 9 | 83 | Kernel-certified isnād corroboration on two real datasets — Muhaddithat Networks (33 exact Menger certificates) and Multi-IsnadSet (14,155 reconstructed sanad chains over 7,748 Ṣaḥīḥ Muslim hadiths, 400 kernel-checked certificates) — plus a whole-corpus corroboration of 13 by checked flow decomposition; exact farāʾiḍ shares after ʿawl and radd. |
+| **Islamic** | 9 | 99 | Kernel-certified isnād corroboration on two real datasets — Muhaddithat Networks (33 exact Menger certificates) and Multi-IsnadSet (14,155 reconstructed sanad chains over 7,748 Ṣaḥīḥ Muslim hadiths, 400 kernel-checked certificates) — plus a whole-corpus corroboration of 13 by checked flow decomposition; exact farāʾiḍ shares after ʿawl and radd. |
 | **Talmudic** | 3 | 49 | Rabbi Ishmael's thirteen middot as the CF2 relation algebra (a 512-relation census) and the kinyan analysis of Kiddushin 1:3–5. |
-| **Judaic** | 4 | 59 | The Hebrew calendar (Hillel II's lo ADU cycle, fourteen year types), the nineteen-year Metonic cycle, gematria/abjad/isopsephy under one place-value law, and Sefer Yetzirah. |
+| **Judaic** | 4 | 63 | The Hebrew calendar (Hillel II's lo ADU cycle, fourteen year types), the nineteen-year Metonic cycle, gematria/abjad/isopsephy under one place-value law, and Sefer Yetzirah. |
 | **Chinese** | 3 | 39 | The Daxue (Great Learning), Mohist *móu* reasoning, and nuclear-hexagram dynamics in the Yijing (every hexagram reaching an attractor in two steps). |
 | **Buddhist** | 3 | 34 | Paṭiccasamuppāda (dependent origination), the tetralemma (Catuṣkoṭi), and Dignāga's wheel of reasons (Hetucakra). |
 | **Jain** | 2 | 28 | Sevenfold predication (*syādvāda*) shown non-compositional: the component bhaṅgas fix the compound for exactly 35 of 49 pairs. |
