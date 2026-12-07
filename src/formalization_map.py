@@ -55,6 +55,7 @@ CLAIMS: list[tuple[str, str, str, str]] = [
     ("L1", "Islamic", "Every Hijri month is 30 or 29 days; a valid day index stays below 30", "Scripture.Islamic.Hijri.monthLen_range"),
     ("L1", "Vedic", "Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting", "Scripture.Vedic.Pingala.uddista_nasta"),
     ("L1", "Vedic", "Each row of the meru-prastāra sums to 2^n", "Scripture.Vedic.Pingala.meru_row_sum"),
+    ("L1", "Vedic", "The meru entry just beyond the diagonal is zero", "Scripture.Vedic.Pingala.meru_beyond_diagonal"),
     ("L1", "Vedic", "Hemacandra: metres of m morae number fib (m + 1)", "Scripture.Vedic.Pingala.matra_count"),
     ("L1", "Vedic", "The traditional 1-based row numbering round-trips through naṣṭa", "Scripture.Vedic.Pingala.rowNo_nasta"),
     ("L1", "Vedic", "Reading a pattern's row number back through naṣṭa returns the pattern", "Scripture.Vedic.Pingala.rowNo_uddista"),
