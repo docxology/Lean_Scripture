@@ -237,4 +237,5 @@ theorem valid_t_lt_30 {j i t : Nat} (h : Valid j i t) : t < 30 := by
   have := h.2
   rcases monthLen_range j i with h30 | h29 <;> omega
 
+
 end Scripture.Islamic.Hijri
