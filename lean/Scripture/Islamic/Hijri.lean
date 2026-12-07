@@ -237,5 +237,164 @@ theorem valid_t_lt_30 {j i t : Nat} (h : Valid j i t) : t < 30 := by
   have := h.2
   rcases monthLen_range j i with h30 | h29 <;> omega
 
+/--! ## Parameterized tabular schemes
+
+The development above fixes the leap pattern `(14 + 11y) mod 30 < 11` and the
+Friday epoch. The arithmetic generalises: the stride 11 and the cycle length
+(30 years, 10631 days) are fixed, so every scheme has the same cycle and the
+same month structure; only the leap-pattern *offset* (which years within the
+cycle are leap) and the *epoch* (where year 1 sits on the day axis) vary.
+This section parameterises both and re-proves the structural theorems for
+every scheme, then instantiates them.
+
+Schemes whose *cycle length* differs (the Persian 33-year cycle, a 16-year
+cycle) change the closed-form inverse `fromDays` and need a per-scheme
+re-derivation; they are not covered here and require sourced parameters. -/
+
+structure Scheme where
+  offset : Nat
+  epochJDN : Nat
+
+namespace Scheme
+
+/-- Leap years (1-based) of a scheme: `(offset + 11y) mod 30 < 11`. -/
+def IsLeap (s : Scheme) (y : Nat) : Prop := (s.offset + 11 * y) % 30 < 11
+
+instance (s : Scheme) (y : Nat) : Decidable (IsLeap s y) := by unfold IsLeap; infer_instance
+
+/-- Year `j + 1` is a leap year (0-based form). -/
+def LeapJ (s : Scheme) (j : Nat) : Prop := (s.offset + 11 * (j + 1)) % 30 < 11
+
+instance (s : Scheme) (j : Nat) : Decidable (LeapJ s j) := by unfold LeapJ; infer_instance
+
+theorem isLeap_succ (s : Scheme) (j : Nat) : IsLeap s (j + 1) ↔ LeapJ s j := Iff.rfl
+
+/-- Days before year `j + 1`. -/
+def daysBefore (s : Scheme) (j : Nat) : Nat := 354 * j + (s.offset + 11 * j) / 30
+
+/-- Length of month `i + 1` of year `j + 1`. -/
+def monthLen (s : Scheme) (j i : Nat) : Nat :=
+  if i % 2 = 0 then 30 else if i = 11 ∧ LeapJ s j then 30 else 29
+
+/-- A valid 0-based date. -/
+def Valid (s : Scheme) (j i t : Nat) : Prop := i < 12 ∧ t < monthLen s j i
+
+/-- Days elapsed since 1 Muḥarram 1 AH. -/
+def toDays (s : Scheme) (j i t : Nat) : Nat := daysBefore s j + monthBefore i + t
+
+/-- Closed-form inverse. The cycle 10631 and the month denominator 325 are
+scheme-independent. -/
+def fromDays (s : Scheme) (n : Nat) : Nat × Nat × Nat :=
+  let j := (30 * n + 15) / 10631
+  let i := (11 * (n - daysBefore s j) + 5) / 325
+  (j, i, n - daysBefore s j - monthBefore i)
+
+/-- 1-based interface: year `y`, month `m`, day `d` (all ≥ 1). -/
+def toJDN (s : Scheme) (y m d : Nat) : Nat := s.epochJDN + toDays s (y - 1) (m - 1) (d - 1)
+
+/-- **The split lemma, generic in the offset.** The carry condition `19 ≤ ρ`
+comes from the stride 11 over modulus 30 and is offset-independent. -/
+theorem daysBefore_split (s : Scheme) (j : Nat) :
+    ∃ q ρ, s.offset + 11 * j = 30 * q + ρ ∧ ρ < 30 ∧ daysBefore s j = 354 * j + q ∧
+      daysBefore s (j + 1) = 354 * (j + 1) + q + (if 19 ≤ ρ then 1 else 0) ∧ (LeapJ s j ↔ 19 ≤ ρ) := by
+  have tab : ∀ ρ, ρ < 30 → (ρ + 11) / 30 = (if 19 ≤ ρ then 1 else 0) ∧ ((ρ + 11) % 30 < 11 ↔ 19 ≤ ρ) := by
+    decide
+  have hdm := Nat.div_add_mod (s.offset + 11 * j) 30
+  obtain ⟨t1, t2⟩ := tab ((s.offset + 11 * j) % 30) (Nat.mod_lt _ (by decide))
+  refine ⟨(s.offset + 11 * j) / 30, (s.offset + 11 * j) % 30, hdm.symm, Nat.mod_lt _ (by decide), rfl, ?_, ?_⟩
+  · have e : s.offset + 11 * (j + 1) = ((s.offset + 11 * j) % 30 + 11) + 30 * ((s.offset + 11 * j) / 30) := by omega
+    unfold daysBefore
+    rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 30), t1]
+    split <;> omega
+  · have e : s.offset + 11 * (j + 1) = ((s.offset + 11 * j) % 30 + 11) + 30 * ((s.offset + 11 * j) / 30) := by omega
+    unfold LeapJ
+    rw [e, Nat.add_mul_mod_self_left]
+    exact t2
+
+/-- **Year length**, generic in the offset. -/
+theorem yearLength (s : Scheme) (j : Nat) :
+    daysBefore s (j + 1) = daysBefore s j + (if LeapJ s j then 355 else 354) := by
+  obtain ⟨q, ρ, -, -, hd, hd1, hl⟩ := daysBefore_split s j
+  rw [hd, hd1]
+  by_cases h : 19 ≤ ρ
+  · have h' := hl.mpr h
+    simp only [h, h', ↓reduceIte]; omega
+  · have h' : ¬LeapJ s j := fun hh => h (hl.mp hh)
+    simp only [h, h', ↓reduceIte]; omega
+
+/-- **Cycle.** Thirty years add exactly 10631 days, for every offset. -/
+theorem cycle (s : Scheme) (j : Nat) : daysBefore s (j + 30) = daysBefore s j + 10631 := by
+  unfold daysBefore
+  have e : s.offset + 11 * (j + 30) = (s.offset + 11 * j) + 30 * 11 := by omega
+  rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 30)]
+  omega
+
+/-- **Periodicity**, generic in the offset. -/
+theorem isLeap_periodic (s : Scheme) (y : Nat) : IsLeap s (y + 30) ↔ IsLeap s y := by
+  unfold IsLeap
+  have e : s.offset + 11 * (y + 30) = (s.offset + 11 * y) + 30 * 11 := by omega
+  rw [e, Nat.add_mul_mod_self_left]
+
+/-! The structural theorems above — `daysBefore_split`, `yearLength`, `cycle`,
+`isLeap_periodic` — hold for **every** offset: the stride 11 and the 30-year,
+10631-day cycle are fixed, so rotating the leap pattern changes *which* years
+are leap but not the cycle arithmetic.
+
+The closed-form inverse `fromDays` and the bijection `fromDays ∘ toDays = id`
+are **not** offset-generic. Their constants are tuned to offset 14: the year
+recovery `(30n + 15) / 10631` and the leap-case bound require the offset to be
+exactly 14 (a smaller offset lets the remainder expression underflow, a larger
+one overflows the 354th-day case). The base development above proves the
+bijection for offset 14; the schemes `friday` and `thursday` below share offset
+14 and inherit it (see the conversion equalities after their definitions).
+Schemes whose cycle *length* differs — the Persian 33-year cycle, a 16-year
+cycle — change `fromDays` itself and need a full per-scheme re-derivation from
+sourced parameters; they are not modelled here. -/
+
+end Scheme
+
+/-- The Friday scheme: the base of this module (offset 14, epoch JDN 1948440). -/
+def friday : Scheme := { offset := 14, epochJDN := 1948440 }
+
+/-- The Thursday scheme: the same leap pattern, epoch one day earlier —
+1 Muḥarram 1 AH = Thursday 15 July 622 (Julian), JDN 1948439. The weekday is
+verified by computation below, not assumed. -/
+def thursday : Scheme := { offset := 14, epochJDN := 1948439 }
+
+/-- A rotated leap pattern (offset 0): the offset changes which years within
+the 30-year cycle are leap while preserving the cycle length and month
+structure. A mathematical variant demonstrating the parameter; historical
+rotated schemes require sourced parameters. -/
+def rotated : Scheme := { offset := 0, epochJDN := 1948440 }
+
+/-- The Friday epoch anchor: 1 Muḥarram 1 AH = Friday 16 July 622, JDN 1948440. -/
+theorem friday_epoch_julian :
+    friday.toJDN 1 1 1 = julian 622 7 16 ∧ weekday (friday.toJDN 1 1 1) = 5 := by decide
+
+/-- The Thursday epoch anchor: 1 Muḥarram 1 AH = Thursday 15 July 622,
+JDN 1948439. The weekday is computed, not assumed. -/
+theorem thursday_epoch_julian :
+    thursday.toJDN 1 1 1 = julian 622 7 15 ∧ weekday (thursday.toJDN 1 1 1) = 4 := by decide
+
+/-- The Friday scheme recovers the base leap-year list. -/
+theorem friday_leap_years :
+    (List.range 30).filter (fun i => decide (friday.IsLeap (i + 1))) =
+      [1, 4, 6, 9, 12, 15, 17, 20, 23, 25, 28] := by decide
+
+/-- The rotated scheme also has exactly eleven leap years per cycle: the offset
+rotates which years are leap but, the stride 11 being invertible mod 30, the
+count is invariant. Verified by computation, not assumed. -/
+theorem rotated_leap_count :
+    ((List.range 30).filter (fun i => decide (rotated.IsLeap (i + 1)))).length = 11 := by decide
+
+/-- The Friday and Thursday schemes use the base offset 14, so their day
+arithmetic is definitionally the base day arithmetic — only the epoch differs.
+They therefore inherit the certified bijection proved above for offset 14. The
+`rotated` scheme (offset 0) shares the cycle theorems but not this inverse. -/
+theorem friday_daysBefore_eq (j : Nat) : friday.daysBefore j = daysBefore j := rfl
+theorem thursday_daysBefore_eq (j : Nat) : thursday.daysBefore j = daysBefore j := rfl
+theorem thursday_toDays_eq (j i t : Nat) : thursday.toDays j i t = toDays j i t := rfl
+theorem thursday_fromDays_eq (n : Nat) : thursday.fromDays n = fromDays n := rfl
+
 
 end Scripture.Islamic.Hijri

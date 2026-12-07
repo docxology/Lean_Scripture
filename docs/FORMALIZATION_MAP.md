@@ -46,6 +46,8 @@ and fails on any difference.
 | L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:180`](../lean/Scripture/Islamic/Hijri.lean#L180) |
 | L1 | Islamic | Hijri leap status repeats every 30 years: IsLeap (y + 30) ↔ IsLeap y | `isLeap_periodic` | [`lean/Scripture/Islamic/Hijri.lean:220`](../lean/Scripture/Islamic/Hijri.lean#L220) |
 | L1 | Islamic | Every Hijri month is 30 or 29 days; a valid day index stays below 30 | `monthLen_range` | [`lean/Scripture/Islamic/Hijri.lean:227`](../lean/Scripture/Islamic/Hijri.lean#L227) |
+| L1 | Islamic | The Thursday-epoch tabular variant: 1 Muḥarram 1 AH = Thursday 15 July 622 (Julian), JDN 1948439 | `thursday_epoch_julian` | [`lean/Scripture/Islamic/Hijri.lean:376`](../lean/Scripture/Islamic/Hijri.lean#L376) |
+| L1 | Islamic | Rotating the leap-pattern offset keeps eleven leap years per 30-year cycle | `rotated_leap_count` | [`lean/Scripture/Islamic/Hijri.lean:387`](../lean/Scripture/Islamic/Hijri.lean#L387) |
 | L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:64`](../lean/Scripture/Vedic/Pingala.lean#L64) |
 | L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:203`](../lean/Scripture/Vedic/Pingala.lean#L203) |
 | L1 | Vedic | The meru entry just beyond the diagonal is zero | `meru_beyond_diagonal` | [`lean/Scripture/Vedic/Pingala.lean:199`](../lean/Scripture/Vedic/Pingala.lean#L199) |
