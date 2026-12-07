@@ -53,6 +53,8 @@ CLAIMS: list[tuple[str, str, str, str]] = [
     ("L1", "Islamic", "Tabular Hijri conversion is a bijection (round trip 2)", "Scripture.Islamic.Hijri.toDays_fromDays"),
     ("L1", "Islamic", "Hijri leap status repeats every 30 years: IsLeap (y + 30) ↔ IsLeap y", "Scripture.Islamic.Hijri.isLeap_periodic"),
     ("L1", "Islamic", "Every Hijri month is 30 or 29 days; a valid day index stays below 30", "Scripture.Islamic.Hijri.monthLen_range"),
+    ("L1", "Islamic", "The Thursday-epoch tabular variant: 1 Muḥarram 1 AH = Thursday 15 July 622 (Julian), JDN 1948439", "Scripture.Islamic.Hijri.thursday_epoch_julian"),
+    ("L1", "Islamic", "Rotating the leap-pattern offset keeps eleven leap years per 30-year cycle", "Scripture.Islamic.Hijri.rotated_leap_count"),
     ("L1", "Vedic", "Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting", "Scripture.Vedic.Pingala.uddista_nasta"),
     ("L1", "Vedic", "Each row of the meru-prastāra sums to 2^n", "Scripture.Vedic.Pingala.meru_row_sum"),
     ("L1", "Vedic", "The meru entry just beyond the diagonal is zero", "Scripture.Vedic.Pingala.meru_beyond_diagonal"),
