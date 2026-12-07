@@ -34,6 +34,8 @@ and fails on any difference.
 | L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:266`](../lean/Scripture/Judaic/Calendar.lean#L266) |
 | L1 | Judaic | The mean lunation is 29 whole days plus 13753 parts | `lunation_parts` | [`lean/Scripture/Judaic/Calendar.lean:286`](../lean/Scripture/Judaic/Calendar.lean#L286) |
 | L1 | Judaic | A lunation's remainder crosses into a 30-day month exactly past 25920 − 13753 parts | `lunation_carry` | [`lean/Scripture/Judaic/Calendar.lean:291`](../lean/Scripture/Judaic/Calendar.lean#L291) |
+| L1 | Judaic | Day gaps between consecutive conjunctions decompose as 29 plus the crossing indicator | `conj_gap_identity` | [`lean/Scripture/Judaic/Calendar.lean:299`](../lean/Scripture/Judaic/Calendar.lean#L299) |
+| L1 | Judaic | Every conjunction gap is a month: 29 or 30 days | `conjunction_gaps_month_sized` | [`lean/Scripture/Judaic/Calendar.lean:314`](../lean/Scripture/Judaic/Calendar.lean#L314) |
 | L1 | Judaic | The leap-year rule is 19-periodic: LeapJ (j + 19) = LeapJ j | `leap_period` | [`lean/Scripture/Judaic/Cycle.lean:46`](../lean/Scripture/Judaic/Cycle.lean#L46) |
 | L1 | Judaic | Every window of 19 consecutive years contains exactly 7 leap years | `leap_count_cycle` | [`lean/Scripture/Judaic/Cycle.lean:75`](../lean/Scripture/Judaic/Cycle.lean#L75) |
 | L1 | Judaic | The leap years of the first cycle are AM years 3, 6, 8, 11, 14, 17, 19 | `leap_years_cycle` | [`lean/Scripture/Judaic/Cycle.lean:85`](../lean/Scripture/Judaic/Cycle.lean#L85) |
@@ -44,9 +46,11 @@ and fails on any difference.
 | L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:180`](../lean/Scripture/Islamic/Hijri.lean#L180) |
 | L1 | Islamic | Hijri leap status repeats every 30 years: IsLeap (y + 30) ↔ IsLeap y | `isLeap_periodic` | [`lean/Scripture/Islamic/Hijri.lean:220`](../lean/Scripture/Islamic/Hijri.lean#L220) |
 | L1 | Islamic | Every Hijri month is 30 or 29 days; a valid day index stays below 30 | `monthLen_range` | [`lean/Scripture/Islamic/Hijri.lean:227`](../lean/Scripture/Islamic/Hijri.lean#L227) |
-| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:61`](../lean/Scripture/Vedic/Pingala.lean#L61) |
-| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:195`](../lean/Scripture/Vedic/Pingala.lean#L195) |
-| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:268`](../lean/Scripture/Vedic/Pingala.lean#L268) |
+| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:64`](../lean/Scripture/Vedic/Pingala.lean#L64) |
+| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:198`](../lean/Scripture/Vedic/Pingala.lean#L198) |
+| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:271`](../lean/Scripture/Vedic/Pingala.lean#L271) |
+| L1 | Vedic | The traditional 1-based row numbering round-trips through naṣṭa | `rowNo_nasta` | [`lean/Scripture/Vedic/Pingala.lean:291`](../lean/Scripture/Vedic/Pingala.lean#L291) |
+| L1 | Vedic | Reading a pattern's row number back through naṣṭa returns the pattern | `rowNo_uddista` | [`lean/Scripture/Vedic/Pingala.lean:298`](../lean/Scripture/Vedic/Pingala.lean#L298) |
 | L1 | Judaic | Atbash is an involution (up to final forms) | `atbash_atbash` | [`lean/Scripture/Judaic/Gematria.lean:110`](../lean/Scripture/Judaic/Gematria.lean#L110) |
 | L1 | Islamic | The first 22 abjad values are the 22 Hebrew values | `abjad_hebrew` | [`lean/Scripture/Islamic/Abjad.lean:57`](../lean/Scripture/Islamic/Abjad.lean#L57) |
 | L1 | Christian | Greek isopsephy follows the units–tens–hundreds law (27 letters) | `greek_place` | [`lean/Scripture/Christian/Isopsephy.lean:45`](../lean/Scripture/Christian/Isopsephy.lean#L45) |

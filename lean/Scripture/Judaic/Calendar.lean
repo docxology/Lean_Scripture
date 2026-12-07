@@ -291,4 +291,31 @@ the arithmetic behind ḥaser (29-day) and kesidrah/shalem (30-day) months. -/
 theorem lunation_carry (r : Nat) (hr : r < 25920) :
     (r + 13753) / 25920 = 0 ∨ (r + 13753) / 25920 = 1 := by omega
 
+/-- Day index of the mean conjunction `n` lunations after part-offset `P`. -/
+def conjDay (P n : Nat) : Nat := (P + n * 765433) / 25920
+
+/-- **Gap identity.** Consecutive mean conjunctions advance by 29 days plus one when
+the sub-day remainder crosses into the next day. -/
+theorem conj_gap_identity (P n : Nat) :
+    conjDay P (n + 1) - conjDay P n = 29 + ((P + n * 765433) % 25920 + 13753) / 25920 := by
+  unfold conjDay
+  have hd := Nat.div_add_mod (P + n * 765433) 25920
+  have e : P + (n + 1) * 765433 = ((P + n * 765433) % 25920 + 13753) +
+      25920 * ((P + n * 765433) / 25920 + 29) := by omega
+  have q1 : (P + (n + 1) * 765433) / 25920 =
+      ((P + n * 765433) % 25920 + 13753) / 25920 + ((P + n * 765433) / 25920 + 29) := by
+    rw [e, Nat.add_mul_div_left _ _ (by decide : 0 < 25920)]
+  rw [q1]
+  omega
+
+/-- **Month-sized gaps.** Every gap between consecutive mean conjunctions is 29 or 30
+days: the arithmetic behind ḥaser and kesidrah months inside the fixed calendar.
+Deḥiyyot move whole years together and leave these gaps unchanged. -/
+theorem conjunction_gaps_month_sized (P n : Nat) :
+    conjDay P (n + 1) - conjDay P n = 29 ∨ conjDay P (n + 1) - conjDay P n = 30 := by
+  have hid := conj_gap_identity P n
+  rcases lunation_carry ((P + n * 765433) % 25920) (Nat.mod_lt _ (show 0 < 25920 by decide)) with h0 | h1
+  · left; rw [hid, h0]
+  · right; rw [hid, h1]
+
 end Scripture.Judaic.Calendar
