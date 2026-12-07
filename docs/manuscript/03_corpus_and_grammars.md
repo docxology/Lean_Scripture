@@ -95,11 +95,13 @@ The postponements GaTaRaD and BeTUTaKPaT exist precisely to exclude 356 and 382 
 The closed-form conversions between Hijri dates and day counts are mutually inverse for every valid date and every day count (`fromDays_toDays`, `toDays_fromDays`); a year has 355 days exactly when it is a leap year and 354 otherwise (`yearLength`); and every 30 years add 10,631 days (`cycle`).
 :::
 
+The three calendars share one time axis: each maps its dates to Julian Day Numbers through `Scripture.Core.Calendar.JDN`, so cross-calendar statements become equations between integers rather than separate conversion chains. The weekday function `(j + 1) % 7` and its periodicity lemma apply uniformly across all three systems.
+
 The exported tables, plotted below, run the verified functions themselves. Over the {{dom.easter.years}} Gregorian years {{dom.easter.first_year}}–{{dom.easter.last_year}}, Easter falls on {{dom.easter.distinct_dates.words}} distinct dates, every day from {{dom.easter.earliest}} to {{dom.easter.latest}}; the most frequent, {{dom.easter.most_frequent}}, occurs in {{dom.easter.most_frequent_count}} years. Over the {{dom.hebrew_years.years}} Hebrew years AM {{dom.hebrew_years.first_am}}–{{dom.hebrew_years.last_am}}, the new year falls on exactly {{dom.hebrew_years.weekday_count.words}} weekdays, {{dom.hebrew_years.weekdays}}; {{dom.hebrew_years.leap_years}} years are leap years, and all {{dom.hebrew_years.year_types.words}} *keviyot* occur, from {{dom.hebrew_years.most_common.type}} days ({{dom.hebrew_years.most_common.count}} years) down to {{dom.hebrew_years.least_common.type}} days ({{dom.hebrew_years.least_common.count}} years).
 
 ![Easter dates (Gregorian and Julian, each in its own calendar) and Hebrew year types, computed by the verified calendar modules.](../../output/figures/calendars.png){#fig:calendars width=100%}
 
-Observed calendars, other tabular schemes and the month structure of the Hebrew year are not modelled.
+The mean-conjunction arithmetic of the fixed table is proved — consecutive conjunctions are always a month apart (`conj_gap_identity`, `conjunction_gaps_month_sized`). Observed calendars, other tabular schemes, and the full month-by-month indexing of the liturgical year remain open work.
 
 ## Hebrew and Aramaic morphology with a round-trip theorem
 
@@ -193,7 +195,7 @@ For every $n$, *naṣṭa* and *uddiṣṭa* are mutually inverse between rows $
 The number of $n$-syllable patterns with $k$ heavy syllables is the $k$-th entry of the $n$-th row of the *meru-prastāra*, which follows Pascal's recurrence (`meru_count`), and each row sums to $2^n$ (`meru_row_sum`). Hemacandra's enumeration of the metres of $m$ morae is sound and complete for every $m$, and their number is the Fibonacci number $F_{m+1}$ (`matra_sound`, `matra_complete`, `matra_count`).
 :::
 
-The kernel lists the three-syllable *prastāra*, the fifth row of the *meru* (1, 5, 10, 10, 5, 1) and the first counts of metres by morae (1, 2, 3, 5, 8, 13, 21, 34) (`prastara_three`, `meru_five`, `matra_counts`). The *gaṇa* names and the procedures *saṅkhyā* and *adhvan* are not modelled.
+The kernel lists the three-syllable *prastāra*, the fifth row of the *meru* (1, 5, 10, 10, 5, 1) and the first counts of metres by morae (1, 2, 3, 5, 8, 13, 21, 34) (`prastara_three`, `meru_five`, `matra_counts`). The base cases are also verified by computation: the zero-metre list is exactly `[[]]`, the one-metre list is exactly `[[laghu]]`, and Hemacandra's count at small arguments gives 1, 1, 2, 3, 5 metres for 0–4 morae (`matraWords_zero`, `matraWords_one`, `fib_small`, `matra_count_small`). Rows can also be numbered as in the text: `rowNo_nasta` and `rowNo_uddista` make the 1-based numbering mutually inverse with *naṣṭa*. The *gaṇa* names and the procedures *saṅkhyā* and *adhvan* remain unmodelled pending a critical edition of the relevant *Chandaḥśāstra* passages.
 
 ## Tajwīd: a decidable partition for *nūn sākinah* and *tanwīn*
 

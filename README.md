@@ -1,15 +1,19 @@
 # Lean_Scripture
 
-A Lean 4 formalization of load-bearing structures in eight scriptural and philosophical-logical traditions, plus one oral-combinatorial corpus:
+A Lean 4 formalization of load-bearing structures in twelve scriptural and philosophical-logical traditions, plus one oral-combinatorial corpus:
 
 - Biblical
 - Talmudic
+- Judaic
 - Islamic
 - Vedic: Pāṇinian grammar and Mīmāṃsā
 - Navya-Nyāya
 - Buddhist
 - Jain
 - Chinese
+- Christian
+- Stoic
+- Sikh
 - Ifá (oral-combinatorial corpus)
 
 The work is organized as a strict **five-layer** dependency graph, and the axiom audit runs inside `lake build`.
@@ -22,13 +26,13 @@ The work is organized as a strict **five-layer** dependency graph, and the axiom
 
 | Layer | Content | Modules |
 |---|---|---|
-| **L0** | Canon-parametric corpora, loci, certified versification alignments, SHA-256 content addressing | 8 |
-| **L1** | Full OSHB morphology (Hebrew and Aramaic), Pāṇinian sandhi and a 22-sūtra tripādī, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸ | 7 |
-| **L2** | Rank-certified transmission graphs, weak and exact Menger corroboration (33 certificates on real isnād data), isnād defects, critical apparatus, SBLGNT apparatus of John | 7 |
-| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, CF2, kinyan, Mīmāṃsā deontics, bMDL and its decidable sequent calculus | 11 |
-| **L4** | Scott/Anderson modal metaphysics, Gödel's original inconsistency, the 30-theory Benzmüller (2026) dataset with explicit premises, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 44 |
+| **L0** | Canon-parametric corpora, loci, certified versification alignments, SHA-256 content addressing | 9 |
+| **L1** | Full OSHB morphology (Hebrew and Aramaic), Pāṇinian sandhi and a 22-sūtra tripādī, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸ | 16 |
+| **L2** | Rank-certified transmission graphs, weak and exact Menger corroboration (33 certificates on real isnād data), isnād defects, critical apparatus, SBLGNT apparatus of John | 9 |
+| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, CF2, kinyan, Mīmāṃsā deontics, bMDL and its decidable sequent calculus | 16 |
+| **L4** | Scott/Anderson modal metaphysics, Gödel's original inconsistency, the 30-theory Benzmüller (2026) dataset with explicit premises, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 53 |
 
-The release contains 13,986 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 807 named theorems and 78 kernel-checked examples. The audit covers 8,767 declarations. Eight pinned-upstream corpus shards (OSHB, SBLGNT, Tanzil, Dhammapada, Mishnah Berakhot and Kiddushin, Ṛgveda, Lunyu) hold 48,392 content-addressed units, and a Cubical Agda tree (`agda/`) restates the Navya-Nyāya modules and ports the Panday–Ghosh theorems. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
+The release contains 26,870 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 1,203 named theorems and 81 kernel-checked examples. The audit covers 14,430 declarations. Twenty-three pinned corpus shards hold 96,267 content-addressed units spanning the Hebrew Bible, the Greek New Testament, the Qurʾān, the Pāli canon, the Mishnah, Vedic and Purāṇic texts, the Confucian classics and more; a Cubical Agda tree (`agda/`) restates the Navya-Nyāya modules and ports the Panday–Ghosh theorems. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
 
 ## Quick start
 
@@ -98,7 +102,7 @@ Each claim below links to its declaration through [`docs/FORMALIZATION_MAP.md`](
 - per-declaration statistics: kind, axioms, sharing-aware proof sizes;
 - evaluations of the formal definitions: the psalm map, hexagram dynamics, sandhi junctions, a census of all 512 three-argument attack relations, syādvāda pairs, and the validity of ten inference forms in five logics.
 
-`scripts/stats.py` aggregates them into [`data/stats/`](data/stats/). `scripts/figures.py` draws ten figures, which appear in the statistics section of the paper.
+`scripts/figures.py` draws the publication figures, which appear in the statistics section of the paper.
 
 ```bash
 uv run --locked python scripts/stats.py            # needs a built lean/ package

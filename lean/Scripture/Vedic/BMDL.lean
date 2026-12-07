@@ -41,10 +41,11 @@ This module is a **deep embedding** over finite m-models (`W = Fin n`, sets as
   condition; `not_S5` — `◇p → □◇p` is not a theorem (bMDL's □ is S4).  The encoding of the example is ours, in the spirit of the paper's
   Theorem 4; the paper's own formula set was not re-checked.
 
-Not mechanized: the sequent calculus GbMDL, cut admissibility, completeness and
-decidability (the paper's Thm 1, Thm 2, Thm 5, Cor. 3).  The later logics LPr
-and LKu (van Berkel et al., JLLI 2023) were not available for verification and
-are not formalized.
+Mechanized in sibling modules: the sequent calculus GbMDL, its cut admissibility, completeness
+and decidability (the paper's Thm 1, Thm 2, Thm 5, Cor. 3) are proved in `Scripture.Vedic.GbMDL`,
+into which every bMDL theorem embeds (`hilbert_embedding`). The later logics LPr and LKu
+(van Berkel et al., JLLI 2023) are formalized in `Scripture.Vedic.LPr` and `Scripture.Vedic.LKu`
+with soundness; their completeness converse is recorded open.
 
 Layer: **L3**.
 -/

@@ -29,14 +29,30 @@ and fails on any difference.
 | L1 | Christian | Gregorian Easter is always a Sunday (independent JDN weekday) | `gregorianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:173`](../lean/Scripture/Christian/Computus.lean#L173) |
 | L1 | Christian | Julian (Orthodox) Easter is always a Sunday | `julianEaster_sunday` | [`lean/Scripture/Christian/Computus.lean:206`](../lean/Scripture/Christian/Computus.lean#L206) |
 | L1 | Christian | Gauss's algorithm agrees with the anonymous algorithm, 1583–4099 | `gauss_agrees` | [`lean/Scripture/Christian/Computus.lean:245`](../lean/Scripture/Christian/Computus.lean#L245) |
-| L1 | Judaic | Lo ADU rosh: Rosh Hashanah never falls on Sunday, Wednesday or Friday | `lo_adu_rosh` | [`lean/Scripture/Judaic/Calendar.lean:239`](../lean/Scripture/Judaic/Calendar.lean#L239) |
-| L1 | Judaic | Every Hebrew year has 353–355 or 383–385 days and is one of 14 keviyot | `yearLength_mem` | [`lean/Scripture/Judaic/Calendar.lean:244`](../lean/Scripture/Judaic/Calendar.lean#L244) |
-| L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:264`](../lean/Scripture/Judaic/Calendar.lean#L264) |
-| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 1) | `fromDays_toDays` | [`lean/Scripture/Islamic/Hijri.lean:155`](../lean/Scripture/Islamic/Hijri.lean#L155) |
-| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:178`](../lean/Scripture/Islamic/Hijri.lean#L178) |
-| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:61`](../lean/Scripture/Vedic/Pingala.lean#L61) |
-| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:195`](../lean/Scripture/Vedic/Pingala.lean#L195) |
-| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:268`](../lean/Scripture/Vedic/Pingala.lean#L268) |
+| L1 | Judaic | Lo ADU rosh: Rosh Hashanah never falls on Sunday, Wednesday or Friday | `lo_adu_rosh` | [`lean/Scripture/Judaic/Calendar.lean:241`](../lean/Scripture/Judaic/Calendar.lean#L241) |
+| L1 | Judaic | Every Hebrew year has 353–355 or 383–385 days and is one of 14 keviyot | `yearLength_mem` | [`lean/Scripture/Judaic/Calendar.lean:246`](../lean/Scripture/Judaic/Calendar.lean#L246) |
+| L1 | Judaic | All 14 keviyot are attained | `keviyot_attained` | [`lean/Scripture/Judaic/Calendar.lean:266`](../lean/Scripture/Judaic/Calendar.lean#L266) |
+| L1 | Judaic | The mean lunation is 29 whole days plus 13753 parts | `lunation_parts` | [`lean/Scripture/Judaic/Calendar.lean:286`](../lean/Scripture/Judaic/Calendar.lean#L286) |
+| L1 | Judaic | A lunation's remainder crosses into a 30-day month exactly past 25920 − 13753 parts | `lunation_carry` | [`lean/Scripture/Judaic/Calendar.lean:291`](../lean/Scripture/Judaic/Calendar.lean#L291) |
+| L1 | Judaic | Day gaps between consecutive conjunctions decompose as 29 plus the crossing indicator | `conj_gap_identity` | [`lean/Scripture/Judaic/Calendar.lean:299`](../lean/Scripture/Judaic/Calendar.lean#L299) |
+| L1 | Judaic | Every conjunction gap is a month: 29 or 30 days | `conjunction_gaps_month_sized` | [`lean/Scripture/Judaic/Calendar.lean:314`](../lean/Scripture/Judaic/Calendar.lean#L314) |
+| L1 | Judaic | The leap-year rule is 19-periodic: LeapJ (j + 19) = LeapJ j | `leap_period` | [`lean/Scripture/Judaic/Cycle.lean:46`](../lean/Scripture/Judaic/Cycle.lean#L46) |
+| L1 | Judaic | Every window of 19 consecutive years contains exactly 7 leap years | `leap_count_cycle` | [`lean/Scripture/Judaic/Cycle.lean:75`](../lean/Scripture/Judaic/Cycle.lean#L75) |
+| L1 | Judaic | The leap years of the first cycle are AM years 3, 6, 8, 11, 14, 17, 19 | `leap_years_cycle` | [`lean/Scripture/Judaic/Cycle.lean:85`](../lean/Scripture/Judaic/Cycle.lean#L85) |
+| L1 | Judaic | Nineteen years contain exactly 235 months (12 × 19 + 7): the Metonic count | `months_cycle` | [`lean/Scripture/Judaic/Cycle.lean:93`](../lean/Scripture/Judaic/Cycle.lean#L93) |
+| L1 | Judaic | Per 19-year cycle the molad advances by 765433 × 235 parts = 6939 days 17875 parts | `molad_cycle` | [`lean/Scripture/Judaic/Cycle.lean:100`](../lean/Scripture/Judaic/Cycle.lean#L100) |
+| L1 | Judaic | 235 mean lunations fall 1565 parts short of 19 mean Julian years (6939 days 18 hours) | `metonic_drift` | [`lean/Scripture/Judaic/Cycle.lean:131`](../lean/Scripture/Judaic/Cycle.lean#L131) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 1) | `fromDays_toDays` | [`lean/Scripture/Islamic/Hijri.lean:157`](../lean/Scripture/Islamic/Hijri.lean#L157) |
+| L1 | Islamic | Tabular Hijri conversion is a bijection (round trip 2) | `toDays_fromDays` | [`lean/Scripture/Islamic/Hijri.lean:180`](../lean/Scripture/Islamic/Hijri.lean#L180) |
+| L1 | Islamic | Hijri leap status repeats every 30 years: IsLeap (y + 30) ↔ IsLeap y | `isLeap_periodic` | [`lean/Scripture/Islamic/Hijri.lean:220`](../lean/Scripture/Islamic/Hijri.lean#L220) |
+| L1 | Islamic | Every Hijri month is 30 or 29 days; a valid day index stays below 30 | `monthLen_range` | [`lean/Scripture/Islamic/Hijri.lean:227`](../lean/Scripture/Islamic/Hijri.lean#L227) |
+| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:64`](../lean/Scripture/Vedic/Pingala.lean#L64) |
+| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:203`](../lean/Scripture/Vedic/Pingala.lean#L203) |
+| L1 | Vedic | The meru entry just beyond the diagonal is zero | `meru_beyond_diagonal` | [`lean/Scripture/Vedic/Pingala.lean:199`](../lean/Scripture/Vedic/Pingala.lean#L199) |
+| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:292`](../lean/Scripture/Vedic/Pingala.lean#L292) |
+| L1 | Vedic | Hemacandra's count at small arguments: 1, 1, 2, 3, 5 metres for 0–4 morae | `matra_count_small` | [`lean/Scripture/Vedic/Pingala.lean:252`](../lean/Scripture/Vedic/Pingala.lean#L252) |
+| L1 | Vedic | The traditional 1-based row numbering round-trips through naṣṭa | `rowNo_nasta` | [`lean/Scripture/Vedic/Pingala.lean:312`](../lean/Scripture/Vedic/Pingala.lean#L312) |
+| L1 | Vedic | Reading a pattern's row number back through naṣṭa returns the pattern | `rowNo_uddista` | [`lean/Scripture/Vedic/Pingala.lean:319`](../lean/Scripture/Vedic/Pingala.lean#L319) |
 | L1 | Judaic | Atbash is an involution (up to final forms) | `atbash_atbash` | [`lean/Scripture/Judaic/Gematria.lean:110`](../lean/Scripture/Judaic/Gematria.lean#L110) |
 | L1 | Islamic | The first 22 abjad values are the 22 Hebrew values | `abjad_hebrew` | [`lean/Scripture/Islamic/Abjad.lean:57`](../lean/Scripture/Islamic/Abjad.lean#L57) |
 | L1 | Christian | Greek isopsephy follows the units–tens–hundreds law (27 letters) | `greek_place` | [`lean/Scripture/Christian/Isopsephy.lean:45`](../lean/Scripture/Christian/Isopsephy.lean#L45) |
@@ -64,6 +80,10 @@ and fails on any difference.
 | L2 | Islamic | Two chains of bukhari:427 meet at one companion: corroboration exactly 1 | `hadith_bukhari_427` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:52`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L52) |
 | L2 | Islamic | The ḥadīth of intentions is gharīb at its narrowest point | `intentions_corroboration_le_one` | [`lean/Scripture/Islamic/Isnad.lean:142`](../lean/Scripture/Islamic/Isnad.lean#L142) |
 | L2 | Islamic | A temporally impossible link refutes the chain (inqiṭāʿ) | `forged_link_refuted` | [`lean/Scripture/Islamic/Isnad.lean:85`](../lean/Scripture/Islamic/Isnad.lean#L85) |
+| L2 | Islamic | 400 exact corroboration certificates on Sahih Muslim hadith bundles, checked by the kernel | `corroboration_numbers` | [`lean/Scripture/Islamic/Generated/IsnadMIS.lean:6841`](../lean/Scripture/Islamic/Generated/IsnadMIS.lean#L6841) |
+| L2 | Islamic | The bundle muslim:2:1108 admits no two interior-disjoint valid chains (corroboration at most 1) | `hadith_muslim_2_1108_exact` | [`lean/Scripture/Islamic/Generated/IsnadMIS.lean:6845`](../lean/Scripture/Islamic/Generated/IsnadMIS.lean#L6845) |
+| L2 | Islamic | The whole-corpus corroboration of the Muhaddithat graph is exactly 13 (kernel-checked flow decomposition) | `corroboration` | [`lean/Scripture/Islamic/Generated/CorpusFlow.lean:190`](../lean/Scripture/Islamic/Generated/CorpusFlow.lean#L190) |
+| L2 | Islamic | No internally-disjoint family of Prophet→collector chains exceeds 13 (exactness) | `corpus_exact` | [`lean/Scripture/Islamic/Generated/CorpusFlow.lean:195`](../lean/Scripture/Islamic/Generated/CorpusFlow.lean#L195) |
 | L2 | Biblical | Earliest Greek witness lacking the Pericope Adulterae (c. 200) | `pa_earliest_lacking` | [`lean/Scripture/Biblical/Apparatus.lean:104`](../lean/Scripture/Biblical/Apparatus.lean#L104) |
 | L2 | Biblical | No pre-1300 Greek manuscript carries the Comma Johanneum in its text | `comma_absent_from_early_greek` | [`lean/Scripture/Biblical/Apparatus.lean:128`](../lean/Scripture/Biblical/Apparatus.lean#L128) |
 | L3 | All | Horn closure reaches a fixpoint within n rounds | `close_closed` | [`lean/Scripture/Core/Logic/Horn.lean:148`](../lean/Scripture/Core/Logic/Horn.lean#L148) |
@@ -96,16 +116,25 @@ and fails on any difference.
 | L3 | Vedic | SDL with detachment makes the śyena commands inconsistent | `sdl_syena_collapse` | [`lean/Scripture/Vedic/Mimamsa.lean:38`](../lean/Scripture/Vedic/Mimamsa.lean#L38) |
 | L3 | Vedic | Dyadic preference semantics keeps them consistent | `syena_consistent` | [`lean/Scripture/Vedic/Mimamsa.lean:62`](../lean/Scripture/Vedic/Mimamsa.lean#L62) |
 | L3 | Vedic | Specific duties restrict prohibitions; optional rites do not | `syena_violation` | [`lean/Scripture/Vedic/Mimamsa.lean:115`](../lean/Scripture/Vedic/Mimamsa.lean#L115) |
-| L3 | Vedic | bMDL (S4 + axioms 1–3) is sound for finite m-models | `soundness` | [`lean/Scripture/Vedic/BMDL.lean:330`](../lean/Scripture/Vedic/BMDL.lean#L330) |
-| L3 | Vedic | bMDL derives the D-form ¬O(⊥/θ) from the half-hen axiom | `deriv_D` | [`lean/Scripture/Vedic/BMDL.lean:344`](../lean/Scripture/Vedic/BMDL.lean#L344) |
-| L3 | Vedic | With □desire, bMDL refutes the śyena commands | `syena_conflict` | [`lean/Scripture/Vedic/BMDL.lean:492`](../lean/Scripture/Vedic/BMDL.lean#L492) |
-| L3 | Vedic | Without □desire, bMDL does not refute them (two-world m-model) | `syena_consistent` | [`lean/Scripture/Vedic/BMDL.lean:557`](../lean/Scripture/Vedic/BMDL.lean#L557) |
-| L3 | Vedic | The general prohibition does not strengthen to the desire condition | `no_strengthening` | [`lean/Scripture/Vedic/BMDL.lean:567`](../lean/Scripture/Vedic/BMDL.lean#L567) |
-| L3 | Vedic | Cut-free GbMDL is sound and complete for finite m-models | `gderiv_iff_svalid` | [`lean/Scripture/Vedic/GbMDL.lean:1270`](../lean/Scripture/Vedic/GbMDL.lean#L1270) |
-| L3 | Vedic | Cut is admissible in GbMDL | `cut_admissible` | [`lean/Scripture/Vedic/GbMDL.lean:1274`](../lean/Scripture/Vedic/GbMDL.lean#L1274) |
-| L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:853`](../lean/Scripture/Vedic/GbMDL.lean#L853) |
-| L3 | Vedic | Every bMDL theorem has a cut-free sequent derivation | `hilbert_embedding` | [`lean/Scripture/Vedic/GbMDL.lean:1278`](../lean/Scripture/Vedic/GbMDL.lean#L1278) |
-| L3 | Vedic | bMDL has the finite model property with a 4^n bound | `fmp` | [`lean/Scripture/Vedic/GbMDL.lean:1289`](../lean/Scripture/Vedic/GbMDL.lean#L1289) |
+| L3 | Vedic | bMDL (S4 + axioms 1–3) is sound for finite m-models | `soundness` | [`lean/Scripture/Vedic/BMDL.lean:331`](../lean/Scripture/Vedic/BMDL.lean#L331) |
+| L3 | Vedic | bMDL derives the D-form ¬O(⊥/θ) from the half-hen axiom | `deriv_D` | [`lean/Scripture/Vedic/BMDL.lean:345`](../lean/Scripture/Vedic/BMDL.lean#L345) |
+| L3 | Vedic | With □desire, bMDL refutes the śyena commands | `syena_conflict` | [`lean/Scripture/Vedic/BMDL.lean:493`](../lean/Scripture/Vedic/BMDL.lean#L493) |
+| L3 | Vedic | Without □desire, bMDL does not refute them (two-world m-model) | `syena_consistent` | [`lean/Scripture/Vedic/BMDL.lean:558`](../lean/Scripture/Vedic/BMDL.lean#L558) |
+| L3 | Vedic | The general prohibition does not strengthen to the desire condition | `no_strengthening` | [`lean/Scripture/Vedic/BMDL.lean:568`](../lean/Scripture/Vedic/BMDL.lean#L568) |
+| L3 | Vedic | Cut-free GbMDL is sound and complete for finite m-models | `gderiv_iff_svalid` | [`lean/Scripture/Vedic/GbMDL.lean:1272`](../lean/Scripture/Vedic/GbMDL.lean#L1272) |
+| L3 | Vedic | Cut is admissible in GbMDL | `cut_admissible` | [`lean/Scripture/Vedic/GbMDL.lean:1276`](../lean/Scripture/Vedic/GbMDL.lean#L1276) |
+| L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:855`](../lean/Scripture/Vedic/GbMDL.lean#L855) |
+| L3 | Vedic | Every bMDL theorem has a cut-free sequent derivation | `hilbert_embedding` | [`lean/Scripture/Vedic/GbMDL.lean:1280`](../lean/Scripture/Vedic/GbMDL.lean#L1280) |
+| L3 | Vedic | bMDL has the finite model property with a 4^n bound | `fmp` | [`lean/Scripture/Vedic/GbMDL.lean:1291`](../lean/Scripture/Vedic/GbMDL.lean#L1291) |
+| L3 | Vedic | LPr⁺ is sound: every theorem is valid in every LPr⁺-model | `soundness` | [`lean/Scripture/Vedic/LPr.lean:396`](../lean/Scripture/Vedic/LPr.lean#L396) |
+| L3 | Vedic | Lemma 1(1): U(φ→¬ψ) refutes the conjunction O(φ/θ) ∧ O(ψ/θ) | `lemma1_1` | [`lean/Scripture/Vedic/LPr.lean:445`](../lean/Scripture/Vedic/LPr.lean#L445) |
+| L3 | Vedic | Lemma 1(3): U(φ→ψ) refutes O(φ/θ) ∧ F(ψ/θ) | `lemma1_3` | [`lean/Scripture/Vedic/LPr.lean:467`](../lean/Scripture/Vedic/LPr.lean#L467) |
+| L3 | Vedic | LKu⁺ is sound: every theorem is valid in every LKu⁺-model | `soundness` | [`lean/Scripture/Vedic/LKu.lean:403`](../lean/Scripture/Vedic/LKu.lean#L403) |
+| L3 | Vedic | AK8: an enjoined elective content is possible (E(φ/ψ) → ◇φ) | `ak8_valid` | [`lean/Scripture/Vedic/LKu.lean:394`](../lean/Scripture/Vedic/LKu.lean#L394) |
+| L3 | Vedic | bMDL is consistent: ⊥ is not a theorem (syntactic inner consistency) | `not_deriv_bot` | [`lean/Scripture/Vedic/GbMDLCut.lean:111`](../lean/Scripture/Vedic/GbMDLCut.lean#L111) |
+| L3 | Vedic | Every cut-free derivable sequent has a cut-free derivation of depth ≤ 4^|univ|+1 (EXPTIME bound) | `exptime_bound` | [`lean/Scripture/Vedic/GbMDLCut.lean:246`](../lean/Scripture/Vedic/GbMDLCut.lean#L246) |
+| L3 | Vedic | A non-valid formula fails in an m-model with ≤ 4^|sub φ| worlds (explicit FMP) | `fmp_bounded` | [`lean/Scripture/Vedic/GbMDLCut.lean:267`](../lean/Scripture/Vedic/GbMDLCut.lean#L267) |
+| L3 | Vedic | The GbMDL rule 4 is not invertible (blocks the naive syntactic cut-elimination route) | `four_not_invertible` | [`lean/Scripture/Vedic/GbMDLCut.lean:307`](../lean/Scripture/Vedic/GbMDLCut.lean#L307) |
 | L4 | Biblical | Scott: necessary existence in KB | `scott_T3` | [`lean/Scripture/Core/Logic/Modal.lean:109`](../lean/Scripture/Core/Logic/Modal.lean#L109) |
 | L4 | Biblical | Scott: modal collapse in KB | `scott_modal_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:114`](../lean/Scripture/Core/Logic/Modal.lean#L114) |
 | L4 | Biblical | Scott's axioms are satisfiable | `scott_consistent` | [`lean/Scripture/Core/Logic/Modal.lean:123`](../lean/Scripture/Core/Logic/Modal.lean#L123) |

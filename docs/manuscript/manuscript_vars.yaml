@@ -33,39 +33,46 @@ citations:
   verified: '18'
 corpus:
   sample_units: '17'
+corpus_flow:
+  chains: '97'
+  corroboration: '13'
+  cut_size: '13'
+  edges: '231'
+  grade: mashhur
+  vertices: '106'
 decl:
-  audited: 11,032
-  authored: 4,531
+  audited: 14,442
+  authored: 5,963
   axiom_free_rank:
     first:
-      layer: '2'
-      n: '20'
-      pct: 37.7%
-      theorems: '53'
-    rest_layers: 1, 3 and 4
-    rest_max: 33.6%
-    rest_min: 15.8%
-    second:
       layer: '0'
       n: '14'
       pct: 35.9%
       theorems: '39'
+    rest_layers: 1, 2 and 3
+    rest_max: 32.8%
+    rest_min: 14.5%
+    second:
+      layer: '4'
+      n: '176'
+      pct: 33.6%
+      theorems: '524'
   axiom_profile:
     choice:
-      n: '355'
-      pct: 32.0%
+      n: '395'
+      pct: 32.7%
     none:
-      n: '300'
-      pct: 27.1%
+      n: '313'
+      pct: 25.9%
     premise:
       n: '2'
       pct: 0.2%
     propext:
-      n: '222'
-      pct: 20.0%
+      n: '236'
+      pct: 19.6%
     quot:
-      n: '228'
-      pct: 20.6%
+      n: '260'
+      pct: 21.5%
     sorry:
       n: '1'
       pct: 0.1%
@@ -76,36 +83,36 @@ decl:
       proof_median: '73'
       theorems: '39'
     l1:
-      axiom_free: '46'
-      axiom_free_pct: 21.5%
-      proof_median: '91'
-      theorems: '214'
+      axiom_free: '52'
+      axiom_free_pct: 22.2%
+      proof_median: '98.5'
+      theorems: '234'
     l2:
-      axiom_free: '20'
-      axiom_free_pct: 37.7%
-      proof_median: '50'
-      theorems: '53'
+      axiom_free: '21'
+      axiom_free_pct: 32.8%
+      proof_median: '52'
+      theorems: '64'
     l3:
-      axiom_free: '44'
-      axiom_free_pct: 15.8%
-      proof_median: '120'
-      theorems: '278'
+      axiom_free: '50'
+      axiom_free_pct: 14.5%
+      proof_median: '117'
+      theorems: '346'
     l4:
       axiom_free: '176'
       axiom_free_pct: 33.6%
       proof_median: '111'
       theorems: '524'
-  constructors: '752'
-  definitions: 2,368
-  generated: 6,501
-  inductives: '301'
+  constructors: '811'
+  definitions: 3,633
+  generated: 8,479
+  inductives: '310'
   proof_size:
     max: 41,219
-    median: '105'
-    q1: '54'
-    q3: '221'
-  spearman: '0.364'
-  theorems: 1,108
+    median: '106'
+    q1: '56'
+    q3: '225.5'
+  spearman: '0.352'
+  theorems: 1,207
 dom:
   af:
     acyclic: '25'
@@ -340,7 +347,7 @@ dom:
     hexagrams: '64'
     reversal_symmetric: '8'
 fmap:
-  claims: '176'
+  claims: '203'
 gate4:
   accepted:
     Words: Six
@@ -373,37 +380,37 @@ gate4:
     n: '8'
     words: eight
 lean:
-  declarations: 11,032
-  declarations_raw: '11032'
-  examples: '79'
-  files: '101'
-  lines: 18,358
+  declarations: 14,442
+  declarations_raw: '14442'
+  examples: '81'
+  files: '107'
+  lines: 26,919
   modules:
-    Words: Ninety-seven
-    n: '97'
-    words: ninety-seven
+    Words: '103'
+    n: '103'
+    words: '103'
   per_layer:
     l0:
       lines: '974'
       modules: '9'
       theorems: '39'
     l1:
-      lines: 3,424
-      modules: '15'
-      theorems: '214'
+      lines: 3,642
+      modules: '16'
+      theorems: '234'
     l2:
-      lines: 2,260
-      modules: '7'
-      theorems: '53'
+      lines: 9,310
+      modules: '9'
+      theorems: '64'
     l3:
-      lines: 4,156
-      modules: '13'
-      theorems: '278'
+      lines: 5,431
+      modules: '16'
+      theorems: '346'
     l4:
       lines: 7,069
       modules: '53'
       theorems: '524'
-  theorems: 1,108
+  theorems: 1,207
 ledger:
   choice: '224'
   entries: '525'
@@ -475,6 +482,17 @@ menger:
     Words: Six
     n: '6'
     words: six
+mis:
+  bundles: 3,586
+  chains: 14,155
+  distribution:
+    '1': 3,580
+    '2': '6'
+  edges: 63,642
+  hadiths: 7,748
+  kernel_checked: '400'
+  narrators: 2,092
+  single_chain: 4,162
 notes:
   axioms: '159'
   instance_binders: '6'
@@ -485,8 +503,8 @@ notes:
   statements_only: '45'
   theorems: '294'
 python:
-  coverage: 98.9%
-  tests: '186'
+  coverage: 98.5%
+  tests: '239'
 schema: lean-scripture-manuscript-vars-v1
 shards:
   by:
