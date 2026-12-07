@@ -2,6 +2,8 @@
 
 Written 2026-12-05 for an agent who will sync the repository and carry the work on. Read this file first, then `AGENTS.md` (the invariants) and `TODO.md` (the open items). Everything below was true at `main` = `e86adc8aefbd30cb3a04246f3b227fcae1932618` (merge of PR #5).
 
+**Release note (2026-12-07, `v0.2.0`).** This handoff was written at `e86adc8`; the §1 snapshot below is preserved as a historical record at that commit and is intentionally left un-updated. The repository has since moved on — the current release is `v0.2.0`. For live counts (registered modules, declarations audited, theorems, claims, test results), read [`README.md`](../README.md), the *At a glance* table in [`FINDINGS.md`](FINDINGS.md), and `data/evidence.json`; all of these are measured from data by the §6 pipeline rather than hand-maintained.
+
 ---
 
 ## 1. Snapshot
