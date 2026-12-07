@@ -4,6 +4,30 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] — 2026-12-07
+
+Incremental release carrying issue #11. No Lean module, declaration, theorem,
+corpus or claim count changed, and the kernel invariants of §4 of `HANDOFF.md`
+are unchanged from `0.2.0`; this release adds verification tooling only.
+
+### Added
+
+- **Gate 4 revision loops** (issue #11). A revision-loop harness
+  (`src/gate4_loop.py`, with the thin CLI `scripts/gate4_loop.py`) drives a
+  candidate through successive Gate 4 revisions, recording per-round convergence
+  and a per-round summary. The demonstration committed under `data/gate4/loop/`
+  genuinely converges rather than passing by construction: round 1 is rejected on
+  a real citation error — its anchor quote is absent from the pinned
+  `mishnah_berakhot` shard — and round 2 corrects the anchor against the pinned
+  corpus and is accepted. A CI check and a unit-test suite for the new module
+  accompany it.
+
+### Kernel invariants (unchanged)
+
+The registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`), the
+tracked sorry (`revelation_22_20`), the layer registration and the audited
+declaration count are unchanged from `0.2.0`.
+
 ## [0.2.0] — 2026-12-07
 
 First tagged and published release. `0.1.0` was the initial packaging version

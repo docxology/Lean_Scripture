@@ -17,7 +17,7 @@ proof the elaborator accepts.
 | Pinned corpora | 23 shards, 96,267 content addresses |
 | Formalization-map claims | 207 |
 | Publication figures | 26, all computed from the Lean exports and generated summaries |
-| Python test suite | 240 passing, 98.5 % branch coverage of `src/` |
+| Python test suite | 253 passing, 98.5 % branch coverage of `src/` |
 
 ## Findings by tradition
 

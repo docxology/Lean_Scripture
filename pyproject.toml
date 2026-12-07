@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lean-scripture"
-version = "0.2.0"
+version = "0.2.1"
 description = "Five-layer Lean 4 formalization of scriptural and philosophical-logical traditions, with kernel-audited premise ledger"
 authors = [{ name = "Daniel Ari Friedman" }]
 license = "Apache-2.0"
