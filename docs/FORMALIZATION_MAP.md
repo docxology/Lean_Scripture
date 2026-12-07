@@ -47,10 +47,11 @@ and fails on any difference.
 | L1 | Islamic | Hijri leap status repeats every 30 years: IsLeap (y + 30) ↔ IsLeap y | `isLeap_periodic` | [`lean/Scripture/Islamic/Hijri.lean:220`](../lean/Scripture/Islamic/Hijri.lean#L220) |
 | L1 | Islamic | Every Hijri month is 30 or 29 days; a valid day index stays below 30 | `monthLen_range` | [`lean/Scripture/Islamic/Hijri.lean:227`](../lean/Scripture/Islamic/Hijri.lean#L227) |
 | L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:64`](../lean/Scripture/Vedic/Pingala.lean#L64) |
-| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:198`](../lean/Scripture/Vedic/Pingala.lean#L198) |
-| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:271`](../lean/Scripture/Vedic/Pingala.lean#L271) |
-| L1 | Vedic | The traditional 1-based row numbering round-trips through naṣṭa | `rowNo_nasta` | [`lean/Scripture/Vedic/Pingala.lean:291`](../lean/Scripture/Vedic/Pingala.lean#L291) |
-| L1 | Vedic | Reading a pattern's row number back through naṣṭa returns the pattern | `rowNo_uddista` | [`lean/Scripture/Vedic/Pingala.lean:298`](../lean/Scripture/Vedic/Pingala.lean#L298) |
+| L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:203`](../lean/Scripture/Vedic/Pingala.lean#L203) |
+| L1 | Vedic | The meru entry just beyond the diagonal is zero | `meru_beyond_diagonal` | [`lean/Scripture/Vedic/Pingala.lean:199`](../lean/Scripture/Vedic/Pingala.lean#L199) |
+| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:276`](../lean/Scripture/Vedic/Pingala.lean#L276) |
+| L1 | Vedic | The traditional 1-based row numbering round-trips through naṣṭa | `rowNo_nasta` | [`lean/Scripture/Vedic/Pingala.lean:296`](../lean/Scripture/Vedic/Pingala.lean#L296) |
+| L1 | Vedic | Reading a pattern's row number back through naṣṭa returns the pattern | `rowNo_uddista` | [`lean/Scripture/Vedic/Pingala.lean:303`](../lean/Scripture/Vedic/Pingala.lean#L303) |
 | L1 | Judaic | Atbash is an involution (up to final forms) | `atbash_atbash` | [`lean/Scripture/Judaic/Gematria.lean:110`](../lean/Scripture/Judaic/Gematria.lean#L110) |
 | L1 | Islamic | The first 22 abjad values are the 22 Hebrew values | `abjad_hebrew` | [`lean/Scripture/Islamic/Abjad.lean:57`](../lean/Scripture/Islamic/Abjad.lean#L57) |
 | L1 | Christian | Greek isopsephy follows the units–tens–hundreds law (27 letters) | `greek_place` | [`lean/Scripture/Christian/Isopsephy.lean:45`](../lean/Scripture/Christian/Isopsephy.lean#L45) |

@@ -194,6 +194,11 @@ theorem meru_above (n k : Nat) (h : n < k) : meru n k = 0 := by
     | zero => omega
     | succ k => simp only [meru, ih k (by omega), ih (k + 1) (by omega)]
 
+/-- **Boundary case.** The entry just beyond the diagonal is zero: this is the
+instantiation of `meru_above` at `k = n + 1`, used implicitly in the row-sum proof. -/
+theorem meru_beyond_diagonal (n : Nat) : meru n (n + 1) = 0 := meru_above n (n + 1) (by omega)
+
+
 /-- **Row sums.** Each row of the meru sums to `2^n`. -/
 theorem meru_row_sum (n : Nat) : sumTo (meru n) (n + 1) = 2 ^ n := by
   induction n with
