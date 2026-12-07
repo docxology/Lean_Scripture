@@ -232,11 +232,27 @@ def matraWords : Nat → List (List Syl)
   | 1 => [[laghu]]
   | m + 2 => (matraWords (m + 1)).map (laghu :: ·) ++ (matraWords m).map (guru :: ·)
 
+/-- **Base cases.** The zero-metre list contains exactly the empty pattern; the
+one-metre list contains exactly the single light syllable. -/
+theorem matraWords_zero : matraWords 0 = [[]] := by decide
+theorem matraWords_one : matraWords 1 = [[laghu]] := by decide
+
+
 /-- The Fibonacci numbers. -/
 def fib : Nat → Nat
   | 0 => 0
   | 1 => 1
   | n + 2 => fib n + fib (n + 1)
+
+/-- **Fibonacci at small arguments.** Values verified by computation. -/
+theorem fib_small : fib 0 = 0 ∧ fib 1 = 1 ∧ fib 2 = 1 ∧ fib 3 = 2 ∧ fib 4 = 3 := by decide
+
+/-- **Hemacandra's count at small arguments.** Verified by computation against
+the Fibonacci values above. -/
+theorem matra_count_small :
+    (matraWords 0).length = 1 ∧ (matraWords 1).length = 1 ∧
+    (matraWords 2).length = 2 ∧ (matraWords 3).length = 3 ∧
+    (matraWords 4).length = 5 := by decide
 
 theorem matra_sound (m : Nat) : ∀ s ∈ matraWords m, matra s = m := by
   induction m using Nat.strongRecOn with
