@@ -1,10 +1,10 @@
 8a5723aaa716641df8d9f717bed972595d539e8f478f478909f6b136f055f31b  ./.github/workflows/agda.yml
-3065319bc1ad788b7ae9ec9e2bba2b830d51f1f2a86a481158bcfe43af663e6a  ./.github/workflows/ci.yml
+02d5600588642732fa4240b05e5a0b1f6b948bf6173f19383c6b05985761ae36  ./.github/workflows/ci.yml
 d3959d0756ad6c61c4d42fc9b74549bbe0a84fffba2f05697aca6a81df325396  ./.gitignore
 a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135  ./.python-version
 57373b61c0c40f95cc858e6c540d9f639bd7f5f49e35fc42685d0f36d6d340ad  ./AGENTS.md
-8f0f566910368f0057e2921c8c3cd8c8fc00e1fa38ea686da9a31c3678b3e683  ./CHANGELOG.md
-841df6579f3d8893c552d15071fac2b2224a3810ffa34f0ba3ec6e762c94aeda  ./CITATION.cff
+08bc045b7abf6dfd0f3e10a621fee8e1decf54eeb48a6578c83919af5567648a  ./CHANGELOG.md
+bc155a459a4f3878eb719eae8d9d36498cb16fcb47a5c6dc971fe9cdd9ef5ea8  ./CITATION.cff
 5cd3e603c8a267a7217a5e6dd1ed30628e965da8d1d50792acba48b1966b00c6  ./LICENSE
 15597659bf7579ac4c032bce6c162bbfd4c68f559177a26d53ca4fb9bb18729a  ./README.md
 97b81bc6f7832f5f5c5f7d80042b7f1d9df07e9b463899e6daaf8941e3f146de  ./SHIP.md
@@ -103,7 +103,7 @@ ede5f0a87fdc658daff2e30d536ff9a1270c8927c1da8481fbc7fd65db7dbee5  ./data/corpus/
 939950d9c5860fc98824dec40ef75fa83097d88a1d6b90736bc40bd62703e4bd  ./data/corpus/shards/zhongyong.loci
 a404b244dc97e29a4d3d79e5b81425187d0b7c2ce3bad3fd4bf506a5fcb929c8  ./data/corpus/shards/zhongyong.manifest
 7ad4e43a293e52557747126eba726d25d55e2d067fa881664561979cdc1dd5ff  ./data/domain_facts.yaml
-a643f7b26b3faa1ada5adad5af2f013e1ae7318da5ff729d1e4b466c0b1639a9  ./data/evidence.json
+4b865ab3f9c587a0d771cecdc4fe198e5333bb8a59b1f0da14fea7610d4ebabc  ./data/evidence.json
 582177b25709e487b62c75d42a5a7de675cc08b4ca5e7872532d1bacc98801a2  ./data/formalism_claim_ledger.yaml
 1a65301de65ebeb58fa8890d680520da303dd474f6d6a606d35fbbce2b441a60  ./data/gate4/candidates/CatuskotiAnatta.lean
 70cc2ac91d991775ae11997252bbe4ff51ed736a81e073f3ba9f2bba88880185  ./data/gate4/candidates/CreationDistinct.lean
@@ -132,6 +132,10 @@ c4ebd6483109175d101e2de4c90ee6fc7ed250d5d73cb3dd589cd8325417ef55  ./data/gate4/l
 65ace55630e47d1132ee8da9d918807a7d33b880364b15b7741dacc6167303b3  ./data/gate4/llm/log.jsonl
 5f2d45c45f6cc79ba0718f5112ffe0ae39b2236a3749b0a762cda0717afda40a  ./data/gate4/llm/summary.json
 8bb312037fd27b2456ef271c09f5c264088da9b5cbd726177da0915c7bddd125  ./data/gate4/log.jsonl
+1ff4f5570942cccc5d3e52c0eafbcb9feea6dda9c278f794b595a9c806c9f0c8  ./data/gate4/loop/log.jsonl
+c76d4187d2649ee4ae9939ca72599e39b51d79d4ec0ecc0e8517b30b755102ad  ./data/gate4/loop/round1/mishnah-berakhot-1-1-evening-shema.lean
+6825628e9a03ed66781502ce06ad1b1456a26d9d4b8dfcdabba753bad11423fd  ./data/gate4/loop/round2/mishnah-berakhot-1-1-evening-shema.lean
+e2a6dd77f18b5a273029bade6d06639d20452b3ec6576b20493314c1186dcbf9  ./data/gate4/loop/summary.json
 6035ecde085ee952299834f50268400a574e9196fafe5e86bac64b4c6a3f64a5  ./data/gate4/summary.json
 37ee0793228ee7e13884f687bcbad005c99de8be87027ea304ecad29864b82c3  ./data/stats/NOTICE.md
 3b96dcdab8273ce26e5048a23bb760eea1b8df6508eda2178a33711213c51ce4  ./data/stats/apparatus.json
@@ -206,9 +210,9 @@ ed662167b61686e21b501bdbcb9a026fa390f4a619f723b62a19f9dc595baba7  ./data/upstrea
 0fd435efe3c93968e1ff04472b0e67d1c03f46537a9d4ca4bab6524e03597759  ./docs/AGENTS.md
 72c6506d7cef8a75a6b378ccd31460d203a683d99b4d407e7857643b4132b6ad  ./docs/AXIOM_LEDGER.md
 50686d45dbfab01c17e3600f835deb24f9fe241e8746d32bcfb13d6061620947  ./docs/CITATION_AUDIT.md
-ca8ed0d2d25421b04de638480e742c57644e259da7f7319ab4afa25b6eaa3ab7  ./docs/FINDINGS.md
+e6a6909536cb424bd6712af4e37df4b5b021d298ae0e4e374876075c43b19da5  ./docs/FINDINGS.md
 61ace3f5484f59e47b3c816e72460806ba69dbd4b42536ae49961995f85efeaa  ./docs/FORMALIZATION_MAP.md
-f24cc22ef23327677e0227d09d8e00dd7fda3ce5f1a59420c8f03a1e25249fd4  ./docs/HANDOFF.md
+36e19393dd37c8aa8e59c9bebdee24e3fff2133978196cb72d226930bb8ca564  ./docs/HANDOFF.md
 2bcec11dd26de213f4988790bdd5403da6a2fdae77bd9a0422ff2c3b564e2d2a  ./docs/PREMISES.md
 7c5bab681a4830db849902c1717e2184a7a7b9e714a9e1cc037cbc6f6f2a729b  ./docs/README.md
 81914dde5ccb3dcebb1f56bf7d2984fdba5f8bc3096d09a2b0d09b9a77067de3  ./docs/manuscript/00_abstract.md
@@ -229,8 +233,8 @@ b12357e9de149b194cafe14ee9a42e15159daba86497f2e5de16920688b3b79a  ./docs/manuscr
 a0a74f661053d1706c5aee6956630d361cf56963b76ac3d2fcb7a5fca93e0deb  ./docs/manuscript/README.md
 d1935dcd2505ef430400f48ca9fd0c967abf5429769b80c2c9e9afe5a34b1902  ./docs/manuscript/S01_premise_ledger.md
 809bbaa35fec775233c76330f565b09a22e46728e81386f4246946405d7349c9  ./docs/manuscript/S02_citation_audit.md
-510a3ca48f73a5521a8b195e616c4f9defca1c76234c00ceac2c976857fcd890  ./docs/manuscript/config.yaml
-161dfd618bb0d78c8ead68e94f2daa1c8f2068ab2ebcb4aa64228afd7e45d974  ./docs/manuscript/manuscript_vars.yaml
+3ef647d923d74c0ebc23a0de7ac370ffc7bb6c05b668e38f5491ea40b79853db  ./docs/manuscript/config.yaml
+0d354f2e80537e0d6651b0250979d23587205c2ea6b9616b1693444eaf2a0a23  ./docs/manuscript/manuscript_vars.yaml
 f6d4193fcc0ca0e2ce0e3879dfce12007921a96e841acaf636b466f64496464d  ./docs/manuscript/preamble.md
 7499f2402c476afa0a7d814a167fd072b451d4b6ee3d20b5e46aa8ab585b8d16  ./docs/manuscript/references.bib
 6c9c4e556aea0866339ad055cba5b8105a677f42ad12aa0eb77aa31645d80280  ./lean/README.md
@@ -347,7 +351,7 @@ b5487ece6bb129ca3e3d4c122d828c81314755547110fe41ddd8aadc5207a7ec  ./lean/Scriptu
 3465eafd22a3d75e7721a8245617aef1ed9c8a8b80a19e4aced6ea378999236f  ./lean/lake-manifest.json
 7692507a32b1ab3717caaae322cab5c88c472fdb45b3c6badb87fb3295819fc5  ./lean/lakefile.lean
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  ./lean/lean-toolchain
-4acb2276ef11a052e82bba4afdbf503f71ace62c2b2872ae7506a7270bf14cb9  ./pyproject.toml
+f7195f2b67741e1f85a07a1f65415c2c8219c41b636eb6efc49f0921aa626461  ./pyproject.toml
 0534dbb3a360576923e2d03d096b788adc0d1810cb59f7916a2a569d7e66e72a  ./scripts/agda_check.py
 78f51478449f496b90dea5ea13531848a7dfd893a73845b5f59b005447392d87  ./scripts/apparatus_gen.py
 bfd79c40e93042703973450d5b15d0f786c493c59cfb71cdbd26fdd999e9a875  ./scripts/axiom_ledger.py
@@ -360,6 +364,7 @@ f1f449be39722336560376ed3a72dfa5f2e5ad198d63e23c92f38b1cd3982db5  ./scripts/chec
 dfb8f3a459559452f7be76fd5d22624890b8925e7c58d257bb6886db870c7dcb  ./scripts/figures.py
 e3181690a4c7cb40542b0034a645c1232782406957d8be5ac55bb00daae668b6  ./scripts/formalization_map.py
 fd134290b47deed72450666904cac22393066404b96adf4bde9c23b98837eefb  ./scripts/gate4_log.py
+56e63624ebcbebd7287274bb8489eb8c1ec04a264205813e08c156107778ff83  ./scripts/gate4_loop.py
 5b7aae6b166d60bfe153d9b9e5dd7cbd6e3609fac2a55a4d4075b5117b34872f  ./scripts/ingest.py
 39fd3000a3b18f67788f023b50b0a36c3014dfc39aba4e257a5cda6d7bea5f76  ./scripts/manuscript_vars.py
 552ab503922fed7009a90e7490bfcf655807be54868e229b1158dc0dadbd2e0c  ./scripts/menger_certs.py
@@ -378,6 +383,7 @@ d6f9d026a1f61e4980a7533a6d5ae8550510b4485b336fcbfbdfdd445d979693  ./src/evidence
 2176ff23636f1a53b6e0fafcd11635025355f946052f8ee4696f665291df32af  ./src/figures.py
 b330a237a9fc9db5e150b4e93a9b0fc95d61446f777382ed39054532ad27c198  ./src/formalization_map.py
 bdaa22ade92fe39933261bbde95421a315d632287a8df26d98c6e02def7b6071  ./src/gate4_log.py
+532ec6c6143adb36c401634fb654060da22d4f864ac03eeab0fc4abb613ef4e9  ./src/gate4_loop.py
 25d95995c3f798d6aca74e82008a064f94f43623a8d2524d4d30d2f8033d67bd  ./src/lake_orchestrator.py
 6cb71142aacc304029b6559469d01652bd2c98eddcf52bc82431ddff7edee79a  ./src/manifest.py
 9fdb0d8b444953efb6babea6b237cb95b1b53e5c8dc5e0bcfb33281d64ecdeb2  ./src/manuscript_vars.py
@@ -404,6 +410,7 @@ ba349e0a016a7712e21668db18e1e6609ed953e071cc3c1d0fa57d427e61fe59  ./tests/test_d
 6bd4426b63fab3c45ca5ca99c72d737eb54701f8921250ce5a313b51f664dec5  ./tests/test_figures.py
 676672b5dd27f1ea72fa6e81f79e3267e3ca6d668ad907e0857503fea2d3ae9e  ./tests/test_formalization_map.py
 692ad4e1c05d332c2fa6352e93eda3e25f390c59b26f4deaa152b9c7278686a6  ./tests/test_gate4_log.py
+953f62d363f58a660567725421d0ae20f875061f396347297e6b889324be2f3d  ./tests/test_gate4_loop.py
 83b0732879a56ba697cdb897d1d109b57c34ff9e495f2a8021cad7d56cafce1f  ./tests/test_lake_orchestrator.py
 8989465736ad1c0c6fc92d0ac66ceff39b66ab753784f3e0efe6b984ef9b65cf  ./tests/test_manifest.py
 d6c278fcc5a5008e6d9e8182238ed372797db156bdd5977f77f524183172bb26  ./tests/test_manuscript_vars.py
@@ -413,4 +420,4 @@ b680f7f62edd4265c8d50adef46d0124ca42e7f07741736eaf92bdf46e4c6351  ./tests/test_m
 b06f74af10916a5a6d9ca6db00ee88a05483bd72d92d9e84b1c6a7eb9685a540  ./tests/test_premises.py
 55c49b17f2ff4030f991480b4ee1dfc658c9cc5f32ffb3eebe98953d8df08872  ./tests/test_stats.py
 a54840a80922b652a6301cae24faa8ba9b46bc0510012631d2f77b6b9bd47061  ./tests/test_tradition_depth.py
-bccae3047b35e6f075a1772daf263e345468ee316fb2dbfed3320ec12a63ead0  ./uv.lock
+eedd85d32f50067ade371e55c740682479990b15e90a504c783b766a303058d7  ./uv.lock
