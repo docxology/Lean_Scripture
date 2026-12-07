@@ -1,0 +1,31 @@
+{
+  "convergence": {
+    "all_converged": true,
+    "per_candidate": {
+      "mishnah-berakhot-1-1-evening-shema": {
+        "accepted_at_round": 2,
+        "converged": true,
+        "trajectory": [
+          "R1:rejected",
+          "R2:accepted"
+        ]
+      }
+    }
+  },
+  "records": 2,
+  "rounds": [
+    {
+      "accepted": 0,
+      "candidates": 1,
+      "rejected": 1,
+      "round": 1
+    },
+    {
+      "accepted": 1,
+      "candidates": 1,
+      "rejected": 0,
+      "round": 2
+    }
+  ],
+  "schema": "lean-scripture-gate4-loop-v1"
+}
