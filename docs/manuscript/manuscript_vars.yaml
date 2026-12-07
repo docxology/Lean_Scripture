@@ -384,7 +384,7 @@ lean:
   declarations_raw: '14442'
   examples: '81'
   files: '107'
-  lines: 26,918
+  lines: 26,919
   modules:
     Words: '103'
     n: '103'
@@ -395,7 +395,7 @@ lean:
       modules: '9'
       theorems: '39'
     l1:
-      lines: 3,641
+      lines: 3,642
       modules: '16'
       theorems: '234'
     l2:
@@ -504,7 +504,7 @@ notes:
   theorems: '294'
 python:
   coverage: 98.5%
-  tests: '233'
+  tests: '239'
 schema: lean-scripture-manuscript-vars-v1
 shards:
   by:
