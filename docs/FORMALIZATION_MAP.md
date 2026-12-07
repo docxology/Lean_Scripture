@@ -49,9 +49,10 @@ and fails on any difference.
 | L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:64`](../lean/Scripture/Vedic/Pingala.lean#L64) |
 | L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:203`](../lean/Scripture/Vedic/Pingala.lean#L203) |
 | L1 | Vedic | The meru entry just beyond the diagonal is zero | `meru_beyond_diagonal` | [`lean/Scripture/Vedic/Pingala.lean:199`](../lean/Scripture/Vedic/Pingala.lean#L199) |
-| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:276`](../lean/Scripture/Vedic/Pingala.lean#L276) |
-| L1 | Vedic | The traditional 1-based row numbering round-trips through naṣṭa | `rowNo_nasta` | [`lean/Scripture/Vedic/Pingala.lean:296`](../lean/Scripture/Vedic/Pingala.lean#L296) |
-| L1 | Vedic | Reading a pattern's row number back through naṣṭa returns the pattern | `rowNo_uddista` | [`lean/Scripture/Vedic/Pingala.lean:303`](../lean/Scripture/Vedic/Pingala.lean#L303) |
+| L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:292`](../lean/Scripture/Vedic/Pingala.lean#L292) |
+| L1 | Vedic | Hemacandra's count at small arguments: 1, 1, 2, 3, 5 metres for 0–4 morae | `matra_count_small` | [`lean/Scripture/Vedic/Pingala.lean:252`](../lean/Scripture/Vedic/Pingala.lean#L252) |
+| L1 | Vedic | The traditional 1-based row numbering round-trips through naṣṭa | `rowNo_nasta` | [`lean/Scripture/Vedic/Pingala.lean:312`](../lean/Scripture/Vedic/Pingala.lean#L312) |
+| L1 | Vedic | Reading a pattern's row number back through naṣṭa returns the pattern | `rowNo_uddista` | [`lean/Scripture/Vedic/Pingala.lean:319`](../lean/Scripture/Vedic/Pingala.lean#L319) |
 | L1 | Judaic | Atbash is an involution (up to final forms) | `atbash_atbash` | [`lean/Scripture/Judaic/Gematria.lean:110`](../lean/Scripture/Judaic/Gematria.lean#L110) |
 | L1 | Islamic | The first 22 abjad values are the 22 Hebrew values | `abjad_hebrew` | [`lean/Scripture/Islamic/Abjad.lean:57`](../lean/Scripture/Islamic/Abjad.lean#L57) |
 | L1 | Christian | Greek isopsephy follows the units–tens–hundreds law (27 letters) | `greek_place` | [`lean/Scripture/Christian/Isopsephy.lean:45`](../lean/Scripture/Christian/Isopsephy.lean#L45) |
