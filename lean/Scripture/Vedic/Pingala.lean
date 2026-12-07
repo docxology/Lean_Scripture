@@ -21,9 +21,12 @@ Proved for every `n` (not by enumeration):
   row of the meru sums to `2^n`;
 * `matra_sound`, `matra_complete`, `matra_count` — the metres of `m` morae are
   listed completely and correctly, and there are `fib (m + 1)` of them.
+* `rowNo_nasta`, `rowNo_uddista` — the traditional 1-based row numbering, as an
+  interface over `uddiṣṭa`: mutual inverse with *naṣṭa* under the text's numbering.
 
-Not modelled: Piṅgala's 1-based row numbering (rows here are 0-based), the
-names of the eight *gaṇa*s, and the other procedures (*saṅkhyā*, *adhvan*).
+Not modelled: the names of the eight *gaṇa*s and the procedures *saṅkhyā* and
+*adhvan*, which would require the corresponding passages of the *Chandaḥśāstra*
+to be read against a critical edition before being encoded.
 
 Layer: **L1** (grammars, recitation and combinatorial indices).
 -/
@@ -278,5 +281,23 @@ theorem matra_count (m : Nat) : (matraWords m).length = fib (m + 1) := by
 /-- The first counts: 1, 2, 3, 5, 8, 13, 21, 34 metres of 1–8 morae. -/
 theorem matra_counts : (List.range 8).map (fun m => (matraWords (m + 1)).length) = [1, 2, 3, 5, 8, 13, 21, 34] := by
   decide
+
+/-! ## Row numbering as in the text -/
+
+/-- The traditional 1-based row number of a pattern: its *uddiṣṭa* value plus one. -/
+def rowNo (s : List Syl) : Nat := uddista s + 1
+
+/-- The row numbered `k` (1-based) is `nasta n (k - 1)`. -/
+theorem rowNo_nasta (n k : Nat) (h1 : 1 ≤ k) (h2 : k ≤ 2 ^ n) :
+    rowNo (nasta n (k - 1)) = k := by
+  have hb : k - 1 < 2 ^ n := by omega
+  simp only [rowNo, uddista_nasta n (k - 1) hb]
+  omega
+
+/-- Reading the row number back with *naṣṭa* returns the pattern. -/
+theorem rowNo_uddista (s : List Syl) : nasta s.length (rowNo s - 1) = s := by
+  have hge : 1 ≤ rowNo s := by simp only [rowNo]; omega
+  simp only [rowNo, Nat.add_sub_cancel] at *
+  exact nasta_uddista s
 
 end Scripture.Vedic.Pingala

@@ -99,7 +99,7 @@ The exported tables, plotted below, run the verified functions themselves. Over 
 
 ![Easter dates (Gregorian and Julian, each in its own calendar) and Hebrew year types, computed by the verified calendar modules.](../../output/figures/calendars.png){#fig:calendars width=100%}
 
-Observed calendars, other tabular schemes and the month structure of the Hebrew year are not modelled.
+The mean-conjunction arithmetic of the fixed table is proved — consecutive conjunctions are always a month apart (`conj_gap_identity`, `conjunction_gaps_month_sized`). Observed calendars, other tabular schemes, and the full month-by-month indexing of the liturgical year remain open work.
 
 ## Hebrew and Aramaic morphology with a round-trip theorem
 
@@ -193,7 +193,7 @@ For every $n$, *naṣṭa* and *uddiṣṭa* are mutually inverse between rows $
 The number of $n$-syllable patterns with $k$ heavy syllables is the $k$-th entry of the $n$-th row of the *meru-prastāra*, which follows Pascal's recurrence (`meru_count`), and each row sums to $2^n$ (`meru_row_sum`). Hemacandra's enumeration of the metres of $m$ morae is sound and complete for every $m$, and their number is the Fibonacci number $F_{m+1}$ (`matra_sound`, `matra_complete`, `matra_count`).
 :::
 
-The kernel lists the three-syllable *prastāra*, the fifth row of the *meru* (1, 5, 10, 10, 5, 1) and the first counts of metres by morae (1, 2, 3, 5, 8, 13, 21, 34) (`prastara_three`, `meru_five`, `matra_counts`). The *gaṇa* names and the procedures *saṅkhyā* and *adhvan* are not modelled.
+The kernel lists the three-syllable *prastāra*, the fifth row of the *meru* (1, 5, 10, 10, 5, 1) and the first counts of metres by morae (1, 2, 3, 5, 8, 13, 21, 34) (`prastara_three`, `meru_five`, `matra_counts`). Rows can also be numbered as in the text: `rowNo_nasta` and `rowNo_uddista` make the 1-based numbering mutually inverse with *naṣṭa*. The *gaṇa* names and the procedures *saṅkhyā* and *adhvan* remain unmodelled pending a critical edition of the relevant *Chandaḥśāstra* passages.
 
 ## Tajwīd: a decidable partition for *nūn sākinah* and *tanwīn*
 
