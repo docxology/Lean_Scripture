@@ -80,6 +80,4 @@ A1, whose LaTeX source was read from arXiv.
 | A6 | SBLGNT apparatus citation rule (NIV and NA27 cited only where they differ from NA28) | PARTIAL | Stated in the SBLGNT introduction as reproduced by ebible.org and in Logos's notes on the NA28 update, read through search extracts; the pinned repository does not include the introduction; the data agree. |
 | A7 | Muhaddithat Networks isnād dataset (github.com/muhaddithat/isnad-datasets) | VERIFIED | Pinned by commit and checksum; no licence stated, so only derived ids are committed. |
 
-The later Mīmāṃsā logics LPr and LKu (van Berkel et al., JLLI 2023) are **not** formalized:
-the open copy of the paper could not be downloaded from the build environment, so their
-axioms could not be read.
+The later Mīmāṃsā logics LPr and LKu (van Berkel et al., JLLI 2023) are now formalized in `Scripture.Vedic.LPr` and `Scripture.Vedic.LKu`, each proved sound against its neighbourhood semantics; the completeness half of their main theorem is recorded open rather than assumed.

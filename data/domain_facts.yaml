@@ -25,7 +25,7 @@ facts:
   - {statement: "Malik b. 93 d. 179; al-Shafii b. 150 d. 204; Ahmad b. 164 d. 241; Nafi d. 117; Ibn Umar d. 73", values: [93, 179, 150, 204, 164, 241, 117, 73], lean: Scripture.Islamic.Isnad.malik_shafii_ahmad_certified}
   - {statement: "Default minimum hearing age 5; hadith of intentions is al-Bukhari no. 1; five illustrative chains", values: [5, 1], lean: Scripture.Islamic.Isnad.intentions_raw_count}
   - {statement: "Proposed tawatur thresholds", values: [4, 5, 10, 12, 40, 70], cite: brown2009hadith}
-  - {statement: "Multi-IsnadSet: 2,092 narrator nodes and 77,797 edges", values: [2092, 77797], cite: farooqi2024multiisnadset}
+  - {statement: "Multi-IsnadSet: 2,092 narrators; 63,642 transmission edges forming 14,155 sanad chains", values: [2092, 63642, 14155], cite: farooqi2024multiisnadset}
   # --- Apparatus (Scripture.Biblical.Apparatus) ---
   - {statement: "Pericope Adulterae John 7:53-8:11; P66 c. 200; Bezae c. 400; f13 after Luke 21:38; f1 after John 21:25", values: [7, 53, 8, 11, 66, 200, 400, 21, 38, 25, 13], lean: Scripture.Biblical.Apparatus.pa_earliest_lacking}
   - {statement: "Comma Johanneum 1 John 5:7-8; none before 1300 in Greek text; Priscillian c. 380", values: [1, 5, 7, 8, 1300, 380], lean: Scripture.Biblical.Apparatus.comma_absent_from_early_greek}

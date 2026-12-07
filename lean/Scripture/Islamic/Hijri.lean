@@ -21,6 +21,8 @@ subtraction enters the arithmetic.  Proved for **every** date:
 * `yearLength` — a year has 355 days exactly in a leap year, 354 otherwise;
 * `cycle` — every 30 years add exactly 10631 days (11 leap years);
 * `leap_years` — the eleven leap years of the cycle, by `decide`.
+* `isLeap_periodic` — leap status repeats with the 30-year cycle, for every year;
+* `monthLen_range` — every month is 30 or 29 days, and a valid day index is below 30;
 
 The proofs split each statement into an unbounded part about years, made
 linear by naming every floor explicitly, and a bounded part about the twelve
@@ -213,5 +215,27 @@ theorem epoch_julian : toJDN 1 1 1 = julian 622 7 16 ∧ weekday (toJDN 1 1 1) =
 theorem first_years :
     toDays 1 0 0 = 354 ∧ toDays 2 0 0 = 709 ∧ toDays 3 0 0 = 1063 ∧ daysBefore 30 = 10631 := by
   decide
+
+/-- **Periodicity.** Leap status depends only on the year modulo the 30-year cycle. -/
+theorem isLeap_periodic (y : Nat) : IsLeap (y + 30) ↔ IsLeap y := by
+  unfold IsLeap
+  have e : 14 + 11 * (y + 30) = (14 + 11 * y) + 30 * 11 := by omega
+  rw [e, Nat.add_mul_mod_self_left]
+
+/-- **Month lengths.** Every month has 30 or 29 days: odd-indexed months are always
+30, Dhū al-Ḥijja is 30 exactly in a leap year, and the rest are 29. -/
+theorem monthLen_range (j i : Nat) : monthLen j i = 30 ∨ monthLen j i = 29 := by
+  unfold monthLen
+  split
+  · exact Or.inl rfl
+  · split
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+
+/-- A valid day index never reaches 30. -/
+theorem valid_t_lt_30 {j i t : Nat} (h : Valid j i t) : t < 30 := by
+  have := h.2
+  rcases monthLen_range j i with h30 | h29 <;> omega
+
 
 end Scripture.Islamic.Hijri

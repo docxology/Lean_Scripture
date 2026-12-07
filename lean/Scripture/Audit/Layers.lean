@@ -42,6 +42,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Judaic.SeferYetzirah, 1),
   (`Scripture.Christian.Computus, 1),
   (`Scripture.Judaic.Calendar, 1),
+  (`Scripture.Judaic.Cycle, 1),
   (`Scripture.Islamic.Hijri, 1),
   (`Scripture.Vedic.Pingala, 1),
   (`Scripture.Judaic.Gematria, 1),
@@ -58,6 +59,8 @@ def layers : List (Name × Nat) := [
   (`Scripture.Biblical.Generated.ApparatusJohn, 2),
   (`Scripture.Islamic.Isnad, 2),
   (`Scripture.Islamic.Generated.IsnadCerts, 2),
+  (`Scripture.Islamic.Generated.IsnadMIS, 2),
+  (`Scripture.Islamic.Generated.CorpusFlow, 2),
   -- L3: executable deontic, ritual and legal semantics
   (`Scripture.Core.Logic.Horn, 3),
   (`Scripture.Core.Logic.Argumentation, 3),
@@ -72,6 +75,9 @@ def layers : List (Name × Nat) := [
   (`Scripture.Vedic.Mimamsa, 3),
   (`Scripture.Vedic.BMDL, 3),
   (`Scripture.Vedic.GbMDL, 3),
+  (`Scripture.Vedic.LPr, 3),
+  (`Scripture.Vedic.LKu, 3),
+  (`Scripture.Vedic.GbMDLCut, 3),
   -- L4: non-classical logics and doctrinal kernels
   (`Scripture.Core.Logic.Modal, 4),
   (`Scripture.Core.Logic.FDE, 4),

@@ -21,9 +21,12 @@ Proved for every `n` (not by enumeration):
   row of the meru sums to `2^n`;
 * `matra_sound`, `matra_complete`, `matra_count` — the metres of `m` morae are
   listed completely and correctly, and there are `fib (m + 1)` of them.
+* `rowNo_nasta`, `rowNo_uddista` — the traditional 1-based row numbering, as an
+  interface over `uddiṣṭa`: mutual inverse with *naṣṭa* under the text's numbering.
 
-Not modelled: Piṅgala's 1-based row numbering (rows here are 0-based), the
-names of the eight *gaṇa*s, and the other procedures (*saṅkhyā*, *adhvan*).
+Not modelled: the names of the eight *gaṇa*s and the procedures *saṅkhyā* and
+*adhvan*, which would require the corresponding passages of the *Chandaḥśāstra*
+to be read against a critical edition before being encoded.
 
 Layer: **L1** (grammars, recitation and combinatorial indices).
 -/
@@ -191,6 +194,11 @@ theorem meru_above (n k : Nat) (h : n < k) : meru n k = 0 := by
     | zero => omega
     | succ k => simp only [meru, ih k (by omega), ih (k + 1) (by omega)]
 
+/-- **Boundary case.** The entry just beyond the diagonal is zero: this is the
+instantiation of `meru_above` at `k = n + 1`, used implicitly in the row-sum proof. -/
+theorem meru_beyond_diagonal (n : Nat) : meru n (n + 1) = 0 := meru_above n (n + 1) (by omega)
+
+
 /-- **Row sums.** Each row of the meru sums to `2^n`. -/
 theorem meru_row_sum (n : Nat) : sumTo (meru n) (n + 1) = 2 ^ n := by
   induction n with
@@ -224,11 +232,27 @@ def matraWords : Nat → List (List Syl)
   | 1 => [[laghu]]
   | m + 2 => (matraWords (m + 1)).map (laghu :: ·) ++ (matraWords m).map (guru :: ·)
 
+/-- **Base cases.** The zero-metre list contains exactly the empty pattern; the
+one-metre list contains exactly the single light syllable. -/
+theorem matraWords_zero : matraWords 0 = [[]] := by decide
+theorem matraWords_one : matraWords 1 = [[laghu]] := by decide
+
+
 /-- The Fibonacci numbers. -/
 def fib : Nat → Nat
   | 0 => 0
   | 1 => 1
   | n + 2 => fib n + fib (n + 1)
+
+/-- **Fibonacci at small arguments.** Values verified by computation. -/
+theorem fib_small : fib 0 = 0 ∧ fib 1 = 1 ∧ fib 2 = 1 ∧ fib 3 = 2 ∧ fib 4 = 3 := by decide
+
+/-- **Hemacandra's count at small arguments.** Verified by computation against
+the Fibonacci values above. -/
+theorem matra_count_small :
+    (matraWords 0).length = 1 ∧ (matraWords 1).length = 1 ∧
+    (matraWords 2).length = 2 ∧ (matraWords 3).length = 3 ∧
+    (matraWords 4).length = 5 := by decide
 
 theorem matra_sound (m : Nat) : ∀ s ∈ matraWords m, matra s = m := by
   induction m using Nat.strongRecOn with
@@ -278,5 +302,23 @@ theorem matra_count (m : Nat) : (matraWords m).length = fib (m + 1) := by
 /-- The first counts: 1, 2, 3, 5, 8, 13, 21, 34 metres of 1–8 morae. -/
 theorem matra_counts : (List.range 8).map (fun m => (matraWords (m + 1)).length) = [1, 2, 3, 5, 8, 13, 21, 34] := by
   decide
+
+/-! ## Row numbering as in the text -/
+
+/-- The traditional 1-based row number of a pattern: its *uddiṣṭa* value plus one. -/
+def rowNo (s : List Syl) : Nat := uddista s + 1
+
+/-- The row numbered `k` (1-based) is `nasta n (k - 1)`. -/
+theorem rowNo_nasta (n k : Nat) (h1 : 1 ≤ k) (h2 : k ≤ 2 ^ n) :
+    rowNo (nasta n (k - 1)) = k := by
+  have hb : k - 1 < 2 ^ n := by omega
+  simp only [rowNo, uddista_nasta n (k - 1) hb]
+  omega
+
+/-- Reading the row number back with *naṣṭa* returns the pattern. -/
+theorem rowNo_uddista (s : List Syl) : nasta s.length (rowNo s - 1) = s := by
+  have hge : 1 ≤ rowNo s := by simp only [rowNo]; omega
+  simp only [rowNo, Nat.add_sub_cancel] at *
+  exact nasta_uddista s
 
 end Scripture.Vedic.Pingala
