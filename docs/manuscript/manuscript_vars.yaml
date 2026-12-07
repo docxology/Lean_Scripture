@@ -504,7 +504,7 @@ notes:
   theorems: '294'
 python:
   coverage: 98.5%
-  tests: '240'
+  tests: '253'
 schema: lean-scripture-manuscript-vars-v1
 shards:
   by:
