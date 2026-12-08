@@ -68,6 +68,12 @@ and fails on any difference.
 | L1 | Vedic | 8.4.3 agaḥ: ṛc-ayana → ṛgayana, the g blocks ṇatva | `rgayana` | [`lean/Scripture/Vedic/Tripadi2.lean:388`](../lean/Scripture/Vedic/Tripadi2.lean#L388) |
 | L1 | Vedic | 8.4.63 is optional: tat śivaḥ → tac śivaḥ / tac chivaḥ | `tac_chivah` | [`lean/Scripture/Vedic/Tripadi2.lean:419`](../lean/Scripture/Vedic/Tripadi2.lean#L419) |
 | L1 | Vedic | 8.4.42 na padāntāṭ ṭor anām: madhuliṭ tarati | `madhulit_tarati` | [`lean/Scripture/Vedic/Tripadi2.lean:396`](../lean/Scripture/Vedic/Tripadi2.lean#L396) |
+| L1 | Vedic | The vārttika makes 8.4.45 obligatory before nasal suffixes: etat murāriḥ → etan murāriḥ | `varttika_makes_8445_obligatory` | [`lean/Scripture/Vedic/Tripadi3.lean:350`](../lean/Scripture/Vedic/Tripadi3.lean#L350) |
+| L1 | Vedic | Promoting 8.4.45 changes modality, not position: it stays ahead of 8.4.55–8.4.63 | `order_8445_slot` | [`lean/Scripture/Vedic/Tripadi3.lean:331`](../lean/Scripture/Vedic/Tripadi3.lean#L331) |
+| L1 | Vedic | 8.4.59 homorganic nasal after 8.3.23: rāmam tanūte → rāman tanūte | `anusvara823_feeds_8459` | [`lean/Scripture/Vedic/Tripadi3.lean:376`](../lean/Scripture/Vedic/Tripadi3.lean#L376) |
+| L1 | Vedic | With flags off, Tripadi3 reproduces Tripadi2's outputs and traces on all 31 regression strings | `agrees_with_tripadi2` | [`lean/Scripture/Vedic/Tripadi3.lean:381`](../lean/Scripture/Vedic/Tripadi3.lean#L381) |
+| L1 | Islamic | Every scheme of the stride-11 tabular-Hijri family has exactly eleven leap years in any thirty | `leap_in_window` | [`lean/Scripture/Generated/Gate4Iter1.lean:64`](../lean/Scripture/Generated/Gate4Iter1.lean#L64) |
+| L1 | Judaic | The Semitic root ḥ-d d has value 13 in both scripts: אחד = أحد | `ehad_thirteen` | [`lean/Scripture/Generated/Gate4Iter1.lean:87`](../lean/Scripture/Generated/Gate4Iter1.lean#L87) |
 | L1 | Islamic | Nūn-sākinah rules partition the 28 consonants (6+6+1+15) | `partition_exact` | [`lean/Scripture/Islamic/Tajwid.lean:67`](../lean/Scripture/Islamic/Tajwid.lean#L67) |
 | L1 | Chinese | Nuclear-hexagram map reaches {Qian, Kun, Jiji, Weiji} in two steps | `nuclear_two_steps` | [`lean/Scripture/Chinese/Yijing.lean:101`](../lean/Scripture/Chinese/Yijing.lean#L101) |
 | L1 | Chinese | Exactly 8 hexagrams are reversal-symmetric | `reversal_symmetric_count` | [`lean/Scripture/Chinese/Yijing.lean:94`](../lean/Scripture/Chinese/Yijing.lean#L94) |
@@ -237,6 +243,14 @@ and fails on any difference.
 | L4 | Chinese | Loving people is antitone (zhōu) | `love_antitone` | [`lean/Scripture/Chinese/Mohist.lean:102`](../lean/Scripture/Chinese/Mohist.lean#L102) |
 | L4 | Biblical | Naive Trinitarian identity collapses | `naive_identity_collapse` | [`lean/Scripture/Biblical/Theology/Trinity.lean:36`](../lean/Scripture/Biblical/Theology/Trinity.lean#L36) |
 | L4 | Biblical | One God under the quotient | `one_God` | [`lean/Scripture/Biblical/Theology/Trinity.lean:49`](../lean/Scripture/Biblical/Theology/Trinity.lean#L49) |
+| L1 | Judaic | The keviah determines the whole month pattern | `monthLengths_determined` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:115`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L115) |
+| L1 | Judaic | The month lengths sum to the year length for every year type | `monthLengths_sum` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:101`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L101) |
+| L1 | Judaic | Every month of every Hebrew year has 29 or 30 days | `monthLengths_sizes` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:124`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L124) |
+| L1 | Vedic | Piṅgala's saṅkhyā agrees with the meru: the count of n-syllable metres with k gurus is the meru entry | `sankhya_eq_meru` | [`lean/Scripture/Vedic/PingalaSankhya.lean:46`](../lean/Scripture/Vedic/PingalaSankhya.lean#L46) |
+| L1 | Vedic | The saṅkhyā rows sum to 2^n, the length of the prastāra | `sankhya_total` | [`lean/Scripture/Vedic/PingalaSankhya.lean:56`](../lean/Scripture/Vedic/PingalaSankhya.lean#L56) |
+| L1 | Vedic | Recitation time is additive: every m-mora metre takes m mātrās (the adhvan) | `adhvan_mora` | [`lean/Scripture/Vedic/PingalaSankhya.lean:84`](../lean/Scripture/Vedic/PingalaSankhya.lean#L84) |
+| L3 | Vedic | Rule 4 of GbMDLCut has no initial premisses and stays non-invertible even when Δ = [] | `four_not_invertible_pure` | [`lean/Scripture/Vedic/GbMDLCutSynth.lean:78`](../lean/Scripture/Vedic/GbMDLCutSynth.lean#L78) |
+| L3 | Vedic | The propositional rules and T of GbMDLCut are invertible in the cut-free calculus | `impL_invertible` | [`lean/Scripture/Vedic/GbMDLCutSynth.lean:94`](../lean/Scripture/Vedic/GbMDLCutSynth.lean#L94) |
 | L4 | Biblical | Opposed relations of origin require the filioque | `opposed_relations_need_filioque` | [`lean/Scripture/Biblical/Theology/Trinity.lean:74`](../lean/Scripture/Biblical/Theology/Trinity.lean#L74) |
 | L4 | Biblical | Creation ex nihilo is satisfiable (relative consistency of P-BIB-CREATION) | `exNihilo_satisfiable` | [`lean/Scripture/Biblical/Theology/Creation.lean:46`](../lean/Scripture/Biblical/Theology/Creation.lean#L46) |
 | L4 | Biblical | Gen 1:1 from the registered axiom | `in_the_beginning` | [`lean/Scripture/Biblical/Theology/Creation.lean:59`](../lean/Scripture/Biblical/Theology/Creation.lean#L59) |

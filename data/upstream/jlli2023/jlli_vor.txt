@@ -1,0 +1,2485 @@
+Journal of Logic, Language and Information
+https://doi.org/10.1007/s10849-022-09375-w
+
+Deontic Paradoxes in Mı̄mām
+. sā Logics: There and Back
+Again
+Kees van Berkel1 · Agata Ciabattoni1 · Elisa Freschi2
+Francesca Gulisano1 · Maya Olszewski1
+
+·
+
+Accepted: 1 July 2022
+© The Author(s) 2022
+
+Abstract
+Centered around the analysis of the prescriptive portion of the Vedas, the Sanskrit
+philosophical school of Mı̄mām
+. sā provides a treasure trove of normative investigations. We focus on the leading Mı̄mām
+. sā authors Prabhākara, Kumārila and Man.d.ana,
+and discuss three modal logics that formalize their deontic theories. In the first part of
+this paper, we use logic to analyze, compare and clarify the various solutions to the
+śyena controversy, a two-thousand-year-old problem arising from seemingly conflicting commands in the Vedas. In the second part, the formalized Mı̄mām
+. sā theories are
+analyzed and employed to provide alternative perspectives on well-known paradoxes
+from the contemporary field of deontic logic. Thus, we go from logic to Mı̄mām
+. sā
+and back again.
+Keywords Deontic logic · Mı̄mām
+. sā · Deontic paradoxes · Non-normal modal
+logic · Action logic · Sanskrit philosophy
+
+B Agata Ciabattoni
+agata@logic.at
+
+Kees van Berkel
+kees@logic.at
+Elisa Freschi
+elisa.freschi@utoronto.ca
+Francesca Gulisano
+f.gulisano2201@gmail.com
+Maya Olszewski
+maya@logic.at
+1
+
+Institute of Logic and Computation, TU Wien, Vienna, Austria
+
+2
+
+Deptartment of Philosophy, University of Toronto, Toronto, Canada
+
+123
+
+K. van Berkel et al.
+
+1 Introduction
+Deontic logic is the branch of logic dealing with obligations and related notions. Since
+the introduction of standard deontic logic (SDL) by von Wright (1951) in the 1950s, an
+incredible amount of different systems have been proposed and there is no consensus
+on the “best” deontic logic formalisms, see, e.g., Benzmüller et al. (2018). By contrast,
+Mı̄mām
+. sā –one of the most important schools of Indian philosophy– was active and
+influential for over two millennia, shaping the field of deontics and, through it, many
+related areas in the Sanskrit cosmopolis. It focuses on the exegesis and systematization
+of the commands found in the Vedas, the sacred texts of what is now called Hinduism,
+considered by Mı̄mām
+. sā to be without any human or divine author. Consequently,
+Mı̄mām
+. sā authors invested much intellectual effort in rationally interpreting Vedic
+commands and explaining “what has to be done” in presence of seemingly1 conflicting
+commands. For this purpose, they developed metarules (nyāya in Sanskrit), which are
+so systematic that they have been applied in many other fields, and are still used in
+Indian jurisprudence.
+Mı̄mām
+. sā doctrines have influenced Sanskrit philosophy, theology and law more
+than any other system of thought.2 However, despite their undeniable importance,
+most of their specificities have remained unexplored or misunderstood. The use of
+symbolic logic enables a deeper understanding of the source texts. Moreover, given
+that the nyāyas are generally not clearly outlined but just implemented by Mı̄mām
+. sā
+authors, a rigorous mathematical formalization greatly enhances the understanding of
+their purpose and scope.
+Like all other Sanskrit schools, Mı̄mām
+. sā does not use logic formulae. Nonetheless,
+their method lends itself to a formalization, insofar as it is based on the nyāya-metarules
+and on the general acceptance of the rules of valid inferences. However, as most of the
+Mı̄mām
+. sā texts are still untranslated, they are accessible only through teaming up with
+Sanskritists. As will become evident in this article, the results of our interdisciplinary
+collaboration can benefit the various involved fields.
+In this paper, we formalize the deontic theories of the three main Mı̄mām
+. sā authors:
+Prabhākara, Kumārila (both ca. 7th c. CE) and Man. .dana (ca. 8th c. CE) giving rise to
+different interpretations of Vedic commands, and provide three distinct modal logics
+LPr+ , LKu+ and LMa− . Prabhākara’s and Kumārila’s logic are non-normal modal
+logics that take deontic operators as primitive notions (LKu+ has an additional operator
+in the language), while Man. .dana’s logic is an action logic reducing deontic concepts
+to notions of instrumentality.
+Since the faithfulness to the philosophical ideas of the authors is crucial for our
+enterprise, LPr+ , LKu+ and LMa− are defined by “extracting” Hilbert axioms from
+translated and parsed Mı̄mām
+. sā nyāyas and further textual passages by the three
+authors; special care is taken not to impose any external property and assumption.
+The introduced logics are used here to compare the deontic theories of Prabhākara,
+Kumārila and Man. .dana, and their different solution to the controversial sentences in
+1 The Vedic commands are assumed to be consistent. Thus, Mı̄māmsā authors focused on finding the correct
+.
+interpretation to make their consistency appear as such.
+2 On Mı̄māmsā influence on law, see, e.g., McCrea (2010). On its influence on aesthetics and theology,
+
+.
+see, e.g., McCrea (2008) and McCrea & Rao, respectively.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+the Vedas about śyena, a key debate which remains surprisingly understudied in contemporary literature about Sanskrit philosophy (a notable exception is the recent paper
+by Guhe (Guhe 2021)). The śyena is a ritual in which the Soma beverage is offered. Its
+putative result is the death of the sacrificer’s enemy. The controversy is due to the fact
+that the śyena appears to be prescribed in the Vedas (through the command “The one
+who desires to kill their enemy should sacrifice bewitching with the śyena”), that also
+prohibits to harm (“One should not harm any living being”). The śyena controversy
+can be seen as a millennia-old counterpart of deontic dilemmas (so-called paradoxes),
+which are used to drive developments in modern deontic logic.
+To analyze the behaviour of our Mı̄mām
+. sā logics, we use as benchmarks some of
+the standard paradoxes from the deontic logic literature (see, e.g., Carmo and Jones
+(2002)): Chisholm (Chisholm 1963), Gentle Murder (Forrester 1984), Considerate
+Assassin (Prakken and Sergot 1996), Ross (Ross 1944), Good Samaritan (Prior 1958),
+and Alternative Service (Horty 1994). Prabhākara’s logic LPr+ and Kumārila’s logic
+LKu+ solve most of these paradoxes, while Man. .dana’s logic LMa− solves all of them,
+when formalizing the sentences in the spirit of the Mı̄mām
+. sā authors. The solution
+strategy of our logics resembles the two best known strategies in modern deontic
+logics: weakening the logic (LPr+ and LKu+ ) or adopting a logic of actions (LMa− ).
+These encouraging results may be due to the depth of the deontic theories of Prabhākara, Kumārila and Man. .dana behind them. Our logics come indeed with millenary
+full-fledged philosophical and juridical motivation.
+The paper is organized as follows: The next section presents a gentle introduction
+to Mı̄mām
+. sā. Section 3 describes the deontic theories of Prabhākara, Kumārila and
+Man. .dana, and their corresponding logics. Section 4 puts the introduced logics to work,
+by formalizing the three different solutions of the śyena controversy, and discusses
+(Sect. 4.3) other solutions to the controversy from further Sanskrit philosophers or
+schools. Section 5 evaluates the introduced logics on a set of deontic benchmark
+paradoxes. The last section offers concluding remarks.
+This paper is an extension of the work presented in van Berkel et al. (2021). The
+logics for Prabhākara, Kumārila and Man. .dana are refined and extended here with a
+recently identified nyāya which leads to a form of restricted aggregation. Moreover, the
+analysis of the introduced logics using benchmark paradoxes (i.e., the “back”direction)
+is new, as well as the discussion of further solutions to the śyena controversy in Sanskrit
+philosophy.
+
+2 Mı̄mām
+. sā in a Nutshell
+Mı̄mām
+. sā is one of the main schools of Sanskrit philosophy, and the only one focusing
+on the analysis of norms. Thriving for over two millennia, from the last centuries BCE
+to the 20th c., Mı̄mām
+. sā focuses on the exegesis of the prescriptive portions of the
+Vedic sacred texts.
+Mı̄mām
+. sā authors devised a system of rules called nyāyas, meant to be applicable
+to any deontic text. The nyāyas are used to understand the Vedas independently3 of
+3 In this sense, Mı̄māmsā authors differed from other thinkers offering systematic interpretations of sacred
+
+.
+texts, like the authors of the Talmud, since the latter aim at “not a logical solution but a practical one”
+
+123
+
+K. van Berkel et al.
+
+any (super)human authority or mediation. Mı̄mām
+. sā authors agree that the Veda is a
+consistent corpus of rules, and that what might look like a conflict can be explained
+away by applying the correct nyāyas.
+Different Mı̄mām
+. sā authors adopt different views, and interpret the Vedic commands in different ways, still they all recognise the authority of Jaimini’s Mı̄mām
+. sā
+Sūtra (or Pūrva Mı̄mām
+. sā Sūtra, henceforth PMS, approximately 250 BCE) and
+Śabara’s Bhāsya ‘commentary’ thereon (henceforth ŚBh, approx. 5th c. CE), which
+4
+we will refer to as “common Mı̄mām
+. sā”. Of particular importance are the following
+authors, who originated different orientations within the school:
+• Kumārila (7 CE?); considered to be the founder of the Bhāt.t.a subschool.
+• Prabhākara (7 CE?); a younger contemporary of Kumārila, considered to be the
+founder of the Prābhākara subschool.
+• Man.d.ana (8 CE); authored independent treatises on various issues (especially on
+the nature of prescriptions) and innovated the Bhāt.t.a school.
+Common Mı̄mām
+. sā classifies the commands encountered in the Vedas into prescriptions and prohibitions. Prescriptions are distinguished on the basis of the duty they
+enjoin: nitya-karman ‘fixed sacrifices’, to be performed every single day; naimittikakarman ‘occasional sacrifices’, to be performed only on given occasions, e.g., the
+sacrifice to be performed on the birth of a son; kāmya-karman ‘elective sacrifices’, to
+be performed only if one wishes to obtain their result. These duties may have varying
+deontic strength: one cannot omit the performance of fixed and occasional sacrifices
+(various authors provide different reasons for this), whereas the performance of elective sacrifices can be omitted without any adverse consequence, apart from not getting
+the intended result. Furthermore, prescriptions are understood in relation to eligibility conditions (adhikāra). These include one’s belonging to a certain class of living
+beings, one’s being able to perform the prescribed action, and also one’s desire for the
+action’s result.
+Prohibitions form their own category and Mı̄mām
+. sā authors distinguish between
+prohibitions ‘regarding the person’ (purus.ārtha), i.e., applying to the person throughout their life, and those ‘regarding the sacrifice’ (kratvartha), i.e., applying only to
+the specific situation of the sacrifice. An easy parallel would be represented by the
+command ‘don’t kill’ (which applies to one’s entire life) and ‘don’t dress informally’
+(which applies only in certain settings). Furthermore, obeying an obligation gives positive results (if no desire is expressed, a standard desire for happiness is postulated),
+and violating it implies the absence of these results. Accordingly, prescriptions presuppose one’s desire for the output of the prescribed action. Conversely, the observance
+of a prohibition gives no result and the violation of it leads to a sanction, typically the
+accumulation of bad karma. Consequently, prohibitions cannot be defined in terms of
+obligations (i.e., as a negative obligation) because the observance and transgression
+Abraham et al. (2011). In other words, Talmudic deontic reasoning depends on the mediation of a rabbi
+who applies it, Mı̄mām
+. sā deontic reasoning does not.
+4 The PMS is divided into books, chapters and aphorisms. We will therefore refer to it, as is common in
+scholarship about Sanskrit philosophy, indicating the number of book, chapter and section: e.g., PMS 1.1.1
+will indicate the first aphorism of the first chapter of the first book. Since the standard form of philosophy
+in the Sanskrit cosmopolis was writing a commentary on an earlier text, readers will find references to, e.g.,
+Śabara’s or Kumārila’s commentaries on the PMS.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+of these two types of commands have different consequences. The difference between
+negative obligations and prohibitions is amply discussed by Mı̄mām
+. sā authors, who
+state that prohibitions, if observed, only lead to the absence of a sanction. By contrast,
+negative obligations, if fulfilled, lead to results. For instance, suppose that there are
+two simultaneous commands, namely, a prohibition to lie and a negative obligation
+not to tell lies. The effect of both may seem the same, but in the case of the negative
+obligation an additional mental act (mānasakarman) is involved, namely the resolve
+not to lie. And this mental act is what leads to a result.
+
+3 Mı̄mām
+. sā Deontic Logics
+The Mı̄mām
+. sā school provides a treasure trove of normative investigations. Logic is
+an adequate tool for accessing such treasures. Its use is justified by the rigorousness of
+Mı̄mām
+. sā’s theory of inference and the attention paid to possible violations of it. For
+instance, Kumārila emphasises the fact that a text is not epistemically reliable if the
+whole chain of transmission is reliable but not its beginning, comparing it to “a chain
+of truthful blind people transmitting information concerning colours” (Tantravārttika
+on PMS 1.3.27). Also noteworthy in this connection is the Mı̄mām
+. sā focus on general
+rules (nyāyas) which must be applied independently of the interpreter (see Sect. 2).
+Thus, the main question is, which logic(s) should be used to formalize Mı̄mām
+. sā
+reasoning? Since we do not want to impose ready-made reasoning principles, and aim
+instead at faithfully reproducing the reasoning of Mı̄mām
+. sā, we extract the principles
+on which the logics are based directly from Mı̄mām
+sā
+texts.
+No Sanskrit philosoph.
+ical school used mathematical formalization, which implies that a certain degree of
+abstraction is needed. The Mı̄mām
+. sā school makes this task easier because of its insistence on using general rules of reasoning (nyāyas). As a consequence, we can build
+our logics solely on principles explicitly discussed or applied in Mı̄mām
+. sā texts.
+From a methodological point of view, this implies patient team work, since those
+rules and principles first need to be identified in source texts that are in general not translated from Sanskrit into English and only then can they be interpreted and analyzed.
+Furthermore, Mı̄mām
+. sā authors do not discuss nyāyas explicitly in any introductory
+chapter, and these have rather to be carefully distilled from their concrete applications
+within Mı̄mām
+. sā texts. Sanskrit philosophical texts usually take the form of a staged
+discussion among the upholders of different points of view (vaguely resembling a Platonic dialogue). Hence, nyāyas are typically found within a discussion among several
+authors who invoke different rules to solve a given problem. At this point, one needs
+to translate them and isolate the key reasoning behind them, which is often hidden
+behind a vivid phrase, such as “The prescription takes care of its fulfilment, like a
+master of their servants”. As an example, from the literal translation of the nyāya
+adhikam
+. vānyārthatvāt (see PMS 10.4.14) “Alternatively, [the new cloth to be used
+in the mahāvrata ritual] is additional, because it has a different purpose” we extracted
+a restricted version of aggregation stating that aggregation is only possible when the
+two commands in question serve different purposes (principle P4 in Sect. 3.1).
+Prabhākara, Kumārila and Man.d.ana provide different interpretations of their common Mı̄mām
+. sā inheritance. Hence three distinct logics are needed to formalise their
+
+123
+
+K. van Berkel et al.
+
+thought. A first step to transform Mı̄mām
+. sā reasoning into a logic was taken in Ciabattoni et al. (2015) with the introduction of “basic Mı̄mām
+. sā Deontic Logic” (bMDL).
+Although entirely based on Mı̄mām
+. sā principles, the necessity-free fragment of this
+logic is in fact identical to the dyadic version of the non-normal deontic logic MD Chellas (1980) (see Freschi et al. (2019) and Lellmann et al. (2021)). The logic bMDL
+captures the concept of obligation in common Mı̄mām
+. sā –encompassing both fixed
+and occasional duties– but adopted obligation as its only deontic operator. The logics formalizing the deontic theories of Prabhākara and Kumārila, called LPr and LKu
+respectively, were introduced in van Berkel et al. (2021) (see also Lellmann et al.
+(2021)). The two logics adopt (a variant of) bMDL as their core, and extend it with
+a prohibition operator and, in case of Kumārila, also with an operator for elective
+duties. In the sections below, we refine and extend these logics with an additional
+property recently identified in Mı̄mām
+. sā texts. The property captures the aforementioned restricted form of aggregation. We name the resulting logics LPr+ and LKu+ ,
+respectively.
+Man. .dana’s deontic theory is completely different from those of the previous two
+authors and, consequently, so is the logic formalizing it. Man. .dana proposed a unifying
+theory for normative reasoning that reduces all command types to instrumentality
+statements about actions leading to results. We call it Man. .dana’s deontic reduction.
+A first version of Man. .dana’s logic was introduced in van Berkel et al. (2021) under
+the name LMa. In Sect. 3.3, we refine this logic and its deontic reduction. We call
+the resulting logic LMa− . The newly acquired aggregation property, which led to an
+extension of the logics for Prabhākara and Kumārila, is addressed through formally
+defining instrumentality in LMa− .
+Remark 1 The three logics discussed below are developed for reasoning about
+commands as interpreted by Mı̄mām
+. sā authors. Mı̄mām
+. sā authors consider Vedic
+commands to be self-contained and immutable, which means that they cannot be
+modified or updated. Hence, no new Vedic commands can be derived through logic.
+Accordingly, our logics deal with commands on the derived level.
+3.1 The Logic of Prabhākara
+Prabhākara’s system is eminently deontic: agents follow commands because they are
+enjoined, and they recognise that they have been enjoined because the Vedic command
+identifies them through their desires. For instance, “if one desires rain, one should
+sacrifice with the Kārı̄ri” identifies the one who desires rain as the enjoined person
+upon whom the duty to sacrifice with the Kārı̄ri becomes incumbent. For Prabhākara, unlike in common Mı̄mām
+. sā, the desires for specific worldly results represent
+only the eligibility conditions (adhikāra) for performing elective rituals (rituals which
+other Mı̄mām
+. sā authors consider as not strictly speaking obligatory). The distinction
+between sacrifices classified as elective and fixed/occasional depends on the eligibility
+conditions and not on a difference in deontic strength. In Prabhākara’s theory, once
+the eligibility conditions are met, the sacrifice must be performed. Hence for Prabhākara the two types of obligations –namely, fixed/occasional and elective– can be
+represented by a single deontic operator: O(ϕ/ψ), to be read as “ϕ is obligatory under
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+the condition ψ”. In case of fixed duties, the condition ψ can be taken to represent the
+mere fact of being alive, denoted with . In case of occasional and elective duties, ψ
+contains only states of affairs, respectively desires.
+The logic LPr+ for Prabhākara is obtained in a modular way by extending a base
+U and two dyadic deontic operators O(./.) and F(./.)
+logic with a necessity modality 
+for obligation and prohibition, respectively. We use as the base logic classical propositional logic. Indeed, when it comes to deontic logic reasoning the two main alternatives
+as underlying system are classical and intuitionistic logic. The use of classical logic
+(instead of intuitionistic logic as employed, e.g., in Abraham et al. (2011)) is motivated
+by various examples found in Mı̄mām
+. sā texts which implicitly assume the legitimacy
+of excluded middle and reductio ad absurdum. For instance, consider the nyāya (contained in Jayanta’s book Nyāyamañjarı̄, see Ciabattoni et al. (2015)): “When there is
+a contradiction, at the denial of one [alternative], the other is known [to be true]”.
+Technically, Prabhākara’s logic LPr+ extends bMDL in Ciabattoni et al. (2015)
+with (i) an explicit operator F(·/·) for prohibitions, (ii) an additional property for
+the obligation operator O(./.), and following van Berkel et al. (2021), (iii) an S5
+characterization of necessity (instead of S4 as in bMDL). Concerning (i), as discussed
+in Sect. 2, prohibitions in Mı̄mām
+. sā cannot be written in terms of negative obligations
+and must therefore be taken as primitive. Concerning (ii), we have extended van Berkel
+et al. (2021) with a property corresponding to nyāyas expressing the accumulation of
+fixed obligations that are not in conflict. Concerning (iii), although Mı̄mām
+. sā authors
+(and Sanskrit philosophers in general) appeal to notions of possibility and necessity,
+they do not explicitly define them. The necessity operator is used in our logics to
+better formalize the deontic operators. In Ciabattoni et al. (2015), we employed S4
+for necessity due to its simpler proof theory (compared to S5). Following van Berkel
+et al. (2021), here we use necessary statements as global assumptions, i.e., assertions
+commonly recognised as describing facts which holds in all possible situations, thus
+U as an S5 modality.
+motivating the use of 
+Axiomatization
+The language LP for Prabhākara’s logic is defined via the following BNF grammer:
+U ϕ | O(ϕ/ϕ) | F(ϕ/ϕ)
+ϕ:: = p | ¬ϕ | ϕ ∨ ϕ | 
+
+
+
+with p ∈ Atom. We take Atom as the set of atomic propositions, ¬ and ∨ are
+primitive connectives, and we define the other connectives as usual. Furthermore, 
+U ϕ reads
+is an abbreviation for p ∨ ¬ p and we define ⊥ as its dual. The modality 
+U
+is defined as usual. The operators
+“it is universally necessary that ϕ” and its dual
+O(ϕ/ψ) and F(ϕ/ψ), read as “ϕ is obligatory/forbidden, given ψ”.
+Although in common Mı̄mām
+. sā the content of a command is always an action and
+the eligibility conditions are often state of affairs, the logics developed for Prabhākara
+and Kumārila do not employ an explicit language of actions (this contrasts with Man..dana’s logic which will be introduced in Sect. 3.3). The reason is that for the former
+two authors the logical features of action do not play a distinctive role in characterizing
+commands. Consequently, the two resulting logics allow us to speak about state of
+affairs only. To illustrate, we do not take an atomic proposition harm to refer to the
+
+123
+
+K. van Berkel et al.
+
+general action of ‘harming’, but instead we interpret it as a state of affairs that is a
+witness of the fact that “harm has been done”. As a consequence, the negated ¬harm
+expresses that “it is not the case that harm has been done”.
+The properties of the deontic operators are extracted from Mı̄mām
+. sā texts and
+transformed into the axioms in Definition 1. The correspondence between axioms and
+nyāyas is summarized below, see also Ciabattoni et al. (2015); Freschi et al. (2017);
+Lellmann et al. (2021); van Berkel et al. (2021) for a discussion.
+U with:
+Definition 1 Prabhākara’s logic LPr+ extends the logic S5 for 
+
+
+
+U (ϕ → ψ) ∧ O(ϕ/θ )) → O(ψ/θ )
+AP 1 (
+U (ϕ → ψ) ∧ F(ψ/θ )) → F(ϕ/θ )
+AP 2 (
+AP 3 ¬(X (ϕ/θ ) ∧ X (¬ϕ/θ )) for X ∈ {O, F}
+AP 4 ¬(O(ϕ/θ ) ∧ F(ϕ/θ ))
+U ((ψ → θ ) ∧ (θ → ψ)) ∧ X (ϕ/ψ)) → X (ϕ/θ ) for X ∈ {O, F}
+AP 5 (
+AP 6 ( U (ϕ ∧ θ ) ∧ O(ϕ/) ∧ O(θ/)) → O(ϕ ∧ θ/)
+
+A derivation of ϕ ∈ LP in LPr+ from a set  ⊆ LP (written  LPr+ ϕ) is defined as
+usual Blackburn et al. (2004). If  = ∅, we say that ϕ is an LPr+ -theorem.
+Remark 2 LPr+ extends LPr in van Berkel et al. (2021) with (AP 6). In Definition 1 we
+use alternative axioms (AP 3) and (AP 4), which are LPr+ -equivalent to those in van
+Berkel et al. (2021).5
+The above axioms of Prabhākara’s logic are based on variations of the following
+(translated and generalized) Mı̄mām
+. sā principles in van Berkel et al. (2021):
+(P1) If the accomplishment of an action presupposes the accomplishment of another
+connected but different action, the obligation to perform the first action prescribes
+also the second one. Conversely, if an action necessarily implies a prohibited
+action, it will also be prohibited.
+(P2) Two actions that exclude each other can neither be prescribed nor prohibited
+simultaneously to the same group of eligible people under the same conditions.
+(P3) If two sets of conditions always identify the same group of eligible agents, then
+a command valid under the conditions in one of those sets is also enforceable
+under the conditions in the other set.
+To the above, we add a principle only recently identified:
+(P4) If two fixed duties are prescribed and compatible, their conjunction is obligatory
+as well.
+Principle (P1), on which axioms (AP 1) and (AP 2) are based, constitutes the abstraction
+and reformulation of various nyāyas; among them, a nyāya present in the Tantrarahasya (IV.4.3.3) composed by the Mı̄mām
+. sā author Rāmānujācārya (possibly 15th c.
+CE).6 Formally, the principle corresponds to the properties of upwards monotonicity in
+5 Axiom (3) of LPr in van Berkel et al. (2021) contains a typo. The correct form is given in Lemma 1
+(1)–(2).
+6 The literal translation of this nyāya is “When the various [requirements of a given duty], beginning with
+the origination [of a new duty], are not established by other distinct prescriptions, then [the only prescription
+available] itself creates the other four prescriptions that are related to it.”
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+the first argument of the dyadic operator for obligations, i.e., O(ϕ ∧ ψ/θ ) → O(ϕ/θ ),
+and of downwards monotonicity in the first argument of the prohibition operator, i.e.,
+F(ϕ ∨ψ/θ ) → F(ϕ/θ )). This implies that if an obligatory act consists of sub-actions,
+these constitutive actions are obligatory as well (e.g., ϕ ∧ ψ presupposes the accomplishment of both ϕ and ψ). Conversely, if an action is forbidden, all the composed
+rituals which include that action are forbidden too. For instance, given a prohibition to
+cross the ocean, working in a place across the ocean would also be prohibited since it
+would necessarily imply crossing the ocean first. Since the involvement of sub-actions
+and -rituals is an intrinsic property of ritual acts, monotonicity in the first argument
+is a natural property of deontic operators in Mı̄mām
+. sā logics (we come back to this
+when we deal with Man. .dana’s deontic theory).
+Principle (P2) is the base for axioms (AP 3) and (AP 4) and constitutes the abstract
+formulation of the so-called principle of the half-hen, which is for instance applied in
+Kumārila’s Tantravārtika ad 1.3.3, see Śubbaśāstrı̄ 1934 (also see Freschi et al. (2017)).
+In its general form, this principle says that the collection of all Vedic commands is
+consistent, i.e., the performance (non-performance) of an action which is obligatory
+(forbidden) according to the Vedas, cannot lead to violating another Vedic command.
+Note that (AP 3) and (AP 4) represent a variation of the D-axiom for obligations and
+prohibitions as found in deontic logic, since they guarantee that if some action is
+obligatory (forbidden), then neither is that action prohibited (obligatory) nor is its
+opposite obligatory (forbidden).
+Moreover, principle (P2) means that prohibitions cannot forbid what is logically
+impossible and is based on the metarule according to which nothing impossible can
+be commanded (see Āpadeva’s Mīmām
+. sānyāyaprakāśa 171, Edgerton (1929)). As
+pointed out above, one must think of conflicting commands such as F(ϕ/θ ) and
+F(¬ϕ/θ ) not as involving actions, but as prohibiting two logically incompatible states
+of affairs. That is, their contents exhaust the complete sphere of possibilities: ‘one may
+neither be in a state where ϕ has been performed nor in any other state’.
+Principle (P3), arising from a discussion on the eligibility to perform sacrifices
+(in ŚBh on PMS 6.1.25), is formalized by axiom (AP 5) and expresses the generality
+of prescriptions with respect to logically equivalent conditions (see Freschi et al.
+(2017)). This principle represents a natural property of conditions: its absence would
+make a formalised prescription dependent upon the particular form of a formulae,
+e.g., O(ϕ/ψ) would not be equivalent to O(ϕ/ψ ∧ ψ). Note that principle (P3) is
+weaker than (downwards) monotonicity in the second argument of a deontic operator.
+It implies that if a ritual is obligatory for all bachelors, then it is obligatory for all
+unmarried men, but it does not imply that the ritual is obligatory for all unmarried
+blonde men.
+The new principle (P4), on which axiom (AP 6) is based, corresponds to a restricted
+form of the logical property known as aggregation. In common Mı̄mām
+. sā, cases of
+different fixed obligations to be performed in the same context are handled as follows:
+1. If the two actions are compatible and are functional towards different intermediate
+results, (e.g., brush your teeth and floss them, achieving different intermediate results
+even though both having the overall purpose of having healthy teeth), one performs
+them both (this is called ‘accumulation’, samuccaya in Sanskrit). 2. Otherwise, only
+one of the two will be performed, chosen according to various criteria (with as a last
+
+123
+
+K. van Berkel et al.
+
+resort vikalpa, the act of choosing randomly). Hence, samuccaya is a restricted form
+of aggregation (see Parent and van der Torre (2018) for a discussion on aggregation
+and restricted forms). The samuccaya principle does not apply to elective sacrifices
+because even if the two were compatible, they would have the same purpose and,
+therefore, it is enough to only perform one of the two.7 Since samuccaya is defined in
+relation to prescriptions and their results, it does not apply to prohibitions.
+Lemma 1 The following formulas are derivable in LPr+ :
+U (ϕ → ¬ψ) → ¬(O(ϕ/θ ) ∧ O(ψ/θ ))
+1 
+U (¬ϕ → ψ) → ¬(F(ϕ/θ ) ∧ F(ψ/θ ))
+2 
+U (ϕ → ψ) → ¬(O(ϕ/θ ) ∧ F(ψ/θ ))
+3 
+
+Proof 1. Follows by (AP 3) for O(·/·) and (AP 1). 2. Follows by (AP 3) for F(·/·) and
+(AP 2), and 3. follows by (AP 4), (AP 1) and (AP 2).
+Semantics
+The semantic characterization of LPr+ is similar to that of bMDL in Ciabattoni et al.
+(2015). The universal necessity operator U
+ represents the idea that any world is accessible from all the worlds in the model. The modality captures global necessity of truths
+and is evaluated as usual, see Blackburn et al. (2004) (in this sense, the entire set of
+worlds can be seen as an equivalence class). The additional modalities are captured
+using neighbourhood semantics (Chellas (1980)). Intuitively, the neighbourhood function for obligations identifies, for a set of worlds defined by some eligibility condition,
+a set of “deontically best” sets of worlds. In terms of logical formulae, this means
+that, if a pair (X , Y ) of sets of worlds is in world w’s obligation-neighbourhood, at
+w it is true that the worlds in X represent worlds of compliance “from the point of
+view of” the ones in Y . This is the case because w is in the truth set of a formula
+O(ϕ/ψ) such that X is a subset of the truth set of ϕ and Y corresponds to the truth
+set of ψ. Symmetrically, if (X , Y ) is in w’s prohibition-neighbourhood, it means that
+at w it is true that, “from the point of view of” the worlds in Y (where the conditions
+of the prohibition are verified) the worlds belonging to X are worlds of violation, as
+X contains worlds where a forbidden act has been carried out.
+Definition 2 An LPr+ -frame FP = W , NO , NF  is a tuple where W = ∅ is a set of
+worlds w, v, u, . . ., and NX : W → P(P(W ) × P(W )) is a neighbourhood function
+for X ∈ {O, F}. Let X , Y , Z ⊆ W , FP satisfies the following:
+i. if (X , Z ) ∈ NO (w) and X ⊆ Y , then (Y , Z ) ∈ NO (w);
+ii. if (X , Z ) ∈ NF (w) and Y ⊆ X , then (Y , Z ) ∈ NF (w);
+/ NX (w) for X ∈ {O, F};
+iii. if (X , Y ) ∈ NX (w), then (X , Y ) ∈
+/ NF (w).
+iv. if (X
+, Z ) ∈ NO (w) then (X , Z ) ∈
+
+v. if X Y = ∅ and (X , W ), (Y , W ) ∈ NO (w), then (X Y , W ) ∈ NO (w)
+An LPr+ -model is a tuple MP = FP , V  where FP is an LPr+ -frame and V is a
+valuation function mapping atomic propositions from Atom to sets of worlds.
+7 tayor ekārthatvāt samuccayo na sambhavati (ŚBh 8.1.15.26),“Since the two [actions] have the same
+purpose, aggregation (samuccaya) is impossible”.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+Note that properties (i) and (ii) correspond to axioms (AP 1) and (AP 2) (principle
+(P1)), expressing the property of monotonicity in the first argument of the deontic
+operators, (iii) and (iv) correspond to axioms (AP 3) and (AP 4) (principle (P2)), and (v)
+is the semantic equivalent of axiom (AP 6) (and principle (P4)). Axiom (AP 5) (principle
+(P3)) does not correspond to any additional condition on FP -frames but is a minimal
+property of neighborhood frames in general since equivalent formulae have identical
+sets of worlds satisfying them, i.e., if (X , Z ) ∈ NX (w) (with X ∈ {O, F}) and
+Z = Y , then (X , Y ) ∈ NX (w), see Chellas (1980).
+Definition 3 Consider the LPr+ -model MP and let ||ϕ|| be the truth set {w ∈
+W | MP , w | ϕ} of the formula ϕ ∈ LP . We define the satisfaction of a formula
+ϕ ∈ LP at any w of MP as follows:
+iff w ∈ V ( p), for p ∈ Atom
+MP , w  p
+iff MP , w  ϕ
+MP , w  ¬ϕ
+MP , w  ϕ ∨ ψ iff MP , w  ϕ or MP , w  ψ
+ϕ
+iff for all wi ∈ W , MP , wi  ϕ
+MP , w  U
+MP , w  X (ϕ/ψ) iff (||ϕ||, ||ψ||) ∈ NX (w) for X ∈ {O, F}
+Global truth and validity are defined as usual, see Blackburn et al. (2004).
+Theorem 2 (Soundness and Completeness) A formula is a theorem of LPr+ if and only
+if it is valid on all LPr+ -models
+Since LPr+ is a fragment of Kumārila’s logic LKu+ , the theorem’s proof for the former is
+a straightforward adaptation of the proof for LKu+ , which is presented in Appendix A.
+3.2 The Logic of Kumārila
+Kumārila’s deontic theory differs from the one of Prabhākara on the interpretation
+of those Vedic statements concerning elective sacrifices (kāmya-karman). Kumārila
+interprets the injunctions prescribing them as not properly binding, insofar as their
+performance can be omitted at no risk. Elective duties only give a guaranteed way to
+bring about a desired result. By contrast, fixed and occasional sacrifices can never be
+omitted. In fact, a rational agent can choose to ignore the specific results of elective
+rituals, but not the results of fixed and occasional ones, since the latter lead to happiness, an aspiration characterizing every human being. Hence, Kumārila’s logic LKu+
+requires an additional operator for elective sacrifices.
+Axiomatization
+The language LK for Kumārila’s logic LKu+ extends LP with the additional operator
+E(ϕ/ψ) to be read as “ϕ is enjoined by an injunction prescribing an elective sacrifice,
+given ψ”. This operator is characterized by weaker properties with respect to the other
+deontic operators, expressing the fact that its content is somewhat different from that
+of a fixed/occasional duty. The operator E(·/·) does not interact with O(·/·) or F(·/·).
+Since being an elective ritual is intrinsically different from being obligatory, in general
+O(ϕ/ψ) does not imply E(ϕ/ψ).
+Definition 4 Kumārila’s logic LKu+ extends the logic LPr+ Definition 1, with the
+axiom (AP 5) extending to the operator E(·/·), together with:
+
+123
+
+K. van Berkel et al.
+
+
+
+U (ϕ → ψ) ∧ E(ϕ/θ )) → E(ψ/θ )
+AK 7 (
+AK 8 E(ϕ/ψ) → U ϕ
+
+Axiom (AK 7) represents the property (P1) concerning upwards monotonicity in
+the first argument of the operator E(·/·). Property (P3) representing congruence in
+U ((ψ → θ ) ∧
+the second argument is expressed by (AP 5) extended to E(·/·): i.e., (
+(θ → ψ)) ∧ X (ϕ/ψ)) → X (ϕ/θ ) for X ∈ {O, F, E}. Finally, note that, as elective
+sacrifices do not represent proper duties for Kumārila, they are not subject to Mı̄mām
+. sā
+property (P2); instead, the only requirement imposed is self-consistency, expressed by
+axiom (AK 8) and capturing the idea that that something logically impossible cannot
+be prescribed.
+Semantics
+We introduce a semantic characterization of Kumārila’s logic, allowing us to identify
+and describe worlds at which different kinds of commands are obeyed or violated. The
+models for Kumārila’s logic extend those for Prabhākara’s with additional conditions
+for the E(·/·) operator.
+Definition 5 An LKu+ -frame FK = W , NO , NF , NE  extends an LPr+ -frame with a
+neighbourhood function NE : W → P(P(W ) × P(W )) such that:
+vi. if (X , Z ) ∈ NE (w) and X ⊆ Y , then (Y , Z ) ∈ NE (w);
+vii. if (X , Y ) ∈ NE (w), then X = ∅.
+An LKu+ -model MK = FK , V  is an LKu+ -frame with a valuation function V .
+Also in this case the properties of neighbourhood functions correspond to the LKu+
+axioms: (vi) matches the axiom (AK 7) and clause (vii) corresponds to the axiom (AK 8).
+Recall that axiom (AP 5) extended to E(·/·) corresponds to a minimal property of
+neighborhood models in general.
+Definition 6 Let MK be an LKu+ -model and ||ϕ|| = {w ∈ W |MK , w  ϕ}. The
+satisfaction of a formula ϕ ∈ LK at any w of MK is defined as for LPr+ , with the
+addition of the following clause
+MK , w  E(ϕ/ψ) iff (||ϕ||, ||ψ||) ∈ NE (w)
+Theorem 3 (Soundness and Completeness) A formula is a theorem of LKu+ if and only
+if it is valid on all LKu+ -models.
+Proof See Appendix A.
+3.3 The Logic of Man. .dana
+Man. .dana’s account of deontic reasoning breaks with the Mı̄mām
+. sā tradition. According to Man. .dana, fixed and occasional duties, elective duties, and prohibitions can be
+expressed solely in terms of desire, outcome and instruments. Man.d.ana’s approach is,
+so to say, a deontic reduction: a reduction of all Vedic commands to purely descriptive
+statements of instrumentality. To illustrate this, consider the prescriptive statement
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+“If one desires rain, one should perform the Kārı̄ri ritual”. On Man.d.ana’s account,
+this command is reduced to the descriptive statement “the Kārı̄ri is an instrument for
+attaining rain”. One of the central features of this reduction is that different commands
+are reduced to the singular notion of instrument. In short, an instrumentality relation
+means a relation between an action and a result, that is, the action is regarded as the
+instrument leading to the intended result. The result is a state of affairs (i.e., a partial
+description of the world). Another common way to think about instrumentality is as
+means-end relations.
+The uniform language employed in the reduction may suggest that different commands are reduced to have the same ‘normative’ status. However, to maintain the
+desired distinction between fixed/occasional duties, elective duties and prohibitions,
+Man. .dana adopts two additional constraints. These constraints involve accumulation
+and reduction of bad karma (pāpa in Sanskrit). First, fixed and occasional duties
+describe those actions that are instrumental to the universally desired reduction of
+bad karma. To distinguish those duties from other types of instruments that fulfil
+desires, Man. .dana argues at length that the desire for the reduction of bad karma is a
+unique desire shared by every rational being. Second, to ensure that prohibitions retain
+their prohibitive strength, Man.d.ana argues that prohibitions refer to actions as instruments leading to strongly undesirable outcomes. In particular, prohibited actions are
+instrumental to outcomes whose undesirability is incommensurably greater than any
+desirable result, including the desire to reduce bad karma. For Man. .dana, this universally undesirable result is the accumulation of bad karma. Additionally, elective duties
+are taken to describe instrumentality relations between actions and results, for those
+actions that neither lead to the reduction nor to the accumulation of bad karma directly.
+Since obligations and elective duties lead to something desirable, they are grouped
+together under the term is..tasādhana, i.e., “instrument to something desirable” (with
+the reduction of bad karma being universally desirable). Prohibitions are actions instrumental to something strictly undesirable, and are for that reason called anis..tasādhana,
+i.e., “instrument to something undesirable” (with ‘an-’ being the Sanskrit equivalent
+to the English prefix ‘un-’).
+Due to Man. .dana’s alternative deontic theory, a language such as employed for
+Prabhākara and Kumārila would be inadequate. Instead of deontic operators, we take
+instrumentality as the basic idea, and use it to define the different deontic concepts.
+Additionally, as Man.d.ana’s deontic reduction depends on the distinction between
+actions as instruments and states of affairs as results, we adopt an action language that
+enables us to differentiate between the two. Hence, the language LM for Man. .dana’s
+logic LMa− combines a language of action with a modal language.
+Let Act be a set of atomic actions δ (such as ‘threshing the rice’). The action
+language LAct is given through the following BNF grammar:
+:: = δ |  |  ∪ 
+with δ ∈ Act. We leave agents implicit due to the fact that Mı̄mām
+. sā philosophers
+in general, and Man.d.ana in particular do not deal with multi-agent interaction. One
+can see the action language LAct as a single-agent action language. The operator −
+indicated by a line over an action formula denotes the complement of an action, and
+
+123
+
+K. van Berkel et al.
+
+∪ is taken to define a disjunction of actions. We use uppercase Greek letters ,  . . .
+to refer to arbitrary actions. Additionally one can define alternative action operators
+such as  ∩  =  ∪  which represents the conjunctive (i.e., joint) performance
+of actions. In what follows, we use ¬ and  interchangeably when denoting the
+negation of an action .
+The language LM for LMa− is defined via the following BNF grammar:
+S ϕ | 
+U ϕ
+ϕ:: = p | dδ | P | R | ¬ϕ | ϕ ∨ ϕ | 
+
+
+
+
+
+with p ∈ Atom and dδ ∈ W itAct . We take Atom as the set of atomic propositions
+p, and W itAct as the set of atomic constants called ‘action-witnesses’ dδ , where dδ
+signifies that ‘the action δ has just been successfully performed’. (Below we find a
+mapping between actions from the action language and action witnesses from the
+logical language.) The other connectives, as well as  and ⊥, are defined as usual.
+Furthermore, the constants P and R witness ‘bad karma is accumulated’ and ‘bad
+S and 
+U to refer
+karma is reduced’, respectively. Last, we take the unary modalities 
+to ‘in all succeeding worlds it holds that’, and to ‘it is universally necessary that’,
+respectively. Their duals S and U are defined as usual.
+We define a translation between LAct and LM :
+• For all δ ∈ Act, t(δ) = dδ
+• For all  ∈ LAct , t() = ¬t()
+• For all ,  ∈ LAct , t( ∪ ) = t() ∨ t()
+The translation between the two languages –which will be useful for defining deontic modalities in terms of instruments– enables reasoning with actions on the object
+language level.
+As an example of a formula from the language LM , consider S(t() → ϕ) which
+reads “at every successor world witnessing the successful performance of action , the
+state of affairs ϕ holds”. Note that when used in combination with actions, the modality
+S
+ may be taken as an indeterministic execution operator in the spirit of Propositional
+Dynamic Logic (PDL) from Fischer and Ladner (1979): “every successful execution of
+, guarantees ϕ”. See van Berkel and Pascucci (2018) for a more extensive discussion.
+Axiomatization
+The logic LMa− is a normal modal logic defined as follows:
+U with:
+Definition 7 Man. .dana’s logic LMa− extends the logic S5 for 
+
+ 
+
+ 
+
+S ϕ → S
+AM 1 S(ϕ → ψ) → (
+ψ)
+ϕ → Sϕ
+AM 2 U
+AM 3 S P → S ¬P
+AM 4 S R → S ¬R
+
+A derivation of ϕ ∈ L in LMa− from a set  ⊆ L (written  LMa− ϕ) is defined
+as usual, see Blackburn et al. (2004). If  = ∅, we say that ϕ is an LMa− -theorem.
+The axiomatization is rather minimal as all axioms not related to the normality of
+the logic can be traced back to nyāyas from common Mı̄mām
+. sā, and, as seen below,
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+the deontic reduction is solely based on Man.d.ana’s theory. AM 2 is a bridge axiom,
+expressing that what holds universally must also hold at any successor world. AM 3
+conveys the Mı̄mām
+. sā principle stating that whenever bad karma is attainable, it is
+also avoidable. AM 4 captures the same property for the reduction of bad karma. Both
+principles are based on the nyāya requiring that all commands must be non-trivial,
+see Freschi (2018).
+
+
+
+
+
+Remark 3 The logic LMa− in Definition 7 differs from the logic LMa in van Berkel et
+al. (2021) because of the absence of axiom (AM 5) S t() → S (t() ∧ (¬R ∨ ¬P))
+in the former. This modification has been triggered by the formalization of the newly
+discovered principle P4, which we will discuss at the end of this section. Axiom
+(AM 5) was supposed to formalize the Mı̄mām
+. sā principle endorsed by Man.d.ana: “an
+action  cannot be an instrument for both the reduction and the increase of bad karma”
+(Viraraghavacharya (1971) on PMS 1.1.2). However, (AM 5) forces this property on any
+possible action, including compound actions: e.g., if the action of shooting someone
+is prohibited, and the action of giving water to a person who needs it is obligatory, this
+axiom excludes any world where the combined action of shooting-someone-with-theright-hand-and-giving-water-with-the-left could happen. The withdrawal of (AM 5) is
+accompanied by a change in the notions of obligation and prohibition (see Definition
+10), allowing for restricted aggregation of obligations and prohibitions in terms of
+instruments.
+Semantics
+Since LMa− is a normal modal logic (cf. Definition 7), we provide a semantic characterization using the simpler relational semantics (w.r.t. the neighbourhood semantics).
+An additional reason for employing relational semantics is that the directed graphs
+of relational semantics explain better Man. .dana’s theory of how actions (seen as transitions between states) may lead to different outcomes, which may or may not be
+deontically desirable.
+Definition 8 An LMa− -frame FM = W , {Wδ : δ ∈ Act}, WP , WR , R S is a tuple with
+W = ∅ a set of worlds w, v, u, . . .. For every dδ ∈ W itAct (with dδ = t(δ)) let
+Wδ ⊆ W be the set of worlds witnessing the successful performance of δ. WP ⊆ W
+and WR ⊆ W are sets of worlds witnessing the accumulation, respectively reduction
+of bad karma. Let R S ⊆ W × W such that the following holds:
+i. ∀w, v ∈ W ((w, v) ∈ R
+/ WP );
+S and v ∈ WP ) implies ∃u((w, u) ∈ R
+S and u ∈
+/ WR ).
+ii. ∀w, v ∈ W ((w, v) ∈ R
+S and v ∈ WR ) implies ∃u((w, u) ∈ R
+S and u ∈
+
+An LMa− -model is a tuple MM = FM , V  where FM is an LMa− -frame and V is
+a valuation function mapping atomic propositional symbols from Atom ∪ W itAct ∪
+{P} ∪ {R} to sets of worlds, which satisfies:
+• V (dδ ) = Wδ for every dδ ∈ W itAct , V (P) = WP , and V (R) = WR .
+U -modality represents the uniSome observations concerning Definition 8: The 
+versal modality and is therefore characterized through an equivalence relation whose
+equivalence class is the set W , i.e., the set of all worlds (cf. the logics of Prabhākara and
+Kumārila). The bridge axiom 2 is therefore guaranteed by the fact that R S ⊆ W × W .
+
+123
+
+K. van Berkel et al.
+
+Moreover we point out that the valuation function V is such that the constants P, R and
+those from W itAct have a fixed evaluation over frames (which allows us to impose the
+desired frame properties involving such constants). Finally, notice the correspondence
+between the frame properties (i)-(ii) in Definition 8 and the axioms (AM 3) and (AM 4).
+Semantic evaluation of formulae is defined as usual:
+Definition 9 Let MM be an LMa− -model and w ∈ W of MM . We define the satisfaction
+of a formula ϕ ∈ LM in MM at w as follows:
+iff w ∈ V (χ ), for any χ ∈ Atom ∪ W itAct ∪ {P} ∪ {R}
+MM , w  χ
+iff MM , w  ϕ
+MM , w  ¬ϕ
+MM , w  ϕ ∨ ψ iff MM , w  ϕ or MM , w  ψ
+ϕ
+iff for all v ∈ W , MM , v  ϕ
+MM , w  U
+iff for all v ∈ W s.t. (w, v) ∈ R
+MM , w  Sϕ
+S , MM , v  ϕ
+Global truth, validity and semantic entailment are defined as usual, see Blackburn et
+al. (2004).
+The logic LMa− is sound and complete with respect to the relational semantics
+defined in Definition 8.
+Theorem 4 (Soundness and Completeness) A formula is a theorem of LMa− if and
+only if it is valid on all LMa− -models.
+Proof See Appendix B.
+Before we turn to the formal analysis of instruments, we point out that it suffices
+to adopt a general notion of the immediate successor relation R
+S , with the idea of
+imposing as few as possible additional properties on this relation. Notice that such
+an immediate successor relation may be refined through imposing intransitivity and
+asymmetry as additional properties. However, as there is no Mı̄mām
+. sā characterization
+of time available to justify such properties, and Man.d.ana’s analysis does not depend
+on inherent properties of time, we omit such refinements here.
+Instruments and Man.d.ana’s deontic reduction
+At the heart of Man.d.ana’s deontic theory lies the reduction of all deontic modalities
+to a uniform notion of instrumentality. Following Man.d.ana, our formal definition of
+instrumentality must satisfy the following criteria: (i) The instrument relation contains three components: an action , serving as the instrument; a state of affairs ϕ,
+representing the outcome of ; and a state of affairs χ defining the circumstances in
+which  functions as an instrument for bringing about ϕ. (ii) The circumstances χ
+must be meaningful which in Mı̄mām
+. sā terms means that χ must be possible in the
+broadest sense (i.e., not inconsistent). Moreover, the agent in question must have a
+proper choice to execute action  when the appropriate circumstances χ occur. We
+split choice into a positive and negative component: (iii)  can be performed by the
+agent and (iv) the agent can refrain from performing . For a motivation of i–iv, see
+Śabara on PMS 6.1 in Śubbaśāstrı̄ (1934). Hence, we take the defined instrumentality
+operator I(/ϕ/χ ) to read:
+“ is an instrument for guaranteeing ϕ in circumstances χ ” iff
+“(i) If circumstance χ holds, performance of  guarantees ϕ, (ii) χ is possible,
+and if χ holds, both (iii)  is possible and (iv)  is possible.”
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+The corresponding formal definition, based on (i)-(iv), is given in Definition 10.
+On the basis of the above, we can define Man.d.ana’s reduction of the various command types to statements of instrumentality: prohibited and obligatory actions are
+defined in terms of those actions being instrumental to the outcome of bad karma
+(denoted by P), and the reduction of bad karma (denoted by R), respectively. Elective
+commands are actions instrumental to outcomes that are neither P nor R. Additionally,
+we need to ensure that the following Man. .dana principle, which applies to obligations and prohibitions, is satisfied: “an action  cannot be an instrument for both the
+reduction R and the increase P of bad karma” (cf. Remark 3). This is done by introducing an additional clause requiring that the action in question is not simultaneously
+instrumental to the accumulation, respectively reduction, of bad karma. We thus have
+that an action is obligatory (prohibited) if and only if it is an instrument for reducing
+(accumulating) bad karma and at the same time the action is not an instrument for
+accumulating (reducing) bad karma.
+
+ 
+
+
+
+Definition 10 Man. .dana’s notion of instruments in LMa− is defined as:
+U (χ → 
+S (t() → ϕ))
+∧
+I(/ϕ/χ ) := (i) 
+U
+χ
+∧
+(ii)
+U (χ → S t())
+∧
+(iii) 
+U (χ → S ¬t())
+(iv) 
+Man. .dana’s reduction of obligations, prohibitions and elective duties in LMa− :
+O(/χ ) := I(/R/χ ) ∧ ¬I(/P/χ )
+F(/χ ) := I(/P/χ ) ∧ ¬I(/R/χ )
+E(/ϕ/χ ) := I(/ϕ/χ ) with ϕ LMa− P and ϕ LMa− R
+The side condition on E(././.) in Definition 10 ensures that results explicitly
+described by the command do not directly entail the accumulation or reduction of
+bad karma. However, indirectly this is allowed. We will see this when analyzing the
+śyena controversy in Sect. 4. Last, we point out that obligations O(/χ ) could be
+U (χ → 
+S (t() → P)) due to the overlapping
+equivalently defined as I(/R/χ ) ∧ ¬
+clauses (ii)-(iv) of the definition of instruments in I(/R/χ ) and I(/P/χ ). This is
+similar for prohibitions. The above definitions for the three command types ensure that
+Vedic actions can never be instrumental to both the reduction and the accumulation of
+bad karma (with electives leading to neither).
+Remark 4 In LMa− , we define commands as having a state of affairs as their condition.
+In addition, due to the translation t from the action language to the object level language
+LM , we can express prescriptions as “offer to Agni once you have offered to Soma”,
+having as a condition an action that temporally precedes the prescribed action. This
+sentence corresponds to O(Agni/t(Soma)), where t(Soma) is actually the state of
+affairs of witnessing that “the Soma offering has just been performed”.
+In what follows, we show that important Mı̄mām
+. sā properties hold for the derived
+deontic operators and that the Mı̄mām
+sā
+principles
+adopted by Man.d.ana are LMa− .
+theorems.
+
+123
+
+K. van Berkel et al.
+
+Irreducibility
+Recall that for Mı̄mām
+. sā authors, obligations, prohibitions and electives are reciprocally irreducible, see Lellmann et al. (2021) and Freschi and Pascucci (2021). Man.d.ana
+also adopts this view by limiting the type of results of the instruments corresponding to the three command types. We can easily see that Definition 10 preserves this
+property. In addition, in Man.d.ana’s account the elective operator E receives an additional argument as compared to the operators employed in the logics LPr+ and LKu+ .
+The reason for it is the expressivity of the language LM ; indeed, as a consequence
+of the employed action language we can distinguish between variables representing
+the eligibility condition of the command (i.e., the desire or particular circumstances)
+and variables representing the purpose served by the instrument (i.e., the object of the
+desire).
+Contingency
+For Mı̄mām
+. sā, actions occurring in Vedic commands must be meaningful (cf. ŚBh
+on PMS 6.1, Śubbaśāstrı̄ 1934). An action is meaningful when an agent can perform
+the action as well as refrain from performing it. The property of meaningfulness of
+actions is expressed via the following LMa− -valid formula, which is a consequence
+of clauses (iii) and (iv) of Definition 10:
+
+
+
+
+I(/ϕ/χ ) → U
+(χ → ( S t() ∧ S ¬t()))
+where either ϕ ∈ {P, R} or (ϕ  P and ϕ  R). That is, the above holds for all three
+command types. In deontic logic this property is known as the contingency principle,
+see Anderson and Moore (1957) and von Wright (1951).
+For obligations and prohibitions the property is also implied by axioms (AM 3)
+and (AM 4), ensuring that the accumulation, respectively reduction, of bad karma can
+always be avoided. That is, in the light of these axioms, condition (iv) of instruments
+(Definition 10) is admissible for obligations and prohibitions, but remains necessary
+for ensuring meaningfulness of actions involved in elective duties. See van Berkel et
+al. (2021) for a discussion.
+No impossible commands
+Although the logic LMa− does not contain a D-axiom for deontic consistency, the
+following formula is in fact LMa− -valid:
+¬(F(/χ ) ∧ F(/χ ))
+This valid formula corresponds to the Mı̄mām
+. sā principle: “It is impossible that the
+Vedas tell you that you’ll fall (i.e., be reborn in hell) both if you do something and if you
+don’t do it” (Viraraghavacharya 1971, p. 32). The quote illustrates the impossibility of
+the Vedas to give contradictory commands. The formula is valid due to the definition of
+instrumentality together with axiom (AM 3). We obtain a similar LMa− -valid formula
+expressing this property for obligations:
+¬(O(/χ ) ∧ O(/χ ))
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+As desired, the property does not hold for elective duties; this follows from the fact
+that these duties lead to worldly results on which no additional property is imposed
+(see Definitions 7 and 10).
+Furthermore, the logic LMa− satisfies the Mı̄mām
+. sā principle that obligations and
+prohibitions are mutually exclusive, namely, no action  can be both obligatory and
+prohibited (cf. the principle of ‘half-hen’ mentioned in Sect. 3.1). This is expressed
+by the following formula which is valid in LMa− :
+¬(O(/χ ) ∧ F(/χ ))
+The property is guaranteed by Definition 10. The way in which obligations and
+prohibitions are defined implies that, in Man. .dana’s language,  cannot at the same
+time be an instrument for the reduction and for the accumulation of bad karma. Still,
+from a semantic perspective, LMa− allows for situations where we end up at a world
+at which both P and R hold after the execution of some action  (cf. Remark 3).
+However, in those cases Definition 10 ensures that this action  is neither obligatory
+nor prohibited.
+Mı̄mām
+. sā principles
+The logics of Prabhākara and Kumārila are built upon four principles (P1)-(P4). Since
+Man. .dana conceptually deviates from the Mı̄mām
+. sā tradition, we investigate whether
+those principles are preserved in his deontic reduction. To address this question, we first
+reformulate those principles in the language of LMa− , starting with (P1)-(P3). Observe
+that the Mı̄mām
+. sā principles we are interested in are postulated for commands only.
+Hence, we rewrite them in terms of instruments for the three command types:
+U (t() → t())) → I(/ϕ/χ ) such that ( ) holds
+p1 (I(/ϕ/χ ) ∧ 
+U (ϕ → ¬ψ)) → ¬I(/ψ/χ ) such that ( ) holds
+p2 (I(/ϕ/χ ) ∧ 
+U (χ  ≡ χ )) → I(/ϕ/χ  ) such that ( ) holds
+p3 (I(/ϕ/χ ) ∧ 
+with ( ) imposing that either ϕ ∈ {P, R} or (ϕ LMa− P and ϕ LMa− R)
+
+The condition ( ) ensures that the three properties are defined for obligations,
+prohibitions and elective duties. Principle (p1) is not an LMa− -valid formula (it is
+straightforward to construct a counter-model) as it should be: instrumentality is a
+notion of sufficient means, not of necessary means (as expressed in (P1)). Man.d.ana
+seems to be aware of this consequence. To preserve the property expressed by (P1),
+Man. .dana explains the role of necessary preconditions independent of instrumentality.
+Namely, Man. .dana’s account of the universally desired reduction of bad karma explains
+that, from a rational point of view, no agent would be willing to omit the actions 
+serving as necessary preconditions for other obligatory actions , even though the
+necessary conditions  themselves are not sufficient (hence instruments) for reducing
+bad karma. Principle (p2) is an LMa− -valid formula and follows from the Man.d.ana
+property that instrumental actions must be meaningful (thus leading to meaningful
+outcomes). Last, principle (p3) is LMa− -valid, due to the fact that the universal necesU is a normal modal operator. The additional principle (P4), not present
+sity modality 
+in the logics defined in van Berkel et al. (2021), expresses a restricted form of aggregation: (P4) ‘If two fixed duties are prescribed and compatible, their conjunction is
+obligatory as well’. Recall that the logics of Prabhākara and Kumārila needed to be
+
+123
+
+K. van Berkel et al.
+
+extended in order to satisfy (P4). To formalize (P4) in LMa− we are confronted with
+a choice: do we take ‘compatible’ as a global notion (referring to U
+) or a local notion
+(referring to S)? Observe that the logics LPr+ and LKu+ are not expressive enough to
+make this distinction, i.e., they only allow for a global notion. In LMa− we then obtain
+two formalizations of (P4):
+
+
+
+
+p4a ( U (t() ∧ t()) ∧ I(/ϕ/χ ) ∧ I(/ψ/χ )) → I( ∩ /ϕ ∧ ψ/χ )
+U (χ → ( S (t() ∧ t())) ∧ I(/ϕ/χ ) ∧ I(/ψ/χ )) → I( ∩ /ϕ ∧ ψ/χ )
+p4b (
+
+
+
+
+
+
+
+
+
+(p4a) states that the two actions are not contradictory, whereas (p4b) expresses the
+stronger reading of compatibility stating that whenever the circumstances χ hold the
+two actions are compatible. Formalization (p4a) is not an LMa− -valid formula. The
+local interpretation of P4, expressed by (p4b), is instead valid in LMa− . An intuitive
+explanation for this is: since ϕ, respectively ψ, is propagated at all worlds that witness
+performances of , respectively , both ϕ and ψ are also propagated at those worlds
+witnessing  ∩ . The fact that  ∩  is possible, together with the fact that S ¬t()
+U χ →
+S ¬t( ∩ ) holds, which is a necessary
+implies S ¬t( ∩ ), ensures that 
+condition for instrumentality (cf. the meaningfulness requirement and the notion of
+‘refraining from’). Property (p4b) holds for instruments in general, and thus also for
+commands defined in terms of them. For instance, we obtain the following LMa− -valid
+U (χ → ( S (t() ∧ t())):
+formulae for obligations, with θ = 
+(θ ∧ O(/χ ) ∧ O(/χ )) → O( ∩ /χ )
+This property also holds for prohibitions, i.e., the formula (θ ∧F(/χ )∧F(/χ ))
+→ F(∩/χ ) is LMa− -valid. Recall that in Mı̄mām
+. sā, principle (P4) is only adopted
+for obligations, and therefore likewise in the logics for Prabhākara and Kumārila. The
+reason why there is no such distinction in Man.d.ana’s logic, is that the principle is
+approached from the perspective of instruments instead of commands. Namely, in
+Man.d.ana’s reduction the three command types are just instruments, whose possible
+joint performance gives rise to another instrument. On this general level, there is no
+difference between aggregating consistent obligations or prohibitions.
+Related logics
+The logics in this article are tailored to the deontic theories of the respective Mı̄mām
+. sā
+authors. This also holds for Man. .dana, for whom we introduced a logic which reflects
+his theory; below we point out similarities and differences between LMa− and related
+existing logics.
+Since Man.d.ana’s elementary concepts are actions and outcomes, we adopted a
+PDL-like language (Fischer and Ladner (1979); Meyer (1988)). For our purposes,
+a minimal action-language suffices using negation, disjunction, and conjunction. We
+have therefore followed the approach in van Berkel and Pascucci (2018) –dealing with
+Von Wright’s concept of instrumentality– which introduces this minimal language
+reducing action-modalities to action constants. Despite its simplicity and in contrast
+with PDL, this language allows for notions of instruments that, for instance, take
+actions as preconditions. In van Berkel et al. (2020) a similar approach was adopted for
+a deontic setting. There, instruments were used, not as a means for reducing deontic
+operators, but as a refinement for talking about instruments that are obligatory or
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+forbidden. An alternative approach is that of BDI (Belief-Desire-Intention) logic see
+Meyer et al. (2015) due to its connection to means-end reasoning (see also Hughes et
+al. (2007)). However, such logics do not fully accommodate the required distinction
+between actions and outcomes as in van Berkel and Pascucci (2018).
+To reason about bad karma, we adopted an Andersonean reduction to deontic logic
+(Anderson and Moore 1957): “ϕ is obligatory iff ¬ϕ necessarily implies a sanction”. To
+avoid problems, Castañeda (1972) proposed to use violations instead of sanctions. An
+Andersonean reduction was adapted by Meyer (1988) in a PDL-like setting: “an action
+is obligatory iff all performances of its complement lead to a violation”. Similarly,
+Man. .dana can be seen as a reductionist of deontic reasoning: every Vedic command is
+an instrumentality statement about actions leading to states of affairs, sanctions and
+rewards. Kanger (1971) defined obligations using positive constants: “ϕ is obligatory
+iff in the good world ϕ holds”. A major difference between Kanger’s approach and
+Man. .dana’s, is that the former takes ϕ as a necessary condition for the ‘good world’
+whereas for Man.d.ana ϕ is a sufficient condition for ‘reducing bad karma’.
+The Action Deontic Logic (Giordani and Canavotto (2016)), used in Guhe (2021)
+to formalize Gaṅgeśa’s solution to the śyena controversy (see Sect. 4.3), shares certain
+similarities with LMa− . This modal logic distinguishes actions from results, employs a
+universal necessity modality, as well as a successor modality. The logic also adopts an
+Andersonean reduction. Although there is the potential of defining Man.d.ana’s conception of instruments, this logic has a more complex action language and axiomatization
+that would be an overkill compared to the relatively simple logic needed for Man.d.ana,
+baring the risk of imposing unwanted conditions. Furthermore, it misses some desired
+notions such as a “badness” constant.
+
+4 There: Solutions to the śyena Controversy
+The introduced logics enable us to highlight the underlying structure of the reasoning
+about duty in the three main authors of the Mı̄mām
+. sā school. Here we apply them to
+the famous śyena controversy, which proved to be a challenge for many Mı̄mām
+. sā
+scholars, in order to reconstruct and formally verify the different solutions provided
+by Prabhākara, Kumārila and Man.d.ana.
+The śyena is a one-day long ritual in which the Soma beverage is offered. Its putative
+result is the death of the sacrificer’s enemy. The controversy is due to the fact that the
+śyena appears to be prescribed in the Vedas, that also prohibits to harm any living
+being (note the similarity with the paradoxes in Sect. 5.1). The śyena controversy in
+a nutshell8 :
+(A) The one who desires to kill their enemy should sacrifice with the śyena
+(B) One should not harm any living being
+(C) Performing śyena implies causing someone’s death
+(D) Causing someone’s death implies harming
+8 (A) and (B) are direct translations from Sanskrit, whereas (C) and (D) are derived from Mı̄māmsā
+.
+
+arguments about the śyena.
+
+123
+
+K. van Berkel et al.
+
+We use LKu+ , LPr+ and LMa− to show the consistency of the solutions to the
+controversy for Prabhākara, Kumārila, and Man. .dana and clarify their explanations.
+All the authors agree that the śyena should not be performed, but they disagree on
+the reasons underlying it. Drawn from the mathematical models satisfying the formal
+representation of the controversy, the explanations turn out to be faithful to those found
+in Mı̄mām
+. sā texts.
+Before discussing the various solutions we note that Mı̄mām
+. sā authors agree on
+the fact that śyena is an elective sacrifice (A) and that the command to not harm any
+living being (B) should be interpreted as a prohibition.
+4.1 Prabhākara’s and Kumārila‘s view
+We discuss the solutions of Prabhākara and Kumārila together, the logic LPr+ being
+a subset of LKu+ . Sentences (A)-(D) of the controversy are formalized in LPr+ as
+follows:
+(A P ) O(Śy/des_kill)
+U (Śy → death)
+(C) 
+(B) F(harm/)
+U (death → harm)
+(D) 
+while the formalization of the sentences (B)-(D) in LKu+ is the same, the conditional
+obligation (A P ) is replaced in Kumārila’s logic by the following:
+(A K ) E(Śy/des_kill)
+The models M P and M K demonstrating the mutual satisfiability of the (formalization of the) sentences (A P ), (B), (C), (D) in LPr+ and (A K ), (B), (C), (D)
+
+Fig. 1 Models M P and M K satisfying the śyena controversy. Worlds wi ∈ ||harm||, where (B) is violated,
+P (w ) (expressing A and A , resp.)
+are coloured grey, and for (||Śy||, ||des_kill||) ∈ NEK (wi ) = NO
+i
+P
+K
+the elements are indicated by arrows from each wi ∈ ||des_kill|| to each w j ∈ ||Śy||.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+in LKu+ , respectively, are depicted in Fig. 1. They are defined as follows: W P
+= W K ={wi | 1 ≤ i ≤ 8} s.t. ||harm|| = V (harm)={w2 , w3 , w4 , w6 , w7 ,
+w8 }, ||death|| = V (death) = {w3 , w4 , w7 , w8 }, ||Śy|| = V (Śy) = {w4 , w8 },
+||des_kill|| = V (des_kill) = {w5 , w6 , w7 , w8 } (with V P = V K = V ),
+NFP (wi ) = NFK (wi ) = {(X , Y ) | X ⊆ {w2 , w3 , w4 , w6 , w7 , w8 }, Y = W },
+NOP (wi ) = NEK (wi ) = {(V , Z ) | {w2 , w6 } ⊆ V , Z = {w5 , w6 , w7 , w8 }} and
+NOK (wi ) = ∅.
+In these models there is always at least one world in which no command is not
+followed, i.e., violated (we say that a command O(ϕ/ψ) or a weak injunction E(ϕ/ψ)
+is not followed if ψ is satisfied, but ϕ is not and that F(ϕ/ψ) is not followed when
+both ϕ and ψ are satisfied). For Prabhākara this world is w1 , whereas for Kumārila
+these are w1 and w5 since (A K ) has no deontic force. The model formally shows how
+the statements, that appear to be conflicting in natural language, do not give rise to
+inconsistencies for any of the two authors.
+Although the logics LPr+ and LKu+ are similar, they lead to different solutions to the
+śyena controversy. Kumārila’s solution relies on the distinction between obligations
+and statements prescribing elective sacrifices, which are mutually independent: in
+case of conflict with a prohibition, elective sacrifices can be omitted without risk, thus
+avoiding the violation of the prohibition.
+In contrast, in Prabhākara’s logic the two neighbourhoods associated with (A P ) and
+(B) are not independent: i.e., condition (iv) of Definition 2 excludes the possibility that
+the same neighbourhood of a world represents both a prohibition and an obligation.
+However, since the eligibility conditions of the two commands do not coincide, we
+have that at world w1 —where one does not desire to kill one’s enemy—no command
+is violated. Since desires are interpreted by Prabhākara as irreversible decisions—i.e.,
+for Prabhākara the desire to kill amounts to a decision to kill—his solution is a case
+of contrary-to-duty (CTD) reasoning: namely, the injunction to perform the śyena
+represents an obligation taking effect when a violation (the decision to cause a death)
+has occurred. Prabhakara indeed explains that the obligation to perform śyena only
+applies to people who are in the sub-ideal eligibility condition of wishing the death
+of their enemy. Thus, in ideal eligibility conditions, no one would wish the death of
+their enemy and would therefore not be eligible to perform the śyena. By contrast, if
+one is in the relevant sub-ideal eligibility condition, then the duty to perform the śyena
+becomes incumbent upon one.
+Remark 5 Although (B) was interpreted in Ciabattoni et al. (2015) as a negative obligation, the resulting model of the śyena controversy is very similar to M P . It also
+explains Prabhākara’s claim that “the Vedas do not impel one to perform the malevolent sacrifice śyena, they only say that it is obligatory”. This claim, which implies that
+a Vedic obligation does not necessarily impel, was wrongly considered meaningless,
+e.g., in Stcherbatsky (1926).
+
+123
+
+K. van Berkel et al.
+
+Fig. 2 The śyena model MM . Arrows represent the relation R S and W = {w1 , w2 , w3 }, WSy =
+Wharm = WP = {w2 }, WR = ∅, V (des_kill) = {w1 } and V (death) = {w2 }, and R
+=
+S
+{(w1 , w2 ), (w1 , w3 ), (w2 , w2 ), (w2 , w3 ), (w3 , w2 ), (w3 , w3 )}.
+
+4.2 Man.d.ana’s View
+
+
+
+
+
+
+
+
+
+
+
+
+
+In what follows, we use this font to denote propositional atoms, whereas we use
+this font to single out actions. The śyena controversy can be formalized in LMa− as
+follows:
+(A M ) E(Śy/death/des_kill) ≡ I(Śy/death/des_kill)
+(B M ) F(harm/) ≡ I(harm/P/) ∧ ¬I(harm/R/)
+U (t(Śy) → death)
+(C M ) 
+U (death → t(harm))
+(D M ) 
+The following model MM shows the consistency of (A M )-(D M ) in LMa− : MM =
+FM , V , with W = {w1 , w2 , w3 }, WSy = Wharm = WP = {w2 }, WR = ∅,
+V (des_kill) = {w1 } and V (death) = {w2 }, and R S = {(w1 , w2 ), (w1 , w3 ),
+(w2 , w2 ), (w2 , w3 ), (w3 , w2 ), (w3 , w3 )}. Figure 2 represents this model graphically.
+U (des_kill → 
+S (t(Śy) → death)), and M
+It is the case that MM  
+M 
+U
+U des_kill. Furthermore, we have M
+M  (des_kill → S t(Śy)) and also
+U (des_kill →
+S ¬t(Śy)). So all the conditions defining instruments (cf.
+MM  
+Definition 10) are satisfied, and thus we have that MM  I(Śy/death/des_kill)
+(sentence (A M )). Similarly, it can be verified that indeed MM also satisfies sentences
+(B M ), (C M ) and (D M ).
+What is more, the assumptions (A M ), (C M ) and (D M ) entail that, in fact, the śyena
+(des_kill → S(t(Śy) →
+is prohibited; indeed these sentences imply that MM  U
+(des_kill → S t(Śy)), and
+P)). A M implies that MM  U des_kill, MM  U
+U (des_kill →
+also MM  U
+(des_kill → S ¬t(Śy)). Furthermore, MM  ¬(
+S
+(t(Śy) → R))), because WR = ∅. Hence, all conditions of instrumentality in the
+definition of prohibition are satisfied and we have that MM  F(Śy/des_kill).9
+For Man.d.ana then, there is a dilemma; it is true that “if you desire to kill your
+enemy, you ought to sacrifice with the śyena”, but also “if you desire to kill your
+enemy, you are prohibited from performing the śyena”. He solves this dilemma not on
+a normative level, but by appealing to the agent’s rationality. Man.d.ana argues that the
+śyena should not be performed, because even though it provides the worldly reward
+of the death of one’s enemy, this reward is not appealing enough compared to the
+accumulation of bad karma which always necessarily accompanies the śyena.
+9 Note that the conclusion F (Śy/des_kill) is not a Vedic prohibition; there is no such statement in the
+
+sacred texts. On a derived level, it is possible for Man.d.ana to have electives and prohibitions of the same
+actions, without having inconsistency. See Remark 1.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+As illustrated by the śyena controversy, Man.d.ana distinguishes between two kinds
+of desires: worldly desires (such as desiring the death of one’s enemy) and karmadesires (the desire to diminish one’s accumulated bad karma and the desire not to
+accumulate bad karma). According to Man. .dana the last kind of desire is necessarily
+present for any rational being, and hence does not need to be explicitly stated. Whereas
+Man. .dana does not make a distinction between types of worldly desires (which are
+either present or absent), he does make a distinction between worldly desires and
+karma-desires. Our formalization mirrors this, as P and R define obligation and prohibition, and worldly desires define elective duties. Additionally, Man. .dana distinguishes
+between the strength of worldly desires and karma-desires. This is made apparent in
+the informal discussion of the śyena controversy above, where Man. .dana looks at the
+distinction in strength of these two types of desires only for the purpose of resolving the apparent decision dilemma of the śyena controversy: no rational agent would
+prefer worldly desires over karma-desires in case of conflict.
+4.3 Other Perspectives on śyena
+The debate around the śyena controversy is not limited to the three authors that we have
+analyzed. The topic has indeed been thoroughly investigated in Sanskrit philosophy
+for more than two millennia, and many more (different) solutions have been provided;
+some of the most important ones are briefly discussed below, in an informal way. The
+reader may recognise that much work is still needed to be done unearth the logical
+background for each of these authors/schools, whose positions are recalled below, in
+chronological order.
+Position of the Sāṅkhya school
+The Sāṅkhya school is mentioned as an opponent in Mı̄mām
+. sā texts. According to
+Sāṅkhya, the śyena should not be performed, because not all the Vedic commands
+should be fulfilled, in particular the ones clashing with prohibitions should not be
+fulfilled. In a logic formalizing this position, prohibitions should have a stronger
+deontic value than prescriptions; the latter should only be followed in the absence of
+clashes. The specific properties of these deontic operators remain to be investigated
+on the basis of relevant Sanskrit texts.
+Śabara’s position
+Śabara (around 5th c.CE) is the author of a fundamental text of Mı̄mām
+. sā, accepted
+by Kumārila, Prabhākara and Man. .dana. According to him, the śyena should not be
+performed, because it is in conflict with the overall purpose of the Veda (anartha).
+Thus, the Veda appears to prescribe mainly things which conduce to the fulfilment of
+human purposes in harmony with the overall purpose of the Veda, but occasionally
+also things that clash with the Vedic purpose. The latter should be disregarded. As
+in common Mı̄mām
+. sā, Śabara assumes that the Veda is overall consistent, and that
+seeming conflicts are due to an error in one’s interpretation and can therefore be
+explained away through an accurate interpretation. Note that for Śabara the śyena
+should not be performed, because it clashes with the overall purpose of the Veda (e.g.,
+avoiding violence), whereas for Kumārila only its result does. A logic formalizing
+
+123
+
+K. van Berkel et al.
+
+Śabara’s reasoning in the case of conflicting commands should filter out those which
+clash with the overall purpose of the Veda. The latter concept seems hard to formalize,
+since it is not directly spelt out. In turn, it is identifiable as the purpose conveyed by
+Vedic prescriptions once one has eliminated localised cases of conflict.
+Veṅkat.anātha’s position
+Veṅkat.anātha’s traditional dates are 1269–1370. He reconfigured the school of
+Viśis.t.ādvaita Vedānta as a unitary school of Vedānta and Mı̄mām
+. sā. Accordingly,
+he wrote a Mı̄mām
+. sā treatise in which he disagrees with the interpretations of Śabara
+and of all the authors following him and reinterprets Mı̄mām
+. sā in a theistic way.
+According to him, the śyena should be performed if one is already in the controversial
+position of desiring to kill one’s enemy, because the śyena will cause less suffering to
+the enemy about to be killed and less karmic penalty to oneself. Moreover, in case a
+person is about to cause major damages, performing the śyena will even be obligatory.
+Thus, like in Man. .dana one is invited to consider costs and benefits attached to the performance of the śyena, but this is seen as the best solution if one really needs to kill an
+enemy, for instance if one needs to stop someone who is about to perpetrate a murder.
+Underlying principles: The whole Veda is here interpreted as God’s will. Hence, it
+cannot contain any part to be just disregarded (as in Śabara) or not-to-be performed
+(as in Kumārila, Man. .dana and Prabhākara). Rather, some parts of it may come to use
+only in extremely exceptional situations, as the less evil solution. A logic formalizing
+Veṅkat.anātha should have features of both Man. .dana’s logic (the cost benefit approach)
+and Prabhākara’s (the handling of contrary-to-duties commands).
+Gaṅgeśa’s solution
+Gaṅgeśa is generally credited with the foundation of the Navya Nyāya school of
+philosophy, which implements a metalanguage to describe and represent the relations
+among the terms of a syllogism according to the school of Nyāya. This metalanguage
+and the Navya Nyāya approach in general has been very influential in the methodology
+of Sanskrit philosophy after the 13th c. Following Man. .dana, Gaṅgeśa recognises a
+prescription as communicating three elements, namely: 1. the action prescribed is the
+means to a desired end (as in Man. .dana); 2. the action prescribed is realisable by oneself
+(as in Man.d.ana); 3. the action prescribed will lead to more benefits than disadvantages
+(only implicit in Man.d.ana). The performance of śyena should be avoided, because it
+satisfies 1 and 2, but it violates 3. Gaṅgeśa’s position was formally analyzed in Guhe
+(2021) using Action Deontic Logic (Giordani and Canavotto (2016)). Note that in
+contrast with our approach that attempts to formalize the various authors by extracting
+logics from the original texts, Guhe adapted a ready-made logic and applied it to Navya
+Nyāya discussions of the śyena controversy.
+Later solutions
+More recent and contemporary authors, like the 20th c. U.T. Vīrarāghavācārya, discuss
+the śyena in a new context, namely that of preventing acts of violence. They explain
+that the śyena is justified in case an enemy is ātatāyin, i.e., ready to attack. This point
+of view would also solve the seeming problem of the Vedas prescribing a sacrifice that
+should not be performed, by explaining that its performance is restricted to specific
+cases of self-defence or defence of others. This position is not discussed by the earlier
+authors presented in the preceding sections.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+5 Back: Deontic Paradoxes in Mı̄mām
+. sā Logics
+In deontic logic, paradoxes are the driving force for defining new systems, and serve
+as sanity checks for existing ones. The paradoxes allow to identify and underline what
+(intuitively) should or should not hold in a logic. They usually consist of (un)derivable
+formulas which are counterintuitive in a common-sense reading. The word “paradox”
+might be too strong, and arguably many of the considered problems are not paradoxes
+per se. Although in the literature denoted as such, the reader is encouraged to view
+them as dilemmas or puzzles.
+This section analyses how the logics developed for the three Mı̄mām
+. sā authors deal
+with well known deontic paradoxes. We consider standard paradoxes which relate
+to actions rather than only states of affairs (an example of the latter are the cottage
+regulations in Prakken and Sergot (1996)). For a structured analysis of the paradoxes
+we group them into paradoxes of conditionals, by which we mean puzzles related
+to issues arising from conditional norms, such as Contrary-To-Duties (CTDs) and
+exceptions, and paradoxes of logical properties, which arise from properties of the
+deontic systems themselves, such as axioms or inference rules.
+We start by pointing out some characteristics of our logics: (i) for Mı̄mām
+. sā, negative obligations and prohibitions are two distinct concepts (contrary to common
+approaches in deontic logic) and (ii) duties are either obligations or electives, the
+distinctive fact of the latter being the presence of a desire.
+Note that in our systems, having both obligation and prohibition as primitives allows
+us to re-think the paradoxes, and to analyse them in multiple ways, each with its own
+outcome; this contrasts with the usual10 approach to deontic logic in which obligations
+and prohibitions are interdefinable.
+Recall that Kumārila’s logic LKu+ is a proper extension of Prabhākara’s logic LPr+
+and the perspectives of the two authors only differ on the interpretation of elective
+sacrifices. As the additional operator E(·/·) of Kumārila’s logic is not applicable to
+the analysed paradoxes (none of them are conditional on desires), we discuss Kumārila’s and Prabhākara’s possible interpretations of the paradoxes as a single point of
+view.
+5.1 Paradoxes of Conditionals
+Paradox 1 (Chisholm) Consider the following four sentences:
+1 You ought to go to the assistance of your neighbours
+2 If you go to the assistance of your neighbours, you ought to let them know that you
+are coming
+3 If you do not go to the assistance of your neighbours, you ought to not tell them
+that you are coming
+4 You are not going to the assistance of your neighbours
+In SDL these sentences are either mutually inconsistent, or not mutually independent. Discussed by Chisholm (1963), this paradox represents the turning point
+10 A notable exception is Talmudic logic, see Abraham et al. (2011).
+
+123
+
+K. van Berkel et al.
+
+in deontic logic from monadic to dyadic operators. It is indeed traditionally solved
+by introducing a dyadic obligation operator. This results in CTD reasoning, where
+obligations have different grades. First, the primary obligation is in effect (sentence
+1), and then the secondary obligation comes into effect when in a world of violation
+(sentence 3).
+Paradox 2 (Gentle Murder (GMP)) In many deontic logic systems, the following four
+sentences allow to derive the obligation to kill:
+1 You ought not kill
+2 If you kill, you ought to kill gently
+3 Killing gently is killing
+4 You do kill
+The GMP (also called Forrester’s Paradox) was originally introduced as a stronger
+variant of the Good Samaritan Paradox in Forrester (1984) (which we will discuss
+in Sect. 5.2), but later seen as a classic case of CTD reasoning. This paradox shows
+that not all CTD reasoning can be resolved by introducing temporal distinctions (as it
+would be the case of Chisholm’s Paradox). Killing and killing gently should indeed
+occur simultaneously.
+Paradox 3 (Considerate Assassin Paradox (CAP)) The paradox consists of the following sentences:
+1 You should not kill the witness
+2 If you kill the witness, you should offer him a cigarette
+3 You should not offer cigarettes
+4 Killing without offering a cigarette and vice versa are possible
+5 You kill the witness
+where 1 and 2 come from the same normative code (mafia rules), whereas 1 and 3
+come from a different code (moral).
+The above paradox was introduced by Prakken and Sergot (1996). In contrast with
+the previous paradoxes, it combines two normative sources. We thus get that 2 is a
+CTD to 1, and also 2 is in conflict with 3. The authors claim that this is precisely what
+we want: a system which makes 2 and 3 inconsistent, as they are unrelated obligations.
+Alternatively, if we regard 2 as an exception to 3, we need some nonmonotonicity to
+adequately deal with this scenario. So this paradox allows us to do a double-sanitycheck. First, we can verify if sentences 1,2,4,5 are consistent in our logics, and in a
+second step we can see if adding 3, the exception sentence, makes them inconsistent.
+Prabhākara and Kumārila
+From their perspectives, all dilemmas related to representing conditionals are similar
+to the case of śyena (cf. Sect. 4). For the GMP, this similarity is extended even to the
+content of the sentences, with the difference between śyena and GMP being the fact
+that the condition of killing someone is not a desire, and the lack of statement 4 in the
+śyena case. Hence we consider in detail only the statements of Chisholm’s Paradox
+and informally discuss the CAP. The sentences involved in Chisholm’s paradox can
+be formalized as:
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+1 O(go/) or F(¬go/)
+2 O(tell/go) or F(¬tell/go)
+3 O(¬tell/¬go) or F(tell/¬go)
+U ¬go
+4 
+We observe that, by axioms (AP 3), and (AP 4), formalizing sentences 1, 2, 3 as either
+obligations or prohibitions does not generate different outcomes in terms of conflicts
+between commands. Therefore, we use the most natural interpretation of the sentences,
+as “positive” commands, i.e., obligations.
+Unlike in the śyena controversy, we have the additional assumption that a violation
+U ¬go). The use of U
+ represents the fact that worlds
+has necessarily already occurred (
+free of violations, where the conditions for the CTD obligation (O(¬tell/¬go)) do
+not hold, are not taken into account. Still, statements 1–4 are not mutually inconsistent.
+Remark 6 Having in the logics the rule of Deontic Detachment (DD) and Factual
+Detachment (FD) would lead to contradictions in CTD scenarios; these rules, in case
+of dyadic deontic operators, can be formalized as follows:
+O(ϕ/θ ) O(θ/ψ)
+[DD]
+O(ϕ/ψ)
+
+O(ϕ/ψ) ψ
+[FD]
+O(ϕ/)
+
+Indeed, using DD we can derive O(tell/) from O(tell/go) and O(go/),
+whereas FD allows us to derive O(¬tell/) from O(¬tell/¬go) and U
+¬go.
+DD and FD are not included in LPr+ or LKu+ on purpose. The main reason for
+rejecting the former is the fact that Mı̄mām
+. sā authors consider the duties to perform
+a sacrifice to be conditional only on states of affairs that cannot be prescribed, such
+as basic desires or external events whose occurrence cannot be enjoined to the agent,
+like a solar eclipse. The DD principle is also not applicable to the specific duties
+within a sacrifice, which could be conditioned on actions, because it would lead to
+the unwanted consequence of altering the sequence of enjoined duties (e.g., “Offer to
+Agni once you have offered to Soma”, “Offer to Soma after having milked the cow”).
+As for FD, although a restricted form allowing to derive O(ϕ/) from O(ϕ/ψ) and
+U
+ψ would not give rise to inconsistencies in LPr+ or LKu+ , there are good reasons for
+not detaching the content of a command from its conditions in Mı̄mām
+. sā logics. As a
+standard example, given the command “If one desires to kill their enemy, they should
+sacrifice bewitching with the śyena” and one’s desire to kill one’s enemy, Prabhākara
+and Kumārila do not conclude that one is obliged to perform the śyena, see Sect. 4.
+This interpretation is consistent with the already mentioned observation in Prabhākara
+“A prescription regards what has to be done; but it does not say that it has to be done”
+(see Remark 5) and corresponds to the approach to CTD obligations of traditional
+dyadic deontic logics, already outlined in von Wright (1956).
+The CAP includes slightly different aspects, w.r.t. the previous paradoxes. Indeed,
+statement 2 (“if you kill the witness, you should offer him a cigarette”) does not only
+apply when command 1 (“you should not kill the witness”) is violated, but it explicitly
+violates a different unrelated command (3 “you should not offer cigarettes”). If 2 is
+formalized as an obligation, then the worlds where the act of offering cigarettes has
+
+123
+
+K. van Berkel et al.
+
+been performed should be worlds of violation from the point of view of any world
+in the model, but also worlds of obedience from the perspective of the ones where
+the witness is killed. Surprisingly enough, none of the possible interpretations of
+sentences involved in the paradox is inconsistent. This happens because of the lack
+of monotonicity in the second arguments of the deontic operators: since we cannot
+obtain “even if you kill the witness, you should not offer cigarettes” from command
+3, we do not derive any conflict between 2 and another injunction. In this sense, the
+logics LPr+ and LKu+ are so weak, that only commands with conflicting contents and
+exactly equivalent conditions can give rise to contradictions.
+Man. .dana
+We are faced with an additional challenge when formalizing the paradoxes in Man. .dana’s logic. The deontic operators in Definition 10 are conditional on states of affairs,
+while the three paradoxes considered in this section are conditional on actions. Sentences such as “if you kill, you ought to kill gently” are fundamentally different
+than the ones discussed in Remark 4, where the condition and the prescribed action
+happen sequentially, while killing and gentle-killing are taking place at the same
+time. Below, we propose alternative interpretations of the conditional obligations and
+prohibitions occurring in the three deontic paradoxes of this section. We do this in
+order to adjust the paradoxes to Man.d.ana’s vocabulary, i.e., rewriting the involved
+commands in terms of instruments. The first attempt to translate to instruments an
+obligation O(/ ), where ,  are actions, is to keep the same format as before:
+I(/R/t()). As a reminder, t() means that  has just been performed. However,
+sentences such as (from Chisholm’s paradox) “if you go to the assistance of your
+neighbours, you ought to let them know that you are coming”, will create problems.
+To illustrate this, consider the following. If we encode O(tell/go) as above, we obtain
+I(tell/R/t(go)) ∧ ¬I(tell/P/t(go)). Since t(go) receives a temporal interpretation,
+meaning the action has just been performed, the formula would roughly mean “if you
+have just gone to the assistance of your neighbours, you ought to tell them you are
+coming”, which is not chronological and clearly not the intended meaning. Hence, we
+propose to think of the sentences with regard to the meaning that Man.d.ana assigns
+to something being obligatory or prohibited, namely referring to the reward or the
+penalty. What is expressed by a conditional obligation such as O(tell/go), is that
+going-and-telling is instrumental to a reward. Similarly, if we expressed it as a prohibition F(¬tell/go), then going-and-not-telling is instrumental to a sanction. Given
+the above, we formalize the conditional commands of the paradoxes in terms of instruments (Definition 10), as follows:
+O∗ (/ ) := I( ∩ /R/) ∧ ¬I( ∩ /P/)
+F ∗ (/ ) := I( ∩ /P/) ∧ ¬I( ∩ /R/)
+This definition has as effect the loss of symmetry between the treatment of obligations as prohibitions, which will be discussed in Remark 7.
+Two remarks on the new commands. First, O∗ (/ ) is different from O(/t()),
+the former taking  and  to be performed jointly in order to guarantee R and the latter
+introducing a temporal order (t() denotes that the action has already been performed).
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+Second, in the above definition O∗ (/ ) is equivalent to O∗ (/). However, this
+is unproblematic, as it captures the idea that it is the joint performance of  and 
+leading to R.
+Let us turn our attention to the individual paradoxes now. Paradox 1 can be formalized in the following way:
+1 O(go/) or F(¬go/)
+2 O∗ (tell/go) or F ∗ (¬tell/go)
+3 O∗ (¬tell/¬go) or F ∗ (tell/¬go)
+4 t(¬go)
+Unlike Prabhākara and Kumārila, we formalise sentence 4 without the box modalU ¬t(go) would
+ity. This is because we use a temporal-like structure, and thus having 
+11
+be counter-intuitive. Furthermore, if an instrument is true in a model, then the instrumentality relation is true at every world in the model, so for proving consistency we
+require a model of 1–4 such that 1–3 are true in the model, and that 4 holds in at least
+one world. Table 1 shows the different possibilities of formalizing sentences 1–3, and
+their consistency status. Out of the eight possible formalizations, four are consistent
+in LMa− . As an example, we provide a model for the formalization #3 in Table 1.
+The following LMa− -model MM = FM , V  satisfies F(¬go/) ∧ O∗ (tell/go) ∧
+F ∗ (tell/¬go) ∧ ¬t(go) at world w: with W = {w, v}, Wgo = {v}, Wtell = {w, v},
+WP = {w}, WR = {v}. R S = {(w, w), (v, v), (w, v), (v, )} and V such as defined in
+Definition 8 (note that we only use action atoms).
+Inconsistencies arise in the following situation: Let X (/) be the primary command and Y ∗ (/   ) another command, with X , Y ∈ {O, F}. If X = Y and
+t() ∧ t(  ) → t(), then the action  ∩   necessarily leads to both the reduction
+and the accumulation of bad karma (which is not allowed by Definition 10). Indeed,
+by assumption  ∩   is an instrument for P (or R), while  is an instrument for R (or
+P), yet  ∩   is never performed without . Note that in general an action may trigger
+P ∧ R (cf. Remark 3), however that action can neither be obligatory nor prohibited, as
+excluded by Definition 10. As an example, consider the formalization #5 in Table 1:
+we have ¬t(tell) ∧ ¬t(go) → ¬t(go) and F(¬go/) as primary command (X ); it
+means that performing the action ¬tell ∩ ¬go leads to P, while O∗ (¬tell/¬go) as
+CTD (Y) implies that action ¬tell ∩ ¬go leads to R at the same time, hence by definition ¬O∗ (¬tell/¬go), contradiction. Clearly, for Mı̄mām
+. sā, non-meaningfulness
+of the prescribed actions is not allowed and hence the inconsistent formalizations are
+dismissed.
+It is easy to see that in Table 1 all the sentences in each formalization are mutually
+independent. Notice that obligations and prohibitions are mutually irreducible due to
+their definition in terms of instruments (Definition 10).
+The GMP is handled similarly to Chisholm’s paradox, with only two commands,
+bringing the number of formalization possibilities down to four:
+1 O(¬kill/) or F(kill/)
+11 
+U ¬t(go) would mean that at every world in the model it is the case that one did not go to the assistance
+
+of one’s neighbours. Such an expression would make sentence number 2 not meaningful (recall, for a
+command the context must be possible in at least one world in order to not be devoid of meaning).
+
+123
+
+K. van Berkel et al.
+Table 1 All possible formalizations of the sentences in Chisholm’s paradox for LMa−
+You ought to go to the assis- If you go, you ought to tell If you do not go, you ought not Consistent
+tance of your neighbours
+them you are coming
+tell then you are coming
+O(go/)
+
+O∗ (tell/go)
+
+O∗ (¬tell/¬go)
+
+Yes
+
+O(go/)
+
+O∗ (tell/go)
+
+F ∗ (tell/¬go)
+
+Yes
+
+F (¬go/)
+
+O∗ (tell/go)
+
+F ∗ (tell/¬go)
+
+Yes
+
+F (¬go/)
+
+F ∗ (¬tell/go)
+
+F ∗ (tell/¬go)
+
+Yes
+
+F (¬go/)
+
+O∗ (tell/go)
+
+O∗ (¬tell/¬go)
+
+No
+
+O(go/)
+
+F ∗ (¬tell/go)
+
+O∗ (¬tell/¬go)
+
+No
+
+O(go/)
+
+F ∗ (¬tell/go)
+
+F ∗ (tell/¬go)
+
+No
+
+F (¬go/)
+
+F ∗ (¬tell/go)
+
+O∗ (¬tell/¬go)
+
+No
+
+2 O∗ (kill_gently/kill) or F ∗ (¬kill_gently/kill)
+U (t(kill_gently) → t(kill))
+3 
+4 t(kill)
+Three of them are consistent. The only inconsistent option is having the primary
+prohibition F(kill/) and the secondary obligation O∗ (kill_gently/kill), for the same
+reason as in Chisholm’s Paradox (Paradox 1). (We do have an additional constrains
+U
+(t(kill_gently) → t(kill)), but this does not change the pattern.) It is interesting to
+note how, in Man.d.ana’s formalization, the GMP is actually quite different from the
+śyena controversy. The GMP’s CTD is conditional on the action of killing, whereas
+in the śyena case the prescription is conditional on the state of affairs of desiring the
+death of one’s enemy, which makes their respective formalizations different in a logic
+differentiating between actions and results, such as LMa− . Furthermore, we have formalized the śyena as having a primary prohibition and a CTD obligation, which is
+precisely the case that is excluded for the GMP. If we want to insist on formalizing the
+“you ought not kill” as a prohibition (in the Mı̄mām
+. sā fashion, since killing necessarily has ethical and/or legal bad consequences), then we have to formalize the CTD
+prescription as a prohibition as well, in order to preserve consistency.
+Lastly, let us discuss the peculiar CAP. Here we have at the same time a CTD and
+an exception, that share similar structures but require different treatment. In LMa− ,
+we can formalize the paradox the following way:
+
+
+
+
+
+1 O(¬kill/) or F(kill/)
+2 O∗ (cigarette/kill) or F ∗ (¬cigarette/kill)
+3 O(¬cigarette/) or F(cigarette/)
+4 U (t(kill) ∧ ¬t(cigarette)) ∧ U (¬t(kill) ∧ t(cigarette))
+5 t(kill)
+As mentioned, Prakken and Sergot (1996) argue that in CAP, sentences 1 and 2
+should not create any conflicts, while sentences 2 and 3 should. Hence, we first look at
+sentences 1,2,4,5 in all possible interpretations, and see which models are consistent.
+Then, for the consistent models, we add sentence 3 in both possible interpretations,
+and see whether this makes the model inconsistent. The results are the following. For
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+the first step, we are in a very similar situation as for the GMP, and here we also
+have that three of the four possibilities are consistent, with one inconsistent (primary
+prohibition, CTD obligation). Building the second part on top of the three consistent
+possibilities, we get in the end six possibilities, five of which are inconsistent (the only
+consistent one is when the commands are all formalized as prohibitions). In particular,
+formalising all three commands as obligations, as done in Prakken and Sergot (1996),
+is inconsistent, as the authors claim it should be.
+Remark 7 In the deontic logic literature, there is often a symmetry between obligation
+and prohibition. Indeed prohibition is typically defined using obligation and negation,
+i.e., Fβ =de f Oα with β = ¬α. As seen in the formalizations of GMP and CAP, by
+adopting a Man. .dana interpretation of the conditionals occurring in those paradoxes,
+we lose this symmetry on the instrumentality level. To illustrate that, first consider an
+action  and a state of affairs ϕ in the sentence “you ought not do  given ϕ”. We
+can interpret the sentence as either
+• O∗ (¬/ϕ) = I(¬/R/ϕ) ∧ ¬I(¬/P/ϕ), or
+• F ∗ (/ϕ) = I(/P/ϕ) ∧ ¬I(/R/ϕ)
+In this case, we find the above symmetry preserved (with the addition of exchanging
+R for P, and vice versa). Now, consider two actions  and  and the sentence “you
+ought not to do  given ”. As argued in our discussion of Chisholm’s paradox, in
+the context of Man.d.ana the sentence can be formalised as either
+• O∗ (¬/ ) = I(¬ ∩ /R/) ∧ ¬I(¬ ∩ /P/), or
+• F ∗ (/ ) = I( ∩ /P/) ∧ ¬I( ∩ /R/)
+The complex action in the first argument of the two instruments defining the obligation is α = ¬ ∩ , and in the case of the prohibition it is β =  ∩ . In this case,
+we cannot obtain anymore a prohibition from an obligation by changing the modal
+operators and negating the involved action as ¬α ≡ β. This is in line with Mı̄mām
+. sā
+deontic theory for which there is no symmetry between obligation and prohibition (see
+Sect. 2). The reason for this break in symmetry lies in the way obligations and prohibitions conditional on actions are defined: we interpret the action  (cf. tell) and  (cf.
+go) as occurring simultaneously. In fact, in Prakken and Sergot (1996) it was argued
+that many contrary-to-duty scenarios (cf. Chisholm’s paradox) do not have a temporal
+reading, and the involved actions must be considered as occurring simultaneously.
+5.2 Paradoxes of Logical Properties
+Paradox 4 [Ross] The paradox consists in the derivation of
+• You should mail the letter or burn it
+from the sentence
+• You should mail the letter
+This paradox was introduced in Ross (1944), and has been a discussion topic ever
+since. It arises from the following formula, expressing (upwards) monotonicity of the
+obligation operator, which is valid in many deontic logics:
+
+123
+
+K. van Berkel et al.
+
+(ϕ → ψ) → (O(ϕ) → O(ψ))
+
+(1)
+
+One can easily explain the paradox away, since mailing the letter automatically
+satisfies mailing-or-burning it. However, it does not suffice to burn the letter, since
+one also has the second obligation to mail it. Hence, mailing is sufficient for both
+obligations, and burning only for one.
+Paradox 5 (Good Samaritan (GSP)) The paradox consists in deriving
+• A person ought to be robbed
+from the sentence
+• You ought to help a robbed person
+In SDL, this paradox arises from the fact that helping a robbed person together
+with formula (1) above implies that there is a robbed person. In its original form (Prior
+1958), this paradox was introduced in terms of prohibitions, where the sentence “You
+are prohibited to help a robbed person” can be derived from “A person should not be
+robbed”with (downward) monotonicity of the deontic operator in (1):
+(ϕ → ψ) → (F(ψ) → F(ϕ))
+
+(2)
+
+Paradox 6 (Alternative Service) Given the following two sentences,
+1 You should (fight in the army or perform alternative service)
+2 You should not fight in the army
+we would like to derive that you should perform alternative service.
+This paradox was first discussed in Horty (1994), arguing that obligations like these
+may arise from different normative codes; the first one plausibly can be given by a
+legal code, and the second by a religious or moral one. Given the obligations above,
+one intuitively would like to derive the obligation of performing alternative service,
+a solution that would satisfy both initial obligations. In many systems, however, such
+derivation cannot be made.
+Prabhākara and Kumārila
+Let us first consider the logical form of the statements involved in Ross paradox, which
+might also be considered as a base case of the Good Samaritan Paradox (i.e., Paradox
+5).
+(i) “you ought to mail the letter” O(mail/)
+(ii) LPr+ mail → (mail ∨ burn)
+(iii) “you ought to mail or burn the letter” O(mail ∨ burn/)
+As all “paradoxes” determined by the monotonicity in the first argument of the
+deontic operators, Ross paradox cannot be avoided in LPr+ and LKu+ . However it
+may be argued that this paradox is intrinsic to the use of material implication and,
+though strange, the phenomenon does not give rise to contradictions, nor to normative
+problems.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+In principle, the GSP is not dissimilar from the previous case; however the dyadic
+setting changes its status. The most natural interpretation of the first statement “You
+ought to help a robbed person” in LPr+ appears to be O(help/robbed) (“you ought
+to help a person if this person is being robbed”), from which the second statement
+“A person ought to be robbed” cannot be derived. Hence, though it remains derivable
+that “helping a person who is being robbed implies that a person is being robbed”
+U (help → robbed)), we do not obtain that “it ought to be the case that a person is
+(
+being robbed”, because the theft was never among the states of affairs to be achieved.
+The analysis does not change if we interpret the main command as the prohibition
+“it is forbidden not to help a robbed person” F(¬help/robbed). As in the case of
+obligations, the counterintuitive command cannot be derived.
+The Alternative Service Paradox presents some peculiarities, as it does not depend
+on the monotonicity of deontic operators. Let us consider the following possible formal
+interpretations of the paradox:
+i O(fight_army ∨ alt_service/) and O(¬fight_army/)
+ii. O(fight_army ∨ alt_service/) and F(fight_army/)
+iii. F(¬fight_army ∧ ¬alt_service/) and O(¬fight_army/)
+iv. F(¬fight_army ∧ ¬alt_service/) and F(fight_army/)
+From the point of view of a Mı̄mām
+. sā-inspired logic, the second command seems
+more properly formalized as a prohibition, as no reward appears to be attached to
+its fulfilment. Only if we were to attach a reward to the fulfilment of the command
+—interpreting it as moral duty or a social norm compensated by heaven or public
+approval— it would be possible to formalize it as the negative obligation “one ought
+to perform the action of refraining from fighting”: under this interpretation, the paradox can be analysed in terms of obligations. Although no interpretation gives rise to
+inconsistencies, the use of the obligation operator for both the sentences involved in
+the paradox is the only one which solves it. The reason for this is that, as discussed in
+Sect. 3.1 with reference to the principle (P4), unconditional obligations are the only
+commands to which the aggregation principle (expressed by axiom (AP 6)) is applicable; hence (i) is the only case which allows us to derive the obligation to perform
+alternative service.
+Man. .dana
+Ross Paradox does not hold in LMa− . Indeed the sentence “you should mail the letter”
+can be written in LMa− either as O(mail/) or as F(¬mail/). A model of LMa− such
+that it is obligatory to mail the letter holds, without it being obligatory to mail-or-burn
+the letter is as follows: MM = FM , V , with W = {w, v}, Wmail = {w}, Wburn = {v},
+WP = ∅, WR = {w}, R S = R U
+ = W × W , and V as defined in Definition 8. Then
+it is the case that MM  O(mail/) but MM  O(mail ∪ burn/) (condition (i) of
+Definition 10 is not satisfied). A model in which it holds that F(¬mail/) but without
+having F(¬(mail ∪ burn)/) can be defined in a similar way. Note indeed that the
+formula (1), which gives rise to the paradox, is not LMa− -valid. Here we go back to
+the discussion of principle (p1) in Sect. 3.3. Instrumentality is a notion of sufficient
+cause, not of necessary cause. So even if U
+( → ),  being an instrument for ϕ
+does not imply that  is also an instrument for ϕ. Although we know that  is always
+
+123
+
+K. van Berkel et al.
+
+accompanied by , we have no information on whether  is sufficient for achieving
+ϕ ( could be independent of ϕ in a non- context).
+With respect to GSP (i.e., Paradox 5), “you ought to help a robbed person”
+and “a person should not be robbed” can be formalised as O∗ (help/robbed) and
+F(robbed/). It is easy to construct a model such that the above obligation, resp.
+prohibition holds, without having O(robbed/), resp. F ∗ (help/robbed). Although
+similar to Ross’s paradox, this paradox disappears in a dyadic representation.
+Last, let us consider the Alternative Service paradox. We have the following formalization choices:
+1 O(fight_army ∪ alt_service/) or F(¬fight_army ∩ ¬alt_service/)
+2 O(¬fight_army/) or F(fight_army/)
+Out of the four possible combinations, three are inconsistent:
+(a) O(fight_army ∪ alt_service/) ∧ O(¬fight_army/) is inconsistent: any such
+model cannot have a ¬R world, since both fight_army as well as ¬fight_army
+necessarily lead to R. Thus contradicting axiom AM 4.
+(b) O(fight_army ∪ alt_service/) ∧ F(fight_army/) is inconsistent: any such
+S ((t(fight_army) ∨ t(alt_service)) → P)) because of
+U 
+model has to satisfy ¬(
+U
+S
+the obligation, and (t(fight_army) → P) because of the prohibition.
+(c) F(¬fight_army ∩ ¬alt_service/) ∧ O(¬fight_army/) is inconsistent for the
+same reason as the previous one.
+(d) F(¬fight_army ∩ ¬alt_service/) ∧ F(fight_army/) is consistent: consider
+the model: MM = FM , V  with W = {w, v, u}, Wfight_army = {w}, Walt_service
+= {w, u}, WR = ∅, WP = {w, v}, R S = R U
+ = W × W and V as in Definition 8.
+Furthermore, the following claim holds (the proof is in “Appendix C”):
+Claim 1 Let MM be an LMa− -model. If MM  F(¬fight_army ∩ ¬alt_service/)
+and MM  F(fight_army/), then also MM  F(¬alt_service/)
+Note that we cannot apply the restricted aggregation principle discussed in Sect. 3.3,
+since the actions ¬fight_army ∩ ¬alt_service and fight_army cannot be performed at
+the same time. The prohibition of both, however, can be complied with by performing
+alt_service ∩ ¬fight_army.
+To summarize, we have a single possibility of formalizing the Alternative Service
+Paradox for Man.d.ana, and this formalization gives in fact the desired result. In natural language these norms are expressed as obligations rather than prohibitions, so
+is our formalization “correct”? Here, it is important to recall the Mı̄mām
+. sā idea that
+transgressing an obligation has no effect, and obeying it has a positive effect, while
+transgressing a prohibition has a negative effect and obeying a prohibition has no
+effect. Looking back at the initial sentences, it makes sense to formalize “you should
+fight in the army or perform alternative service” as a prohibition, since in many countries violating this command results in a sanction. Furthermore, the second sentence
+“you should not fight in the army”, can reasonably be seen as a prohibition as well:
+transgressing it might result in an ethical sanction. We thus claim that the fourth for−
+malization is the correct one (in the spirit of the Mı̄mām
+. sā authors), and that LMa
+solves the paradox in the desired manner.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+6 Conclusions
+The philosophical school of Mı̄mām
+. sā provides a treasure trove of more than two millennia of deontic investigations. This paper analyses them through an interdisciplinary
+collaboration between scholars of logic, computer science and Sanskrit philosophy.
+Within it, (i) we have introduced logics formalizing the deontic theories of the leading
+Mı̄mām
+. sā authors: Prabhākara, Kumārila and Man.d.ana. We obtained these logics by
+“extracting” Hilbert axioms out of translated and parsed Mı̄mām
+. sā nyāyas (and additional passages by the three authors), and (ii) we have used them to formally reconstruct
+the different solutions of Prabhākara, Kumārila and Man. .dana to the millennia-old
+śyena controversy. The obtained formal solutions, which clarify the positions of the
+three authors, turned out to be faithful to the explanations found in Mı̄mām
+. sā texts
+themselves.
+Furthermore, we analyzed the introduced logics and their behaviour (thus addressing the “back”direction). We used an established method in the deontic logic literature:
+confronting them with some of the most famous deontic paradoxes, which we grouped
+into “paradoxes of conditionals” (Chisholm’s Paradox, the Gentle Murder Paradox
+(GMP), and the Considerate Assassin Paradox (CAP)), and “paradoxes of logical
+properties” (Ross’s Paradox, the Good Samaritan Paradox (GSP) and the Alternative
+Service Paradox).
+The śyena controversy is based on real prescriptions found in the Vedas. Yet, it is
+very close to some of the above paradoxes, with certain differences for the various
+authors:
+For Prabhākara, the śyena is a clear case of Contrary-to-Duty (CTD) reasoning,
+with the primary prohibition to perform violence, and the secondary obligation to
+perform the śyena, which becomes active only when the prohibition is violated (i.e.,
+when someone desires to kill their enemy). Content- and structure-wise the śyena is
+close to the GMP.
+Kumārila interprets instead the prescription to perform the śyena as an elective duty,
+which for him has no deontic force. Accordingly, Kumārila’s logic simply discredits
+the controversy as such, and does not consider it to be a paradox. One could compare
+Kumārila’s solution to approaches on priority orderings or hierarchies among deontic
+modalities (e.g., Boella and van der Torre (2008); Hansen (2008)), assigning the lowest
+rank to elective duties.
+In contrast with the other two authors, Man. .dana endorses the view that there is
+an actual dilemma, as we have the elective duty to perform the śyena, as well as the
+prohibition which tells us to refrain from performing it, the two are incompatible
+instruments that hold in the same context. The presence of the dilemma makes Man..dana’s interpretation of the śyena closest to the GSP. Man.d.ana’s solution appeals to
+the rationality of the agent, who would never perform the śyena, as the bad result
+associated with it (the accumulation of bad karma), outweighs any worldly result such
+as the death of one’s enemy.
+Deontic paradoxes have been successfully used in the deontic literature as benchmarks, and to motivate the introduction of new logical systems. The logics LPr+ , LKu+
+and LMa− behave well with respect to the considered paradoxes, which were selected
+among the best known paradoxes referring to actions. LPr+ and LKu+ solve indeed
+
+123
+
+K. van Berkel et al.
+
+most of the paradoxes, and LMa− solves all of them, when formalizing the sentences
+in the spirit of these three Mı̄mām
+. sā author. These encouraging results may be due to
+the depth of the deontic theories of Prabhākara, Kumārila and Man. .dana at the base of
+their logics.
+More precisely, due to the deliberate absence of deontic and factual detachment, the
+logics LPr+ and LKu+ can represent CTDs. Their weakness, however, does not allow
+to detect the desired inconsistency in the CAP. Man. .dana’s case is slightly different.
+Some of the various formalization possibilities for the paradoxes were inconsistent,
+but many others represented CTD reasoning consistently. In particular, using the same
+deontic operator to formalize the commands in a CTD “conflict” results in a consistent
+formalization. The presence of exceptions, such as in the CAP, most often results in
+inconsistencies, as required.
+Among the “paradoxes of logical properties”, Ross’s paradox cannot be avoided in
+Prabhākara’s and Kumārila’s logics, due to the monotonicity in the first argument of the
+deontic operators, while it is solved in Man. .dana’s logic which deals with instruments.
+The GSP case disappears when formalised in a dyadic setting for all considered logics. Last, the logics of Prabhākara and Kumārila solve the Alternative Service Paradox
+only when the sentences are formalized as obligations, due to the Mı̄mām
+. sā peculiarity of only letting obligations aggregate, while for Man.d.ana we found a single
+formalization that preserved consistency and that derives the desired result; this representation coincides with the Mı̄mām
+. sā reading, as we represent all commands involved
+as prohibitions, each associated with a negative result.
+In summary, the logics formalizing Prabhākara’s, Kumārila’s and Man. .dana’s deontic theories solve the paradoxes in accordance with two main solution strategies also
+adopted in modern deontic logics: weaken the logic à la Chellas (see, e.g., Carmo and
+Jones (2002)), or change completely the method and adopt instead a logic of actions as,
+e.g., in Bartha (1993), Castañeda (1981), Giordani and Canavotto (2016), and Meyer
+et al. (1994). This is a surprising convergence for a philosophical approach whose
+foundations lie millennia back.
+The present results only scratch the surface of the research opportunities offered
+by formal approaches to the study of Mı̄mām
+. sā deontic reasoning.
+We believe that Mı̄mām
+. sā can offer new stimuli for the deontic logic community
+and challenge commonly accepted design choices, such as the inter-definability of
+obligations and prohibitions or the presence or absence of certain deontic principles.
+Acknowledgements Work supported by WWTF (Vienna Science and Technology Fund) and FWF (Austrian Science Fund) projects MA16-028 and W1255-N23.
+
+Declarations
+Conflict of interest The authors declare that they have no conflict of interest.
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which
+permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give
+appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence,
+and indicate if changes were made. The images or other third party material in this article are included
+in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If
+material is not included in the article’s Creative Commons licence and your intended use is not permitted
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the
+copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+Appendix A: Prabhākara and Kumārila
+We demonstrate soundness and completeness for the logics LPr+ and LKu+ as presented in Theorems 2 and 3 of Sect. 3.1 and 3.2, respectively. The proof of Theorem 2
+is a straightforward adaptation of the one of Theorem 3.
+Theorem 3 (Soundness and Completeness) A formula is a theorem of LKu+ if and only
+if it is valid on all LKu+ -models.
+
+
+
+Proof The soundness follows by showing that all axiom-schemata of LKu+ are valid in
+LKu+ -models and that the rules of Necessitation and Modus Ponens preserve validity.
+The proof is straightforward.
+The completeness proof uses the method of canonical models, see Chellas (1980).
+Namely, the universal modality U
+ is axiomatized as an S5 modality, which is canonical
+for the equivalence relation R
+U . This guarantees that in the canonical model R
+U ⊆
+W × W , but not that R
+U = W × W . This is however unproblematic: we generate a
+submodel of the canonical model which is in fact an LKu+ -model characterizing the
+universal modality.
+First, we define a canonical model for the logic LKu+ in the standard way, see Chellas
+c
+c
+c c
+(1980). Let the canonical model of LKu+ be: Mc = Wc , RcU
+ , NO , NF , NE , V . Let
+c
+c
++
+W be the set of all LKu -maximally consistent sets. Let (Y , Z ) ∈ NX (w) iff there is a
+formula X (ϕ/ψ) ∈ w such that {w j ∈ Wc |ϕ ∈ w j } ⊆ Y and {w j ∈ Wc |ψ ∈ w j } = Z
+for X ∈ {O, E} (cf. upward monotonicity). Furthermore, let (Y , Z ) ∈ NFc (w) iff there
+is a formula F(ϕ/ψ) ∈ w such that Y ⊆ {w j ∈ Wc |ϕ ∈ w j } and {w j ∈ Wc |ψ ∈
+w j } = Z (cf. downward monotonicity). Since the canonical model is closed under
+non-proof sets (cf. upward and downward monotonicity above), we prove that Mc
+actually is a canonical model for the logic LKu+ . It suffices to show that, for each
+wi ∈ Wc and ϕ ∈ LK , Mc , wi | ϕ iff ϕ ∈ wi . The proof is by a straightforward
+induction on the complexity of ϕ (Chellas 1980).
+As observed above, Mc is not necessarily an LKu+ -model since it is not guaranteed
+c
+c
+c
+that RcU
+ = W ×W . Nevertheless, it can be easily shown that M satisfies all properties
+(i)-(vii) of Definition 5. For the sake of illustration, we present the case of (vii): Assume
+(X , Y ) ∈ NEc (w). By definition of the canonical model this implies that there is a
+formula ϕ s.t. {wi ∈ Wc |ϕ ∈ wi } ⊆ X and there is a ψ s.t. {wi ∈ Wc |ψ ∈ wi } = Y
+and ({wi ∈ Wc |ϕ ∈ wi }, Y ) ∈ NEc (w). By construction of the canonical model, this
+gives us E(ϕ/ψ) ∈ w. Since all worlds are maximally consistent sets of formulae, by
+axiom (AK 8), w also contains the formula U ϕ. Hence, there is at least one world which
+contains the formula ϕ, i.e., {wi ∈ Wc |ϕ ∈ wi } = ∅. Since {wi ∈ Wc |ϕ ∈ wi } ⊆ X ,
+this also means X = ∅ (in fact, X ∩ RcU
+ (w) = ∅).
+In order to obtain the desired model it suffices to define a generated submodel
+c
+∗
+∗
+∗
+∗ ∗
+M∗ = W∗ , R∗U
+ , NO , NF , NE , V  of the canonical model M . M is defined relative
+to a single equivalence class generated by a given LKu+ -maximally consistent set.
+= W∗ × W∗ . One subsequently shows that all properties
+Such a model M∗ satisfies R∗
+U
+
+123
+
+K. van Berkel et al.
+
+(i)-(vii) are preserved from Mc to M∗ , and thus the generated submodel M∗ is an LKu+ model. Last, by showing that for each w ∈ W∗ and ϕ ∈ LK , Mc , w | ϕ iff M∗ , w | ϕ,
+we obtain the desired result. We omit details here.
+
+Appendix B: Man.d.ana
+We demonstrate soundness and completeness for the logic LMa− as presented in
+Theorem 4 of Sect. 3.3.
+Theorem 4 (Soundness and Completeness) A formula is a theorem of LMa− if and
+only if it is valid on all LMa− -models.
+Proof Directly from Theorem 5 and Theorem 7.
+Theorem 5 (Soundness) If a formula is a theorem of LMa− , then it is valid on all
+LMa− -models
+Proof Soundness is proven as usual, see Blackburn et al. (2004). We show the case of
+axiom AM 3, explaining the use of constants:
+
+
+
+
+
+• AM 3. Let MM be an LMa− -model with MM , w  S P. Then ∃v ∈ W such that
+(w, v) ∈ R
+S with MM , v  P, so v ∈ WP . By (i) of Definition 8, ∃u ∈ W such
+/ WP . So MM , u  P and therefore MM , w  S ¬P.
+that (w, u) ∈ R S and u ∈
+
+Completeness is proven via canonical model construction, adjusted to the inclusion
+of constants. LMa− -maximally consistent sets (MCS) are defined as usual, enjoying
+the usual properties, see Blackburn et al. (2004). Lindenbaum’s Lemma tells us that
+for every LMa− -consistent set  − there exists an LMa− -MCS  s.t.  − ⊆ . Since
+we reserved  for arbitrary action types, we use , , to refer to LMa− -MCSs. The
+canonical model is defined as usual.
+, Rc
+, Vc  be a canoniDefinition 11 Let Mc = Wc , {Wcdδ |dδ ∈ W itAct }, WcP , WcR , Rc
+U
+S
+cal model, where Wc is the set of all LMa− -MCSs and:
+• For all dδ ∈ W itAct and  ∈ Wc ,  ∈ Wcdδ iff dδ ∈ 
+• For α ∈ {P, R}, and all  ∈ Wc ,  ∈ Wc α iff α ∈ 
+S ,
+U }, and all ,  ∈ Wc , (, ) ∈ Rc iff {ϕ| [α]ϕ ∈ } ⊆ 
+• For α ∈ {
+α
+• For all χ ∈ Atom ∪ W itAct ∪ {P} ∪ {R}, Vc (χ ) = { ∈ Wc |χ ∈ }
+The existence lemma and truth lemma are proven in Blackburn et al. 2004, Sect.
+4.2 (nb. LMa− is a normal modal logic). We first show that Mc satisfies the relevant
+properties (i) and (ii) of Definition 8.
+Theorem 6 Mc satisfies properties (i) and (ii) of Definition 8.
+Proof We only prove the case for (i), since (ii) is similar:
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+• (i) For all ,  ∈ Wc , if (, ) ∈ RcS and  ∈ WcP , then there exists a ∈ Wc
+s.t. (, ) ∈ RcS and ∈
+/ WcP . Assume the antecedent, we construct the set .
+− is not LMa− -consistent. Hence for
+S ϕ ∈ }. Suppose
+Let − = {¬P} ∪ {ϕ|
+−
+, we have LMa− ϕ ∧ . . . ∧ ϕn → P. By LMa− we have
+some ϕ1 , .., ϕn ∈
+S
+S
+S
+LMa− (ϕ ∧ . . . ∧ ϕn → P), which implies LMa− (ϕ ∧ . . . ∧ ϕn ) → P,
+−
+S
+S
+S
+and so LMa− ϕ ∧ . . . ∧ ϕn → ¬ ¬P. By monotonicity of LMa , LMa−
+S ϕ
+S ϕ ,...,
+S ϕ , S P ∈  and
+S ϕ ∧ ... ∧ 
+
+n ∧ S P → ¬ S ¬P. By assumption 
+1
+n
+S
+MCS properties, we have ¬ ¬P ∈ . However, since  is a LMa− -MCS we
+have S P → S ¬P ∈ , and thus S ¬P ∈ . Contradiction. Hence, − is LMa− consistent. Let be the LMa− -MCS extending − (Lindenbaum’s lemma). By
+and since ¬P ∈ − ⊆ we have
+construction of Mc we obtain (, ) ∈ Rc
+S
+c
+∈
+/ WP .
+Theorem 7 For any ϕ ∈ LM and  ⊆ LM , if  LMa− ϕ, then 
+
+LMa− ϕ.
+
+Proof The proof follows by general results from Blackburn et al. (2004). We sketch
+the proof here. Suppose that ϕ is not LMa− -derivable from . This means  ∪ {¬ϕ}
+is LMa− -consistent. Let  ∗ be the LMa− -MCS extending  ∪ {¬ϕ}.
+Recall that the universal modality U
+ is axiomatized as S5, which is canonical for the
+(Blackburn
+et al. 2004, Ch.4). Using the standard canonical
+equivalence relation RcU
+
+model construction this only guarantees that Rc
+⊆ Wc × Wc in Mc but not that
+U
+c
+c
+c
+R
+= W × W . The solution is straightforward: we use generated submodels of the
+U
+canonical model Mc which are in fact LMa− -models, using the general definition of
+generated submodels in Blackburn et al. (2004), Def. 2.5. We define this submodel
+relative to the LMa− -MCS  ∗ .
+, R∗S, V∗  be a generated subLet M∗ = W∗ , {W∗dδ |dδ ∈ W itAct }, W∗P , W∗R , R∗U
+
+model with respect to  ∗ . It is straightforwardly shown that R∗
+= W∗ × W∗ . Because
+U
+of axiom (AM 2), R∗
+⊆ R∗
+is guaranteed and so M∗ is also a generated submodel for
+S
+U
+c
+R S. Since modal satisfaction is invariant under generated submodels (Blackburn et al.
+2004, Prop. 2.6), we know M∗ ,  ∗   ∗ . Hence, M∗ ,  ∗   and M∗ ,  ∗  ¬ϕ. By
+Theorem 6 and the fact that M∗ is a generated submodel of Mc , we know that M∗ is
+an LMa− -model.
+
+Appendix C: Paradoxes
+Claim 1 Let MM be an LMa− -model. If MM  F(¬fight_army ∧ ¬alt_service/)
+and MM  F(fight_army/), then also MM  F(¬alt_service/)
+Proof Let MM be an LMa− -model with MM  F(¬fight_army ∧ ¬alt_service/)
+and MM  F(fight_army/). To show that MM  F(¬alt_service/), we will
+show that MM satisfies all four conditions of an instrument (see Definition 10) for
+U 
+S (¬t(alt_service) → R)).
+I(¬alt_service/P/), as well as ¬(
+(i) By I(¬fight_army∧¬alt_service/P/) we have that MM  U
+ S((¬t(fight_army)∧
+¬t(alt_service)) → P). By I(fight_army/P/) we have that MM 
+U
+ S((t(fight_army) ∧
+ S(t(fight_army) → P), so in particular MM  U
+
+123
+
+K. van Berkel et al.
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+¬t(alt_service)) → P). This gives MM  U
+ S((¬t(fight_army)∧¬t(alt_service)) →
+U S
+(t(fight_army)∧¬t(alt_service) → P), so MM  U
+ S(¬t(alt_service) →
+P)∧
+P).
+(ii) MM  U  holds because of MM  F(¬fight_army ∧ ¬alt_service/) and
+F(¬fight_army ∧ ¬alt_service/) → I(¬fight_army ∧ ¬alt_service/P/)
+(condition (ii) of instrumentality).
+(iii) Since MM  F(¬fight_army ∧ ¬alt_service/) and F(¬fight_army ∧
+¬alt_service/) → I(¬fight_army ∧ ¬alt_service/P/), we have, by condiU S (¬t(fight_army)∧¬t(alt_service)),
+tion (iii) of instrumentality that MM  
+U
+S
+so in particular MM   ¬t(alt_service).
+(assumption)
+(iv) 1 MM  F(¬t(fight_army) ∧ ¬t(alt_service)/)
+U S (¬t(fight_army) ∧ ¬t(alt_service))
+(from 1, condition (iii) of
+2 MM  
+instruments)
+U 
+S ((¬t(fight_army) ∧ ¬t(alt_service)) → P) (from 1, condition (i)
+3 MM  
+of instruments)
+U S P
+(from 2,3)
+4 MM  
+U S ¬P
+(from 4, axiom (AM 3))
+5 MM  
+(assumption)
+6 MM  F(a/)
+U 
+S (t(fight_army) → P)
+(from 6, condition (i) of instruments)
+7 MM  
+U S (¬t(fight_army) ∧ t(alt_service))
+(from 3,5,7)
+8 MM  
+U S t(alt_service)
+(from 8)
+9 MM  
+U 
+S (¬t(alt_service) → R)) is trivially true, since F(¬fight_army ∩
+(v) MM  ¬(
+U 
+S (¬t(fight_army)∧¬t(alt_service)
+¬alt_service/) gives us that MM  ¬(
+→ R))
+Hence MM  F(¬alt_service/)
+
+References
+Abraham, M., Gabbay, D. M., & Schild, U. (2011). Obligations and prohibitions in Talmudic deontic logic.
+Artificial Intelligence and Law, 19(2–3), 117–148. https://doi.org/10.1007/s10506-011-9109-0.
+Anderson, A. R., & Moore, O. K. (1957). The formal analysis of normative concepts. American Sociological
+Review, 22(1), 9–17. https://doi.org/10.2307/2088759.
+Bartha, P. (1993). Conditional obligation, deontic paradoxes, and the logic of agency. Annals of Mathematics
+and Artificial Intelligence, 9, 1–23. https://doi.org/10.1007/BF01531259.
+Benzmüller, C., Parent, X., & van der Torre, L. W. N. (2018). A deontic logic reasoning infrastructure. In
+F. Manea, R.G. Miller, & D. Nowotka (Eds.), Conference on Computability in Europe, CiE 2018 (Vol
+10936 of Lecture Notes in Computer Science, pp. 60–69). Springer. 10.1007/978-3-319-94418-0_6.
+van Berkel, K., & Pascucci, M. (2018). Notions of instrumentality in agency logic. In T. Miller, N. Oren, Y.
+Sakurai, I. Noda, B. T. R. Savarimuthu, & T. CaoSon (Eds.), PRIMA 2018: Principles and practice of
+multi-agent systems (pp. 403–419). Springer. https://doi.org/10.1007/978-3-030-03098-8_25.
+van Berkel, K., Ciabattoni, A., Freschi, E., Gulisano, F., & Olszewski, M. (2021). The gentle murder paradox
+in sanskrit philosophy. In F. Liu, A. Marra, P. Portner, & F. V. D. Putte (Eds.), 15th international
+conference on deontic logic and normative systems, DEON 2020/2021. College Publications.
+van Berkel, K., Lyon, T., & Olivieri, F. (2020). A decidable multi-agent logic for reasoning about actions,
+instruments, and norms, In M. Dastani, H. Dong, & L. van der Torre (Eds.), International conference
+on logic and argumentation (pp. 219–241). Springer. https://doi.org/10.1007/978-3-030-44638-3_14
+Blackburn, P., de Rijke, M., & Venema, Y. (2004). Modal logic. Number 53 in Cambridge tracts in theoretical
+computer science. Cambridge University Press.
+
+123
+
+Deontic Paradoxes in Mı̄mām.sā Logics: There and Back...
+Boella, G., & van der Torre, L. (2008). Institutions with a hierarchy of authorities in distributed dynamic environments. Artificial Intelligence and Law, 16(1), 53–71. https://doi.org/10.1007/s10506-007-90598.
+Carmo, J., & Jones, A. J. (2002). Deontic logic and contrary-to-duties. Handbook of Philosophical Logic,
+8, 265–345. https://doi.org/10.1007/978-94-010-0387-2_4.
+Castañeda, H. N. (1972). On the semantics of the ought-to-do. In D. Davidson & G. Harman (Eds.),
+Semantics of natural language, Volume 40 of Synthese Library (pp. 675–694). Springer. https://doi.
+org/10.1007/978-94-010-2557-7_21.
+Castañeda, H. N. (1981). The paradoxes of deontic logic: The simplest solution to all of them in one fell
+swoop. In R. Hilpinen (Ed.), New Studies in Deontic Logic: Norms, Actions, and the Foundations of
+Ethics (pp. 37–85). Springer. https://doi.org/10.1007/978-94-009-8484-4_2.
+Chellas, B. F. (1980). Modal logic. Cambridge University Press.
+Chisholm, R. M. (1963). Contrary-to-duty imperatives and deontic logic. Analysis, 24(2), 33–36. https://
+doi.org/10.1093/analys/24.2.33.
+Ciabattoni, A., Freschi, E., Genco, F. A., & Lellmann, B. (2015). Mı̄mām
+. sā deontic logic: Proof theory and
+applications. In H. De Nivelle (Ed.), Automated reasoning with analytic tableaux and related methods
+(pp. 323–338). Springer. https://doi.org/10.1007/978-3-319-24312-2_22.
+Edgerton, F. (Ed.). (1929). Mı̄mām
+. sānyāyaprakāśa of Apadeva. Yale University Press.
+Fischer, M. J., & Ladner, R. E. (1979). Propositional dynamic logic of regular programs. Journal of Computer
+and System Sciences, 18(2), 194–211. https://doi.org/10.1016/0022-0000(79)90046-1.
+Forrester, J. (1984). Gentle murder, or the adverbial samaritan. Journal of Philosophy, 81(4), 193–197.
+https://doi.org/10.2307/2026120.
+Freschi, E. (2018). The role of paribhās.ās in Mı̄mām
+. sā: Rational rules of textual exegesis. Asiatische
+Studien/Études Asiatiques, 72(2), 567–595. https://doi.org/10.1515/asia-2018-0018.
+Freschi, E., Ciabattoni, A., Genco, F. A., & Lellmann, B. (2017). Understanding prescriptive texts: Rules
+and logic as elaborated by the Mı̄mām
+. sā school. Journal of World Philosophies, 2(1), 47–66. https://
+doi.org/10.2979/jourworlphil.2.1.05.
+Freschi, E., Ollett, A., & Pascucci, M. (2019). Duty and sacrifice: A logical analysis of the theory of Vedic
+injunctions. History and Philosophy of Logic, 40(4), 323–354. https://doi.org/10.1080/01445340.
+2019.1615366.
+Freschi, E., & Pascucci, M. (2021). Deontic concepts and their clash in Mı̄mām
+. sā: Towards an interpretation.
+Theoria, 87(3), 659–703. https://doi.org/10.1111/theo.12307.
+Giordani, A., & Canavotto, I. (2016). Basic action deontic logic. In O. Roy, A. M. Tamminga, & M. Willer
+(Eds.), 13th International Conference on Deontic logic and normative systems, DEON 2016 (pp.
+80–92). College Publications.
+Guhe, E. (2021). Killing gently by means of the śyena: The Navya-Nyāya analysis of Vedic and secular
+injunctions (vidhi) and prohibitions (nis.edha) from the perspective of dynamic deontic logic. Journal
+of Indian Philosophy, 49, 421–449. https://doi.org/10.1007/s10781-021-09465-2.
+Hansen, J. (2008). Prioritized conditional imperatives: Problems and a new proposal. Autonomous Agents
+and Multi-Agent Systems, 17(1), 11–35. https://doi.org/10.1007/s10458-007-9016-7.
+Horty, J. F. (1994). Moral dilemmas and nonmonotonic logic. Journal of Philosophical Logic, 23(1), 35–65.
+https://doi.org/10.1007/BF01417957.
+Hughes, J., Kroes, P., & Zwart, S. (2007). A semantics for means-end relations. Synthese, 158(2), 207–231.
+https://doi.org/10.1007/s11229-006-9036-x.
+Kanger, S. (1971). New foundations for ethical theory, Deontic logic: Introductory and systematic readings
+(pp. 36–58). Springer. https://doi.org/10.1007/978-94-010-3146-2_2
+Lellmann, B., Gulisano, F., & Ciabattoni, A. (2021). Mı̄mām
+. sā deontic reasoning using specificity: a proof
+theoretic approach. Artificial Intelligence and Law, 29, 351–394. https://doi.org/10.1007/s10506-02009278-w.
+McCrea, L.& Rao, A. eds. (forthcoming). The Age of Vedānta.
+McCrea, L. (2008). The Teleology of Poetics in Medieval Kashmir. Cambridge (Mass.): Department of
+Sanskrit and Indian Studies, Harvard University.
+McCrea, L. (2010). Hindu jurisprudence and scriptural hermeneutics. In T. Lubin, J. Davis, R. Donald, & J.
+K. Krishnan (Eds.), Hinduism and Law: An Introduction (Vol. 7, pp. 123–136). Cambridge University
+Press. https://doi.org/10.1017/CBO9780511781674.012.
+
+123
+
+K. van Berkel et al.
+Meyer, J. J. C., Broersen, J. M., & Herzig, A. (2015). BDI logics. In H. van Ditmarsch, J. Y. Halpern, W.
+van der Hoek, & B. Kooi (Eds.), Handbook of logics of knowledge and belief (pp. 453–498). College
+Publications.
+Meyer, J., Dignum, F., & Wieringa, R. (1994). The paradoxes of deontic logic revisited: A computer science
+perspective (or: Should computer scientists be bothered by the concerns of philosophers?). Technical
+Report UU-CS-1994-38, Department of Computer Sciences, Utrecht University.
+Meyer, J. J. C. (1988). A different approach to deontic logic: Deontic logic viewed as a variant of dynamic
+logic. Notre Dame J. Formal Log., 29(1), 109–136. https://doi.org/10.1305/ndjfl/1093637776.
+Parent, X., & van der Torre, L. W. N. (2018). I/O logics with a consistency check. In J. M. Broersen, C.
+Condoravdi, N. Shyam, & G. Pigozzi (Eds.), 14th International Conference on Deontic logic and
+normative systems, DEON 2018 (pp. 285–299). College Publications.
+Prakken, H., & Sergot, M. (1996). Contrary-to-duty obligations. Studia Logica, 57(1), 91–115. https://doi.
+org/10.1007/BF00370671.
+Prior, A. N. (1958). Escapism: The logical basis of ethics. In A. Melden (Ed.), Essays in moral philosophy.
+University of Washington Press. https://doi.org/10.2307/2271385.
+Ross, A. (1944). Imperatives and logic. Philosophy of Science, 11(1), 30–46. https://doi.org/10.1086/
+286823.
+Stcherbatsky, T. I. (1926). Über die Nyāyakan.ikā des Vācaspatimiśra und die indische Lehre des kategorischen Imperativ, In Beiträge zur Literaturwissenschaft und Geistesgeschichte Indiens. Festgabe
+Hermann Jacobi zum 75. Geburtstag, ed. Kirfel, W., 369–380. Bonn: Kommissionsverlag F. Klopp.
+Śubbaśāstrı̄ ed. 1929-1934. Śrı̄majjaiminipran.ı̄tam
+. , mı̄mām
+. sādarśanam Poona:Anandasramamudarnalaya.
+Viraraghavacharya, U. T. ed. (1971). Seśvaramı̄mām
+. sā-mı̄mām
+. sāpāduke, Seswara mimamsa and paduka
+[by Veṅkatanātha]. Ubhaya Vedanta Granthamala.
+von Wright, G. H. (1951). Deontic logic. Mind, 60(237), 1–15. https://doi.org/10.1093/mind/LX.237.1.
+von Wright, G. H. (1956). A note on deontic logic and derived obligation. Mind, 65(1), 507–509. https://
+doi.org/10.1093/mind/65.1.507.
+Publisher’s Note Springer Nature remains neutral with regard to jurisdictional claims in published maps
+and institutional affiliations.
+
+123
+
+

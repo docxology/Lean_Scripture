@@ -350,13 +350,19 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
     ax.axis("off")
+    # --- hero stats: the largest type on the cover, all computed
+    m = evidence["measured"]
+    thm_n = sum(len(v) for v in by_trad.values())
+    ax.text(0.05, H - 0.15, f"{thm_n:,} authored theorems · {m['lean']['registered_modules']} modules · "
+            f"{m['gates']['declarations_audited']:,} declarations kernel-audited", fontsize=9.2, color=INK,
+            fontweight="bold", va="center")
 
     # --- band 1: the opening unit of each corpus, in its own script (read from the committed shards)
     openings = corpus_openings(root)
     cols = 3 if len(openings) > 12 else 2
     col_w = (W - 0.1) / cols
     rows_n = math.ceil(len(openings) / cols)
-    top = H - 0.06
+    top = H - 0.34
     line_h = min(0.2, 2.1 / max(rows_n, 1))
     pts = 5.6 if cols == 2 else 5.0
     label_w = 0.86 if cols == 2 else 0.78
@@ -371,7 +377,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
                                  box_alignment=(0.0, 0.5), pad=0)
             ax.add_artist(box)
     sep = top - rows_n * line_h - 0.06
-    ax.plot([0.05, W - 0.05], [sep, sep], color=BASELINE, linewidth=0.5)
+    ax.add_patch(Rectangle((-0.06, sep - 0.03), W + 0.12, top - sep + 0.09, facecolor=PAGE, edgecolor="none", zorder=-2))
 
     # --- band 2: the theorem mosaic, one square per authored theorem, filled to the band
     base, band_top = 0.62, sep - 0.14
@@ -391,8 +397,8 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
         bx = x + (slot - bw) / 2
         for k, (layer, prof, _) in enumerate(items):
             cx, cy = bx + (k // rows_per_col) * cell, base + (k % rows_per_col) * cell
-            ax.add_patch(Rectangle((cx, cy), cell * 0.82, cell * 0.82, facecolor=PROFILE_COLORS[PROFILE_ORDER[prof]],
-                                   edgecolor="none"))
+            ax.add_patch(FancyBboxPatch((cx, cy), cell * 0.82, cell * 0.82, boxstyle="round,pad=0,rounding_size=0.035",
+                                        facecolor=PROFILE_COLORS[PROFILE_ORDER[prof]], edgecolor="none"))
         runs: list[list[int]] = []
         for k, (layer, _, _) in enumerate(items):
             colk = k // rows_per_col
@@ -403,7 +409,8 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
             ax.plot([bx + c0 * cell, bx + (c1 + 1) * cell - cell * 0.18], [base - 0.05] * 2, color=SERIES[layer],
                     linewidth=1.5, solid_capstyle="butt")
         ax.text(x + slot / 2, base - 0.11, lab, ha="center", va="top", fontsize=label_pts, color=INK, fontweight="bold")
-        ax.text(x + slot / 2, base - 0.24, f"{len(items):,}", ha="center", va="top", fontsize=5, color=INK2)
+        ax.text(x + slot / 2, base - 0.24, f"{len(items):,}", ha="center", va="top", fontsize=6, color=INK,
+                fontweight="bold")
         x += slot + gap
 
     # --- band 3: keys and totals, all computed
@@ -423,9 +430,8 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
         ax.plot([lx, lx + 0.14], [ly] * 2, color=SERIES[layer], linewidth=1.5, solid_capstyle="butt")
         ax.text(lx + 0.17, ly, LAYER_NAMES[layer], fontsize=4.8, color=INK2, va="center")
         lx += 0.24 + step * len(LAYER_NAMES[layer])
-    m = evidence["measured"]
     sh = shards or shard_summary(root)
-    ax.text(0.05, 0.155, f"One square per authored theorem ({sum(len(v) for v in by_trad.values()):,}), coloured by "
+    ax.text(0.05, 0.155, f"One square per authored theorem ({thm_n:,}), coloured by "
             f"the strongest axiom it uses, grouped by tradition and layer. Opening lines: the first unit of each "
             f"corpus, read from the committed shards.", fontsize=4.6, color=INK2, va="center")
     ax.text(0.05, 0.08, f"{m['gates']['declarations_audited']:,} declarations audited · "
@@ -519,7 +525,7 @@ def _ribbon(ax, x0, y0a, y0b, x1, y1a, y1b, color, alpha=0.38):
 
 
 def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out: Path,
-                shards: dict | None = None) -> Path:
+                shards: dict | None = None, gate4_llm2: dict | None = None) -> Path:
     """From pinned text to audited theorem: the pipeline, and how theorems flow into axiom profiles."""
     m = evidence["measured"]
     by = summary["declarations"]["by_layer"]
@@ -531,6 +537,7 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
     ax.axis("off")
     sh = shards or m["shards"]
     hand, llm = gate4["verdicts"], gate4_llm["verdicts"]
+    it = gate4_llm2["verdicts"] if gate4_llm2 else {"accepted": 0, "rejected": 0}
     stages = [
         ("Pinned corpora", f"{len(sh['by_shard'])} shards", f"{sh['total_units']:,} content addresses",
          "SHA-256 · verify_sound"),
@@ -541,8 +548,10 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
         ("Premise ledger", f"{m['ledger']['layer4_theorems']} L4 entries",
          f"{sum(1 for k in m['ledger']['axiom_usage'] if k not in ('propext', 'Quot.sound', 'Classical.choice', 'sorryAx'))} registered premise",
          f"{m['ledger']['axiom_usage'].get('sorryAx', 0)} tracked sorry"),
-        ("Gate 4", f"{hand['accepted'] + llm['accepted']} of {gate4['candidates'] + gate4_llm['candidates']} accepted",
-         f"hand-written {hand['accepted']}/{gate4['candidates']}", f"blind model {llm['accepted']}/{gate4_llm['candidates']}"),
+        ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted']} of "
+         f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates']} accepted",
+         f"hand-written {hand['accepted']}/{gate4['candidates']} · blind model {llm['accepted']}/{gate4_llm['candidates']}",
+         f"iterated model {it['accepted']}/{(gate4_llm2 or {'candidates': 0})['candidates']} — the proposer sees the verdicts"),
     ]
     w = 1.78
     for i, (title, big, mid, small) in enumerate(stages):
@@ -592,7 +601,8 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
             cur_r[p] -= n
     for l in range(5):
         a, b = yl[l]
-        sx.add_patch(Rectangle((xl, a), nodew, b - a, facecolor=SERIES[l], edgecolor="none"))
+        sx.add_patch(FancyBboxPatch((xl, a), nodew, b - a, boxstyle="round,pad=0,rounding_size=0.09",
+                                    facecolor=SERIES[l], edgecolor="none"))
         sx.text(xl - 0.08, (a + b) / 2, f"{LAYER_NAMES[l]}\n{int(round(b - a)):,} theorems", ha="right",
                 va="center", fontsize=6.8, color=INK, linespacing=1.2)
     # right labels: centred on their node, pushed apart where small nodes crowd together
@@ -604,7 +614,8 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
         ys[k] = min(ys[k], ys[k - 1] - min_sep)
     for p, ly in zip(profiles, ys):
         a, b = yr[p]
-        sx.add_patch(Rectangle((xr, a), nodew, max(b - a, total * 0.004), facecolor=PROFILE_COLORS[p], edgecolor="none"))
+        sx.add_patch(FancyBboxPatch((xr, a), nodew, max(b - a, total * 0.004), boxstyle="round,pad=0,rounding_size=0.09",
+                                    facecolor=PROFILE_COLORS[p], edgecolor="none"))
         n = int(round(b - a))
         if abs(ly - (a + b) / 2) > total * 0.01:
             sx.plot([xr + nodew + 0.02, xr + nodew + 0.12], [(a + b) / 2, ly], color=BASELINE, linewidth=0.5)
@@ -621,7 +632,7 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
 # ---------------------------------------------------------------- graphical abstract 3: the atlas
 
 def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gate4: dict, gate4_llm: dict,
-                 notes: dict, out: Path) -> Path:
+                 notes: dict, out: Path, gate4_llm2: dict | None = None) -> Path:
     """Six results, six small multiples, each with a computed headline."""
     fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.9, "wspace": 0.42})
     fig.subplots_adjust(top=0.93, bottom=0.06)
@@ -681,12 +692,17 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     _panel_title(a4, "Hebrew verbal stems", f"all {cov['codes']:,} morphology codes round-trip; "
                  f"{cov['tokens']:,} tagged words")
 
-    sets = [("hand-written", gate4), ("blind model", gate4_llm)]
+    sets = [("hand-written", gate4), ("blind model", gate4_llm)] + (
+        [("iterated model", gate4_llm2)] if gate4_llm2 else [])
     for i, (name, s) in enumerate(sets):
         acc, rej = s["verdicts"]["accepted"], s["verdicts"]["rejected"]
         a5.barh(i, acc, color=SERIES[2], height=0.55, edgecolor=SURFACE, linewidth=1.5)
         a5.barh(i, rej, left=acc, color=SERIES[7], height=0.55, edgecolor=SURFACE, linewidth=1.5)
-        a5.text(acc / 2, i, f"{acc} accepted", ha="center", va="center", fontsize=6.3, color=label_ink(SERIES[2]))
+        if acc >= 3:
+            a5.text(acc / 2, i, f"{acc} accepted", ha="center", va="center", fontsize=6.3, color=label_ink(SERIES[2]))
+        else:
+            a5.text(acc + rej + 0.3, i, f"{acc} accepted · {rej} rejected", ha="left", va="center", fontsize=6.3, color=INK)
+            continue
         if rej >= 4:
             a5.text(acc + rej / 2, i, f"{rej} rejected", ha="center", va="center", fontsize=6.3, color="#ffffff")
         else:
@@ -695,8 +711,9 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     a5.invert_yaxis()
     a5.set_xlabel("candidate formalizations")
     _grid(a5, "x")
-    cats = Counter(c for s in (gate4, gate4_llm) for c, n in s["rejection_categories"].items() for _ in range(n))
-    _panel_title(a5, "Gate 4 verdicts", f"{len(cats)} distinct rejection causes across both runs")
+    cats = Counter(c for s in (gate4, gate4_llm, *([gate4_llm2] if gate4_llm2 else []))
+                   for c, n in s["rejection_categories"].items() for _ in range(n))
+    _panel_title(a5, "Gate 4 verdicts", f"{len(cats)} distinct rejection causes across {len(sets)} runs")
 
     fams: dict[str, list[int]] = defaultdict(list)
     for name, r in notes["per_module"].items():
@@ -1693,13 +1710,15 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
     notes = json.loads((stats_dir / "notes_port.json").read_text(encoding="utf-8"))
     g4 = json.loads((root / "data/gate4/summary.json").read_text(encoding="utf-8"))
     g4l = json.loads((root / "data/gate4/llm/summary.json").read_text(encoding="utf-8"))
+    g4l2p = root / "data/gate4/llm2/summary.json"
+    g4l2 = json.loads(g4l2p.read_text(encoding="utf-8")) if g4l2p.exists() else None
     summary["_decls"] = decls
     shards = shard_summary(root)
     fig_cover(root, summary, decls, evidence, out_dir / "cover.png", shards)
     paths = [
         fig_ga_architecture(root / "lean", decls, out_dir / "ga_architecture.png"),
-        fig_ga_flow(summary, evidence, g4, g4l, out_dir / "ga_flow.png", shards),
-        fig_ga_atlas(summary, domain, apparatus, menger, g4, g4l, notes, out_dir / "ga_atlas.png"),
+        fig_ga_flow(summary, evidence, g4, g4l, out_dir / "ga_flow.png", shards, g4l2),
+        fig_ga_atlas(summary, domain, apparatus, menger, g4, g4l, notes, out_dir / "ga_atlas.png", g4l2),
         fig_architecture(root / "lean", summary, out_dir / "architecture.png"),
         fig_layer_profile(summary, evidence, out_dir / "layer_profile.png"),
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),
