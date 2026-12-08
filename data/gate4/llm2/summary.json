@@ -1,0 +1,38 @@
+{
+  "accepted_with_registered_premises": [],
+  "anchors": {
+    "failed": 0,
+    "outside_corpora": 0,
+    "verified": 4
+  },
+  "by_claimed_layer": {
+    "1": {
+      "accepted": 2,
+      "rejected": 1
+    }
+  },
+  "by_tradition": {
+    "islamic": {
+      "accepted": 1,
+      "rejected": 1
+    },
+    "judaic": {
+      "accepted": 1,
+      "rejected": 0
+    }
+  },
+  "candidates": 3,
+  "gate_sha256": "294a907c7476ae9fca3299246a766f4857c1e28f232401499fcd457bd2d042ae",
+  "kernel_accepted": 2,
+  "lean": "4.35.0",
+  "matches_expected": 0,
+  "rejection_categories": {
+    "ill-typed": 1
+  },
+  "schema": "lean-scripture-gate4-v1",
+  "verdicts": {
+    "accepted": 2,
+    "rejected": 1
+  },
+  "with_expectation": 0
+}
