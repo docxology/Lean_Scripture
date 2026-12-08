@@ -137,6 +137,11 @@ and fails on any difference.
 | L3 | Vedic | Every cut-free derivable sequent has a cut-free derivation of depth ≤ 4^|univ|+1 (EXPTIME bound) | `exptime_bound` | [`lean/Scripture/Vedic/GbMDLCut.lean:246`](../lean/Scripture/Vedic/GbMDLCut.lean#L246) |
 | L3 | Vedic | A non-valid formula fails in an m-model with ≤ 4^|sub φ| worlds (explicit FMP) | `fmp_bounded` | [`lean/Scripture/Vedic/GbMDLCut.lean:267`](../lean/Scripture/Vedic/GbMDLCut.lean#L267) |
 | L3 | Vedic | The GbMDL rule 4 is not invertible (blocks the naive syntactic cut-elimination route) | `four_not_invertible` | [`lean/Scripture/Vedic/GbMDLCut.lean:307`](../lean/Scripture/Vedic/GbMDLCut.lean#L307) |
+| L3 | Vedic | Lindenbaum's lemma: every consistent set of formulas extends to a consistent, complete set | `lindenbaum` | [`lean/Scripture/Vedic/Lindenbaum.lean:535`](../lean/Scripture/Vedic/Lindenbaum.lean#L535) |
+| L3 | Vedic | The Lindenbaum extension decides every formula: φ or ¬φ lies in it | `lindUnion_complete` | [`lean/Scripture/Vedic/Lindenbaum.lean:519`](../lean/Scripture/Vedic/Lindenbaum.lean#L519) |
+| L3 | Vedic | Every Lindenbaum step preserves consistency of the hypothesis set | `lindSeq_consistent` | [`lean/Scripture/Vedic/Lindenbaum.lean:472`](../lean/Scripture/Vedic/Lindenbaum.lean#L472) |
+| L3 | Vedic | The deduction theorem holds for hypotheses-derivability: Γ,φ ⊢ ψ implies Γ ⊢ φ→ψ | `deduction` | [`lean/Scripture/Vedic/Lindenbaum.lean:370`](../lean/Scripture/Vedic/Lindenbaum.lean#L370) |
+| L3 | Vedic | The formula language is enumerated surjectively by an explicit pairing on Nat | `enumF_surj` | [`lean/Scripture/Vedic/Lindenbaum.lean:310`](../lean/Scripture/Vedic/Lindenbaum.lean#L310) |
 | L4 | Biblical | Scott: necessary existence in KB | `scott_T3` | [`lean/Scripture/Core/Logic/Modal.lean:109`](../lean/Scripture/Core/Logic/Modal.lean#L109) |
 | L4 | Biblical | Scott: modal collapse in KB | `scott_modal_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:114`](../lean/Scripture/Core/Logic/Modal.lean#L114) |
 | L4 | Biblical | Scott's axioms are satisfiable | `scott_consistent` | [`lean/Scripture/Core/Logic/Modal.lean:123`](../lean/Scripture/Core/Logic/Modal.lean#L123) |
