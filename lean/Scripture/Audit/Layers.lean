@@ -79,6 +79,7 @@ def layers : List (Name × Nat) := [
   (`Scripture.Vedic.LKu, 3),
   (`Scripture.Vedic.GbMDLCut, 3),
   (`Scripture.Vedic.Lindenbaum, 3),
+  (`Scripture.Vedic.LKuCanonical, 3),
   -- L4: non-classical logics and doctrinal kernels
   (`Scripture.Core.Logic.Modal, 4),
   (`Scripture.Core.Logic.FDE, 4),
