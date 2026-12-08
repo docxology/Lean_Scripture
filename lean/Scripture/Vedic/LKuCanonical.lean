@@ -16,23 +16,23 @@ Status against the four-step plan of Issue #12:
    `N_O`/`N_F` (AP4), upward closure of `N_E` (AK7), nonemptiness of
    `N_E` (AK8) — plus the AP6 kernel of the `inter` condition
    (`ap6_step`);
-3. ⬜ `complF` and `inter`, and the truth lemma
-   `Sat F V φ w ↔ φ ∈ w`.  All three require the paper's *generated
-   submodel*: the frame must be restricted to the `U`-class of the
-   countermodel world (`U v u := ∀ ψ, univ ψ ∈ v ↔ univ ψ ∈ u`).  Concretely,
-   with the sketch's definitions on the full world set,
-   * the truth lemma's `univ` ∃-direction fails (a world may contain
-     `univ a` while an unrelated maximal set omits `a`);
-   * `inter` fails because its `dia`-witness must live in the same class;
-   * `complF` fails because the downward-closed first argument of `N_F`
-     does not force disjointness of `‖φ‖` and `‖φ'‖` — unlike `N_O`,
-     whose upward closure makes AP3O close (`canonNo_compl`).
-   Resolving `complF`/`inter` needs the exact canonical-frame definition of
-   van Berkel et al., JLLI, Appendix A — the download recorded as blocked
-   in `docs/HANDOFF.md` §8/§9;
-4. ⬜ completeness `Valid φ → Deriv φ` — three lines once 3 lands:
-   `{¬φ}` is consistent (`consistent_neg_iff`), extends to a world
-   (`world_of_consistent`), and the truth lemma gives the countermodel.
+3. 🔶 `complF`, `inter`, and the truth lemma
+   `Sat F V φ w ↔ φ ∈ w` are handled in `Scripture.Vedic.LKuCanonicalModel`
+   over the *generated submodel* (the `URel`-class of the countermodel
+   world, `URel w v := ∀ ψ, univ ψ ∈ w → ψ ∈ v`).  The class-closure
+   problem flagged in an earlier revision is solved there: `URel` is an
+   equivalence relation on the full world set (T, 5, 4), so Lindenbaum
+   extensions land in the class by transitivity, and class-universal
+   membership reflects into `univ`-membership.  `complF` closes by
+   complement exhaustion; `complO`, `disj`, `upO`, `downF`, `upE`, `nonE`
+   transfer.  The single remaining gap is `inter` (the AP6 condition):
+   its standard proof needs the `dia`-witness `∃ u, u(φ∧ψ)`, which the
+   condition's hypothesis `∃ v, X v ∧ Y v` does not determine for
+   `‖φ‖ ⊆ X`-style neighbourhoods; Appendix A of van Berkel et al.,
+   JLLI — the download recorded as blocked in `docs/HANDOFF.md` §8/§9 —
+   is the authority for closing it;
+4. 🔜 completeness `Valid φ → Deriv φ` — reduced in
+   `LKuCanonicalModel` to the `inter` hypothesis alone.
 
 No declaration below carries a `sorry`.
 -/

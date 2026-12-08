@@ -157,6 +157,14 @@ and fails on any difference.
 | L3 | Vedic | The canonical N_E is upward closed in its first argument (AK7) | `canonNe_up` | [`lean/Scripture/Vedic/LKuCanonical.lean:353`](../lean/Scripture/Vedic/LKuCanonical.lean#L353) |
 | L3 | Vedic | The first argument of a canonical N_E neighbourhood is nonempty (AK8) | `canonNe_nonempty` | [`lean/Scripture/Vedic/LKuCanonical.lean:360`](../lean/Scripture/Vedic/LKuCanonical.lean#L360) |
 | L3 | Vedic | AP6 kernel: obligations of φ∧ψ follow from obligations of φ and ψ plus the dia-witness | `ap6_step` | [`lean/Scripture/Vedic/LKuCanonical.lean:378`](../lean/Scripture/Vedic/LKuCanonical.lean#L378) |
+| L3 | Vedic | The canonical univ-relation is reflexive (T) and transitive (4) | `URel_refl` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:228`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L228) |
+| L3 | Vedic | The canonical univ-relation is symmetric (5) | `URel_symm` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:231`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L231) |
+| L3 | Vedic | The univ-relation is universal on the generated class (axiom 5) | `URel_class_universal` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:256`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L256) |
+| L3 | Vedic | Class-universal membership of χ reflects into univ χ at every class member | `class_reflects` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:285`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L285) |
+| L3 | Vedic | Pointwise implication of theory extensions becomes membership of the implication | `class_imp_mem` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:269`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L269) |
+| L3 | Vedic | Derivations use finitely many hypotheses | `proves_finite` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:126`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L126) |
+| L3 | Vedic | Finite hypothesis lists peel by the deduction theorem | `deduction_ante` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:159`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L159) |
+| L3 | Vedic | K-distribution walks through iterated-implication contexts | `univ_ante_mem` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:108`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L108) |
 | L4 | Biblical | Scott: necessary existence in KB | `scott_T3` | [`lean/Scripture/Core/Logic/Modal.lean:109`](../lean/Scripture/Core/Logic/Modal.lean#L109) |
 | L4 | Biblical | Scott: modal collapse in KB | `scott_modal_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:114`](../lean/Scripture/Core/Logic/Modal.lean#L114) |
 | L4 | Biblical | Scott's axioms are satisfiable | `scott_consistent` | [`lean/Scripture/Core/Logic/Modal.lean:123`](../lean/Scripture/Core/Logic/Modal.lean#L123) |
