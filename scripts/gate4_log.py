@@ -6,6 +6,8 @@
                                                                     # axiom set or anchor check has drifted
     uv run --locked --extra dev python scripts/gate4_log.py --set llm [--check]
         # the same for data/gate4/llm/: single-shot model proposals with no pre-registered verdict
+    uv run --locked --extra dev python scripts/gate4_log.py --set llm2 [--check]
+        # the same for data/gate4/llm2/: iterated proposals, each round seeing the previous verdicts
 
 Each candidate is elaborated with ``lake env lean`` against the built package
 (run ``lake build`` first).  Timing and the commit id are recorded in the log but
@@ -26,7 +28,7 @@ import gate4_log as g4  # noqa: E402
 OUT = ROOT / "data" / "gate4"
 
 
-SETS = {"handwritten": OUT, "llm": OUT / "llm"}
+SETS = {"handwritten": OUT, "llm": OUT / "llm", "llm2": OUT / "llm2"}
 
 
 def main(argv: list[str]) -> int:
