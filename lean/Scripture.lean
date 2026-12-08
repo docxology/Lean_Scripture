@@ -48,6 +48,7 @@ import Scripture.Vedic.GbMDL
 import Scripture.Vedic.LPr
 import Scripture.Vedic.LKu
 import Scripture.Vedic.GbMDLCut
+import Scripture.Vedic.Lindenbaum
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
 import Scripture.Core.Logic.Syadvada
