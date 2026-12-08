@@ -142,6 +142,21 @@ and fails on any difference.
 | L3 | Vedic | Every Lindenbaum step preserves consistency of the hypothesis set | `lindSeq_consistent` | [`lean/Scripture/Vedic/Lindenbaum.lean:472`](../lean/Scripture/Vedic/Lindenbaum.lean#L472) |
 | L3 | Vedic | The deduction theorem holds for hypotheses-derivability: Γ,φ ⊢ ψ implies Γ ⊢ φ→ψ | `deduction` | [`lean/Scripture/Vedic/Lindenbaum.lean:370`](../lean/Scripture/Vedic/Lindenbaum.lean#L370) |
 | L3 | Vedic | The formula language is enumerated surjectively by an explicit pairing on Nat | `enumF_surj` | [`lean/Scripture/Vedic/Lindenbaum.lean:310`](../lean/Scripture/Vedic/Lindenbaum.lean#L310) |
+| L3 | Vedic | Canonical-frame foundations for LKu⁺: worlds are maximal consistent sets closed under derivability | `closed` | [`lean/Scripture/Vedic/LKuCanonical.lean:128`](../lean/Scripture/Vedic/LKuCanonical.lean#L128) |
+| L3 | Vedic | Every theorem is a member of every world | `mem_thm` | [`lean/Scripture/Vedic/LKuCanonical.lean:137`](../lean/Scripture/Vedic/LKuCanonical.lean#L137) |
+| L3 | Vedic | Disjoint theory extensions yield φ → ¬φ' as a theorem | `imp_neg_of_disjoint` | [`lean/Scripture/Vedic/LKuCanonical.lean:223`](../lean/Scripture/Vedic/LKuCanonical.lean#L223) |
+| L3 | Vedic | Conversely, theorems preserve disjointness of theory extensions | `disjoint_of_imp_neg` | [`lean/Scripture/Vedic/LKuCanonical.lean:233`](../lean/Scripture/Vedic/LKuCanonical.lean#L233) |
+| L3 | Vedic | Inclusion of theory extensions reflects into theorems | `imp_of_ext_sub` | [`lean/Scripture/Vedic/LKuCanonical.lean:240`](../lean/Scripture/Vedic/LKuCanonical.lean#L240) |
+| L3 | Vedic | Equal theory extensions yield the biconditional as a pair of theorems | `imp_pair_of_ext_eq` | [`lean/Scripture/Vedic/LKuCanonical.lean:252`](../lean/Scripture/Vedic/LKuCanonical.lean#L252) |
+| L3 | Vedic | A formula true at every world is a theorem | `deriv_of_universal` | [`lean/Scripture/Vedic/LKuCanonical.lean:259`](../lean/Scripture/Vedic/LKuCanonical.lean#L259) |
+| L3 | Vedic | Consistency of {¬φ} is equivalent to φ not being a theorem | `consistent_neg_iff` | [`lean/Scripture/Vedic/LKuCanonical.lean:192`](../lean/Scripture/Vedic/LKuCanonical.lean#L192) |
+| L3 | Vedic | The canonical N_O is upward closed in its first argument (AP1) | `canonNo_up` | [`lean/Scripture/Vedic/LKuCanonical.lean:283`](../lean/Scripture/Vedic/LKuCanonical.lean#L283) |
+| L3 | Vedic | The canonical N_F is downward closed in its first argument (AP2) | `canonNf_down` | [`lean/Scripture/Vedic/LKuCanonical.lean:289`](../lean/Scripture/Vedic/LKuCanonical.lean#L289) |
+| L3 | Vedic | The canonical N_O is complete: X and its complement never share a second argument (AP3O) | `canonNo_compl` | [`lean/Scripture/Vedic/LKuCanonical.lean:296`](../lean/Scripture/Vedic/LKuCanonical.lean#L296) |
+| L3 | Vedic | The canonical N_O and N_F are disjoint (AP4) | `canon_disj` | [`lean/Scripture/Vedic/LKuCanonical.lean:326`](../lean/Scripture/Vedic/LKuCanonical.lean#L326) |
+| L3 | Vedic | The canonical N_E is upward closed in its first argument (AK7) | `canonNe_up` | [`lean/Scripture/Vedic/LKuCanonical.lean:353`](../lean/Scripture/Vedic/LKuCanonical.lean#L353) |
+| L3 | Vedic | The first argument of a canonical N_E neighbourhood is nonempty (AK8) | `canonNe_nonempty` | [`lean/Scripture/Vedic/LKuCanonical.lean:360`](../lean/Scripture/Vedic/LKuCanonical.lean#L360) |
+| L3 | Vedic | AP6 kernel: obligations of φ∧ψ follow from obligations of φ and ψ plus the dia-witness | `ap6_step` | [`lean/Scripture/Vedic/LKuCanonical.lean:378`](../lean/Scripture/Vedic/LKuCanonical.lean#L378) |
 | L4 | Biblical | Scott: necessary existence in KB | `scott_T3` | [`lean/Scripture/Core/Logic/Modal.lean:109`](../lean/Scripture/Core/Logic/Modal.lean#L109) |
 | L4 | Biblical | Scott: modal collapse in KB | `scott_modal_collapse` | [`lean/Scripture/Core/Logic/Modal.lean:114`](../lean/Scripture/Core/Logic/Modal.lean#L114) |
 | L4 | Biblical | Scott's axioms are satisfiable | `scott_consistent` | [`lean/Scripture/Core/Logic/Modal.lean:123`](../lean/Scripture/Core/Logic/Modal.lean#L123) |
