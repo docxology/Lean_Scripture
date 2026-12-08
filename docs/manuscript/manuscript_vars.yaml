@@ -41,8 +41,8 @@ corpus_flow:
   grade: mashhur
   vertices: '106'
 decl:
-  audited: 14,676
-  authored: 6,086
+  audited: 14,720
+  authored: 6,116
   axiom_free_rank:
     first:
       layer: '0'
@@ -51,7 +51,7 @@ decl:
       theorems: '39'
     rest_layers: 1, 2 and 3
     rest_max: 32.8%
-    rest_min: 12.3%
+    rest_min: 12.0%
     second:
       layer: '4'
       n: '176'
@@ -59,20 +59,20 @@ decl:
       theorems: '524'
   axiom_profile:
     choice:
-      n: '440'
+      n: '448'
       pct: 34.0%
     none:
-      n: '327'
-      pct: 25.3%
+      n: '329'
+      pct: 24.9%
     premise:
       n: '2'
       pct: 0.2%
     propext:
-      n: '255'
-      pct: 19.7%
+      n: '269'
+      pct: 20.4%
     quot:
       n: '270'
-      pct: 20.8%
+      pct: 20.5%
     sorry:
       n: '1'
       pct: 0.1%
@@ -93,26 +93,26 @@ decl:
       proof_median: '52'
       theorems: '64'
     l3:
-      axiom_free: '51'
-      axiom_free_pct: 12.3%
-      proof_median: '115.5'
-      theorems: '416'
+      axiom_free: '53'
+      axiom_free_pct: 12.0%
+      proof_median: '116'
+      theorems: '440'
     l4:
       axiom_free: '176'
       axiom_free_pct: 33.6%
       proof_median: '111'
       theorems: '524'
   constructors: '816'
-  definitions: 3,660
-  generated: 8,590
+  definitions: 3,666
+  generated: 8,604
   inductives: '313'
   proof_size:
     max: 41,219
     median: '106'
     q1: '56'
-    q3: '225.5'
-  spearman: '0.34'
-  theorems: 1,295
+    q3: '227.5'
+  spearman: '0.335'
+  theorems: 1,319
 dom:
   af:
     acyclic: '25'
@@ -347,7 +347,7 @@ dom:
     hexagrams: '64'
     reversal_symmetric: '8'
 fmap:
-  claims: '227'
+  claims: '235'
 gate4:
   accepted:
     Words: Six
@@ -380,15 +380,15 @@ gate4:
     n: '8'
     words: eight
 lean:
-  declarations: 14,676
-  declarations_raw: '14676'
+  declarations: 14,720
+  declarations_raw: '14720'
   examples: '81'
-  files: '109'
-  lines: 28,030
+  files: '110'
+  lines: 28,381
   modules:
-    Words: '105'
-    n: '105'
-    words: '105'
+    Words: '106'
+    n: '106'
+    words: '106'
   per_layer:
     l0:
       lines: '974'
@@ -403,14 +403,14 @@ lean:
       modules: '9'
       theorems: '64'
     l3:
-      lines: 6,356
-      modules: '18'
-      theorems: '416'
+      lines: 6,704
+      modules: '19'
+      theorems: '440'
     l4:
       lines: 7,069
       modules: '53'
       theorems: '524'
-  theorems: 1,295
+  theorems: 1,319
 ledger:
   choice: '224'
   entries: '525'
