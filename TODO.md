@@ -14,6 +14,8 @@ The roadmap follows `docs/manuscript/09_limits_and_future_work.md`. Done items w
   - [x] The EXPTIME bound (`GbMDLCut.exptime_bound`) and an explicit finite-model property (`fmp_bounded`).
   - [ ] Syntactic cut elimination: the naive permutative route is blocked. `GbMDLCut.four_not_invertible` shows inversion fails on a derived premise, so the semantic cut-admissibility argument stands.
   - [x] **LKu / LPr** (van Berkel et al., JLLI 2022). Deep embeddings over the bMDL core with neighbourhood semantics, the AP1–AP6 / AK7–AK8 Hilbert systems, per-axiom validity, soundness (Thms 2–3) and Lemma 1; the completeness converse is documented open.
+  - [x] **LKu⁺ completeness path (Issue #12).** Lindenbaum's lemma kernel-checked (`Lindenbaum.lean`: explicit enumeration, hypothesis-derivability with the deduction theorem, maximal consistent extension). Canonical-frame foundations kernel-checked (`LKuCanonical.lean`: world theory, the theory↔semantic bridge, and on the full world set AP1/AP2/AP3O/AP4/AK7/AK8 plus the AP6 kernel of `inter`) — no `sorry`s.
+    - [ ] Generated submodel (U-class), `complF`, `inter`, truth lemma and completeness: needs Appendix A of the JLLI paper (download blocked, `HANDOFF` §8/§9); the obstruction is documented in the `LKuCanonical` module header.
 - [x] **Talmud.** CF2 with the 512-relation census; kinyan (Kiddushin 1:3–5).
 - [x] **Ontological arguments.** Gödel's original inconsistency; the 30-theory Benzmüller (2026) dataset with all 159 axioms as hypotheses.
 - [x] **Navya-Nyāya.** Cubical Agda bridge; Panday–Ghosh theorems ported (6 of 15 refuted as stated, with corrections).
