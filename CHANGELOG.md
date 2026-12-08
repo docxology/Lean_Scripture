@@ -4,6 +4,51 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] — 2026-12-08
+
+Two merged rounds: the canonical-model machinery (PR #23) and the roadmap
+closures (PR #24). 111 registered modules, 14,904 declarations audited by the
+kernel gates, one registered axiom and one tracked sorry; 23 pinned corpora.
+
+### Added
+
+- **LKu⁺ canonical-model machinery** (issue #12). Lindenbaum's lemma
+  (`Scripture.Vedic.Lindenbaum`), canonical-frame foundations
+  (`Scripture.Vedic.LKuCanonical`) and the generated-submodel frame
+  (`Scripture.Vedic.LKuCanonicalModel`) are kernel-checked with no `sorry`s.
+  Completeness is reduced to the single `inter` condition
+  (`completeness_of_inter`): its standard proof needs the `dia`-witness
+  `∃ u, u(φ∧ψ)`, which the condition's own `∃ v, X v ∧ Y v` hypothesis does not
+  determine for the canonical ∃⊆-neighbourhood definition. The vendored JLLI
+  paper (`data/upstream/jlli2023/`, CC BY 4.0) confirms the definitions but does
+  not give the `inter` proof, so the gap stays documented open rather than closed
+  by assumption.
+- **Pāṇini** (`Scripture.Vedic.Tripadi3`, 31 theorems): the vārttika making
+  8.4.45 obligatory before nasal suffixes, decided end-to-end (etat murāriḥ →
+  etan murāriḥ); 8.2.36 ff., 8.4.4 ff. and 8.4.59 with 8.3.23 feeding; with
+  flags off the module reproduces Tripadi2's outputs and traces on all 31
+  regression strings. 8.2.66 ff. and 8.4.62 are recorded out of scope for the
+  substitution abstraction, with reasons in the module docstring.
+- **Calendars and prosody**: `Scripture.Core.Calendar.HebrewMonths` (11
+  theorems — the keviah fixes the whole month pattern, month lengths sum to the
+  year length, every month 29 or 30 days, AM 5785 anchor) and
+  `Scripture.Vedic.PingalaSankhya` (7 theorems — saṅkhyā agrees with the meru
+  and its rows sum to 2ⁿ over the prastāra; recitation time is additive).
+- **GbMDL cut-elimination probe** (`Scripture.Vedic.GbMDLCutSynth`, 6
+  theorems): rule 4's premise is never initial and stays non-invertible even
+  when Δ = [], while impL/impR/T are invertible in the cut-free calculus — the
+  naive permutative route is closed on kernel-checked ground and the semantic
+  cut-admissibility argument stands.
+- **Gate 4 iterated rounds** (`data/gate4/llm2/`): a proposer-sees-verdicts
+  round with two revisions observed and two candidates accepted (the stride-11
+  Hijri leap-window invariant with the 1446 AH anchor, and the shared Semitic
+  root ḥ-d d of value 13 in both scripts); accepted material is registered as
+  `Scripture.Generated.Gate4Iter1`.
+- **Visualizations**: the cover gains a data-computed hero strip and a rounded
+  theorem mosaic; the Sankey nodes are rounded; every Gate 4 figure carries all
+  three runs (hand-written, blind model, iterated model).
+
+
 ## [0.2.1] — 2026-12-07
 
 Incremental release carrying issue #11. No Lean module, declaration, theorem,
