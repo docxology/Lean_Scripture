@@ -425,7 +425,8 @@ theorem lindStep_neg {T : Formula → Prop} {φ : Formula}
   simp [lindStep, dif_neg h]
 
 /-- The sequence starts at `S`. -/
-@[simp] theorem lindSeq_zero (S : Formula → Prop) : lindSeq S 0 = S := rfl
+@[simp]
+theorem lindSeq_zero (S : Formula → Prop) : lindSeq S 0 = S := rfl
 
 /-- The successor step, "yes" branch. -/
 theorem lindSeq_succ_pos (S : Formula → Prop) (n : Nat)

@@ -17,7 +17,7 @@
     "lean": {
       "examples": 81,
       "lean_files": 108,
-      "lean_lines": 27641,
+      "lean_lines": 27642,
       "per_layer": {
         "0": {
           "examples": 5,
@@ -39,9 +39,9 @@
         },
         "3": {
           "examples": 5,
-          "lines": 5970,
+          "lines": 5971,
           "modules": 17,
-          "theorems": 380
+          "theorems": 381
         },
         "4": {
           "examples": 46,
@@ -51,7 +51,7 @@
         }
       },
       "registered_modules": 104,
-      "theorems": 1259
+      "theorems": 1260
     },
     "ledger": {
       "axiom_usage": {

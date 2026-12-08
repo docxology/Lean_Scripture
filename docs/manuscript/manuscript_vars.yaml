@@ -384,7 +384,7 @@ lean:
   declarations_raw: '14614'
   examples: '81'
   files: '108'
-  lines: 27,641
+  lines: 27,642
   modules:
     Words: '104'
     n: '104'
@@ -403,14 +403,14 @@ lean:
       modules: '9'
       theorems: '64'
     l3:
-      lines: 5,970
+      lines: 5,971
       modules: '17'
-      theorems: '380'
+      theorems: '381'
     l4:
       lines: 7,069
       modules: '53'
       theorems: '524'
-  theorems: 1,259
+  theorems: 1,260
 ledger:
   choice: '224'
   entries: '525'

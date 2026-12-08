@@ -103,7 +103,7 @@ ede5f0a87fdc658daff2e30d536ff9a1270c8927c1da8481fbc7fd65db7dbee5  ./data/corpus/
 939950d9c5860fc98824dec40ef75fa83097d88a1d6b90736bc40bd62703e4bd  ./data/corpus/shards/zhongyong.loci
 a404b244dc97e29a4d3d79e5b81425187d0b7c2ce3bad3fd4bf506a5fcb929c8  ./data/corpus/shards/zhongyong.manifest
 7ad4e43a293e52557747126eba726d25d55e2d067fa881664561979cdc1dd5ff  ./data/domain_facts.yaml
-40df9c8b928e03645371d35d26e6733cb38d58d946c28df09cd750282e1e88a8  ./data/evidence.json
+5f9a5f95c303d05e2c647e362e95bf502cc9d1fec102c822de07d13ff5d100b0  ./data/evidence.json
 582177b25709e487b62c75d42a5a7de675cc08b4ca5e7872532d1bacc98801a2  ./data/formalism_claim_ledger.yaml
 1a65301de65ebeb58fa8890d680520da303dd474f6d6a606d35fbbce2b441a60  ./data/gate4/candidates/CatuskotiAnatta.lean
 70cc2ac91d991775ae11997252bbe4ff51ed736a81e073f3ba9f2bba88880185  ./data/gate4/candidates/CreationDistinct.lean
@@ -234,7 +234,7 @@ a0a74f661053d1706c5aee6956630d361cf56963b76ac3d2fcb7a5fca93e0deb  ./docs/manuscr
 d1935dcd2505ef430400f48ca9fd0c967abf5429769b80c2c9e9afe5a34b1902  ./docs/manuscript/S01_premise_ledger.md
 809bbaa35fec775233c76330f565b09a22e46728e81386f4246946405d7349c9  ./docs/manuscript/S02_citation_audit.md
 3ef647d923d74c0ebc23a0de7ac370ffc7bb6c05b668e38f5491ea40b79853db  ./docs/manuscript/config.yaml
-8f68e0616c22b1cb94a36a00276cf2fd095eb1c6af46d69da059e0aa939c6b7c  ./docs/manuscript/manuscript_vars.yaml
+dfbc02659386a73024af1475db7eb68282c2d719ae0b098a1fe226e315f5f5cc  ./docs/manuscript/manuscript_vars.yaml
 f6d4193fcc0ca0e2ce0e3879dfce12007921a96e841acaf636b466f64496464d  ./docs/manuscript/preamble.md
 7499f2402c476afa0a7d814a167fd072b451d4b6ee3d20b5e46aa8ab585b8d16  ./docs/manuscript/references.bib
 6c9c4e556aea0866339ad055cba5b8105a677f42ad12aa0eb77aa31645d80280  ./lean/README.md
@@ -343,6 +343,7 @@ d2a72c545eee47e413e3729b8d1e351cbcf001a7f3d2b1d3019ca293a4e4d92f  ./lean/Scriptu
 1c55587d720fa1472623ed7a661e38f965f174702749562cee659bdd0d5d82a1  ./lean/Scripture/Vedic/GbMDLCut.lean
 af0f860b3003cf0b4c23e5412c4a2d14949126a608cb194e12e0e8756fbf5bba  ./lean/Scripture/Vedic/LKu.lean
 867bdcb7a8d7937a776dcef271fa5a7c65be4a306da24c685df2c811bd3ed467  ./lean/Scripture/Vedic/LPr.lean
+5678867e6c6d300e09a40308b7b85e8bb051cf42fdf2101844f6038019d734c9  ./lean/Scripture/Vedic/Lindenbaum.lean
 cfdc43be417860739a14b6efb40db1ea79a7e349b2c1deb01c94c41a36095931  ./lean/Scripture/Vedic/Mimamsa.lean
 b5487ece6bb129ca3e3d4c122d828c81314755547110fe41ddd8aadc5207a7ec  ./lean/Scripture/Vedic/Panini.lean
 751b75e7bd080e3b53494e947336bd661cb298be51fd3d5f5bfc7c17a7752c21  ./lean/Scripture/Vedic/Pingala.lean
