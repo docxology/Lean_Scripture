@@ -16,11 +16,25 @@
           "R4:accepted"
         ]
       },
+      "itivuttaka-1-1-abandoning-greed": {
+        "accepted_at_round": 7,
+        "converged": true,
+        "trajectory": [
+          "R7:accepted"
+        ]
+      },
       "lunyu-1-1-learned-joy": {
         "accepted_at_round": 6,
         "converged": true,
         "trajectory": [
           "R6:accepted"
+        ]
+      },
+      "mengzi-1-1-why-call-it-profit": {
+        "accepted_at_round": 7,
+        "converged": true,
+        "trajectory": [
+          "R7:accepted"
         ]
       },
       "mishnah-berakhot-1-1-evening-shema": {
@@ -68,7 +82,7 @@
       }
     }
   },
-  "records": 10,
+  "records": 12,
   "rounds": [
     {
       "accepted": 0,
@@ -105,6 +119,12 @@
       "candidates": 2,
       "rejected": 0,
       "round": 6
+    },
+    {
+      "accepted": 2,
+      "candidates": 2,
+      "rejected": 0,
+      "round": 7
     }
   ],
   "schema": "lean-scripture-gate4-loop-v1"

@@ -2052,6 +2052,8 @@ FIGURES = [
      "Candidates by the round of their acceptance across five rounds; every candidate is settled the round its proof is right, and the histogram flattens as the shelf of verified openings empties."),
     ("fig:coverage-matrix", "coverage_matrix.png", "Theorems per tradition and layer",
      "Every authored theorem counted by its top-level namespace and its audit layer; darker cells carry more theorems; the Core namespace spans the layer scaffolding."),
+    ("fig:release-ladder", "release_ladder.png", "The release ladder: growth across released versions",
+     "Four small multiples of registered modules, authored theorems, test functions and registered figures across the released versions, each latest value annotated."),
 ]
 
 
@@ -2133,6 +2135,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_loop_trajectory(g4loop, out_dir / "loop_trajectory.png"),
         fig_loop_convergence(g4loop, out_dir / "loop_convergence.png"),
         fig_coverage_matrix(root / "data" / "stats" / "declarations.jsonl", out_dir / "coverage_matrix.png"),
+        fig_release_ladder(root / "data" / "stats" / "releases.json", out_dir / "release_ladder.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2253,4 +2256,39 @@ def fig_coverage_matrix(decls_path: Path, out: Path) -> Path:
     _headline(fig, "Theorems per tradition and layer",
               f"{int(data.sum()):,} authored theorems in {len(traditions)} traditions; "
               "darker cells carry more", y=head_y)
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- release ladder
+
+def fig_release_ladder(releases_path: Path, out: Path) -> Path:
+    """The library's growth across released versions: modules, theorems, tests and figures."""
+    releases = json.loads(releases_path.read_text(encoding="utf-8"))["releases"]
+    if not releases:
+        raise ValueError(f"{releases_path.name} has no releases")
+    metrics = [("modules", "Registered modules", SERIES[0]),
+               ("theorems", "Authored theorems", SERIES[1]),
+               ("tests", "Test functions", SERIES[2]),
+               ("figures", "Registered figures", SERIES[3])]
+    x = np.arange(len(releases))
+    fig, axes = plt.subplots(2, 2, figsize=(7.3, 4.4), sharex=True,
+                             gridspec_kw={"hspace": 0.42, "wspace": 0.26})
+    head_y = _top_band(fig, 0.72)
+    for ax, (key, label, color) in zip(axes.flat, metrics):
+        ys = [int(r[key]) for r in releases]
+        ax.plot(x, ys, color=color, linewidth=1.6, marker="o", markersize=3.5)
+        ax.annotate(_fmt(ys[-1]), (x[-1], ys[-1]), xytext=(7, 0), textcoords="offset points",
+                    va="center", fontsize=7.2, color=INK)
+        ax.axhline(0, color=BASELINE, linewidth=0.6)
+        ax.set_title(label, loc="left", fontsize=8.5)
+        ax.set_ylim(0, max(ys) * 1.18 if max(ys) else 1)
+        ax.set_xlim(-0.3, len(releases) - 0.3)
+        ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4, integer=True))
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: _fmt(v)))
+        _grid(ax)
+        _bare(ax)
+    for ax in axes[-1]:
+        ax.set_xticks(x, [r["tag"].removeprefix("v") for r in releases], rotation=35, ha="right")
+    _headline(fig, "The release ladder: growth across released versions",
+              "Modules, theorems, tests and figures measured at each release tag", y=head_y)
     return _save(fig, out)

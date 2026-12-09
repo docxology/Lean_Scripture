@@ -1,0 +1,53 @@
+{
+ "releases": [
+  {
+   "date": "2026-12-09",
+   "figures": 31,
+   "modules": 113,
+   "tag": "v0.2.3",
+   "tests": 200,
+   "theorems": 1436
+  },
+  {
+   "date": "2026-12-09",
+   "figures": 31,
+   "modules": 113,
+   "tag": "v0.2.4",
+   "tests": 200,
+   "theorems": 1443
+  },
+  {
+   "date": "2026-12-09",
+   "figures": 31,
+   "modules": 113,
+   "tag": "v0.2.5",
+   "tests": 200,
+   "theorems": 1443
+  },
+  {
+   "date": "2026-12-09",
+   "figures": 32,
+   "modules": 113,
+   "tag": "v0.2.6",
+   "tests": 200,
+   "theorems": 1443
+  },
+  {
+   "date": "2026-12-09",
+   "figures": 33,
+   "modules": 113,
+   "tag": "v0.2.7",
+   "tests": 200,
+   "theorems": 1443
+  },
+  {
+   "date": "2026-12-09",
+   "figures": 34,
+   "modules": 113,
+   "tag": "v0.2.8",
+   "tests": 200,
+   "theorems": 1443
+  }
+ ],
+ "schema": 1
+}
