@@ -125,6 +125,7 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 
 **The revision loop.** The loop closes the proposer's side of the protocol: each round's proposer sees the previous round's verdicts before revising. Over {{loop.rounds}} rounds it holds {{loop.candidates.n}} candidates; {{loop.accepted.n}} are accepted and {{loop.rejected.n}} revised away, and every accepted candidate's anchors are verified against the pinned corpora — the quotes are checked at their loci by the same gate that checks the kernel side.
 
+![The revision loop: one lane per candidate, one column per round; a ring marks convergence.](../../output/figures/loop_trajectory.png){#fig:loop-trajectory width=90%}
 ![Gate 4 proposal–verification log: verdict, claimed layer, tradition and reason for each candidate.](../../output/figures/gate4.png){#fig:gate4 width=90%}
 
 **Blind proposals.** The second Gate 4 run, on {{llm.candidates.words}} single-shot language-model proposals, accepted {{llm.accepted.n}} and rejected {{llm.rejected.n}}, one for a type error and one for a misquotation.
