@@ -735,6 +735,231 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     return _save(fig, out)
 
 
+# ---------------------------------------------------------------- canonical-model machinery (issue #12)
+
+def _box(ax, x, y, w, h, facecolor=PAGE, edgecolor=BASELINE, lw=0.6, dashed=False, rounding=0.08):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={rounding}",
+                                facecolor=facecolor, edgecolor=edgecolor, linewidth=lw,
+                                linestyle=(0, (3, 2)) if dashed else "solid"))
+
+
+def _arrow(ax, x0, y0, x1, y1, color=INK2, lw=0.9):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=lw, mutation_scale=8))
+
+
+def fig_lindenbaum(decls: list[dict], out: Path) -> Path:
+    """The explicit enumeration and the two-case extension behind Lindenbaum's lemma."""
+    n_thm = len([d for d in decls if d["module"] == "Scripture.Vedic.Lindenbaum" and d["kind"] == "theorem"])
+    W, H = 7.3, 4.7
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    ax.text(0.08, H - 0.36, "Lindenbaum's lemma by explicit enumeration", fontsize=10, fontweight="bold", color=INK)
+    ax.text(0.08, H - 0.57, f"{n_thm} kernel-checked theorems in Scripture.Vedic.Lindenbaum · no Mathlib, "
+            "no Zorn: the language is enumerated by a computed surjection", fontsize=7, color=INK2)
+
+    # --- band 1: Formula → code → kthCode → enumF
+    y0, bh, bw, gap = H - 1.72, 0.86, 1.50, 0.26
+    stages = [
+        ("Formula", "seven constructor tags 0…6", None),
+        ("code", "pairNat tag idx = 2^a (2b+1),\ninjective across tags", "code_inj"),
+        ("kthCode k", "the k-th valid code by the\nleast-number principle", "kthCode_surj"),
+        ("enumF k", "a formula for every k,\nonto the language", "enumF_surj"),
+    ]
+    x = 0.08
+    for i, (title, sub, thm) in enumerate(stages):
+        _box(ax, x, y0, bw, bh)
+        ax.text(x + bw / 2, y0 + bh - 0.17, title, ha="center", va="center", fontsize=8.2, fontweight="bold",
+                color=INK, fontfamily="DejaVu Sans Mono")
+        ax.text(x + bw / 2, y0 + bh / 2 - 0.08, sub, ha="center", va="center", fontsize=5.7, color=INK2)
+        if thm:
+            ax.text(x + bw / 2, y0 + 0.13, thm, ha="center", va="center", fontsize=5.5, color=SERIES[0],
+                    fontfamily="DejaVu Sans Mono")
+        if i < len(stages) - 1:
+            _arrow(ax, x + bw + 0.04, y0 + bh / 2, x + bw + gap - 0.04, y0 + bh / 2)
+        x += bw + gap
+
+    # --- band 2: the two-case extension, iterated to the union
+    yb, bh2 = 1.02, 1.62
+    x = 0.08
+    _box(ax, x, yb + 0.34, 1.46, bh2 - 0.44)
+    ax.text(x + 0.73, yb + bh2 - 0.30, "Γ", ha="center", va="center", fontsize=9, fontweight="bold", color=INK)
+    ax.text(x + 0.73, yb + bh2 / 2 - 0.34, "consistent\n(Consistent Γ)", ha="center", va="center", fontsize=5.7,
+            color=INK2)
+    ax.text(x + 0.73, yb + 0.22, "world_of_consistent", ha="center", va="center", fontsize=5.3, color=SERIES[0],
+            fontfamily="DejaVu Sans Mono")
+    fx = x + 1.46 + 0.10
+    _arrow(ax, fx - 0.04, yb + bh2 / 2 - 0.10, fx + 0.24, yb + bh2 - 0.22)
+    _arrow(ax, fx - 0.04, yb + bh2 / 2 - 0.10, fx + 0.24, yb + 0.52)
+    ax.text(fx + 0.02, yb + bh2 / 2 + 0.26, "enumF k ∈ step", fontsize=5.4, color=INK2, ha="center")
+    for r, (label, thm, col) in enumerate([("Γ ∪ {enumF k}", "lindStep_pos", SERIES[2]),
+                                           ("Γ ∪ {¬enumF k}", "lindStep_neg", SERIES[1])]):
+        yy = yb + bh2 - 0.46 - r * 0.62
+        _box(ax, fx + 0.30, yy - 0.20, 1.94, 0.54, facecolor=SURFACE, edgecolor=col)
+        ax.text(fx + 0.44, yy + 0.09, label, ha="left", va="center", fontsize=6.6, color=INK,
+                fontfamily="DejaVu Sans Mono")
+        ax.text(fx + 2.16, yy + 0.09, thm, ha="right", va="center", fontsize=5.4, color=col,
+                fontfamily="DejaVu Sans Mono")
+    px = fx + 2.42
+    _arrow(ax, px - 0.02, yb + bh2 / 2 - 0.10, px + 0.20, yb + bh2 / 2 - 0.10)
+    _box(ax, px + 0.26, yb + 0.34, 1.92, bh2 - 0.44, facecolor="#f3f7fd", edgecolor=SERIES[0])
+    ax.text(px + 1.22, yb + bh2 - 0.30, "lindUnion S", ha="center", va="center", fontsize=8.2, fontweight="bold",
+            color=INK, fontfamily="DejaVu Sans Mono")
+    ax.text(px + 1.22, yb + bh2 / 2 - 0.16, "maximal and complete;\nextends Γ", ha="center", va="center",
+            fontsize=5.7, color=INK2)
+    ax.text(px + 1.22, yb + 0.22, "lindUnion_complete · lindUnion_sub", ha="center", va="center", fontsize=5.3,
+            color=SERIES[0], fontfamily="DejaVu Sans Mono")
+    ax.text(0.08, yb - 0.16, "The step decides one formula per round: whichever choice keeps Γ ⊬ ⊥ "
+            "(lindSeq_consistent — the invariant carried through every round).", fontsize=6.2, color=INK2)
+    return _save(fig, out)
+
+
+def fig_canonical_frame(decls: list[dict], out: Path) -> Path:
+    """The eight LKu-frame conditions and where each is proved for the canonical frames."""
+    rows = [
+        ("upO", "upward closure of N_O (AP1)", "canonNo_up"),
+        ("downF", "downward closure of N_F (AP2)", "canonNf_down"),
+        ("complO", "completeness of N_O (AP3O)", "canonNo_compl"),
+        ("complF", "completeness of N_F", None),
+        ("disj", "N_O, N_F disjoint (AP4)", "canon_disj"),
+        ("inter", "AP6 aggregation of duties", "ap6_step — kernel only"),
+        ("upE", "upward closure of N_E (AK7)", "canonNe_up"),
+        ("nonE", "nonemptiness of N_E (AK8)", "canonNe_nonempty"),
+    ]
+    W, H = 7.3, 4.35
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    ax.text(0.08, H - 0.36, "The eight frame conditions of the canonical construction", fontsize=10,
+            fontweight="bold", color=INK)
+    ax.text(0.08, H - 0.57, "Status per condition, read from the declarations that exist in the two modules",
+            fontsize=7, color=INK2)
+    lx, cw, gap = 1.78, 2.30, 0.18
+    ax.text(lx + cw / 2, H - 0.90, "on the full world set", ha="center", fontsize=7.2, fontweight="bold", color=INK)
+    ax.text(lx + cw / 2, H - 1.06, "LKuCanonical.lean", ha="center", fontsize=6.0, color=INK2,
+            fontfamily="DejaVu Sans Mono")
+    ax.text(lx + cw + gap + cw / 2, H - 0.90, "on the generated submodel", ha="center", fontsize=7.2,
+            fontweight="bold", color=INK)
+    ax.text(lx + cw + gap + cw / 2, H - 1.06, "LKuCanonicalModel.lean", ha="center", fontsize=6.0, color=INK2,
+            fontfamily="DejaVu Sans Mono")
+    rh, top = 0.30, H - 1.30
+    for r, (field, gloss, thm) in enumerate(rows):
+        y = top - r * rh
+        ax.text(0.08, y + 0.02, field, fontsize=6.6, color=INK, va="center", fontfamily="DejaVu Sans Mono",
+                fontweight="bold")
+        ax.text(1.70, y + 0.02, gloss, fontsize=5.4, color=INK2, va="center", ha="right")
+        gap_row = field == "inter"
+        open_row = thm is None
+        _box(ax, lx, y - 0.015, cw, rh - 0.07,
+             facecolor=("#f3f7fd" if thm and not gap_row else SURFACE),
+             edgecolor=(SERIES[0] if thm and not gap_row else (SERIES[1] if gap_row else BASELINE)),
+             dashed=(open_row or gap_row), rounding=0.05)
+        if thm and not gap_row:
+            ax.text(lx + cw / 2, y + 0.02, "✓ " + thm, ha="center", va="center", fontsize=5.6, color=INK,
+                    fontfamily="DejaVu Sans Mono")
+        elif gap_row:
+            ax.text(lx + cw / 2, y + 0.02, "partial: " + thm, ha="center", va="center", fontsize=5.6, color=INK,
+                    fontfamily="DejaVu Sans Mono")
+        else:
+            ax.text(lx + cw / 2, y + 0.02, "open", ha="center", va="center", fontsize=5.8, color=INK2)
+        _box(ax, lx + cw + gap, y - 0.015, cw, rh - 0.07, facecolor=SURFACE, edgecolor=BASELINE, dashed=True,
+             rounding=0.05)
+        note = ("expected to transfer via class-reflection" if not (open_row or gap_row)
+                else "reduces to inter (Appendix A pending)" if field == "inter"
+                else "same route as complO, not yet mechanized" if open_row else "")
+        ax.text(lx + cw + gap + cw / 2, y + 0.02, note or "—", ha="center", va="center", fontsize=5.5, color=INK2)
+    ax.text(0.08, top - len(rows) * rh - 0.16, "The class frame's LKuFrame instance is not yet built: the truth "
+            "lemma and completeness reduce to the one open inter condition; closing it (or finding the right\n"
+            "canonical-neighbourhood definition) is the content of Appendix A of van Berkel et al. (JLLI) — "
+            "the vendored copy does not give the proof.", fontsize=6.0, color=INK2)
+    return _save(fig, out)
+
+
+def fig_canonical_model(decls: list[dict], out: Path) -> Path:
+    """From all maximal sets to one equivalence class: the generated-submodel construction."""
+    n_thm = len([d for d in decls if d["module"] == "Scripture.Vedic.LKuCanonicalModel" and d["kind"] == "theorem"])
+    W, H = 7.3, 5.0
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    ax.text(0.08, H - 0.36, "The canonical model restricted to a URel-class", fontsize=10, fontweight="bold",
+            color=INK)
+    ax.text(0.08, H - 0.57, f"{n_thm} kernel-checked theorems in Scripture.Vedic.LKuCanonicalModel — the "
+            "class machinery for the completeness endgame", fontsize=7, color=INK2)
+
+    # --- left: the world sets
+    wx, wy, ww, wh = 0.30, 1.06, 3.30, 3.26
+    _box(ax, wx, wy, ww, wh, facecolor="#fbfbfb", edgecolor=BASELINE, rounding=0.14)
+    ax.text(wx + 0.14, wy + wh - 0.22, "Wᶜ  all LKu⁺-maximal consistent sets", fontsize=6.6, color=INK)
+    rng = np.random.default_rng(11)
+    pts = []
+    while len(pts) < 46:
+        p = (rng.uniform(0.22, ww - 0.22), rng.uniform(0.30, wh - 0.46))
+        if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 0.075 for q in pts):
+            pts.append(p)
+    cx, cy = wx + 1.05, wy + 1.30
+    class_pts = [p for p in pts if (p[0] - cx) ** 2 + (p[1] - cy) ** 2 < 0.52]
+    for (px, py) in pts:
+        inside = (px, py) in class_pts
+        ax.scatter([wx + px], [wy + py], s=17 if inside else 11, color=SERIES[0] if inside else INK2,
+                   alpha=1.0 if inside else 0.38, edgecolor="none", zorder=4)
+    for (px, py) in class_pts:
+        for (qx, qy) in class_pts:
+            if (px, py) < (qx, qy):
+                ax.plot([wx + px, wx + qx], [wy + py, wy + qy], color=SERIES[0], alpha=0.28, lw=0.7, zorder=2)
+    ax.text(wx + 1.05, wy + 0.52, "W* = [w₀] — the URel-class of the root", fontsize=6.0, color=SERIES[0],
+            ha="center", fontweight="bold")
+    ax.text(wx + ww / 2, wy + 0.22, "URel w v := ∀ ψ, univ ψ ∈ w → ψ ∈ v — an equivalence relation:", fontsize=6.0,
+            color=INK2, ha="center")
+    ax.text(wx + ww / 2, wy + 0.06, "reflexive by T (URel_refl) · symmetric by 5 (URel_symm) · transitive by 4 (URel_trans)",
+            fontsize=5.6, color=INK2, ha="center")
+    ax.text(wx + ww - 0.16, wy + wh - 0.44, "R_U ⊆ Wᶜ×Wᶜ", fontsize=5.6, color=INK2, ha="right")
+    ax.text(wx + 2.30, wy + 2.10, "on the class: R*ᵤ = W*×W*\n(universality by 5, URel_class_universal)\n— the "
+            "global univ semantics agrees\nwith class-universal membership", fontsize=5.4, color=SERIES[0],
+            ha="left")
+
+    # --- right: the two lemmas the class argument is built on
+    rx, rw = 4.00, 3.10
+    _box(ax, rx, wy + 1.86, rw, 1.40)
+    ax.text(rx + 0.14, wy + 3.06, "class_reflects", fontsize=7.4, fontweight="bold", color=INK,
+            fontfamily="DejaVu Sans Mono")
+    ax.text(rx + 0.14, wy + 2.62, "class-universal membership of χ reflects into\nuniv χ ∈ w for every class "
+            "member — built from\nfinite support, the deduction theorem, necessitation\nand K-distribution",
+            fontsize=5.6, color=INK2)
+    _box(ax, rx, wy + 0.34, rw, 1.36)
+    ax.text(rx + 0.14, wy + 1.50, "class_imp_mem · transitivity", fontsize=7.4, fontweight="bold", color=INK,
+            fontfamily="DejaVu Sans Mono")
+    ax.text(rx + 0.14, wy + 1.02, "the Lindenbaum witness construction walks the class\nthrough URel_trans — "
+            "no separate class-closure\nlemma is needed", fontsize=5.6, color=INK2)
+
+    # --- bottom: the completeness chain
+    yb = 0.16
+    chain = [("¬ Deriv φ", "{¬φ} consistent", "world_of_consistent", "root world w₀", "truth lemma", "Valid φ → Deriv φ")]
+    bx, bw2, bgap = 0.30, 1.10, 0.11
+    labels = chain[0]
+    widths = [0.86, 1.06, 1.24, 0.98, 0.90, 1.10]
+    for i, (lab, wd) in enumerate(zip(labels, widths)):
+        last = i == len(labels) - 1
+        _box(ax, bx, yb, wd, 0.56, facecolor=("#f3f7fd" if last else SURFACE),
+             edgecolor=(SERIES[0] if last else (SERIES[1] if i >= 4 else BASELINE)),
+             dashed=(i >= 4), rounding=0.07)
+        ax.text(bx + wd / 2, yb + 0.28, lab, ha="center", va="center", fontsize=5.9,
+                color=INK, fontfamily="DejaVu Sans Mono")
+        if i < len(labels) - 1:
+            _arrow(ax, bx + wd + 0.015, yb + 0.28, bx + wd + bgap - 0.015, yb + 0.28)
+        bx += wd + bgap
+    ax.text(bx - bw2 - bgap, yb - 0.22, "dashed: the two steps that reduce to the open inter condition",
+            fontsize=5.4, color=SERIES[1], ha="right")
+    return _save(fig, out)
+
+
 # ---------------------------------------------------------------- architecture (swimlanes)
 
 def fig_architecture(lean_root: Path, summary: dict, out: Path) -> Path:
@@ -1673,6 +1898,12 @@ FIGURES = [
      "Grid of the bhaṅga of p against the bhaṅga of q listing the possible bhaṅgas of their conjunction; darker cells admit two outcomes."),
     ("fig:deontic", "deontic.png", "What is proved about each Mīmāṃsā deontic calculus",
      "Grid of bMDL, GbMDL, LPr⁺ and LKu⁺ against soundness, completeness, cut admissibility and decidability; solid cells are theorems proved in that calculus's own module, pale ◇ cells are established through the GbMDL embedding (bMDL's completeness, cut admissibility and decidability), and ○ cells are recorded but not yet proved, with each calculus's authored-theorem count."),
+    ("fig:lindenbaum", "lindenbaum.png", "Lindenbaum's lemma by explicit enumeration",
+     "Two panels: the computed enumeration of the language (Formula, the Gödel numbering code via 2^a(2b+1), the least-valid-code selection kthCode, and the surjection enumF, each annotated with its kernel-checked theorem) and the two-case extension step that decides one formula per round while keeping consistency, ending at the maximal complete union."),
+    ("fig:canonical-frame", "canonical_frame.png", "The eight frame conditions of the canonical construction",
+     "One row per LKu-frame condition (upO, downF, complO, complF, disj, inter, upE, nonE) with its gloss; the left column names the kernel-checked theorem on the full world set where one exists (six conditions plus the AP6 kernel of inter), and the right column states honestly what is not yet mechanized on the generated submodel: no LKuFrame instance yet, complF and inter open, the truth lemma and completeness reducing to inter pending Appendix A of van Berkel et al."),
+    ("fig:canonical-model", "canonical_model.png", "The canonical model restricted to a URel-class",
+     "Left: all maximal consistent sets with R_U as a subrelation, highlighting the generated class W* on which R*U is universal, with the equivalence-relation axioms T, 5 and 4 giving reflexivity, symmetry and transitivity; right: the two class lemmas (class_reflects from finite support, the deduction theorem, necessitation and K-distribution; transitivity replacing a class-closure lemma); bottom: the completeness chain whose final two steps are dashed because they reduce to the open inter condition."),
 ]
 
 
@@ -1719,6 +1950,9 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_ga_architecture(root / "lean", decls, out_dir / "ga_architecture.png"),
         fig_ga_flow(summary, evidence, g4, g4l, out_dir / "ga_flow.png", shards, g4l2),
         fig_ga_atlas(summary, domain, apparatus, menger, g4, g4l, notes, out_dir / "ga_atlas.png", g4l2),
+        fig_lindenbaum(decls, out_dir / "lindenbaum.png"),
+        fig_canonical_frame(decls, out_dir / "canonical_frame.png"),
+        fig_canonical_model(decls, out_dir / "canonical_model.png"),
         fig_architecture(root / "lean", summary, out_dir / "architecture.png"),
         fig_layer_profile(summary, evidence, out_dir / "layer_profile.png"),
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),
