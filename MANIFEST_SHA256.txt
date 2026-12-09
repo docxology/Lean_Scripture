@@ -150,6 +150,8 @@ caec2d38911abf31cfa3734a1fb09a03aaec359464b07acfd071965060a729ad  ./data/gate4/l
 eadd5b6cb73b5540d7d1a02a4cdd02eae6de933231d065a1cd5c640e606279cc  ./data/gate4/loop/round6/mmk-1-1-no-eight-limits.lean
 aae0e65a7a2cc735af81ef6bbdf6eacecef7d876c0b49c765751ef6776a4dd99  ./data/gate4/loop/round7/itivuttaka-1-1-abandoning-greed.lean
 6b31f999267151a06bd212c74154208090faad974195366eb173f428a49e9009  ./data/gate4/loop/round7/mengzi-1-1-why-call-it-profit.lean
+5a7a4156d3b7f1cea244ea96ce68dc8fe3dd11e48b0e0a3a0e885dd52a31e4b8  ./data/gate4/loop/round8/daxue-1-1-chain-of-eight.lean
+74159e58d24c0571b15e2ed663ca95f5d2c5e595866c3be18aeadd76ad7f3813  ./data/gate4/loop/round8/shijing-1-1-ordered-delight.lean
 0b84db01206501442ba27cdcd5a65324545b010ea8dead5309343db340f3f6e6  ./data/gate4/loop/summary.json
 6035ecde085ee952299834f50268400a574e9196fafe5e86bac64b4c6a3f64a5  ./data/gate4/summary.json
 52996de3fae87d5dfe31e2ea9d30b148fae513971fe83a1cab4c49f97309c379  ./data/novel_findings.yaml
@@ -161,6 +163,7 @@ aae0e65a7a2cc735af81ef6bbdf6eacecef7d876c0b49c765751ef6776a4dd99  ./data/gate4/l
 3f5d90bed432aa0f96716bbc0b2cb9a671a8bc75c94fbea9471d12e1a462a0e2  ./data/stats/menger.json
 ca02164de8a89d4fee22446d65ba04c5e486f07ed2c4e652a32caf0926928ca7  ./data/stats/mis.json
 3744d0410e0d58f7ca23fe9d9ad8687c1dadab7a7be1f85c4810a900478c587b  ./data/stats/notes_port.json
+c2563aeeb9006d12629e4c8d9d43155a9e7bbdc86fcb0f27f23320fa9c9aae34  ./data/stats/panday_ghosh.json
 a5039aae8aa80ea474efee4a3bf7dfe445640bb64a9f77b42bc3bd15ddc209ec  ./data/stats/releases.json
 abba11f19fa0c9226b6f492cbbb50f002f015d2b650b57a5f35b8925146806d1  ./data/stats/summary.json
 4b93f7cbd64958df36849a4522f56735eb47bbe30abf9a1744275536b5c37287  ./data/toolchain.yaml
@@ -411,7 +414,7 @@ aa45fc4feeb4c2aff08cce90a819e23da788578f7a3ca54d2822458bfbd3b947  ./src/axiom_le
 d99087d8505cb76369dc8a30699bf6644fa0f3efbc13fc527f7f34936b851b1f  ./src/corpus_ingest.py
 507281d3b7c2f9c46f563177bcb1294a184121704a8c2006ca1b6aea935ccfb7  ./src/corpus_shards.py
 d6f9d026a1f61e4980a7533a6d5ae8550510b4485b336fcbfbdfdd445d979693  ./src/evidence.py
-e9b2c470baf06cdf741c52c351980523ab6ff9ed2fc997610f74994eb4472c16  ./src/figures.py
+d537865fd8e97bc499c340fe76dc5fabd71d207d470ce2e93c4f517f98140b49  ./src/figures.py
 f6549299f59b0c8f570d49179a0ccae9734f453cc1032358290f53d8b9f9bcf1  ./src/formalization_map.py
 bdaa22ade92fe39933261bbde95421a315d632287a8df26d98c6e02def7b6071  ./src/gate4_log.py
 532ec6c6143adb36c401634fb654060da22d4f864ac03eeab0fc4abb613ef4e9  ./src/gate4_loop.py
