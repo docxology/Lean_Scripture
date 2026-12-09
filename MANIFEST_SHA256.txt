@@ -103,7 +103,7 @@ ede5f0a87fdc658daff2e30d536ff9a1270c8927c1da8481fbc7fd65db7dbee5  ./data/corpus/
 939950d9c5860fc98824dec40ef75fa83097d88a1d6b90736bc40bd62703e4bd  ./data/corpus/shards/zhongyong.loci
 a404b244dc97e29a4d3d79e5b81425187d0b7c2ce3bad3fd4bf506a5fcb929c8  ./data/corpus/shards/zhongyong.manifest
 7ad4e43a293e52557747126eba726d25d55e2d067fa881664561979cdc1dd5ff  ./data/domain_facts.yaml
-226cb33c5f66fdb9e65c182bd101eb41fe5f9b9a67c41757c24129becbeca98c  ./data/evidence.json
+082e15d72ba6e60e65f14ebef3d7f5c2b94ab3771ecb2d1d73e89e73407e419b  ./data/evidence.json
 582177b25709e487b62c75d42a5a7de675cc08b4ca5e7872532d1bacc98801a2  ./data/formalism_claim_ledger.yaml
 1a65301de65ebeb58fa8890d680520da303dd474f6d6a606d35fbbce2b441a60  ./data/gate4/candidates/CatuskotiAnatta.lean
 70cc2ac91d991775ae11997252bbe4ff51ed736a81e073f3ba9f2bba88880185  ./data/gate4/candidates/CreationDistinct.lean
@@ -146,7 +146,7 @@ e2a6dd77f18b5a273029bade6d06639d20452b3ec6576b20493314c1186dcbf9  ./data/gate4/l
 3b96dcdab8273ce26e5048a23bb760eea1b8df6508eda2178a33711213c51ce4  ./data/stats/apparatus.json
 56004a55b03096a85a62ad60d9b00339033a8172059d8fc974da33c6b7409708  ./data/stats/corpus_flow.json
 d31b37cc22d883ec580a6a23636815c034cc929c9fb9575b1c55207247eed6d8  ./data/stats/declarations.jsonl
-a090a00e7c4d38fb487ab9107cbabc039356d28e83b415ed587506a0eee37d83  ./data/stats/domain.jsonl
+0f107954f55a7febb0987fc285492a7a0e2ea4888ea8301af9588f0914386019  ./data/stats/domain.jsonl
 3f5d90bed432aa0f96716bbc0b2cb9a671a8bc75c94fbea9471d12e1a462a0e2  ./data/stats/menger.json
 ca02164de8a89d4fee22446d65ba04c5e486f07ed2c4e652a32caf0926928ca7  ./data/stats/mis.json
 3744d0410e0d58f7ca23fe9d9ad8687c1dadab7a7be1f85c4810a900478c587b  ./data/stats/notes_port.json
@@ -220,13 +220,13 @@ ed662167b61686e21b501bdbcb9a026fa390f4a619f723b62a19f9dc595baba7  ./data/upstrea
 50686d45dbfab01c17e3600f835deb24f9fe241e8746d32bcfb13d6061620947  ./docs/CITATION_AUDIT.md
 e6a6909536cb424bd6712af4e37df4b5b021d298ae0e4e374876075c43b19da5  ./docs/FINDINGS.md
 7ae229a054098a1b3588750f350fc1ab9ccefe74c34fc511b0de083a8bdcbba0  ./docs/FORMALIZATION_MAP.md
-36e19393dd37c8aa8e59c9bebdee24e3fff2133978196cb72d226930bb8ca564  ./docs/HANDOFF.md
+31808235422157487977b3b9c02464d75d7aa88d83cc9273cb4eefb5f097b540  ./docs/HANDOFF.md
 2bcec11dd26de213f4988790bdd5403da6a2fdae77bd9a0422ff2c3b564e2d2a  ./docs/PREMISES.md
 7c5bab681a4830db849902c1717e2184a7a7b9e714a9e1cc037cbc6f6f2a729b  ./docs/README.md
 81914dde5ccb3dcebb1f56bf7d2984fdba5f8bc3096d09a2b0d09b9a77067de3  ./docs/manuscript/00_abstract.md
 8cb0d23fbf3a5a4a5e38fabfe5f2256df972ffa29ce041407fdc4363f0cef198  ./docs/manuscript/01_introduction.md
 f435ec6fe871101b888ed93c967a9a26447269684ff2b11293f83eb9d2656815  ./docs/manuscript/02_architecture.md
-42cec143645fb865188d56282315ce946a1931c8cfde47eb8665781b9fa50a84  ./docs/manuscript/03_corpus_and_grammars.md
+178ecdf9e55ca5f499ba3ea285f8bc586e83011790068c4411fa63f32b245108  ./docs/manuscript/03_corpus_and_grammars.md
 676fa281414b2c629a8802a73bf1cb14fbb5970c2c190760c3edf58bd36d9f1e  ./docs/manuscript/04_transmission.md
 57588b6f6856e0467378cf80e59508dfbac0e10bf587ae032b54048dc42f8356  ./docs/manuscript/05_executable_law.md
 8bedbe47e09a3f15a7cc2c8e06a547def14019b806d2e6e0bd6b688ea0fd5740  ./docs/manuscript/06_doctrinal_kernels.md
@@ -242,11 +242,11 @@ a0a74f661053d1706c5aee6956630d361cf56963b76ac3d2fcb7a5fca93e0deb  ./docs/manuscr
 d1935dcd2505ef430400f48ca9fd0c967abf5429769b80c2c9e9afe5a34b1902  ./docs/manuscript/S01_premise_ledger.md
 809bbaa35fec775233c76330f565b09a22e46728e81386f4246946405d7349c9  ./docs/manuscript/S02_citation_audit.md
 3ef647d923d74c0ebc23a0de7ac370ffc7bb6c05b668e38f5491ea40b79853db  ./docs/manuscript/config.yaml
-f92d2ef6636a522786c20fe49ef40ae64f36254ac8c0b66fd93e4603f6f40cb1  ./docs/manuscript/manuscript_vars.yaml
+bba4d21ec381840bcfbd45b15f0ed70b842f23a97859fea9b4a0f258d8afdf5e  ./docs/manuscript/manuscript_vars.yaml
 f6d4193fcc0ca0e2ce0e3879dfce12007921a96e841acaf636b466f64496464d  ./docs/manuscript/preamble.md
 7499f2402c476afa0a7d814a167fd072b451d4b6ee3d20b5e46aa8ab585b8d16  ./docs/manuscript/references.bib
 6c9c4e556aea0866339ad055cba5b8105a677f42ad12aa0eb77aa31645d80280  ./lean/README.md
-359653f60ef86bba486e81f554146a8efd7d1b9ff8dfe626cb2b9cc3196f0d2d  ./lean/Reports/Export.lean
+c18dfa2c8ebce8d68535529790de5a9e2b7683408542531e1b38f90ae8ae002f  ./lean/Reports/Export.lean
 9cc5e8f8e4381978faa7b6c71b0f66de24e2c927ec62a318e9caaf34b9ebf6e9  ./lean/Reports/Ledger.lean
 e2997b8d6787df2be85c1298ef0e35f4ace00837aeb000eebbd1eb2aeccc07fb  ./lean/Reports/Stats.lean
 8ca9f73ac34bd53766f2b018e02e85a9c3e58137a62ccd055e323aa42fcb8e35  ./lean/Scripture.lean
@@ -332,6 +332,7 @@ a570279cc99135eb538f195b3821bedda694916f7c5ec9cdcc402bec13f3a524  ./lean/Scriptu
 1d633af23ba6e56ca7b7417bbf4776a115fa3e65edb4084f215d885a121a597a  ./lean/Scripture/Islamic/Generated/IsnadCerts.lean
 d406b94b16913e805e357ce7f4616ae247f1f202bde30970aca9f9f5245619c9  ./lean/Scripture/Islamic/Generated/IsnadMIS.lean
 cb88077d889de3d600ab98d2fb1f2e044f371e7bf6d3d7efd0cf882e052d986c  ./lean/Scripture/Islamic/Hijri.lean
+4b4622790ef65548ad404d8bd928cd2c1e86cdf48c7f37286d17bd4089c74ed9  ./lean/Scripture/Islamic/HijriSchemes.lean
 5af0980a64e6d0a390722ec4f2cbf309013276d1d25ee38231aabd903f93b7ab  ./lean/Scripture/Islamic/Isnad.lean
 ec4c84179d7c99b18e2e48c7105ff5c267a30d323c2d9accfa6c628b13393791  ./lean/Scripture/Islamic/Tajwid.lean
 e7da7a9f0e71194e1a833da9a815e9b00fabfcc6a3e09d95e6e032a9acdf6831  ./lean/Scripture/Jain/Nayavada.lean
@@ -361,6 +362,7 @@ cfdc43be417860739a14b6efb40db1ea79a7e349b2c1deb01c94c41a36095931  ./lean/Scriptu
 b5487ece6bb129ca3e3d4c122d828c81314755547110fe41ddd8aadc5207a7ec  ./lean/Scripture/Vedic/Panini.lean
 751b75e7bd080e3b53494e947336bd661cb298be51fd3d5f5bfc7c17a7752c21  ./lean/Scripture/Vedic/Pingala.lean
 47723af70476e86a4ed72afde1c12da3bc713a2d39c09dc50f45d2f6febeee76  ./lean/Scripture/Vedic/PingalaSankhya.lean
+f3923a5296621ec73e5bc3211ccafe33e87e8b1fbaaa131cb81b594dd1dd5bd9  ./lean/Scripture/Vedic/SandhiInternal.lean
 8b898bb598776cd56e438a7279103bf21ec856d23cb694a3deb152c423911c7e  ./lean/Scripture/Vedic/Tripadi.lean
 948bd14fa15c00e4707403eb6535e9f4f37320dc3e0b4c81e2240201a33461dd  ./lean/Scripture/Vedic/Tripadi2.lean
 a628cad0f63a9eb8f11890cca51d72829bdc9755eb9cb0c8773f0cb1ebc21002  ./lean/Scripture/Vedic/Tripadi3.lean
@@ -396,7 +398,7 @@ aa45fc4feeb4c2aff08cce90a819e23da788578f7a3ca54d2822458bfbd3b947  ./src/axiom_le
 d99087d8505cb76369dc8a30699bf6644fa0f3efbc13fc527f7f34936b851b1f  ./src/corpus_ingest.py
 507281d3b7c2f9c46f563177bcb1294a184121704a8c2006ca1b6aea935ccfb7  ./src/corpus_shards.py
 d6f9d026a1f61e4980a7533a6d5ae8550510b4485b336fcbfbdfdd445d979693  ./src/evidence.py
-eaa2f91b9e1a9eeeb137313462210c6ea221e082adab3c25e7b9cd22ef25a6eb  ./src/figures.py
+c532dd8d1bfbb12e1c37dbec4a48b6de21ee5edb91e0468d811f186846afd7ee  ./src/figures.py
 416ef2ebb5da0e7b7e68588ae592e4d0ff5ef8a22905bdf07ce5981db3975e04  ./src/formalization_map.py
 bdaa22ade92fe39933261bbde95421a315d632287a8df26d98c6e02def7b6071  ./src/gate4_log.py
 532ec6c6143adb36c401634fb654060da22d4f864ac03eeab0fc4abb613ef4e9  ./src/gate4_loop.py
