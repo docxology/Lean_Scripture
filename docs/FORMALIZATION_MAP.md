@@ -72,7 +72,13 @@ and fails on any difference.
 | L1 | Vedic | Promoting 8.4.45 changes modality, not position: it stays ahead of 8.4.55–8.4.63 | `order_8445_slot` | [`lean/Scripture/Vedic/Tripadi3.lean:331`](../lean/Scripture/Vedic/Tripadi3.lean#L331) |
 | L1 | Vedic | 8.4.59 homorganic nasal after 8.3.23: rāmam tanūte → rāman tanūte | `anusvara823_feeds_8459` | [`lean/Scripture/Vedic/Tripadi3.lean:376`](../lean/Scripture/Vedic/Tripadi3.lean#L376) |
 | L1 | Vedic | With flags off, Tripadi3 reproduces Tripadi2's outputs and traces on all 31 regression strings | `agrees_with_tripadi2` | [`lean/Scripture/Vedic/Tripadi3.lean:381`](../lean/Scripture/Vedic/Tripadi3.lean#L381) |
+| L1 | Vedic | Word-internal ṣatva after i/ṣ: agni-su → agniṣu, vāk-su → vākṣu (8.3.57–59) | `satva_agnisu` | [`lean/Scripture/Vedic/SandhiInternal.lean:154`](../lean/Scripture/Vedic/SandhiInternal.lean#L154) |
+| L1 | Vedic | Word-internal ṇatva: pūrna → pūrṇa (8.4.1 with the vārttika) | `natva_purna` | [`lean/Scripture/Vedic/SandhiInternal.lean:166`](../lean/Scripture/Vedic/SandhiInternal.lean#L166) |
+| L1 | Vedic | Dvandva-internal coalescence: rāja-indra → rājendra, prati-eka → pratyeka | `guna_rajendra` | [`lean/Scripture/Vedic/SandhiInternal.lean:173`](../lean/Scripture/Vedic/SandhiInternal.lean#L173) |
 | L1 | Islamic | Every scheme of the stride-11 tabular-Hijri family has exactly eleven leap years in any thirty | `leap_in_window` | [`lean/Scripture/Generated/Gate4Iter1.lean:64`](../lean/Scripture/Generated/Gate4Iter1.lean#L64) |
+| L1 | Islamic | Tabular variants with a moved leap year keep eleven leap years in every thirty | `movedOne_leap_in_window` | [`lean/Scripture/Islamic/HijriSchemes.lean:162`](../lean/Scripture/Islamic/HijriSchemes.lean#L162) |
+| L1 | Islamic | The leap-moved variants are genuinely outside the stride-11 family | `movedOne_not_stride11` | [`lean/Scripture/Islamic/HijriSchemes.lean:196`](../lean/Scripture/Islamic/HijriSchemes.lean#L196) |
+| L1 | Islamic | Observed month starts diverge from the tabular start by a bounded structural band | `divergence_le` | [`lean/Scripture/Islamic/HijriSchemes.lean:266`](../lean/Scripture/Islamic/HijriSchemes.lean#L266) |
 | L1 | Judaic | The Semitic root ḥ-d d has value 13 in both scripts: אחד = أحد | `ehad_thirteen` | [`lean/Scripture/Generated/Gate4Iter1.lean:87`](../lean/Scripture/Generated/Gate4Iter1.lean#L87) |
 | L1 | Islamic | Nūn-sākinah rules partition the 28 consonants (6+6+1+15) | `partition_exact` | [`lean/Scripture/Islamic/Tajwid.lean:67`](../lean/Scripture/Islamic/Tajwid.lean#L67) |
 | L1 | Chinese | Nuclear-hexagram map reaches {Qian, Kun, Jiji, Weiji} in two steps | `nuclear_two_steps` | [`lean/Scripture/Chinese/Yijing.lean:101`](../lean/Scripture/Chinese/Yijing.lean#L101) |

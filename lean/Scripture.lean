@@ -12,12 +12,14 @@ import Scripture.Vedic.Panini
 import Scripture.Vedic.Tripadi
 import Scripture.Vedic.Tripadi2
 import Scripture.Vedic.Tripadi3
+import Scripture.Vedic.SandhiInternal
 import Scripture.Judaic.SeferYetzirah
 import Scripture.Christian.Computus
 import Scripture.Judaic.Calendar
 import Scripture.Core.Calendar.HebrewMonths
 import Scripture.Judaic.Cycle
 import Scripture.Islamic.Hijri
+import Scripture.Islamic.HijriSchemes
 import Scripture.Vedic.Pingala
 import Scripture.Vedic.PingalaSankhya
 import Scripture.Judaic.Gematria
