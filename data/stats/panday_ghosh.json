@@ -1,0 +1,67 @@
+{
+  "port": "agda/PandayGhosh",
+  "schema": 1,
+  "source": "panday2026cubical",
+  "theorems": [
+    {
+      "id": "4.1",
+      "status": "verified"
+    },
+    {
+      "id": "5.1",
+      "status": "verified"
+    },
+    {
+      "id": "6.1",
+      "status": "false-as-stated"
+    },
+    {
+      "id": "7.1",
+      "status": "false-as-stated"
+    },
+    {
+      "id": "7.2",
+      "status": "false-as-stated"
+    },
+    {
+      "id": "8.1",
+      "status": "false-as-stated"
+    },
+    {
+      "id": "9.1",
+      "status": "verified"
+    },
+    {
+      "id": "10.1",
+      "status": "verified"
+    },
+    {
+      "id": "11.1",
+      "status": "false-as-stated"
+    },
+    {
+      "id": "14.1",
+      "status": "verified"
+    },
+    {
+      "id": "14.2",
+      "status": "verified"
+    },
+    {
+      "id": "14.3",
+      "status": "verified"
+    },
+    {
+      "id": "14.4",
+      "status": "false-as-stated"
+    },
+    {
+      "id": "14.5",
+      "status": "verified"
+    },
+    {
+      "id": "14.6",
+      "status": "verified"
+    }
+  ]
+}
