@@ -170,4 +170,86 @@ theorem anchor_complete_5785 :
   rw [monthLengths_eq, h]
   decide
 
+/-! ## The liturgical ordering: the year begins at Nisan -/
+
+/-- The civil index (1-based) of Nisan, the first liturgical month: **8** in a
+leap year (Adar I precedes it) and **7** in a common year.  The civil count
+begins at Tishri. -/
+def nisanCivil (j : Nat) : Nat := if 383 ≤ yearLength j then 8 else 7
+
+/-- **The leap shifts the liturgical calendar.** Nisan sits at civil position
+8 exactly when the year carries thirteen months. -/
+theorem nisan_leap_shift (j : Nat) : nisanCivil j = 8 ↔ 383 ≤ yearLength j := by
+  simp [nisanCivil]
+
+/-- The month lengths in **liturgical order**: the civil lengths rotated to
+begin at Nisan.  In a common year Tishri…Adar follow Iyyar…Elul; in a leap
+year Adar I sits between Shevat and Nisan. -/
+def liturgicalLengths (j : Nat) : List Nat :=
+  let n := nisanCivil j
+  (monthLengths j).drop (n - 1) ++ (monthLengths j).take (n - 1)
+
+/-- The liturgical rotation of a common year: the civil lengths rotated past
+the six months Tishri…Adar. -/
+theorem lit_rot_common (L : Nat) (hL : L = 353 ∨ L = 354 ∨ L = 355) :
+    ((monthPattern L).drop 6 ++ (monthPattern L).take 6).sum = L := by
+  rcases hL with rfl | rfl | rfl <;> rfl
+
+/-- **The liturgical year is the civil year.** Re-ordering the months to begin
+at Nisan is a permutation: the liturgical lengths sum to the year length. -/
+theorem liturgicalLengths_sum (j : Nat) : (liturgicalLengths j).sum = yearLength j := by
+  rw [liturgicalLengths, monthLengths_eq, nisanCivil]
+  obtain h | h | h | h | h | h := yearLength_cases j
+  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 353)]
+    exact lit_rot_common 353 (Or.inl rfl)
+  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 354)]
+    exact lit_rot_common 354 (Or.inr (Or.inl rfl))
+  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 355)]
+    exact lit_rot_common 355 (Or.inr (Or.inr rfl))
+  · rw [h, if_pos (by decide : (383 : Nat) ≤ 383)]; rfl
+  · rw [h, if_pos (by decide : (383 : Nat) ≤ 384)]; rfl
+  · rw [h, if_pos (by decide : (383 : Nat) ≤ 385)]; rfl
+
+/-- **Nisan is always full.** For every one of the six year types the
+liturgical list begins with 30 — Nisan's length never depends on the keviah. -/
+theorem nisan_always_full (j : Nat) : (liturgicalLengths j).head? = some 30 := by
+  rw [liturgicalLengths, monthLengths_eq, nisanCivil]
+  obtain h | h | h | h | h | h := yearLength_cases j
+  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 353)]
+    exact rfl
+  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 354)]
+    exact rfl
+  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 355)]
+    exact rfl
+  · rw [h, if_pos (by decide : (383 : Nat) ≤ 383)]
+    exact rfl
+  · rw [h, if_pos (by decide : (383 : Nat) ≤ 384)]
+    exact rfl
+  · rw [h, if_pos (by decide : (383 : Nat) ≤ 385)]
+    exact rfl
+
+/-- The first-of-month day-counts of year `j` in civil order: the running sum
+of the month lengths, beginning at 0 (Tishri 1 = day 0); the last entry is the
+year's own length. -/
+def monthStarts (j : Nat) : List Nat := (monthLengths j).scanl (· + ·) 0
+
+/-- A left-fold of addition is the sum plus the seed. -/
+theorem foldl_add_sum : ∀ (l : List Nat) (b : Nat), List.foldl (· + ·) b l = b + l.sum := by
+  intro l
+  induction l with
+  | nil => intro b; simp [List.foldl]
+  | cons a as ih =>
+    intro b
+    simp only [List.foldl_cons, ih, List.sum_cons]
+    omega
+
+/-- **The running sum reaches the year.** The last first-of-month count is the
+year length: the months exactly fill the liturgical cycle. -/
+theorem monthStarts_last (j : Nat) : (monthStarts j).getLast? = some (yearLength j) := by
+  rw [monthStarts, List.getLast?_scanl, foldl_add_sum, monthLengths_sum]
+  simp
+
+/-- **Tishri 1 is day zero.** The civil year begins at its first month. -/
+theorem monthStarts_head (j : Nat) : (monthStarts j).head? = some 0 := by
+  rw [monthStarts, List.head?_scanl]
 end Scripture.Core.Calendar.HebrewMonths

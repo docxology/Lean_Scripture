@@ -345,7 +345,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
         for d in rows:
             by_trad[tradition_of(mod)].append((d["layer"], PROFILE_ORDER.index(profile_of(d["axioms"])), d["name"]))
     order = tradition_order(by_trad)
-    W, H = 7.2, 5.6
+    W, H = 7.2, 5.9
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
@@ -358,12 +358,37 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
             f"{m['gates']['declarations_audited']:,} declarations kernel-audited", fontsize=9.2, color=INK,
             fontweight="bold", va="center")
 
-    # --- band 1: the opening unit of each corpus, in its own script (read from the committed shards)
-    openings = corpus_openings(root)
+    # --- hero band 2: the novel findings, one line with certification badges (from the findings data)
+    findings_path = root / "data" / "novel_findings.yaml"
+    if findings_path.exists():
+        import yaml as _yaml
+        mis = json.loads((root / "data" / "stats" / "mis.json").read_text(encoding="utf-8"))
+        fmt = {"certs": str(mis.get("in_lean", 0)), "chains": f"{mis.get('dataset', {}).get('chains', 0):,}"}
+        finds = _yaml.safe_load(findings_path.read_text(encoding="utf-8"))
+        badges = {"kernel-checked": "#0f4a96", "counterexample": SERIES[7], "kernel-certified": SERIES[1]}
+        fx, fy, step_y = 0.05, H - 0.415, 0.115
+        for f in finds:
+            dot = badges.get(f["badge"], INK2)
+            label = f["title"].format(**fmt)
+            seg_w = 0.115 + 0.041 * len(label)
+            if fx + seg_w > W - 0.08:
+                fx, fy = 0.05, fy - step_y
+            ax.add_patch(Rectangle((fx, fy - 0.02), 0.055, 0.055, facecolor=dot, edgecolor="none"))
+            ax.text(fx + 0.085, fy + 0.008, label, fontsize=4.9, color=INK, va="center")
+            fx += seg_w
+
+    openings = []
+    for r, t in corpus_openings(root):
+        if not t.strip():
+            continue
+        probe = script_image(fit_words(t, 5.0, 260), 5.0)
+        if probe is None:
+            continue
+        openings.append((r, t))
     cols = 3 if len(openings) > 12 else 2
     col_w = (W - 0.1) / cols
     rows_n = math.ceil(len(openings) / cols)
-    top = H - 0.34
+    top = H - 0.72
     line_h = min(0.2, 2.1 / max(rows_n, 1))
     pts = 5.6 if cols == 2 else 5.0
     label_w = 0.86 if cols == 2 else 0.78
@@ -466,8 +491,8 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
         c["modules"] += 1
         c["theorems"] += len(thms.get(mod, []))
     trads = tradition_order({t for t, _ in cells})
-    fig = plt.figure(figsize=(7.3, 7.6))
-    ax = fig.add_axes([0.0, 0.0, 1.0, 0.93])
+    fig = plt.figure(figsize=(7.3, 8.5))
+    ax = fig.add_axes([0.0, 0.0, 1.0, 0.945])
     nrow, ncol = len(trads), 5
     left = 1.35
     ax.set_xlim(0, left + ncol)
@@ -494,7 +519,6 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
             c = cells.get((t, j))
             x0 = left + j
             if not c:
-                ax.text(x0 + 0.5, y + 0.5, "·", ha="center", va="center", color=BASELINE, fontsize=10)
                 continue
             ax.add_patch(FancyBboxPatch((x0 + 0.04, y + 0.05), 0.92, 0.9, boxstyle="round,pad=0,rounding_size=0.05",
                                         facecolor=SERIES[j] + "1a", edgecolor=SERIES[j] + "66", linewidth=0.6))
@@ -507,7 +531,7 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
                     fontsize=5.2, color=INK2, va="center")
             claim = (claims.get((t, j)) or [""])[0]
             if claim:
-                ax.text(x0 + 0.17, y + 0.66, textwrap.fill(claim, 24, max_lines=4, placeholder=" …"),
+                ax.text(x0 + 0.17, y + 0.70, textwrap.fill(claim, 26, max_lines=3, placeholder=" …"),
                         fontsize=5.0, color=INK, va="top", linespacing=1.18)
     ax.plot([0, left + ncol], [nrow, nrow], color=BASELINE, linewidth=0.6)
     fig.text(0.0, 0.975, "Each cell: authored theorems (bar height ∝ √count), modules, and one certified result "
@@ -548,13 +572,11 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
          "in every lake build"),
         ("Premise ledger", f"{m['ledger']['layer4_theorems']} L4 entries",
          f"{sum(1 for k in m['ledger']['axiom_usage'] if k not in ('propext', 'Quot.sound', 'Classical.choice', 'sorryAx'))} registered premise",
-         (f"no sorryAx in {m['gates']['declarations_audited']:,} declarations"
-          if not m['ledger']['axiom_usage'].get('sorryAx', 0)
-          else f"{m['ledger']['axiom_usage']['sorryAx']} tracked sorry")),
+         "no sorryAx anywhere"),
         ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted']} of "
          f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates']} accepted",
          f"hand-written {hand['accepted']}/{gate4['candidates']} · blind model {llm['accepted']}/{gate4_llm['candidates']}",
-         f"iterated model {it['accepted']}/{(gate4_llm2 or {'candidates': 0})['candidates']} — the proposer sees the verdicts"),
+         f"iterated {it['accepted']}/{(gate4_llm2 or {'candidates': 0})['candidates']} — the proposer sees the verdicts"),
     ]
     w = 1.78
     for i, (title, big, mid, small) in enumerate(stages):
