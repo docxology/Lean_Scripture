@@ -127,6 +127,7 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 
 ![The revision loop: one lane per candidate, one column per round; a ring marks convergence.](../../output/figures/loop_trajectory.png){#fig:loop-trajectory width=90%}
 ![Gate 4 proposal–verification log: verdict, claimed layer, tradition and reason for each candidate.](../../output/figures/gate4.png){#fig:gate4 width=90%}
+![How fast the loop settles: candidates by the round of acceptance.](../../output/figures/loop_convergence.png){#fig:loop-convergence width=90%}
 
 **Blind proposals.** The second Gate 4 run, on {{llm.candidates.words}} single-shot language-model proposals, accepted {{llm.accepted.n}} and rejected {{llm.rejected.n}}, one for a type error and one for a misquotation.
 

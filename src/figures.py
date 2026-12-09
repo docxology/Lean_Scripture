@@ -2047,6 +2047,8 @@ FIGURES = [
      "Six finding-cards: a published cubical treatment with six of fifteen theorems false as stated; Godel's original axioms inconsistent in plain K; Anselm reduced to one premise; GbMDL sound, complete and decidable; exact corroboration certificates on real isnad data; and the eschaton carried as an explicit hypothesis with zero sorries."),
     ("fig:loop-trajectory", "loop_trajectory.png", "The revision loop: every candidate's verdicts across rounds",
      "One lane per candidate, one column per round; green discs are accepted verdicts, red crosses rejected, a ring marks the round a candidate converged, and dashed rails carry a converged candidate through later rounds it did not appear in."),
+    ("fig:loop-convergence", "loop_convergence.png", "How fast the revision loop settles candidates",
+     "Candidates by the round of their acceptance across five rounds; every candidate is settled the round its proof is right, and the histogram flattens as the shelf of verified openings empties."),
 ]
 
 
@@ -2126,6 +2128,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_syadvada(domain, out_dir / "syadvada.png"),
         fig_deontic(decls, out_dir / "deontic.png"),
         fig_loop_trajectory(g4loop, out_dir / "loop_trajectory.png"),
+        fig_loop_convergence(g4loop, out_dir / "loop_convergence.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2184,4 +2187,28 @@ def fig_loop_trajectory(loop: dict, out: Path) -> Path:
             ax.plot([x0 + (acc_at - 1) * col_w + 0.5, x0 + (n_rounds - 1) * col_w + 0.5], [y, y],
                     color=BASELINE, linewidth=0.7, linestyle=(0, (2, 2)))
     return _save(fig, out)
+def fig_loop_convergence(loop: dict, out: Path) -> Path:
+    """How fast the revision loop settles candidates: the round of acceptance per candidate."""
+    per = loop.get("convergence", {}).get("per_candidate", {})
+    rounds = len(loop.get("rounds", []))
+    counts = [sum(1 for v in per.values() if v.get("accepted_at_round") == r + 1)
+              for r in range(rounds)]
+    fig = plt.figure(figsize=(7.3, 2.5))
+    ax = fig.add_axes([0.11, 0.16, 0.85, 0.66])
+    ax.set_xlabel("round of acceptance", fontsize=8, color=INK)
+    ax.set_ylabel("candidates settled", fontsize=8, color=INK)
+    ax.bar(range(1, rounds + 1), counts, width=0.62,
+           color=[SERIES[1] if c else GRID for c in counts], edgecolor="white")
+    for r, c in enumerate(counts, start=1):
+        if c:
+            ax.text(r, c + 0.12, str(c), ha="center", fontsize=8.5, color=INK, fontweight="bold")
+    ax.set_xticks(range(1, rounds + 1))
+    ax.tick_params(labelsize=8, colors=INK2)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_color(GRID)
+    ax.set_yticks(range(0, max(counts, default=0) + 1))
+    ax.set_title("Settled per round: the loop closes each candidate the round its proof is right",
+                 fontsize=10, fontweight="bold", color=INK, pad=12)
+    return _save(fig, out)
+
 
