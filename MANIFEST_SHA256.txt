@@ -6,7 +6,7 @@ a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135  ./.python-vers
 26e2fb084f2e9fdf4cbe2140146903db0c5d36ab258bb88991ffd87fb234f023  ./CHANGELOG.md
 0409434d7894bacc607bd347981c562f7cd3a1b202943c3eeaae5147a2b42cf9  ./CITATION.cff
 5cd3e603c8a267a7217a5e6dd1ed30628e965da8d1d50792acba48b1966b00c6  ./LICENSE
-15597659bf7579ac4c032bce6c162bbfd4c68f559177a26d53ca4fb9bb18729a  ./README.md
+a5b1587af0a510f93814b6adb396fb79bdb85be861c108a8bef3bab92d7da60e  ./README.md
 97b81bc6f7832f5f5c5f7d80042b7f1d9df07e9b463899e6daaf8941e3f146de  ./SHIP.md
 4377897a654466e89d5d119eb9a0177655b956268a39bee7e9596341c6dba978  ./TODO.md
 1316bf6c0a055a1949feabb38521c15018b1439693c299d9d3474ac00cf7b57e  ./agda/Everything.agda
@@ -142,6 +142,8 @@ c76d4187d2649ee4ae9939ca72599e39b51d79d4ec0ecc0e8517b30b755102ad  ./data/gate4/l
 6825628e9a03ed66781502ce06ad1b1456a26d9d4b8dfcdabba753bad11423fd  ./data/gate4/loop/round2/mishnah-berakhot-1-1-evening-shema.lean
 a97ae48ade75eb5a591644db8843d7b0f6c61464069a32995e01260d9353028f  ./data/gate4/loop/round3/quran-2-102-harm-needs-permission.lean
 a3ee9658e60f367741b15cf10b9cacd4ba53b52bd6d7e84e79a7a16552ad0e41  ./data/gate4/loop/round3/zechariah-9-oneness-excludes-second.lean
+8a970ea16389c6aa8238b8dac2834ce8d31dc35499121465ab0461528988f9a8  ./data/gate4/loop/round4/dhammapada-1-mind-forerunner.lean
+1f2be8b462d490c70d6a40c94b87a29c585d3d7705d11bf9372cad712c450210  ./data/gate4/loop/round4/first-nephi-1-first-person-attestation.lean
 556f3195a69d2142f654e0cbfff2364df658767609217d1dd88b435a440a3103  ./data/gate4/loop/summary.json
 6035ecde085ee952299834f50268400a574e9196fafe5e86bac64b4c6a3f64a5  ./data/gate4/summary.json
 52996de3fae87d5dfe31e2ea9d30b148fae513971fe83a1cab4c49f97309c379  ./data/novel_findings.yaml
@@ -244,7 +246,7 @@ b12357e9de149b194cafe14ee9a42e15159daba86497f2e5de16920688b3b79a  ./docs/manuscr
 a0a74f661053d1706c5aee6956630d361cf56963b76ac3d2fcb7a5fca93e0deb  ./docs/manuscript/README.md
 caf1967e6d5d7720b0e419d82477ab79b8137cda72dbcdc3b00c12b06aaca39d  ./docs/manuscript/S01_premise_ledger.md
 809bbaa35fec775233c76330f565b09a22e46728e81386f4246946405d7349c9  ./docs/manuscript/S02_citation_audit.md
-3ef647d923d74c0ebc23a0de7ac370ffc7bb6c05b668e38f5491ea40b79853db  ./docs/manuscript/config.yaml
+7dd3abdb05b60d4aaa2113715dbb08c961bad2a2d60e9ba6dfd0f92c0ad9c080  ./docs/manuscript/config.yaml
 57a56749706855b8731e3f9f7df937400a743bcf4d800d513b95445f193cdcd5  ./docs/manuscript/manuscript_vars.yaml
 f6d4193fcc0ca0e2ce0e3879dfce12007921a96e841acaf636b466f64496464d  ./docs/manuscript/preamble.md
 7499f2402c476afa0a7d814a167fd072b451d4b6ee3d20b5e46aa8ab585b8d16  ./docs/manuscript/references.bib
