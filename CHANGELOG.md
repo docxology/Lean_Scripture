@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.7] — 2026-12-09
+
+Revision-loop round 5: the loop's convergence rate gets its own figure.
+
+### Added
+
+- **Round 5** (`data/gate4/loop/round5/`): two candidates from verified shard
+  openings — Yoga Sūtra 1.2's *nirodha* as an idempotent stilling whose
+  every iterate after the first equals the first (anchor *yogaś
+  cittavṛttinirodhaḥ* at YS 1.2) and Zhongyong 1's three-link definitional
+  chain with the way's invariance marked two-sided — on the way nothing
+  departs, and what departs was never on the way (anchor
+  天命之謂性，率性之謂道，修道之謂教 at Zhongyong 1.1). Both accepted; all
+  eight candidates across five rounds converged.
+- **`fig:loop-convergence`** (`loop_convergence.png`): candidates by the
+  round of acceptance — the loop closes each candidate the round its proof
+  is right.
+
 ## [0.2.6] — 2026-12-09
 
 Revision-loop round 4: the loop's full trajectory now has its own figure.
