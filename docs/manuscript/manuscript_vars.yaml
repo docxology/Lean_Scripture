@@ -456,18 +456,18 @@ llm:
     words: two
 loop:
   accepted:
-    Words: Five
-    n: '5'
-    words: five
+    Words: Seven
+    n: '7'
+    words: seven
   candidates:
-    Words: Six
-    n: '6'
-    words: six
+    Words: Eight
+    n: '8'
+    words: eight
   rejected:
     Words: One
     n: '1'
     words: one
-  rounds: '4'
+  rounds: '5'
 menger:
   certificates: '33'
   corpus:
@@ -518,7 +518,7 @@ notes:
   theorems: '294'
 python:
   coverage: 98.5%
-  tests: '251'
+  tests: '253'
 schema: lean-scripture-manuscript-vars-v1
 shards:
   by:
