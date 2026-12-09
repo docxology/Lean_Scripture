@@ -4,6 +4,26 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.5] — 2026-12-09
+
+Gate-4 revision-loop round 3, with the loop plumbed into the figures.
+
+### Added
+
+- **Round 3 of the proposer-sees-verdicts loop** (`data/gate4/loop/round3/`):
+  two new candidates proposed in light of round 2's verdicts — the oneness of
+  Zech 14:9 read as the exclusion of a second (`oneness_excludes_second`,
+  `oneness_iff_exclusion`, over the Trinitarian module's `Ousia` model) and
+  the permission-conditionality of Q 2:102 (`harm_needs_permission`, the
+  contraposition of the verse's own hypothesis). Both are accepted by the
+  gate with their anchors verified against the pinned corpora; the loop
+  reports all candidates converged.
+- The loop's numbers now flow through the standard pipeline:
+  `manuscript_vars.py` gains a `loop` section, GA2's Gate-4 stage reports the
+  revision-loop line, and GA3's verdicts panel shows all four runs
+  (hand-written, blind model, iterated model, revision loop). The statistics
+  section describes the loop.
+
 ## [0.2.4] — 2026-12-09
 
 Cover and graphical-abstract redesign, and the liturgical month-indexing.

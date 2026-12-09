@@ -123,6 +123,8 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 
 **Gate 4.** The Gate 4 log runs {{gate4.candidates.n}} hand-written candidate formalizations through the gate. {{gate4.accepted.Words}} are accepted, one of them because it uses only the registered premise `fiat_creation` at Layer 4. {{gate4.rejected.Words}} are rejected, each for a different reason: a hidden `sorry`, an unregistered axiom, `native_decide` (which trusts the compiler), a claim that `decide` refutes, an ill-typed statement, no theorem to audit, a Layer-1 claim importing a Layer-4 module, and a miscited verse. The last two pass the kernel and are caught only by the layer and citation checks.
 
+**The revision loop.** The loop closes the proposer's side of the protocol: each round's proposer sees the previous round's verdicts before revising. Over {{loop.rounds}} rounds it holds {{loop.candidates.n}} candidates; {{loop.accepted.n}} are accepted and {{loop.rejected.n}} revised away, and every accepted candidate's anchors are verified against the pinned corpora — the quotes are checked at their loci by the same gate that checks the kernel side.
+
 ![Gate 4 proposal–verification log: verdict, claimed layer, tradition and reason for each candidate.](../../output/figures/gate4.png){#fig:gate4 width=90%}
 
 **Blind proposals.** The second Gate 4 run, on {{llm.candidates.words}} single-shot language-model proposals, accepted {{llm.accepted.n}} and rejected {{llm.rejected.n}}, one for a type error and one for a misquotation.

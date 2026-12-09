@@ -550,7 +550,8 @@ def _ribbon(ax, x0, y0a, y0b, x1, y1a, y1b, color, alpha=0.38):
 
 
 def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out: Path,
-                shards: dict | None = None, gate4_llm2: dict | None = None) -> Path:
+                shards: dict | None = None, gate4_llm2: dict | None = None,
+                gate4_loop: dict | None = None) -> Path:
     """From pinned text to audited theorem: the pipeline, and how theorems flow into axiom profiles."""
     m = evidence["measured"]
     by = summary["declarations"]["by_layer"]
@@ -563,6 +564,8 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
     sh = shards or m["shards"]
     hand, llm = gate4["verdicts"], gate4_llm["verdicts"]
     it = gate4_llm2["verdicts"] if gate4_llm2 else {"accepted": 0, "rejected": 0}
+    loop_a = sum(r["accepted"] for r in (gate4_loop or {}).get("rounds", []))
+    loop_c = sum(r["candidates"] for r in (gate4_loop or {}).get("rounds", []))
     stages = [
         ("Pinned corpora", f"{len(sh['by_shard'])} shards", f"{sh['total_units']:,} content addresses",
          "SHA-256 · verify_sound"),
@@ -573,10 +576,10 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
         ("Premise ledger", f"{m['ledger']['layer4_theorems']} L4 entries",
          f"{sum(1 for k in m['ledger']['axiom_usage'] if k not in ('propext', 'Quot.sound', 'Classical.choice', 'sorryAx'))} registered premise",
          "no sorryAx anywhere"),
-        ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted']} of "
-         f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates']} accepted",
+        ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted'] + loop_a} of "
+         f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates'] + loop_c} accepted",
          f"hand-written {hand['accepted']}/{gate4['candidates']} · blind model {llm['accepted']}/{gate4_llm['candidates']}",
-         f"iterated {it['accepted']}/{(gate4_llm2 or {'candidates': 0})['candidates']} — the proposer sees the verdicts"),
+         f"revision loop {loop_a}/{loop_c} — the proposer sees the verdicts"),
     ]
     w = 1.78
     for i, (title, big, mid, small) in enumerate(stages):
@@ -657,7 +660,8 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
 # ---------------------------------------------------------------- graphical abstract 3: the atlas
 
 def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gate4: dict, gate4_llm: dict,
-                 notes: dict, out: Path, gate4_llm2: dict | None = None) -> Path:
+                 notes: dict, out: Path, gate4_llm2: dict | None = None,
+                 gate4_loop: dict | None = None) -> Path:
     """Six results, six small multiples, each with a computed headline."""
     fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.9, "wspace": 0.42})
     fig.subplots_adjust(top=0.93, bottom=0.06)
@@ -718,7 +722,10 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
                  f"{cov['tokens']:,} tagged words")
 
     sets = [("hand-written", gate4), ("blind model", gate4_llm)] + (
-        [("iterated model", gate4_llm2)] if gate4_llm2 else [])
+        [("iterated model", gate4_llm2)] if gate4_llm2 else []) + (
+        [("revision loop", {"verdicts": {"accepted": sum(r["accepted"] for r in gate4_loop.get("rounds", [])),
+                                         "rejected": sum(r["rejected"] for r in gate4_loop.get("rounds", []))},
+           "rejection_categories": {}})] if gate4_loop else [])
     for i, (name, s) in enumerate(sets):
         acc, rej = s["verdicts"]["accepted"], s["verdicts"]["rejected"]
         a5.barh(i, acc, color=SERIES[2], height=0.55, edgecolor=SURFACE, linewidth=1.5)
@@ -2077,13 +2084,15 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
     g4l = json.loads((root / "data/gate4/llm/summary.json").read_text(encoding="utf-8"))
     g4l2p = root / "data/gate4/llm2/summary.json"
     g4l2 = json.loads(g4l2p.read_text(encoding="utf-8")) if g4l2p.exists() else None
+    g4lp = root / "data/gate4/loop/summary.json"
+    g4loop = json.loads(g4lp.read_text(encoding="utf-8")) if g4lp.exists() else None
     summary["_decls"] = decls
     shards = shard_summary(root)
     fig_cover(root, summary, decls, evidence, out_dir / "cover.png", shards)
     paths = [
         fig_ga_architecture(root / "lean", decls, out_dir / "ga_architecture.png"),
-        fig_ga_flow(summary, evidence, g4, g4l, out_dir / "ga_flow.png", shards, g4l2),
-        fig_ga_atlas(summary, domain, apparatus, menger, g4, g4l, notes, out_dir / "ga_atlas.png", g4l2),
+        fig_ga_flow(summary, evidence, g4, g4l, out_dir / "ga_flow.png", shards, g4l2, g4loop),
+        fig_ga_atlas(summary, domain, apparatus, menger, g4, g4l, notes, out_dir / "ga_atlas.png", g4l2, g4loop),
         fig_lindenbaum(decls, out_dir / "lindenbaum.png"),
         fig_canonical_frame(decls, out_dir / "canonical_frame.png"),
         fig_canonical_model(decls, out_dir / "canonical_model.png"),
