@@ -3,12 +3,12 @@
 d3959d0756ad6c61c4d42fc9b74549bbe0a84fffba2f05697aca6a81df325396  ./.gitignore
 a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135  ./.python-version
 57373b61c0c40f95cc858e6c540d9f639bd7f5f49e35fc42685d0f36d6d340ad  ./AGENTS.md
-a5d9037e5d81cf52061aadd7c68f61a0d92a50bbe07e10675a8baa23b189041e  ./CHANGELOG.md
-504762d808268f0e084c0ba249f9ad5a220fd77a2a17abc4c23d5c37331178d2  ./CITATION.cff
+26e2fb084f2e9fdf4cbe2140146903db0c5d36ab258bb88991ffd87fb234f023  ./CHANGELOG.md
+0409434d7894bacc607bd347981c562f7cd3a1b202943c3eeaae5147a2b42cf9  ./CITATION.cff
 5cd3e603c8a267a7217a5e6dd1ed30628e965da8d1d50792acba48b1966b00c6  ./LICENSE
 15597659bf7579ac4c032bce6c162bbfd4c68f559177a26d53ca4fb9bb18729a  ./README.md
 97b81bc6f7832f5f5c5f7d80042b7f1d9df07e9b463899e6daaf8941e3f146de  ./SHIP.md
-09cd9cf82aae3e6698aa1a557f6d72731fd130d0c9cd64256c2d78c92b3b3ab5  ./TODO.md
+4377897a654466e89d5d119eb9a0177655b956268a39bee7e9596341c6dba978  ./TODO.md
 1316bf6c0a055a1949feabb38521c15018b1439693c299d9d3474ac00cf7b57e  ./agda/Everything.agda
 dda714eba7e7ba20e01d123a129bdbc264cf991d63ba7ed65095b2d3d6e522da  ./agda/NavyaNyaya/Cognition.agda
 69fcb2880321b778cb61ac2719b560bf8663c7860da96c786dc6ab1f7bfbc010  ./agda/NavyaNyaya/Padartha.agda
@@ -137,10 +137,12 @@ cce79a9b3be11cfb83ef88bcb00ef80f47fd5166daf7a48698543c6037cba5c2  ./data/gate4/l
 190bdfa9aed87161044a1b6c835543ad6e65b99bf50a8f56159fbb1d742b0fc7  ./data/gate4/llm2/log.jsonl
 c8e6114cd017ef4c1481aa33358b7dfc88c1ce1575ea88ca70a4391ea44c860a  ./data/gate4/llm2/summary.json
 8bb312037fd27b2456ef271c09f5c264088da9b5cbd726177da0915c7bddd125  ./data/gate4/log.jsonl
-c207df4dac565d732492602490887c00cb2dd9d24b54cf78ca3568fe1f5f1810  ./data/gate4/loop/log.jsonl
+45cd9e6db383d5bfcdfabd89df2d7720edde20923e6a55f22547e2796c8dbc8d  ./data/gate4/loop/log.jsonl
 c76d4187d2649ee4ae9939ca72599e39b51d79d4ec0ecc0e8517b30b755102ad  ./data/gate4/loop/round1/mishnah-berakhot-1-1-evening-shema.lean
 6825628e9a03ed66781502ce06ad1b1456a26d9d4b8dfcdabba753bad11423fd  ./data/gate4/loop/round2/mishnah-berakhot-1-1-evening-shema.lean
-b88dd009f304869c692571cc1e93118ee836f0c1e7e34e1534543a24a0a6e2cd  ./data/gate4/loop/summary.json
+a97ae48ade75eb5a591644db8843d7b0f6c61464069a32995e01260d9353028f  ./data/gate4/loop/round3/quran-2-102-harm-needs-permission.lean
+a3ee9658e60f367741b15cf10b9cacd4ba53b52bd6d7e84e79a7a16552ad0e41  ./data/gate4/loop/round3/zechariah-9-oneness-excludes-second.lean
+556f3195a69d2142f654e0cbfff2364df658767609217d1dd88b435a440a3103  ./data/gate4/loop/summary.json
 6035ecde085ee952299834f50268400a574e9196fafe5e86bac64b4c6a3f64a5  ./data/gate4/summary.json
 52996de3fae87d5dfe31e2ea9d30b148fae513971fe83a1cab4c49f97309c379  ./data/novel_findings.yaml
 37ee0793228ee7e13884f687bcbad005c99de8be87027ea304ecad29864b82c3  ./data/stats/NOTICE.md
@@ -221,7 +223,7 @@ ed662167b61686e21b501bdbcb9a026fa390f4a619f723b62a19f9dc595baba7  ./data/upstrea
 50686d45dbfab01c17e3600f835deb24f9fe241e8746d32bcfb13d6061620947  ./docs/CITATION_AUDIT.md
 e6a6909536cb424bd6712af4e37df4b5b021d298ae0e4e374876075c43b19da5  ./docs/FINDINGS.md
 881b22266175854640f37dcc274573ebdb942c4c923f716d6d88b89561c34b4c  ./docs/FORMALIZATION_MAP.md
-c9a1b4050efcdb59b9cd91e8e496d151e2179ad3d80eac2029a4ee17684d8e0b  ./docs/HANDOFF.md
+00aa4a6a75aebda2cb9570f63b039b77264689b5a87974a6366e89d990f20f6c  ./docs/HANDOFF.md
 97bf50d9b0c7ee688a195a57430b95837268db92bb40d28d43eaa56d3464baee  ./docs/PREMISES.md
 7c5bab681a4830db849902c1717e2184a7a7b9e714a9e1cc037cbc6f6f2a729b  ./docs/README.md
 5f3d1793e6da9610e5b52886065d55a597874539aae8d236c9b3a9a6fd3ef6df  ./docs/manuscript/00_abstract.md
@@ -232,7 +234,7 @@ c656a687f32e82c4dd7125f237da2c77cc55403ad1e86db979d2ff5689fc65cb  ./docs/manuscr
 57588b6f6856e0467378cf80e59508dfbac0e10bf587ae032b54048dc42f8356  ./docs/manuscript/05_executable_law.md
 669d0a7d5b8c59f0112a8f0902250330122c56581c9b32b527f79d54195bd926  ./docs/manuscript/06_doctrinal_kernels.md
 84e615e0738d86593ddbe0edc46a3e6264f55dfeba9dd44b1c5b2b93758402ec  ./docs/manuscript/07_verification_and_cognitive_security.md
-966457f571e6630a24465c513ced3582bd4ddc3b5885627ec7de6df9a8b3292f  ./docs/manuscript/08_statistics_and_visualization.md
+25f3ae9f8561240e21e58ddcb15484bda11b9632d5277a86d6cc8fe9963a8b4a  ./docs/manuscript/08_statistics_and_visualization.md
 36b32d32482f47d4a6c726cff9dafa441a521f46d3b790c83d005e7bd8b2c10d  ./docs/manuscript/09_limits_and_future_work.md
 b12357e9de149b194cafe14ee9a42e15159daba86497f2e5de16920688b3b79a  ./docs/manuscript/99_references.md
 97b91a80a9b95d31fc51f55da9c7084ed0f7939ec79688793333a405155a8c28  ./docs/manuscript/AGENTS.md
@@ -243,7 +245,7 @@ a0a74f661053d1706c5aee6956630d361cf56963b76ac3d2fcb7a5fca93e0deb  ./docs/manuscr
 caf1967e6d5d7720b0e419d82477ab79b8137cda72dbcdc3b00c12b06aaca39d  ./docs/manuscript/S01_premise_ledger.md
 809bbaa35fec775233c76330f565b09a22e46728e81386f4246946405d7349c9  ./docs/manuscript/S02_citation_audit.md
 3ef647d923d74c0ebc23a0de7ac370ffc7bb6c05b668e38f5491ea40b79853db  ./docs/manuscript/config.yaml
-1f1287a4f5c0fe644fadc192812bfe746ed408e3bf90d81315890d95c63b6605  ./docs/manuscript/manuscript_vars.yaml
+57a56749706855b8731e3f9f7df937400a743bcf4d800d513b95445f193cdcd5  ./docs/manuscript/manuscript_vars.yaml
 f6d4193fcc0ca0e2ce0e3879dfce12007921a96e841acaf636b466f64496464d  ./docs/manuscript/preamble.md
 7499f2402c476afa0a7d814a167fd072b451d4b6ee3d20b5e46aa8ab585b8d16  ./docs/manuscript/references.bib
 6c9c4e556aea0866339ad055cba5b8105a677f42ad12aa0eb77aa31645d80280  ./lean/README.md
@@ -399,7 +401,7 @@ aa45fc4feeb4c2aff08cce90a819e23da788578f7a3ca54d2822458bfbd3b947  ./src/axiom_le
 d99087d8505cb76369dc8a30699bf6644fa0f3efbc13fc527f7f34936b851b1f  ./src/corpus_ingest.py
 507281d3b7c2f9c46f563177bcb1294a184121704a8c2006ca1b6aea935ccfb7  ./src/corpus_shards.py
 d6f9d026a1f61e4980a7533a6d5ae8550510b4485b336fcbfbdfdd445d979693  ./src/evidence.py
-733061c59ac586c085b9864fb646a5df8701ef2d59c11682592869bfc43f90bc  ./src/figures.py
+c10aa36604389d7579fcc9d9c52b03126ec2fd1fdf0aa3b8f749610444dcb668  ./src/figures.py
 f6549299f59b0c8f570d49179a0ccae9734f453cc1032358290f53d8b9f9bcf1  ./src/formalization_map.py
 bdaa22ade92fe39933261bbde95421a315d632287a8df26d98c6e02def7b6071  ./src/gate4_log.py
 532ec6c6143adb36c401634fb654060da22d4f864ac03eeab0fc4abb613ef4e9  ./src/gate4_loop.py
