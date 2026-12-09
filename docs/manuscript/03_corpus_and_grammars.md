@@ -103,7 +103,13 @@ The exported tables, plotted below, run the verified functions themselves. Over 
 
 ![Easter dates (Gregorian and Julian, each in its own calendar) and Hebrew year types, computed by the verified calendar modules.](../../output/figures/calendars.png){#fig:calendars width=100%}
 
-The mean-conjunction arithmetic of the fixed table is proved — consecutive conjunctions are always a month apart (`conj_gap_identity`, `conjunction_gaps_month_sized`). Observed calendars, other tabular schemes, and the full month-by-month indexing of the liturgical year remain open work.
+![Month patterns and scheme variants of the fixed calendars: the six Hebrew month-length patterns, the three tabular Hijri variants' leap-year patterns, and the structural divergence band.](../../output/figures/calendar_patterns.png){#fig:calendar-patterns width=100%}
+
+The month structure inside the year is now mechanized too: `Scripture.Core.Calendar.HebrewMonths` proves that the *keviah* fixes the whole month pattern — ḥaser years close both Ḥeshvan and Kislev at 29, kesidrah years keep Ḥeshvan at 29 and Kislev at 30, shalem years open both at 30, and leap years carry Adar I (30) and Adar II (29) — so the month lengths sum to the year length for every year type, and every month is 29 or 30 days. The exported patterns in the top band of the figure are the Lean function's own outputs.
+
+`Scripture.Islamic.HijriSchemes` adds tabular schemes beyond the common one: variants that move one or two leap years inside the 30-year cycle keep eleven leap years in every window (`movedOne_leap_in_window`, `movedTwo_leap_in_window`) yet are provably outside the stride-11 family (`movedOne_not_stride11`), each with the same certified epoch, 1 Muḥarram 1 AH = Julian 16 July 622. The middle band shows the three leap patterns side by side. For observed calendars the module takes the structural route: whatever decides visibility, an observed month start lies within a fixed band around the tabular start (`divergence_le`), tight at both ends (`observedStart_first`, `observedStart_last`) — the bottom band shows the k = 2 instance — rather than a physical moon-visibility model, which would need data no pin certifies.
+
+The mean-conjunction arithmetic of the fixed table is proved — consecutive conjunctions are always a month apart (`conj_gap_identity`, `conjunction_gaps_month_sized`). What remains open is the full month-by-month indexing of the liturgical year, and a physically calibrated visibility model for the observed calendar, which would need observational data no pin certifies.
 
 ## Hebrew and Aramaic morphology with a round-trip theorem
 
