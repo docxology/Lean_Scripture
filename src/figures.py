@@ -2045,6 +2045,8 @@ FIGURES = [
      "Top: the six Hebrew month-length patterns (one row per year length, each month a cell labelled 29 or 30, the sum the year length), evaluated from Core.Calendar.HebrewMonths.monthPattern; middle: the three tabular Hijri variants' 30-year leap patterns with their certified epoch; bottom: the structural observed-versus-tabular divergence band of HijriSchemes.divergence_band_two."),
     ("fig:novel-findings", "novel_findings.png", "Novel findings, each with its certification",
      "Six finding-cards: a published cubical treatment with six of fifteen theorems false as stated; Godel's original axioms inconsistent in plain K; Anselm reduced to one premise; GbMDL sound, complete and decidable; exact corroboration certificates on real isnad data; and the eschaton carried as an explicit hypothesis with zero sorries."),
+    ("fig:loop-trajectory", "loop_trajectory.png", "The revision loop: every candidate's verdicts across rounds",
+     "One lane per candidate, one column per round; green discs are accepted verdicts, red crosses rejected, a ring marks the round a candidate converged, and dashed rails carry a converged candidate through later rounds it did not appear in."),
 ]
 
 
@@ -2092,6 +2094,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
     paths = [
         fig_ga_architecture(root / "lean", decls, out_dir / "ga_architecture.png"),
         fig_ga_flow(summary, evidence, g4, g4l, out_dir / "ga_flow.png", shards, g4l2, g4loop),
+
         fig_ga_atlas(summary, domain, apparatus, menger, g4, g4l, notes, out_dir / "ga_atlas.png", g4l2, g4loop),
         fig_lindenbaum(decls, out_dir / "lindenbaum.png"),
         fig_canonical_frame(decls, out_dir / "canonical_frame.png"),
@@ -2122,6 +2125,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_psalms(domain, out_dir / "psalms.png"),
         fig_syadvada(domain, out_dir / "syadvada.png"),
         fig_deontic(decls, out_dir / "deontic.png"),
+        fig_loop_trajectory(g4loop, out_dir / "loop_trajectory.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2134,3 +2138,50 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
     (out_dir / "figure_registry.json").write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n",
                                                   encoding="utf-8")
     return paths
+# ---------------------------------------------------------------- gate-4 loop trajectory
+
+def fig_loop_trajectory(loop: dict, out: Path) -> Path:
+    """The revision loop's verdict trajectories: one lane per candidate, one column per round."""
+    conv = loop.get("convergence", {})
+    per = conv.get("per_candidate", {})
+    n_rounds = len(loop.get("rounds", []))
+    names = sorted(per)
+    W, H = 7.3, max(2.3, 1.35 + 0.62 * len(names))
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    ax.text(0.05, H - 0.32, "The revision loop: every candidate's verdicts across rounds", fontsize=10,
+            fontweight="bold", color=INK)
+    sub = ("green = accepted by the kernel gate, red = rejected; a ring marks the round a candidate "
+           "converged" + ("; all candidates converged" if conv.get("all_converged") else ""))
+    ax.text(0.05, H - 0.53, sub, fontsize=7, color=INK2)
+    x0, col_w = 2.55, 1.35
+    for r in range(n_rounds):
+        ax.text(x0 + r * col_w + 0.5, H - 0.92, f"round {r + 1}", ha="center", va="center",
+                fontsize=6.8, fontweight="bold", color=INK)
+        ax.plot([x0 + r * col_w + 0.08, x0 + (r + 1) * col_w - 0.08], [H - 0.78] * 2, color=GRID, linewidth=0.5)
+    for i, name in enumerate(names):
+        y = H - 1.18 - i * 0.62
+        traj = per[name]["trajectory"]
+        ax.text(2.45, y, textwrap.fill(name, 38), fontsize=6.2, color=INK, va="center", ha="right",
+                linespacing=1.15)
+        acc_at = per[name].get("accepted_at_round")
+        for verdict in traj:
+            r = int(verdict.split(":")[0][1:]) - 1
+            cx, cy = x0 + r * col_w + 0.5, y
+            accepted = verdict.endswith("accepted")
+            if accepted:
+                ax.plot(cx, cy, "o", color=SERIES[2], markersize=7)
+            else:
+                ax.plot(cx, cy, "x", color=SERIES[7], markersize=8, markeredgewidth=1.8)
+            if acc_at == r + 1:
+                ax.plot(cx, cy, "o", color="none", markersize=11.5, markeredgecolor=SERIES[2],
+                        markeredgewidth=1.1)
+                ax.text(cx, cy - 0.24, "converged", ha="center", va="top", fontsize=4.9, color=SERIES[2])
+        if per[name].get("converged") and acc_at and acc_at < n_rounds:
+            ax.plot([x0 + (acc_at - 1) * col_w + 0.5, x0 + (n_rounds - 1) * col_w + 0.5], [y, y],
+                    color=BASELINE, linewidth=0.7, linestyle=(0, (2, 2)))
+    return _save(fig, out)
+

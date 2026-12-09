@@ -2,6 +2,20 @@
   "convergence": {
     "all_converged": true,
     "per_candidate": {
+      "dhammapada-1-mind-forerunner": {
+        "accepted_at_round": 4,
+        "converged": true,
+        "trajectory": [
+          "R4:accepted"
+        ]
+      },
+      "first-nephi-1-first-person-attestation": {
+        "accepted_at_round": 4,
+        "converged": true,
+        "trajectory": [
+          "R4:accepted"
+        ]
+      },
       "mishnah-berakhot-1-1-evening-shema": {
         "accepted_at_round": 2,
         "converged": true,
@@ -26,7 +40,7 @@
       }
     }
   },
-  "records": 4,
+  "records": 6,
   "rounds": [
     {
       "accepted": 0,
@@ -45,6 +59,12 @@
       "candidates": 2,
       "rejected": 0,
       "round": 3
+    },
+    {
+      "accepted": 2,
+      "candidates": 2,
+      "rejected": 0,
+      "round": 4
     }
   ],
   "schema": "lean-scripture-gate4-loop-v1"

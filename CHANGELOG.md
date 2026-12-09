@@ -4,6 +4,38 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.6] — 2026-12-09
+
+Revision-loop round 4: the loop's full trajectory now has its own figure.
+
+### Added
+
+- **Round 4** (`data/gate4/loop/round4/`): two candidates from the verified
+  shard openings — the Dhammapada's opening couplet as two same-shaped
+  conditionals with non-crossing branches (`corrupted_yields_suffering`,
+  `peaceful_yields_happiness`, `branches_do_not_cross`; anchor
+  *Manopubbaṅgamā dhammā* at Dhp 1) and 1 Nephi 1:1's first-person
+  attestation as a length-one chain, the transmission layer's shortest
+  (`first_person_chain_length`, `hearsay_longer`, `one_is_minimum`; anchor
+  "I, Nephi, having been born of goodly" at 1 Nephi 1:1). Both accepted; the
+  first Nephi pass was rejected twice on proof errors and revised, the
+  verdicts logged — the loop's behavior as documented.
+- **`fig:loop-trajectory`** (`loop_trajectory.png`): one lane per candidate,
+  one column per round, green discs for acceptances, red crosses for
+  rejections, a ring at convergence, dashed rails through later rounds;
+  embedded in the statistics section beside the loop paragraph.
+
+### Fixed
+
+- The TODO's ṇatva line: the non-adjacent-trigger scan (`natvaAux`'s armed
+  state, `ramena`) was already mechanized in `Tripadi` — the item now reads
+  as done; the real remaining gaps are 8.3.60–63 and accent, both requiring
+  source texts not yet vendored.
+
+### Tests
+
+- 253 pass; the gates audit 15,057 declarations with no `sorryAx`.
+
 ## [0.2.5] — 2026-12-09
 
 Gate-4 revision-loop round 3, with the loop plumbed into the figures.
