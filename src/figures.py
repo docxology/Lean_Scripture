@@ -25,6 +25,7 @@ the line is skipped rather than drawn wrongly.
 from __future__ import annotations
 
 import json
+import yaml  # noqa: E402
 import math
 import textwrap
 from collections import Counter, defaultdict
@@ -547,7 +548,9 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
          "in every lake build"),
         ("Premise ledger", f"{m['ledger']['layer4_theorems']} L4 entries",
          f"{sum(1 for k in m['ledger']['axiom_usage'] if k not in ('propext', 'Quot.sound', 'Classical.choice', 'sorryAx'))} registered premise",
-         f"{m['ledger']['axiom_usage'].get('sorryAx', 0)} tracked sorry"),
+         (f"no sorryAx in {m['gates']['declarations_audited']:,} declarations"
+          if not m['ledger']['axiom_usage'].get('sorryAx', 0)
+          else f"{m['ledger']['axiom_usage']['sorryAx']} tracked sorry")),
         ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted']} of "
          f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates']} accepted",
          f"hand-written {hand['accepted']}/{gate4['candidates']} · blind model {llm['accepted']}/{gate4_llm['candidates']}",
@@ -1911,6 +1914,45 @@ def fig_calendars(domain: dict, out: Path) -> Path:
     return _save(fig, out)
 
 
+# ---------------------------------------------------------------- novel findings at a glance
+
+def fig_novel_findings(findings: list, mis: dict, out: Path) -> Path:
+    """The project's novel results as finding-cards, from data/novel_findings.yaml."""
+    W, H = 7.3, 4.9
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    ax.text(0.05, H - 0.34, "Novel findings, each with its certification", fontsize=10,
+            fontweight="bold", color=INK)
+    ax.text(0.05, H - 0.55, "Cards state results this project established; the badge names the "
+            "artefact that certifies each", fontsize=7, color=INK2)
+    badge_colors = {"kernel-checked": "#0f4a96", "counterexample": SERIES[7],
+                    "kernel-certified": SERIES[1], "structural": INK2}
+    cw, ch, gx, gy = 2.36, 1.78, 0.06, 0.20
+    fmt = {"certs": str(mis.get("in_lean", 0)),
+           "chains": f"{mis.get('dataset', {}).get('chains', 0):,}"}
+    for i, f in enumerate(findings):
+        r, c = divmod(i, 3)
+        x0 = 0.05 + c * (cw + gx)
+        y0 = H - 0.92 - (r + 1) * ch - r * gy
+        ax.add_patch(FancyBboxPatch((x0, y0), cw, ch, boxstyle="round,pad=0,rounding_size=0.08",
+                                    facecolor=PAGE, edgecolor=BASELINE, linewidth=0.7))
+        ax.add_patch(Rectangle((x0, y0 + ch - 0.20), cw, 0.20, facecolor=badge_colors[f["badge"]],
+                               edgecolor="none"))
+        ax.text(x0 + cw / 2, y0 + ch - 0.10, f["badge"].upper(), ha="center", va="center",
+                fontsize=5.2, color="#ffffff", fontweight="bold")
+        claim = f["claim"].format(**fmt)
+        ax.text(x0 + 0.10, y0 + ch - 0.32, textwrap.fill(f["title"], 36), fontsize=6.8,
+                fontweight="bold", color=INK, va="top", linespacing=1.25)
+        ax.text(x0 + 0.10, y0 + ch - 0.86, textwrap.fill(claim, 44), fontsize=5.6, color=INK2,
+                va="top", linespacing=1.3)
+        ax.text(x0 + cw - 0.08, y0 + 0.07, f["pointer"], fontsize=4.9, color=SERIES[0],
+                fontfamily="DejaVu Sans Mono", ha="right")
+    return _save(fig, out)
+
+
 FIGURES = [
     ("fig:ga-architecture", "ga_architecture.png", "The library at a glance: traditions by layers",
      "Grid of traditions against the five layers; each occupied cell shows its authored theorems, modules and one certified result taken from the formalization map.", "Graphical abstract"),
@@ -1972,6 +2014,8 @@ FIGURES = [
      "Left: all maximal consistent sets with R_U as a subrelation, highlighting the generated class W* on which R*U is universal, with the equivalence-relation axioms T, 5 and 4 giving reflexivity, symmetry and transitivity; right: the two class lemmas (class_reflects from finite support, the deduction theorem, necessitation and K-distribution; transitivity replacing a class-closure lemma); bottom: the completeness chain whose final two steps are dashed because they reduce to the open inter condition."),
     ("fig:calendar-patterns", "calendar_patterns.png", "Month patterns and scheme variants of the fixed calendars",
      "Top: the six Hebrew month-length patterns (one row per year length, each month a cell labelled 29 or 30, the sum the year length), evaluated from Core.Calendar.HebrewMonths.monthPattern; middle: the three tabular Hijri variants' 30-year leap patterns with their certified epoch; bottom: the structural observed-versus-tabular divergence band of HijriSchemes.divergence_band_two."),
+    ("fig:novel-findings", "novel_findings.png", "Novel findings, each with its certification",
+     "Six finding-cards: a published cubical treatment with six of fifteen theorems false as stated; Godel's original axioms inconsistent in plain K; Anselm reduced to one premise; GbMDL sound, complete and decidable; exact corroboration certificates on real isnad data; and the eschaton carried as an explicit hypothesis with zero sorries."),
 ]
 
 
@@ -2022,6 +2066,8 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_canonical_frame(decls, out_dir / "canonical_frame.png"),
         fig_canonical_model(decls, out_dir / "canonical_model.png"),
         fig_calendar_patterns(domain, out_dir / "calendar_patterns.png"),
+        fig_novel_findings(yaml.safe_load((root / "data" / "novel_findings.yaml").read_text(encoding="utf-8")),
+                           mis, out_dir / "novel_findings.png"),
         fig_architecture(root / "lean", summary, out_dir / "architecture.png"),
         fig_layer_profile(summary, evidence, out_dir / "layer_profile.png"),
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),

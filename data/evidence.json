@@ -9,15 +9,15 @@
       "verified_items": 18
     },
     "corpus_units": 17,
-    "formalization_map_claims": 255,
+    "formalization_map_claims": 257,
     "gates": {
-      "declarations_audited": 15036,
+      "declarations_audited": 15043,
       "gate0_registered_modules": 113
     },
     "lean": {
       "examples": 81,
       "lean_files": 117,
-      "lean_lines": 29802,
+      "lean_lines": 29838,
       "per_layer": {
         "0": {
           "examples": 5,
@@ -45,23 +45,22 @@
         },
         "4": {
           "examples": 46,
-          "lines": 7069,
+          "lines": 7101,
           "modules": 53,
-          "theorems": 524
+          "theorems": 526
         }
       },
       "registered_modules": 113,
-      "theorems": 1432
+      "theorems": 1434
     },
     "ledger": {
       "axiom_usage": {
         "Classical.choice": 224,
         "Quot.sound": 289,
         "Scripture.Biblical.Theology.Creation.fiat_creation": 3,
-        "propext": 333,
-        "sorryAx": 1
+        "propext": 333
       },
-      "layer4_theorems": 525
+      "layer4_theorems": 527
     },
     "shards": {
       "by_shard": {

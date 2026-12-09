@@ -28,7 +28,7 @@ Let $\ell(M)\in\{0,\dots,4\}$ be the layer that `Scripture/Audit/Layers.lean` as
 :::
 
 ::: {.definition #def:axiom-gate title="Premise discipline, Gates 2–3"}
-Let $\mathcal{F} = \{$`propext`, `Quot.sound`, `Classical.choice`$\}$, let $\mathcal{R}$ be the registered confessional axioms and $s$ the one declaration allowed to use `sorryAx`. A declaration $d$ in layer $\ell$ satisfies *premise discipline* when $\mathrm{axioms}(d) \subseteq \mathcal{F}$ for $\ell \le 3$, and $\mathrm{axioms}(d) \subseteq \mathcal{F} \cup \mathcal{R} \cup \{\mathtt{sorryAx} \mid d = s\}$ for $\ell = 4$; moreover $s$ must still use `sorryAx`, so the open goal cannot be closed or moved without updating the ledger. `#scripture_axiom_gate` computes $\mathrm{axioms}(d)$ with `Lean.collectAxioms` for every declaration of every registered module.
+Let $\mathcal{F} = \{$`propext`, `Quot.sound`, `Classical.choice`$\}$, let $\mathcal{R}$ be the registered confessional axioms and $\mathcal{S}$ the `sorryAx` allowance. A declaration $d$ in layer $\ell$ satisfies *premise discipline* when $\mathrm{axioms}(d) \subseteq \mathcal{F}$ for $\ell \le 3$, and $\mathrm{axioms}(d) \subseteq \mathcal{F} \cup \mathcal{R} \cup \mathcal{S}$ for $\ell = 4$. Since v0.2.3 $\mathcal{S} = \emptyset$: no declaration may depend on `sorryAx` anywhere in the library. A claim no derivation can reach — the eschaton is the running example — therefore enters only as an explicit hypothesis in a theorem's type, never as a fake proof; the kernel then certifies the claim's logical status instead (`promise_not_forced`, `promise_consistent`). `#scripture_axiom_gate` computes $\mathrm{axioms}(d)$ with `Lean.collectAxioms` for every declaration of every registered module.
 :::
 
 Both gates run on every build ([@def:layer-discipline] and [@def:axiom-gate]); anything else fails it.
@@ -37,8 +37,7 @@ On the release described here, the gates report:
 
 ```
 Gate 0 ok: {{lean.modules.n}} registered modules, imports respect the layer order
-Gates 2–3 ok: {{lean.declarations_raw}} declarations audited; sorryAx confined to
-  [Scripture.Biblical.Theology.Eschatology.revelation_22_20]
+Gates 2–3 ok: {{lean.declarations_raw}} declarations audited; no sorryAx
 ```
 
 We tested the gates by adding, to the L1 module `Scripture.Oral.Ifa`, a `sorry`-proved theorem, an unregistered axiom, and a theorem that uses that axiom. The build failed and named all three declarations. Gate 1 (deterministic ingestion) and Gate 4 (candidate acceptance) live in Python because they concern files and external proposals (see *Verification and cognitive security*).
