@@ -27,12 +27,12 @@ The work is organized as a strict **five-layer** dependency graph, and the axiom
 | Layer | Content | Modules |
 |---|---|---|
 | **L0** | Canon-parametric corpora, loci, certified versification alignments, SHA-256 content addressing | 9 |
-| **L1** | Full OSHB morphology (Hebrew and Aramaic), Pāṇinian sandhi and a 22-sūtra tripādī, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸ | 16 |
-| **L2** | Rank-certified transmission graphs, weak and exact Menger corroboration (33 certificates on real isnād data), isnād defects, critical apparatus, SBLGNT apparatus of John | 9 |
-| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, CF2, kinyan, Mīmāṃsā deontics, bMDL and its decidable sequent calculus | 16 |
-| **L4** | Scott/Anderson modal metaphysics, Gödel's original inconsistency, the 30-theory Benzmüller (2026) dataset with explicit premises, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity | 53 |
+| **L1** | Full OSHB morphology (Hebrew and Aramaic), Pāṇinian sandhi and a 22-sūtra tripādī, tajwīd, Yijing ℤ₂⁶, Ifá ℤ₂⁸, the Easter computus, the Hebrew calendar with *lo ADU*, the tabular Hijri calendar, gematria/abjad/isopsephy, Piṅgala's prosody, Sefer Yetzirah | 22 |
+| **L2** | Rank-certified transmission graphs, weak and exact Menger corroboration (33 certificates on real isnād data, 400 on multi-sanad bundles), isnād defects, critical apparatus, SBLGNT apparatus of John | 9 |
+| **L3** | Horn chapters to automata, fiqh, Levitical state monad, Dung/Talmudic loops, CF2, kinyan, Mīmāṃsā deontics, bMDL and GbMDL with decidable cut-free sequent calculi, the Lindenbaum lemma and canonical-frame foundations for LKu⁺ | 20 |
+| **L4** | Scott/Anderson modal metaphysics, Gödel's original inconsistency, the 30-theory Benzmüller (2026) dataset with explicit premises, FDE and catuṣkoṭi, syādvāda, Navya-Nyāya, Mohist *móu*, Trinity, the syllogistic census, Dignāga's wheel of reasons, the Stoic indemonstrables, Jain predication, the Daxue, the Mūl Mantar | 53 |
 
-The release contains 27,099 lines of Mathlib-free Lean (toolchain `v4.35.0`), with 1,225 named theorems and 81 kernel-checked examples. The audit covers 14,499 declarations. Twenty-three pinned corpus shards hold 96,267 content-addressed units spanning the Hebrew Bible, the Greek New Testament, the Qurʾān, the Pāli canon, the Mishnah, Vedic and Purāṇic texts, the Confucian classics and more; a Cubical Agda tree (`agda/`) restates the Navya-Nyāya modules and ports the Panday–Ghosh theorems. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
+The release contains 29,920 lines of Mathlib-free Lean (toolchain `v4.35.0`) across 113 registered modules, with 1,441 named theorems and 81 kernel-checked examples. The audit covers 15,057 declarations. Twenty-three pinned corpus shards hold 96,267 content-addressed units spanning the Hebrew Bible, the Greek New Testament, the Qurʾān, the Pāli canon, the Mishnah, Vedic and Purāṇic texts, the Confucian classics, the Vulgate and the Book of Mormon; a Cubical Agda tree (`agda/`) restates the Navya-Nyāya modules and ports the Panday–Ghosh theorems. The repository has exactly one registered axiom (`fiat_creation`, Gen 1:1) and exactly one tracked `sorry` (`revelation_22_20`), as the design brief prescribes. Every number above is measured in [`data/evidence.json`](data/evidence.json).
 
 ## Quick start
 
