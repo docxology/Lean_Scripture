@@ -52,8 +52,8 @@ def test_committed_ledger_is_current(built: Path) -> None:
     assert result.ok, result.output[-2000:]
     rows = al.parse_rows(al.extract_block(result.output))
     nonstd = {a for r in rows for a in r.nonstandard}
-    assert nonstd == {"Scripture.Biblical.Theology.Creation.fiat_creation", "sorryAx"}
+    assert nonstd == {"Scripture.Biblical.Theology.Creation.fiat_creation"}
     sorry_users = [r.theorem for r in rows if "sorryAx" in r.axioms]
-    assert sorry_users == ["Scripture.Biblical.Theology.Eschatology.revelation_22_20"]
+    assert sorry_users == []
     committed = (built / "docs" / "AXIOM_LEDGER.md").read_text(encoding="utf-8")
     assert committed == al.render_markdown(rows)

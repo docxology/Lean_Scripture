@@ -304,7 +304,7 @@ If a method preserves an invariant that excludes the goal, no number of repetiti
 
 The nine attributes of the Mūl Mantar are recorded in textual order, three of them privative (`mul_mantar_shape`); the traditional outline of the Japji Sahib is recorded but, since the shard addresses lines by page, not checked against it.
 
-## The only two ledger entries: one axiom, one open goal
+## The ledger: one axiom, zero open goals
 
 ::: {.axiom #ax:creation title="Creation, Gen 1:1"}
 `fiat_creation : {F : CreationFrame // ExNihilo F}`, registered as P-BIB-CREATION.
@@ -313,7 +313,7 @@ The nine attributes of the Mūl Mantar are recorded in textual order, three of t
 Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admitting [@ax:creation] is consistent relative to Lean's foundations. Every theorem that uses it, such as `in_the_beginning` and `creator_uncreated`, shows the axiom under `#print axioms`. An axiom-free conditional form that takes `ExNihilo F` as a hypothesis is also provided.
 
 ::: {.claim #claim:eschaton title="Eschatology, Rev 22:20"}
-"Surely I come quickly": `revelation_22_20`, the single `sorry`, registered as P-BIB-ESCHATON.
+"Surely I come quickly": the maranatha promise, carried as the explicit premise argument `Promise.witnessed` (P-BIB-ESCHATON); `come_lord_jesus` derives the verse's response conditionally on it.
 :::
+The kernel certifies the claim's logical status rather than faking a derivation: `promise_not_forced` shows the promise is not logically forced (an empty time-frame refutes its universality), `promise_consistent` shows it is satisfiable, and no declaration depends on `sorryAx` — since v0.2.3 the gate fails the build on any `sorry` anywhere in the library.
 
-[@claim:eschaton] is stated over an `opaque` frame that the kernel cannot unfold. The gate requires that no other declaration depend on it, and `lake build` warns about it on every build. On its own terms an eschatological promise has no derivation yet, and the library does not fake one.

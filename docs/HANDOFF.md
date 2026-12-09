@@ -16,15 +16,15 @@ Written 2026-12-05, refreshed 2026-12-08 (release v0.2.2) for an agent who will 
 | Working branch convention | one branch per round, e.g. `claude/roadmap-closures`, `claude/canonical-figures`, `claude/calendar-sandhi-closures`. Create it from `origin/main` and restart per round. |
 | Lean | `leanprover/lean4:v4.35.0`. No Mathlib and no dependencies. |
 | Registered modules | 113 (L0 9 · L1 22 · L2 9 · L3 20 · L4 53) in `lean/Scripture/Audit/Layers.lean` |
-| Gate output | `Gate 0 ok: 113 registered modules` · `Gates 2–3 ok: 15036 declarations audited; sorryAx confined to [Scripture.Biblical.Theology.Eschatology.revelation_22_20]` |
-| Lean size | 117 files, 29,802 lines, 1,432 authored theorems, 81 examples |
-| Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`) and one tracked `sorry` (`revelation_22_20`). Nothing else is allowed. |
+| Gate output | `Gate 0 ok: 113 registered modules` · `Gates 2–3 ok: 15043 declarations audited; no sorryAx` |
+| Lean size | 117 files, 29,838 lines, 1,434 authored theorems, 81 examples |
+| Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`). Zero `sorry`s since v0.2.3 — the eschaton is carried as an explicit hypothesis (`Promise.witnessed`). Nothing else is allowed. |
 | Corpora | 23 pinned shards, 96,267 content addresses (97,454 source units) |
-| Python | 248 tests pass, 98.6% branch coverage of `src/` (floor 90%) |
-| Formalization map | 255 claims (`docs/FORMALIZATION_MAP.md`) |
-| Manuscript | Figures 1–29 all data-generated (including the canonical-machinery trio and `calendar_patterns`); the LKu⁺ completeness path has its own section (05, `#sec:lku-completeness`). Stage 04 passes 9/9. |
+| Python | 253 tests pass, 98.6% branch coverage of `src/` (floor 90%) |
+| Formalization map | 257 claims (`docs/FORMALIZATION_MAP.md`) |
+| Manuscript | Figures 1–30 all data-generated (including the canonical-machinery trio, `calendar_patterns` and `novel_findings`); the LKu⁺ completeness path has its own section (05, `#sec:lku-completeness`); the introduction enumerates the six novel findings with their certifications. Stage 04 passes 9/9. |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` @ `b150186d2544e7efeddd31e5d14a8b9ecbb100f7` |
-| Release | `v0.2.2` (2026-12-08, tag on the merge of PR #25; CHANGELOG entry covers #23 and #24). |
+| Release | `v0.2.3` (2026-12-09: the zero-sorry round; tag follows the merge). |
 **History note.** After PR #5 merged as `5aaf27f`, `main` was rewritten on the owner's side to `e86adc8`. The rewrite has the same 44 commits, messages and tree, but new hashes, so the old and new histories share no ancestor.
 - A clone made before the rewrite must be reset: `git fetch origin && git checkout -B main origin/main`.
 - Rebuild any branch by cherry-picking its own commits onto the new `main`. Merging across the two histories fails with "no history in common".
@@ -137,7 +137,7 @@ agda/                    Cubical Agda: NavyaNyaya/ bridge + PandayGhosh/ port; E
 2. **Axioms.**
    - L0–L3 may use only `propext`, `Quot.sound` and `Classical.choice`.
    - L4 may also use the registered axiom.
-   - `sorryAx` is allowed only in `revelation_22_20`.
+   - `sorryAx` is allowed nowhere: the allowance list is empty and the gate fails the build on any occurrence (since v0.2.3; the eschaton is a hypothesis).
    - A new premise is a **hypothesis or class binder**, never an `axiom`. The Benzmüller port turned all 159 of its axioms into classes.
 3. **Adding a module.** Do all four steps:
    - Register it in `Layers.lean`.

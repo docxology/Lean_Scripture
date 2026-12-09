@@ -19,8 +19,9 @@ def standardAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
 /-- Registered confessional premises admitted as kernel axioms (Layer 4 only). -/
 def registeredAxioms : List Name := [`Scripture.Biblical.Theology.Creation.fiat_creation]
 
-/-- The only declaration allowed to depend on `sorryAx`. -/
-def sorryAllowance : List Name := [`Scripture.Biblical.Theology.Eschatology.revelation_22_20]
+/-- Declarations allowed to depend on `sorryAx`: none, since v0.2.3 — the gate
+fails the build on any `sorryAx` occurrence anywhere. -/
+def sorryAllowance : List Name := []
 
 /-- Module → layer.  Every `Scripture.*` module outside `Scripture.Audit` must appear here. -/
 def layers : List (Name × Nat) := [

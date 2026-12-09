@@ -4,6 +4,46 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] — 2026-12-09
+
+Zero sorries: the library's last tracked open goal is retired, and the
+manuscript highlights the project's novel findings.
+
+### Changed
+
+- **The eschaton carried as a hypothesis, not a `sorry`**
+  (`Scripture.Biblical.Theology.Eschatology`). `revelation_22_20` — the
+  repository's single tracked `sorry` since round 1 — is replaced by
+  `Promise.witnessed`, an explicit premise argument (P-BIB-ESCHATON,
+  reclassified open-goal → hypothesis in `docs/PREMISES.md`). The kernel now
+  certifies the claim's logical status instead of faking a derivation:
+  `promise_not_forced` (the promise is not logically forced — an empty
+  time-frame refutes its universality), `promise_consistent` (it is
+  satisfiable), and `come_lord_jesus` (the verse's maranatha response derived
+  conditionally on the promise). `sorryAllowance` is empty and Gate 3 fails
+  the build on any `sorryAx` anywhere; the gate reports
+  "no sorryAx" at 15,043 audited declarations.
+- The premise-discipline specification, the verification chapter, the
+  premise-ledger supplement and the architecture chapter state the zero-sorry
+  discipline; the cover's ledger stage and the figures adapt from data.
+
+### Added
+
+- **Novel-findings figure** (`fig:novel-findings`,
+  `data/novel_findings.yaml` + `fig_novel_findings`): six finding-cards, each
+  with its certification badge — the Panday–Ghosh counterexamples, Gödel's
+  original inconsistency in plain K, Anselm's one-premise reduction, GbMDL's
+  soundness/completeness/decidability, the 400 kernel-checked Menger
+  certificates on 14,155 real sanad chains (counts formatted from
+  `data/stats/mis.json`), and the zero-sorry eschaton. Referenced and
+  enumerated in the introduction's contributions section.
+- Three formalization-map claims for the new eschatology theorems.
+
+### Tests
+
+- 253 pass (98.6% branch coverage of `src/`); the ledger, premises and
+  domain-facts guards updated to the zero-sorry world.
+
 ## [0.2.2] — 2026-12-08
 
 Two merged rounds: the canonical-model machinery (PR #23) and the roadmap
