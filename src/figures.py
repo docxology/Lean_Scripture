@@ -358,6 +358,13 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     ax.text(0.05, H - 0.15, f"{thm_n:,} authored theorems · {m['lean']['registered_modules']} modules · "
             f"{m['gates']['declarations_audited']:,} declarations kernel-audited", fontsize=9.2, color=INK,
             fontweight="bold", va="center")
+    try:
+        version = next(l.split(":", 1)[1].strip() for l in (root / "CITATION.cff").read_text(encoding="utf-8").splitlines()
+                       if l.startswith("version:"))
+    except StopIteration:
+        version = ""
+    ax.text(0.05, H - 0.27, f"The five-layer proof archive across twelve scriptural traditions · v{version}",
+            fontsize=7.2, color=INK2, va="center")
 
     # --- hero band 2: the novel findings, one line with certification badges (from the findings data)
     findings_path = root / "data" / "novel_findings.yaml"
@@ -530,7 +537,8 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
             ax.text(x0 + 0.17 + 0.075 * len(str(c["theorems"])) + 0.03, y + 0.825,
                     f"thm · {c['modules']} mod.",
                     fontsize=5.2, color=INK2, va="center")
-            claim = (claims.get((t, j)) or [""])[0]
+            cell_claims = claims.get((t, j)) or [""]
+            claim = min(cell_claims, key=len)  # the shortest certified result the cell can show without truncation
             if claim:
                 ax.text(x0 + 0.17, y + 0.70, textwrap.fill(claim, 26, max_lines=3, placeholder=" …"),
                         fontsize=5.0, color=INK, va="top", linespacing=1.18)
@@ -576,11 +584,11 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
          "in every lake build"),
         ("Premise ledger", f"{m['ledger']['layer4_theorems']} L4 entries",
          f"{sum(1 for k in m['ledger']['axiom_usage'] if k not in ('propext', 'Quot.sound', 'Classical.choice', 'sorryAx'))} registered premise",
-         "no sorryAx anywhere"),
+         "no sorryAx"),
         ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted'] + loop_a} of "
          f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates'] + loop_c} accepted",
          f"hand-written {hand['accepted']}/{gate4['candidates']} · blind model {llm['accepted']}/{gate4_llm['candidates']}",
-         f"revision loop {loop_a}/{loop_c} — the proposer sees the verdicts"),
+         f"revision loop {loop_a}/{loop_c}\nthe proposer sees the verdicts"),
     ]
     w = 1.78
     for i, (title, big, mid, small) in enumerate(stages):
@@ -665,7 +673,7 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
                  gate4_loop: dict | None = None) -> Path:
     """Six results, six small multiples, each with a computed headline."""
     fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.9, "wspace": 0.42})
-    fig.subplots_adjust(top=0.93, bottom=0.06)
+    fig.subplots_adjust(top=0.93, bottom=0.06, left=0.09)
     (a1, a2), (a3, a4), (a5, a6) = axes
 
     census = summary["domain"]["af_census"]
@@ -740,6 +748,8 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
             a5.text(acc + rej / 2, i, f"{rej} rejected", ha="center", va="center", fontsize=6.3, color="#ffffff")
         else:
             a5.text(acc + rej + 0.3, i, f"{rej} rejected", ha="left", va="center", fontsize=6.3, color=INK)
+    a5.set_xlim(0, max(16.8, max(s["verdicts"]["accepted"] + s["verdicts"]["rejected"] for _, s in sets) * 1.2))
+    a5.set_xticks(range(0, 17, 2))
     a5.set_yticks(range(len(sets)), [n for n, _ in sets])
     a5.invert_yaxis()
     a5.set_xlabel("candidate formalizations")
