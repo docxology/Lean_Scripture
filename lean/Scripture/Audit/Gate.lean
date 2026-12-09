@@ -11,8 +11,8 @@ violation is a **build failure**, not a lint warning:
   layer, and no module imports a module of a higher layer;
 * `#scripture_axiom_gate` (Gates 2–3) — every declaration of every registered
   module depends only on Lean's standard axioms, except that Layer-4 modules
-  may also use registered confessional premises, and `sorryAx` may occur only in
-  the single allowed declaration;
+  may also use registered confessional premises; `sorryAx` is refused
+  everywhere (the allowance list is empty since v0.2.3);
 * `#scripture_ledger` — prints, for every Layer-4 theorem, the axioms it uses
   (consumed by `scripts/axiom_ledger.py` to write `docs/AXIOM_LEDGER.md`).
 -/
@@ -87,7 +87,10 @@ elab "#scripture_axiom_gate" : command => do
     unless sorryUsers.contains allowed do
       violations := violations.push s!"tracked open goal {allowed} no longer uses sorryAx: update the ledger"
   if violations.isEmpty then
-    logInfo m!"Gates 2–3 ok: {decls.size} declarations audited; sorryAx confined to {sorryAllowance}"
+    if sorryUsers.isEmpty then
+      logInfo m!"Gates 2–3 ok: {decls.size} declarations audited; no sorryAx"
+    else
+      logInfo m!"Gates 2–3 ok: {decls.size} declarations audited; sorryAx in {sorryUsers}"
   else
     throwError m!"Gates 2–3 FAILED:\n{String.intercalate "\n" violations.toList}"
 

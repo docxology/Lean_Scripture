@@ -41,8 +41,8 @@ corpus_flow:
   grade: mashhur
   vertices: '106'
 decl:
-  audited: 15,036
-  authored: 6,280
+  audited: 15,043
+  authored: 6,282
   axiom_free_rank:
     first:
       layer: '0'
@@ -54,16 +54,16 @@ decl:
     rest_min: 11.9%
     second:
       layer: '4'
-      n: '176'
-      pct: 33.6%
-      theorems: '524'
+      n: '179'
+      pct: 34.0%
+      theorems: '526'
   axiom_profile:
     choice:
       n: '485'
-      pct: 33.9%
+      pct: 33.8%
     none:
-      n: '353'
-      pct: 24.7%
+      n: '356'
+      pct: 24.8%
     premise:
       n: '2'
       pct: 0.1%
@@ -74,8 +74,8 @@ decl:
       n: '287'
       pct: 20.0%
     sorry:
-      n: '1'
-      pct: 0.1%
+      n: '0'
+      pct: 0.0%
   by_layer:
     l0:
       axiom_free: '14'
@@ -98,21 +98,21 @@ decl:
       proof_median: '115'
       theorems: '446'
     l4:
-      axiom_free: '176'
-      axiom_free_pct: 33.6%
-      proof_median: '111'
-      theorems: '524'
-  constructors: '817'
-  definitions: 3,715
-  generated: 8,756
-  inductives: '314'
+      axiom_free: '179'
+      axiom_free_pct: 34.0%
+      proof_median: '110.5'
+      theorems: '526'
+  constructors: '818'
+  definitions: 3,714
+  generated: 8,761
+  inductives: '315'
   proof_size:
     max: 41,219
     median: '105'
-    q1: '54.75'
+    q1: '54'
     q3: '221'
-  spearman: '0.349'
-  theorems: 1,432
+  spearman: '0.352'
+  theorems: 1,434
 dom:
   af:
     acyclic: '25'
@@ -347,7 +347,7 @@ dom:
     hexagrams: '64'
     reversal_symmetric: '8'
 fmap:
-  claims: '255'
+  claims: '257'
 gate4:
   accepted:
     Words: Six
@@ -380,11 +380,11 @@ gate4:
     n: '8'
     words: eight
 lean:
-  declarations: 15,036
-  declarations_raw: '15036'
+  declarations: 15,043
+  declarations_raw: '15043'
   examples: '81'
   files: '117'
-  lines: 29,802
+  lines: 29,838
   modules:
     Words: '113'
     n: '113'
@@ -407,13 +407,13 @@ lean:
       modules: '20'
       theorems: '446'
     l4:
-      lines: 7,069
+      lines: 7,101
       modules: '53'
-      theorems: '524'
-  theorems: 1,432
+      theorems: '526'
+  theorems: 1,434
 ledger:
   choice: '224'
-  entries: '525'
+  entries: '527'
   fiat: '3'
   fiat_theorems:
     Words: Two
@@ -421,8 +421,8 @@ ledger:
     words: two
   propext: '333'
   quot: '289'
-  sorry: '1'
-  theorems: '524'
+  sorry: '0'
+  theorems: '526'
 llm:
   accepted:
     Words: Eight

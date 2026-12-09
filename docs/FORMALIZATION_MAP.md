@@ -260,4 +260,6 @@ and fails on any difference.
 | L4 | Biblical | Opposed relations of origin require the filioque | `opposed_relations_need_filioque` | [`lean/Scripture/Biblical/Theology/Trinity.lean:74`](../lean/Scripture/Biblical/Theology/Trinity.lean#L74) |
 | L4 | Biblical | Creation ex nihilo is satisfiable (relative consistency of P-BIB-CREATION) | `exNihilo_satisfiable` | [`lean/Scripture/Biblical/Theology/Creation.lean:46`](../lean/Scripture/Biblical/Theology/Creation.lean#L46) |
 | L4 | Biblical | Gen 1:1 from the registered axiom | `in_the_beginning` | [`lean/Scripture/Biblical/Theology/Creation.lean:59`](../lean/Scripture/Biblical/Theology/Creation.lean#L59) |
-| L4 | Biblical | Rev 22:20 — the one tracked open goal | `revelation_22_20` | [`lean/Scripture/Biblical/Theology/Eschatology.lean:40`](../lean/Scripture/Biblical/Theology/Eschatology.lean#L40) |
+| L4 | Biblical | Rev 22:20 — the maranatha response from the promised return | `come_lord_jesus` | [`lean/Scripture/Biblical/Theology/Eschatology.lean:56`](../lean/Scripture/Biblical/Theology/Eschatology.lean#L56) |
+| L4 | Biblical | The eschaton promise is not logically forced | `promise_not_forced` | [`lean/Scripture/Biblical/Theology/Eschatology.lean:62`](../lean/Scripture/Biblical/Theology/Eschatology.lean#L62) |
+| L4 | Biblical | The eschaton promise is consistent | `promise_consistent` | [`lean/Scripture/Biblical/Theology/Eschatology.lean:71`](../lean/Scripture/Biblical/Theology/Eschatology.lean#L71) |
