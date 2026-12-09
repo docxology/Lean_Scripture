@@ -210,8 +210,8 @@
     }
   },
   "python": {
-    "coverage_percent": 98.6,
-    "tests_passed": 251
+    "coverage_percent": 97.3,
+    "tests_passed": 254
   },
   "schema": "lean-scripture-evidence-v1"
 }

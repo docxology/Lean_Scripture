@@ -129,6 +129,7 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 ![Gate 4 proposal–verification log: verdict, claimed layer, tradition and reason for each candidate.](../../output/figures/gate4.png){#fig:gate4 width=90%}
 ![How fast the loop settles: candidates by the round of acceptance.](../../output/figures/loop_convergence.png){#fig:loop-convergence width=90%}
 ![Theorems per tradition and layer: the coverage map of the library.](../../output/figures/coverage_matrix.png){#fig:coverage-matrix width=90%}
+![The release ladder: growth across released versions.](../../output/figures/release_ladder.png){#fig:release-ladder width=90%}
 
 **Blind proposals.** The second Gate 4 run, on {{llm.candidates.words}} single-shot language-model proposals, accepted {{llm.accepted.n}} and rejected {{llm.rejected.n}}, one for a type error and one for a misquotation.
 
