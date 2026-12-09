@@ -1,0 +1,28 @@
+# Novel findings of the project, one card each, rendered by figures.fig_novel_findings.
+# The {certs} and {chains} placeholders are formatted against data/stats/mis.json
+# at render time; every other number is a reference constant registered in
+# data/domain_facts.yaml. Badges name the certification type.
+- title: "Six of a published treatment's fifteen theorems fail as stated"
+  badge: counterexample
+  claim: "The Cubical Agda port of Panday-Ghosh gives each a counterexample and a corrected version - a finding about the statements, not the programme."
+  pointer: "agda/PandayGhosh"
+- title: "Godel's original ontological axioms are inconsistent"
+  badge: kernel-checked
+  claim: "Proved with no ontological axioms at all, in plain K: the inconsistency needs nothing beyond Lean's foundational three."
+  pointer: "Biblical.Theology.GodelOriginal"
+- title: "Anselm's simplified argument needs only one premise"
+  badge: kernel-checked
+  claim: "Only Oppenheimer-Zalta's Premise 2 is needed; Premise 1 alone does not suffice."
+  pointer: "Biblical.Theology.Anselm"
+- title: "GbMDL is sound, complete and decidable, with cut admissible"
+  badge: kernel-checked
+  claim: "A deontic logic for Mimamsa with a decidable sequent calculus; syntactic cut elimination stays open and is probed, not assumed."
+  pointer: "Vedic.GbMDL"
+- title: "Exact corroboration certificates on real isnad data"
+  badge: kernel-certified
+  claim: "{certs} kernel-checked Menger certificates reconstructed from {chains} sanad chains of the Multi-IsnadSet corpus; the whole-corpus value certified by checked flow decomposition."
+  pointer: "Islamic.Generated.IsnadCerts"
+- title: "The eschaton without a sorry"
+  badge: kernel-checked
+  claim: "The maranatha promise carried as an explicit hypothesis: certified not logically forced, certified consistent, and the verse's response derived conditionally - zero sorries anywhere."
+  pointer: "Biblical.Theology.Eschatology"

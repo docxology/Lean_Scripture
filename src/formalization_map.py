@@ -267,7 +267,9 @@ CLAIMS: list[tuple[str, str, str, str]] = [
     ("L4", "Biblical", "Opposed relations of origin require the filioque", "Scripture.Biblical.Theology.Trinity.opposed_relations_need_filioque"),
     ("L4", "Biblical", "Creation ex nihilo is satisfiable (relative consistency of P-BIB-CREATION)", "Scripture.Biblical.Theology.Creation.exNihilo_satisfiable"),
     ("L4", "Biblical", "Gen 1:1 from the registered axiom", "Scripture.Biblical.Theology.Creation.in_the_beginning"),
-    ("L4", "Biblical", "Rev 22:20 — the one tracked open goal", "Scripture.Biblical.Theology.Eschatology.revelation_22_20"),
+    ("L4", "Biblical", "Rev 22:20 — the maranatha response from the promised return", "Scripture.Biblical.Theology.Eschatology.come_lord_jesus"),
+    ("L4", "Biblical", "The eschaton promise is not logically forced", "Scripture.Biblical.Theology.Eschatology.promise_not_forced"),
+    ("L4", "Biblical", "The eschaton promise is consistent", "Scripture.Biblical.Theology.Eschatology.promise_consistent"),
 ]
 
 DECL_RE_TMPL = r"^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:theorem|def|axiom|structure|inductive|abbrev)\s+{name}\b"

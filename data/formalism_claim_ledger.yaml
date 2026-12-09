@@ -9,7 +9,7 @@ claims:
 - claim_id: def:axiom-gate
   kind: citation
   value: def:axiom-gate
-  source: 'docs/manuscript/02_architecture.md: definition (Premise discipline, Gates 2–3); Lean: Classical.choice, Lean.collectAxioms, Quot.sound, propext, sorryAx'
+  source: 'docs/manuscript/02_architecture.md: definition (Premise discipline, Gates 2–3); Lean: Classical.choice, Lean.collectAxioms, Quot.sound, promise_consistent, promise_not_forced, propext, sorryAx'
 - claim_id: def:locus
   kind: citation
   value: def:locus
@@ -417,7 +417,7 @@ claims:
 - claim_id: claim:eschaton
   kind: citation
   value: claim:eschaton
-  source: 'docs/manuscript/06_doctrinal_kernels.md: claim (Eschatology, Rev 22:20); Lean: revelation_22_20, sorry'
+  source: 'docs/manuscript/06_doctrinal_kernels.md: claim (Eschatology, Rev 22:20); Lean: Promise.witnessed, come_lord_jesus'
 - claim_id: def:gate4
   kind: citation
   value: def:gate4

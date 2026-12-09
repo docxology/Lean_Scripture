@@ -35,7 +35,7 @@ facts:
   - {statement: "Q 5:6 names the four obligatory acts of wudu", values: [5, 6, 4], lean: Scripture.Islamic.Fiqh.prayerChapter}
   # --- Doctrine ---
   - {statement: "Gen 1:1", values: [1], lean: Scripture.Biblical.Theology.Creation.in_the_beginning}
-  - {statement: "Rev 22:20", values: [22, 20], lean: Scripture.Biblical.Theology.Eschatology.revelation_22_20}
+  - {statement: "Rev 22:20", values: [22, 20], lean: Scripture.Biblical.Theology.Eschatology.come_lord_jesus}
   - {statement: "Aquinas, Summa Theologiae I q.36 a.2", values: [36, 2], lean: Scripture.Biblical.Theology.Trinity.opposed_relations_need_filioque}
   - {statement: "Mozi chapter 45 (Xiaoqu)", values: [45], lean: Scripture.Chinese.Mohist.robber_case}
   - {statement: "Four Belnap-Dunn values; fifth value e; five-world emptiness model", values: [4, 5], lean: Scripture.Buddhist.Catuskoti.sunya_sunya_consistent}

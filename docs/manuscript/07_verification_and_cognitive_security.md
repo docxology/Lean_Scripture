@@ -7,12 +7,12 @@
 | 0 — Layer DAG | every module registered; imports never climb layers | `#scripture_dag_gate` in `lake build`; source mirror `scripts/check_layers.py` | build fails |
 | 1 — Deterministic ingestion | blob, manifest and Lean stub regenerate byte-for-byte; the pinned-upstream shards rebuild byte-for-byte and pass the kernel-proved checker | `scripts/ingest.py --check`, `scripts/corpora.py check`, `scripture-lookup verify` | CI fails |
 | 2 — Zero `sorry` / axiom in L0–L3 | `Lean.collectAxioms` ⊆ {`propext`, `Quot.sound`, `Classical.choice`} | `#scripture_axiom_gate` in `lake build` | build fails |
-| 3 — Layer-4 ledger | registered axioms only in L4; `sorryAx` only in `revelation_22_20`; `PREMISES.md` in sync | `#scripture_axiom_gate`; `scripts/check_layers.py`; `scripts/axiom_ledger.py --check` | build or CI fails |
+| 3 — Layer-4 ledger | registered axioms only in L4; `sorryAx` nowhere; `PREMISES.md` in sync | `#scripture_axiom_gate`; `scripts/check_layers.py`; `scripts/axiom_ledger.py --check` | build or CI fails |
 | 4 — Candidate acceptance | a proposed formalization must elaborate and use no `sorry` or unregistered axiom; in the logged run, also respect its claimed layer and quote its sources exactly | `scripts/check_candidate.py`; `scripts/gate4_log.py --check` | candidate rejected |
 
 : CI gates. Gates 0, 2 and 3 run inside the kernel build.
 
-The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rather than written by hand. On this release it lists {{ledger.entries}} Layer-4 entries: {{ledger.theorems}} authored theorems and the one registered axiom. Structure-field projections and elaborator-generated lemmas are audited by the gate but omitted from the ledger. The only axioms outside Lean's foundational three are `fiat_creation`, used by the axiom itself and by {{ledger.fiat_theorems.words}} theorems, and `sorryAx`, used by exactly one declaration. CI regenerates the ledger and the formalization map and fails on any difference.
+The **axiom ledger** (`docs/AXIOM_LEDGER.md`) is generated from the kernel rather than written by hand. On this release it lists {{ledger.entries}} Layer-4 entries: {{ledger.theorems}} authored theorems and the one registered axiom. Structure-field projections and elaborator-generated lemmas are audited by the gate but omitted from the ledger. The only axiom outside Lean's foundational three is `fiat_creation`, used by the axiom itself and by {{ledger.fiat_theorems.words}} theorems; no declaration depends on `sorryAx`. CI regenerates the ledger and the formalization map and fails on any difference.
 
 **Gate 4** realizes the brief's autoformalization loop [@jana2026proofbridge; @sathish2026pramana] with the kernel as the only judge. A language model, or a person, may propose a Lean rendering of a commentary, a legal derivation or a debate. The gate elaborates the proposal against the built library and appends `#print axioms` for every declared theorem.
 
