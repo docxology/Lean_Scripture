@@ -4,6 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4] — 2026-12-09
+
+Cover and graphical-abstract redesign, and the liturgical month-indexing.
+
+### Changed
+
+- **Cover** (`fig_cover`): a novel-findings strip with certification badges
+  (from `data/novel_findings.yaml`, the certificate counts from
+  `data/stats/mis.json`), and the openings strip now keeps only the corpora
+  whose scripts render correctly on the running machine — the lines that
+  would be dropped as mis-shaped leave no dead rows.
+- **Graphical abstracts**: GA1's canvas is taller (the last row no longer
+  clips), empty cells render nothing, and each cell's certified result is
+  wrapped to three lines; GA2's pipeline cards no longer collide.
+
+### Added
+
+- **Liturgical month-indexing** (`Core/Calendar/HebrewMonths`, 8 new
+  declarations): the civil month lengths rotate to begin at Nisan as a
+  certified permutation (`liturgicalLengths_sum`), Nisan is 30 days in every
+  one of the six year types (`nisan_always_full`), a leap year shifts Nisan's
+  civil position from seventh to eighth (`nisan_leap_shift`), and the running
+  first-of-month counts fill the year exactly (`monthStarts_last`,
+  `monthStarts_head`), with `foldl_add_sum` as the general fold lemma. Four
+  new formalization-map claims; the manuscript's calendar section states the
+  mechanization and narrows the calendar open item to the visibility model.
+
+### Tests
+
+- 253 pass; the kernel gates audit 15,057 declarations with no `sorryAx`.
+
 ## [0.2.3] — 2026-12-09
 
 Zero sorries: the library's last tracked open goal is retired, and the
