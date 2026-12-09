@@ -454,6 +454,20 @@ llm:
     Words: Two
     n: '2'
     words: two
+loop:
+  accepted:
+    Words: Three
+    n: '3'
+    words: three
+  candidates:
+    Words: Four
+    n: '4'
+    words: four
+  rejected:
+    Words: One
+    n: '1'
+    words: one
+  rounds: '3'
 menger:
   certificates: '33'
   corpus:
@@ -504,7 +518,7 @@ notes:
   theorems: '294'
 python:
   coverage: 98.5%
-  tests: '248'
+  tests: '251'
 schema: lean-scripture-manuscript-vars-v1
 shards:
   by:
