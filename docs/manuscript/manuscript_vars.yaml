@@ -456,18 +456,18 @@ llm:
     words: two
 loop:
   accepted:
-    Words: Eleven
-    n: '11'
-    words: eleven
+    Words: Thirteen
+    n: '13'
+    words: thirteen
   candidates:
-    Words: Twelve
-    n: '12'
-    words: twelve
+    Words: Fourteen
+    n: '14'
+    words: fourteen
   rejected:
     Words: One
     n: '1'
     words: one
-  rounds: '7'
+  rounds: '8'
 menger:
   certificates: '33'
   corpus:

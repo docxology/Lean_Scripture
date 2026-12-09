@@ -2,6 +2,13 @@
   "convergence": {
     "all_converged": true,
     "per_candidate": {
+      "daxue-1-1-chain-of-eight": {
+        "accepted_at_round": 8,
+        "converged": true,
+        "trajectory": [
+          "R8:accepted"
+        ]
+      },
       "dhammapada-1-mind-forerunner": {
         "accepted_at_round": 4,
         "converged": true,
@@ -59,6 +66,13 @@
           "R3:accepted"
         ]
       },
+      "shijing-1-1-ordered-delight": {
+        "accepted_at_round": 8,
+        "converged": true,
+        "trajectory": [
+          "R8:accepted"
+        ]
+      },
       "yogasutra-1-2-mind-stilling": {
         "accepted_at_round": 5,
         "converged": true,
@@ -82,7 +96,7 @@
       }
     }
   },
-  "records": 12,
+  "records": 14,
   "rounds": [
     {
       "accepted": 0,
@@ -125,6 +139,12 @@
       "candidates": 2,
       "rejected": 0,
       "round": 7
+    },
+    {
+      "accepted": 2,
+      "candidates": 2,
+      "rejected": 0,
+      "round": 8
     }
   ],
   "schema": "lean-scripture-gate4-loop-v1"
