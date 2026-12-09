@@ -37,6 +37,7 @@ from matplotlib import font_manager as _fm  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 from matplotlib.offsetbox import AnnotationBbox, OffsetImage  # noqa: E402
 from matplotlib.patches import FancyBboxPatch, PathPatch, Rectangle  # noqa: E402
 from matplotlib.path import Path as MplPath  # noqa: E402
@@ -2049,6 +2050,8 @@ FIGURES = [
      "One lane per candidate, one column per round; green discs are accepted verdicts, red crosses rejected, a ring marks the round a candidate converged, and dashed rails carry a converged candidate through later rounds it did not appear in."),
     ("fig:loop-convergence", "loop_convergence.png", "How fast the revision loop settles candidates",
      "Candidates by the round of their acceptance across five rounds; every candidate is settled the round its proof is right, and the histogram flattens as the shelf of verified openings empties."),
+    ("fig:coverage-matrix", "coverage_matrix.png", "Theorems per tradition and layer",
+     "Every authored theorem counted by its top-level namespace and its audit layer; darker cells carry more theorems; the Core namespace spans the layer scaffolding."),
 ]
 
 
@@ -2129,6 +2132,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_deontic(decls, out_dir / "deontic.png"),
         fig_loop_trajectory(g4loop, out_dir / "loop_trajectory.png"),
         fig_loop_convergence(g4loop, out_dir / "loop_convergence.png"),
+        fig_coverage_matrix(root / "data" / "stats" / "declarations.jsonl", out_dir / "coverage_matrix.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2212,3 +2216,41 @@ def fig_loop_convergence(loop: dict, out: Path) -> Path:
     return _save(fig, out)
 
 
+# ---------------------------------------------------------------- coverage matrix
+
+def fig_coverage_matrix(decls_path: Path, out: Path) -> Path:
+    """Authored theorems by top-level namespace and audit layer: the library's coverage map."""
+    counts: Counter[tuple[str, int]] = Counter()
+    for entry in _jsonl(decls_path):
+        module = entry.get("module", "")
+        if entry.get("kind") != "theorem" or not module.startswith("Scripture."):
+            continue
+        parts = module.split(".")
+        counts[(parts[1] if len(parts) > 1 else module, int(entry.get("layer", 0)))] += 1
+    traditions = sorted({t for t, _ in counts})
+    data = np.array([[counts.get((t, layer), 0) for layer in range(len(LAYER_SHORT))] for t in traditions],
+                    dtype=int)
+    vmax = max(1, int(data.max()))
+    cmap = LinearSegmentedColormap.from_list("coverage", [SURFACE] + SEQ)
+    fig, ax = plt.subplots(figsize=(7.3, 0.32 * len(traditions) + 1.1))
+    head_y = _top_band(fig, 0.85)
+    ax.imshow(data, cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
+    for i, tradition in enumerate(traditions):
+        for j in range(len(LAYER_SHORT)):
+            n = int(data[i, j])
+            if n:
+                ax.text(j, i, str(n), ha="center", va="center", fontsize=7,
+                        color=INK if n <= 0.55 * vmax else SURFACE)
+    ax.set_xticks(range(len(LAYER_SHORT)), LAYER_SHORT)
+    ax.xaxis.tick_top()
+    ax.set_yticks(range(len(traditions)), traditions)
+    ax.set_xticks(np.arange(-0.5, len(LAYER_SHORT), 1), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(traditions), 1), minor=True)
+    ax.grid(which="minor", color=GRID, linewidth=0.6)
+    ax.tick_params(which="minor", length=0)
+    ax.tick_params(which="major", labelsize=7, colors=INK2)
+    _bare(ax)
+    _headline(fig, "Theorems per tradition and layer",
+              f"{int(data.sum()):,} authored theorems in {len(traditions)} traditions; "
+              "darker cells carry more", y=head_y)
+    return _save(fig, out)
