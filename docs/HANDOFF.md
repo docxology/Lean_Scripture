@@ -16,7 +16,7 @@ Written 2026-12-05, refreshed 2026-12-08 (release v0.2.2) for an agent who will 
 | Working branch convention | one branch per round, e.g. `claude/roadmap-closures`, `claude/canonical-figures`, `claude/calendar-sandhi-closures`. Create it from `origin/main` and restart per round. |
 | Lean | `leanprover/lean4:v4.35.0`. No Mathlib and no dependencies. |
 | Registered modules | 113 (L0 9 · L1 22 · L2 9 · L3 20 · L4 53) in `lean/Scripture/Audit/Layers.lean` |
-| Gate output | `Gate 0 ok: 113 registered modules` · `Gates 2–3 ok: 15043 declarations audited; no sorryAx` |
+| Gate output | `Gate 0 ok: 113 registered modules` · `Gates 2–3 ok: 15057 declarations audited; no sorryAx` |
 | Lean size | 117 files, 29,838 lines, 1,434 authored theorems, 81 examples |
 | Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`). Zero `sorry`s since v0.2.3 — the eschaton is carried as an explicit hypothesis (`Promise.witnessed`). Nothing else is allowed. |
 | Corpora | 23 pinned shards, 96,267 content addresses (97,454 source units) |
@@ -24,7 +24,7 @@ Written 2026-12-05, refreshed 2026-12-08 (release v0.2.2) for an agent who will 
 | Formalization map | 257 claims (`docs/FORMALIZATION_MAP.md`) |
 | Manuscript | Figures 1–30 all data-generated (including the canonical-machinery trio, `calendar_patterns` and `novel_findings`); the LKu⁺ completeness path has its own section (05, `#sec:lku-completeness`); the introduction enumerates the six novel findings with their certifications. Stage 04 passes 9/9. |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` @ `b150186d2544e7efeddd31e5d14a8b9ecbb100f7` |
-| Release | `v0.2.3` (2026-12-09: the zero-sorry round; tag follows the merge). |
+| Release | `v0.2.3` (2026-12-09: the zero-sorry round) · `v0.2.4` follows: the cover/GA redesign + the liturgical month-indexing (`HebrewMonths`). |
 **History note.** After PR #5 merged as `5aaf27f`, `main` was rewritten on the owner's side to `e86adc8`. The rewrite has the same 44 commits, messages and tree, but new hashes, so the old and new histories share no ancestor.
 - A clone made before the rewrite must be reset: `git fetch origin && git checkout -B main origin/main`.
 - Rebuild any branch by cherry-picking its own commits onto the new `main`. Merging across the two histories fails with "no history in common".
@@ -224,9 +224,9 @@ After that, render and validate (§2). Any change to `src/candidate_gate.py` req
 | Pāṇini | The vārttika, 8.2.36 ff., 8.4.4 ff., 8.4.59 and word-internal sandhi are done (`Tripadi3`, `SandhiInternal`). Remaining: non-adjacent-trigger ṇatva (needs an intervening-segment extension of the two-segment `apply`), 8.3.60–63, accent, and sandhi beyond the mechanized scope. |
 | Kanseki Repository (Mozi, Daodejing, Zhouyi) | Blocked: none of its repos states a licence, and kanripo.org is unreachable. |
 | Bhagavad Gītā | Skipped: the GRETIL mirror (`sanskrit-texts/gretil-corpus`) has it only interleaved with commentary. |
-| Calendars | Remaining: the month-by-month indexing of the liturgical year, and a physically calibrated visibility model for the observed calendar (needs observational data no pin certifies; the structural band is in `HijriSchemes`). |
+| Calendars | Remaining: only a physically calibrated visibility model for the observed calendar (needs observational data no pin certifies; the structural band is in `HijriSchemes`). The liturgical month-indexing is mechanized in `Core/Calendar/HebrewMonths` (`liturgicalLengths_sum`, `nisan_always_full`, `nisan_leap_shift`, `monthStarts_last`). |
 | Gate 4 | More iterated proposer-sees-verdicts rounds; the harness and the logged exemplars are in `data/gate4/llm2/` and `scripts/gate4_loop.py`. |
-| Tradition depth check | Nothing tests that each shard's locus depth equals `Tradition.unitDepth` in `lean/Scripture/Core/Corpus/Tradition.lean`. It was checked by hand in round 5; add a test. |
+| Tradition depth check | Done: `tests/test_tradition_depth.py` checks that each shard's locus depth equals `Tradition.unitDepth`. |
 | HTML equation numbers | Would need the template's MathJax to enable AMS tags, which is a template-side change. |
 
 ---
