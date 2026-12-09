@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.9] — 2026-12-09
+
+Revision-loop round 7 and the release ladder.
+
+### Added
+
+- **Round 7** (`data/gate4/loop/round7/`): Itivuttaka 1's abandoning of greed
+  as an understanding-entailment invariant over reachability (anchors at
+  Iti 1:2 and Iti 1:3) and Mengzi 1:1's redirection from profit to
+  benevolence and righteousness with profit-alone insufficiency carried as
+  an explicit premise (anchors at Mengzi 1.1 and 1.2). All twelve candidates
+  across seven rounds converged; the Mengzi pass was corrected once on an
+  instance-inference error and accepted on revision.
+- **`fig:release-ladder`** (`release_ladder.png`) and its generator
+  `scripts/release_stats.py` (`data/stats/releases.json`): modules,
+  theorems, tests and figures measured at each release tag — the module
+  surface froze at the registrations, and the cadence since adds proofs and
+  figures. New tests in `tests/test_release_stats.py`.
+
 ## [0.2.8] — 2026-12-09
 
 Revision-loop round 6 and a coverage map of the library.
