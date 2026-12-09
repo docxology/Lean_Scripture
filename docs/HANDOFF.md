@@ -24,7 +24,7 @@ Written 2026-12-05, refreshed 2026-12-08 (release v0.2.2) for an agent who will 
 | Formalization map | 257 claims (`docs/FORMALIZATION_MAP.md`) |
 | Manuscript | Figures 1–30 all data-generated (including the canonical-machinery trio, `calendar_patterns` and `novel_findings`); the LKu⁺ completeness path has its own section (05, `#sec:lku-completeness`); the introduction enumerates the six novel findings with their certifications. Stage 04 passes 9/9. |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` @ `b150186d2544e7efeddd31e5d14a8b9ecbb100f7` |
-| Release | `v0.2.3` (2026-12-09: the zero-sorry round) · `v0.2.4` follows: the cover/GA redesign + the liturgical month-indexing (`HebrewMonths`). |
+| Release | `v0.2.3` (the zero-sorry round) · `v0.2.4` (the cover/GA redesign + the liturgical month-indexing) · `v0.2.5` follows: Gate-4 revision-loop round 3 (two candidates, both accepted and anchor-verified) with the loop plumbed into the figures and the variables. |
 **History note.** After PR #5 merged as `5aaf27f`, `main` was rewritten on the owner's side to `e86adc8`. The rewrite has the same 44 commits, messages and tree, but new hashes, so the old and new histories share no ancestor.
 - A clone made before the rewrite must be reset: `git fetch origin && git checkout -B main origin/main`.
 - Rebuild any branch by cherry-picking its own commits onto the new `main`. Merging across the two histories fails with "no history in common".

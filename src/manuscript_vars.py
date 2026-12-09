@@ -316,6 +316,14 @@ def gate4_section(g: dict) -> dict:
             "categories": counted(len(g["rejection_categories"]))}
 
 
+def loop_section(g: dict) -> dict:
+    rounds = g.get("rounds", [])
+    c = sum(r["candidates"] for r in rounds)
+    a = sum(r["accepted"] for r in rounds)
+    return {"rounds": num(len(rounds)), "candidates": counted(c), "accepted": counted(a),
+            "rejected": counted(c - a)}
+
+
 def ledger_section(ev: dict) -> dict:
     led = ev["ledger"]
     use = led["axiom_usage"]
@@ -368,6 +376,7 @@ def build(root: Path) -> dict:
         "notes": notes_section(_load(data / "stats" / "notes_port.json")),
         "gate4": gate4_section(_load(data / "gate4" / "summary.json")),
         "llm": gate4_section(_load(data / "gate4" / "llm" / "summary.json")),
+        "loop": loop_section(_load(data / "gate4" / "loop" / "summary.json")),
         "sutras": {"sandhi": counted(sandhi_sutras), "tripadi": counted(tripadi), "tripadi_all": counted(tripadi2),
                    "tripadi_added": counted(tripadi2 - tripadi), "total": counted(sandhi_sutras + tripadi2)},
         "toolchain": {"lean": tool["lean"]["version"], "agda": tool["agda"]["version"],

@@ -9,10 +9,24 @@
           "R1:rejected",
           "R2:accepted"
         ]
+      },
+      "quran-2-102-harm-needs-permission": {
+        "accepted_at_round": 3,
+        "converged": true,
+        "trajectory": [
+          "R3:accepted"
+        ]
+      },
+      "zechryah-9-oneness-excludes-second": {
+        "accepted_at_round": 3,
+        "converged": true,
+        "trajectory": [
+          "R3:accepted"
+        ]
       }
     }
   },
-  "records": 2,
+  "records": 4,
   "rounds": [
     {
       "accepted": 0,
@@ -25,6 +39,12 @@
       "candidates": 1,
       "rejected": 0,
       "round": 2
+    },
+    {
+      "accepted": 2,
+      "candidates": 2,
+      "rejected": 0,
+      "round": 3
     }
   ],
   "schema": "lean-scripture-gate4-loop-v1"
