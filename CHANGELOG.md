@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.8] — 2026-12-09
+
+Revision-loop round 6 and a coverage map of the library.
+
+### Added
+
+- **Round 6** (`data/gate4/loop/round6/`): two candidates accepted first-pass —
+  Analects 1.1 as a joy that survives the disjunction of recognition (known
+  or not, the joy holds; 人不知而不慍 as the not-resenting conditional) and
+  MMK 1.1's eight negations as one conjunction over conditions. All ten
+  candidates across six rounds converged.
+- **`fig:coverage-matrix`** (`coverage_matrix.png`): every authored theorem
+  counted by its top-level namespace and its audit layer — the coverage map
+  of the library, in the statistics section.
+
 ## [0.2.7] — 2026-12-09
 
 Revision-loop round 5: the loop's convergence rate gets its own figure.

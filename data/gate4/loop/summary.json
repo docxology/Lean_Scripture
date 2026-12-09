@@ -16,12 +16,26 @@
           "R4:accepted"
         ]
       },
+      "lunyu-1-1-learned-joy": {
+        "accepted_at_round": 6,
+        "converged": true,
+        "trajectory": [
+          "R6:accepted"
+        ]
+      },
       "mishnah-berakhot-1-1-evening-shema": {
         "accepted_at_round": 2,
         "converged": true,
         "trajectory": [
           "R1:rejected",
           "R2:accepted"
+        ]
+      },
+      "mmk-1-1-no-eight-limits": {
+        "accepted_at_round": 6,
+        "converged": true,
+        "trajectory": [
+          "R6:accepted"
         ]
       },
       "quran-2-102-harm-needs-permission": {
@@ -54,7 +68,7 @@
       }
     }
   },
-  "records": 8,
+  "records": 10,
   "rounds": [
     {
       "accepted": 0,
@@ -85,6 +99,12 @@
       "candidates": 2,
       "rejected": 0,
       "round": 5
+    },
+    {
+      "accepted": 2,
+      "candidates": 2,
+      "rejected": 0,
+      "round": 6
     }
   ],
   "schema": "lean-scripture-gate4-loop-v1"
