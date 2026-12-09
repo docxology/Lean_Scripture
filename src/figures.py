@@ -960,6 +960,72 @@ def fig_canonical_model(decls: list[dict], out: Path) -> Path:
     return _save(fig, out)
 
 
+
+# ---------------------------------------------------------------- calendar patterns and scheme variants
+
+def fig_calendar_patterns(domain: dict, out: Path) -> Path:
+    """Hebrew month patterns by year length and the tabular Hijri scheme variants, from the Lean export."""
+    W, H = 7.3, 6.1
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    ax.text(0.08, H - 0.36, "Month patterns and scheme variants of the fixed calendars", fontsize=10,
+            fontweight="bold", color=INK)
+    ax.text(0.08, H - 0.57, "Every mark is the output of the verified Lean definitions, evaluated by the "
+            "export printer (Reports/Export.lean)", fontsize=7, color=INK2)
+
+    # --- band 1: the six Hebrew month patterns (lengths 353/354/355 common, 383/384/385 leap)
+    pats = domain["hebrew_month_patterns"]
+    qual = {353: "ḥaser", 354: "kesidrah", 355: "shalem", 383: "ḥaser", 384: "kesidrah", 385: "shalem"}
+    ax.text(0.08, H - 0.95, "Hebrew month lengths by year length (Hillel II): the keviah fixes the whole pattern",
+            fontsize=7.4, fontweight="bold", color=INK)
+    cell_w, cell_h, x0, y0 = 0.30, 0.30, 1.30, H - 1.38
+    for r, p in enumerate(pats):
+        y = y0 - r * (cell_h + 0.10)
+        L = p["length"]
+        ax.text(1.22, y + cell_h / 2, f"{L}  {qual[L]}", fontsize=6.0, color=INK, va="center", ha="right")
+        for m, days in enumerate(p["months"]):
+            fill = SEQ[3] if days == 30 else SEQ[0]
+            ax.add_patch(Rectangle((x0 + m * cell_w, y), cell_w - 0.035, cell_h - 0.035, facecolor=fill,
+                                   edgecolor="none"))
+            ax.text(x0 + m * cell_w + (cell_w - 0.035) / 2, y + cell_h / 2 - 0.017, str(days), ha="center",
+                    va="center", fontsize=4.8, color=label_ink(fill))
+        ax.text(x0 + len(p["months"]) * cell_w + 0.06, y + cell_h / 2, f"Σ {sum(p['months'])}", fontsize=5.6,
+                color=INK2, va="center")
+    ax.text(x0, y0 + 0.26, "month of the year →", fontsize=5.6, color=INK2)
+
+    # --- band 2: the three tabular Hijri variants
+    yb = 1.72
+    ax.text(0.08, yb + 0.92, "Tabular Hijri scheme variants (30-year cycles): leap years 2, 5, 7, 10, 13, 16, "
+            "18, 21, 24, 26, 29 and the moved ones", fontsize=7.0, fontweight="bold", color=INK)
+    for r, v in enumerate(domain["hijri_variants"]):
+        y = yb + 0.50 - r * 0.36
+        leap = set(v["leapYears"])
+        ax.text(1.22, y + 0.10, v["name"], fontsize=6.0, color=INK, va="center", ha="right",
+                fontfamily="DejaVu Sans Mono")
+        for i in range(30):
+            on = (i + 1) in leap
+            ax.add_patch(Rectangle((1.30 + i * 0.168, y), 0.15, 0.20, facecolor=SERIES[0] if on else NEUTRAL,
+                                   edgecolor="none"))
+        ax.text(1.30 + 30 * 0.168 + 0.06, y + 0.10, f"epoch JDN {v['epochJDN']:,}", fontsize=5.0, color=INK2,
+                va="center")
+
+    # --- band 3: the observed-vs-tabular divergence band (the k = 2 instance)
+    yc = 0.46
+    k = 2
+    ax.text(0.30, yc + 0.26, "observed calendars:", fontsize=6.2, color=INK, va="center")
+    ax.plot([3.00, 6.40], [yc + 0.26, yc + 0.26], color=BASELINE, linewidth=0.8)
+    ax.add_patch(Rectangle((3.70 - k * 0.48, yc + 0.12), 2 * k * 0.48, 0.28, facecolor=SEQ[0], alpha=0.45,
+                           edgecolor=SERIES[0], linewidth=0.7))
+    ax.plot([3.70, 3.70], [yc + 0.06, yc + 0.46], color=INK, linewidth=1.2)
+    ax.text(3.70, yc - 0.06, "tabular start", fontsize=5.4, color=INK, ha="center")
+    ax.text(3.70 + k * 0.48 + 0.06, yc + 0.44, f"observed start ∈ tabular ∓ {k} days (divergence_band_two)",
+            fontsize=5.4, color=SERIES[0], ha="left")
+    return _save(fig, out)
+
+
 # ---------------------------------------------------------------- architecture (swimlanes)
 
 def fig_architecture(lean_root: Path, summary: dict, out: Path) -> Path:
@@ -1904,6 +1970,8 @@ FIGURES = [
      "One row per LKu-frame condition (upO, downF, complO, complF, disj, inter, upE, nonE) with its gloss; the left column names the kernel-checked theorem on the full world set where one exists (six conditions plus the AP6 kernel of inter), and the right column states honestly what is not yet mechanized on the generated submodel: no LKuFrame instance yet, complF and inter open, the truth lemma and completeness reducing to inter pending Appendix A of van Berkel et al."),
     ("fig:canonical-model", "canonical_model.png", "The canonical model restricted to a URel-class",
      "Left: all maximal consistent sets with R_U as a subrelation, highlighting the generated class W* on which R*U is universal, with the equivalence-relation axioms T, 5 and 4 giving reflexivity, symmetry and transitivity; right: the two class lemmas (class_reflects from finite support, the deduction theorem, necessitation and K-distribution; transitivity replacing a class-closure lemma); bottom: the completeness chain whose final two steps are dashed because they reduce to the open inter condition."),
+    ("fig:calendar-patterns", "calendar_patterns.png", "Month patterns and scheme variants of the fixed calendars",
+     "Top: the six Hebrew month-length patterns (one row per year length, each month a cell labelled 29 or 30, the sum the year length), evaluated from Core.Calendar.HebrewMonths.monthPattern; middle: the three tabular Hijri variants' 30-year leap patterns with their certified epoch; bottom: the structural observed-versus-tabular divergence band of HijriSchemes.divergence_band_two."),
 ]
 
 
@@ -1953,6 +2021,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_lindenbaum(decls, out_dir / "lindenbaum.png"),
         fig_canonical_frame(decls, out_dir / "canonical_frame.png"),
         fig_canonical_model(decls, out_dir / "canonical_model.png"),
+        fig_calendar_patterns(domain, out_dir / "calendar_patterns.png"),
         fig_architecture(root / "lean", summary, out_dir / "architecture.png"),
         fig_layer_profile(summary, evidence, out_dir / "layer_profile.png"),
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),
