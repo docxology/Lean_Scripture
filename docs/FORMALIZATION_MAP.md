@@ -251,6 +251,10 @@ and fails on any difference.
 | L4 | Biblical | One God under the quotient | `one_God` | [`lean/Scripture/Biblical/Theology/Trinity.lean:49`](../lean/Scripture/Biblical/Theology/Trinity.lean#L49) |
 | L1 | Judaic | The keviah determines the whole month pattern | `monthLengths_determined` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:115`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L115) |
 | L1 | Judaic | The month lengths sum to the year length for every year type | `monthLengths_sum` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:101`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L101) |
+| L1 | Judaic | The liturgical reordering (the year beginning at Nisan) is a permutation of the civil months | `liturgicalLengths_sum` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:200`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L200) |
+| L1 | Judaic | Nisan's length is 30 in every year type, whatever the keviah | `nisan_always_full` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:215`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L215) |
+| L1 | Judaic | The running first-of-month counts fill the year exactly | `monthStarts_last` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:248`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L248) |
+| L1 | Judaic | A leap year shifts Nisan's civil position from seventh to eighth | `nisan_leap_shift` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:182`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L182) |
 | L1 | Judaic | Every month of every Hebrew year has 29 or 30 days | `monthLengths_sizes` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:124`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L124) |
 | L1 | Vedic | Piṅgala's saṅkhyā agrees with the meru: the count of n-syllable metres with k gurus is the meru entry | `sankhya_eq_meru` | [`lean/Scripture/Vedic/PingalaSankhya.lean:46`](../lean/Scripture/Vedic/PingalaSankhya.lean#L46) |
 | L1 | Vedic | The saṅkhyā rows sum to 2^n, the length of the prastāra | `sankhya_total` | [`lean/Scripture/Vedic/PingalaSankhya.lean:56`](../lean/Scripture/Vedic/PingalaSankhya.lean#L56) |
