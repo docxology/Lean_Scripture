@@ -4,6 +4,36 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.10] — 2026-12-09
+
+Roadmap closure: the blocked items resolved to terminal states, round 8 of the
+loop, and the counterexample census figure.
+
+### Added
+
+- **Round 8** (`data/gate4/loop/round8/`): two candidates accepted
+  first-pass — the Daxue's eight-step chain as a type-level order with
+  structural closure and a documented order-sensitivity countermodel
+  (anchors at Daxue 1.1 and 1.2), and the Shijing's first stanza as a
+  symmetric self-free pairing with the sufficiency of both virtues and
+  explicit single-virtue insufficiency witnesses (anchors at Shijing 1.1 and
+  1.5). All fourteen candidates across eight rounds converged.
+- **`fig:panday-ghosh`** (`panday_ghosh.png`, data
+  `data/stats/panday_ghosh.json`): the Cubical Agda port's census — nine
+  theorems verified as stated, six false as stated, each with a
+  counterexample and a corrected version.
+
+### Changed
+
+- The roadmap's blocked items resolved to terminal states (the owner
+  delegated the licence and scope calls): Kanseki closed as out of scope
+  (no licence stated anywhere; coverage carried by the licensed Chinese
+  shards), the observed-calendar visibility model closed as out of scope
+  (no certifying observational data; the structural band is mechanized),
+  the Pāṇini remainder closed pending licensed accented sources, and the
+  `inter` condition reclassified as open research — nothing external blocks
+  it.
+
 ## [0.2.9] — 2026-12-09
 
 Revision-loop round 7 and the release ladder.

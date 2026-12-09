@@ -2054,6 +2054,8 @@ FIGURES = [
      "Every authored theorem counted by its top-level namespace and its audit layer; darker cells carry more theorems; the Core namespace spans the layer scaffolding."),
     ("fig:release-ladder", "release_ladder.png", "The release ladder: growth across released versions",
      "Four small multiples of registered modules, authored theorems, test functions and registered figures across the released versions, each latest value annotated."),
+    ("fig:panday-ghosh", "panday_ghosh.png", "The Cubical Agda port's census of the Panday-Ghosh theorems",
+     "One row of the port's fifteen numbered theorems in theorem order, green for verified as stated and red hatched for false as stated, each false one with a counterexample and a corrected version."),
 ]
 
 
@@ -2136,6 +2138,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_loop_convergence(g4loop, out_dir / "loop_convergence.png"),
         fig_coverage_matrix(root / "data" / "stats" / "declarations.jsonl", out_dir / "coverage_matrix.png"),
         fig_release_ladder(root / "data" / "stats" / "releases.json", out_dir / "release_ladder.png"),
+        fig_panday_ghosh(root / "data" / "stats" / "panday_ghosh.json", out_dir / "panday_ghosh.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2291,4 +2294,41 @@ def fig_release_ladder(releases_path: Path, out: Path) -> Path:
         ax.set_xticks(x, [r["tag"].removeprefix("v") for r in releases], rotation=35, ha="right")
     _headline(fig, "The release ladder: growth across released versions",
               "Modules, theorems, tests and figures measured at each release tag", y=head_y)
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- Panday–Ghosh census
+
+def fig_panday_ghosh(data_path: Path, out: Path) -> Path:
+    """The port's census: one row of the numbered theorems, verified as stated or false as stated."""
+    theorems = json.loads(data_path.read_text(encoding="utf-8"))["theorems"]
+    if not theorems:
+        raise ValueError(f"{data_path.name} has no theorems")
+    false = [t for t in theorems if str(t.get("status", "")).startswith("false")]
+    n = len(theorems)
+    fig, ax = plt.subplots(figsize=(7.3, 1.75))
+    head_y = _top_band(fig, 0.62)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.30)
+    for i, theorem in enumerate(theorems):
+        is_false = str(theorem.get("status", "")).startswith("false")
+        ax.add_patch(FancyBboxPatch((i + 0.06, 0.06), 0.88, 0.88,
+                                    boxstyle="round,pad=0,rounding_size=0.05",
+                                    facecolor=SERIES[-1] if is_false else SERIES[5],
+                                    edgecolor=INK if is_false else SURFACE, linewidth=0.8,
+                                    hatch="///" if is_false else None))
+        ax.text(i + 0.5, 0.5, theorem["id"], ha="center", va="center", fontsize=7.5,
+                color=SURFACE, fontweight="bold")
+    ax.set_xlim(0, n)
+    ax.set_ylim(0, 1)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    _bare(ax)
+    handles = [Rectangle((0, 0), 1, 1, facecolor=SERIES[5], edgecolor="none"),
+               Rectangle((0, 0), 1, 1, facecolor=SERIES[-1], edgecolor=INK, hatch="///", linewidth=0.8)]
+    fig.legend(handles, ["verified as stated", "false as stated"], loc="lower center",
+               bbox_to_anchor=(0.5, 0.02), ncol=2, frameon=False, handlelength=1.1,
+               handleheight=0.9, columnspacing=1.8, fontsize=7.5)
+    _headline(fig, f"The Panday–Ghosh port: {n - len(false)} verified, {len(false)} false as stated",
+              f"All {n} numbered theorems of arXiv:2605.12548 in order; each of the {len(false)} false "
+              "ones carries a counterexample and a corrected version", y=head_y)
     return _save(fig, out)
