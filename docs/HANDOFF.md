@@ -1,8 +1,8 @@
 # Lean_Scripture — agent handoff
 
-Written 2026-12-05 for an agent who will sync the repository and carry the work on. Read this file first, then `AGENTS.md` (the invariants) and `TODO.md` (the open items). Everything below was true at `main` = `e86adc8aefbd30cb3a04246f3b227fcae1932618` (merge of PR #5).
+Written 2026-12-05, refreshed 2026-12-08 (release v0.2.2) for an agent who will sync the repository and carry the work on. Read this file first, then `AGENTS.md` (the invariants) and `TODO.md` (the open items).
 
-**Release note (2026-12-07, `v0.2.0`).** This handoff was written at `e86adc8`; the §1 snapshot below is preserved as a historical record at that commit and is intentionally left un-updated. The repository has since moved on — the current release is `v0.2.1`. For live counts (registered modules, declarations audited, theorems, claims, test results), read [`README.md`](../README.md), the *At a glance* table in [`FINDINGS.md`](FINDINGS.md), and `data/evidence.json`; all of these are measured from data by the §6 pipeline rather than hand-maintained.
+**Release note (2026-12-08, `v0.2.2`).** The handoff was originally written at `e86adc8` (merge of PR #5) and preserved as a historical record through `v0.2.1`. As of `v0.2.2` the §1 snapshot below is refreshed at each release and reflects `main` @ `d584920` (merge of PR #27); the full release history lives in [`CHANGELOG.md`](../CHANGELOG.md). For live counts read [`README.md`](../README.md), the *At a glance* table in [`FINDINGS.md`](FINDINGS.md), and `data/evidence.json`; all of these are measured from data by the §6 pipeline rather than hand-maintained.
 
 ---
 
@@ -11,20 +11,20 @@ Written 2026-12-05 for an agent who will sync the repository and carry the work 
 | Item | Value |
 |---|---|
 | Repository | `github.com/docxology/Lean_Scripture` (private). Lowercase `docxology/lean_scripture` also resolves. |
-| Default branch | `main` @ `e86adc8` (see the history note below) |
-| Merged PRs | #1 scaffold, #2 statistics and figures, #3 roadmap round, #4 round 4, #5 round 5 (cover, graphical abstracts, numbered formalisms, injected variables, 15 corpora, 20 Lean modules). None are open. |
-| Working branch convention | `claude/elegant-galileo-u0bp71`. It holds this handoff commit on top of `main`. Restart it from `main` before new work. |
+| Default branch | `main` @ `d584920` (merge of PR #27) |
+| Merged PRs | #1–#6 (scaffold through agent handoff), #7–#19 (roadmap rounds 6–13 and releases), #20–#22 (LKu⁺ canonical path: Lindenbaum, canonical frame, release v0.2.1), #23 (canonical-model machinery), #24 (roadmap closures: Tripadi3, HebrewMonths, PingalaSankhya, GbMDLCutSynth, Gate-4 iterated round, vendored JLLI paper), #25 (release v0.2.2), #26 (canonical-machinery figures + the completeness-path section), #27 (HijriSchemes + SandhiInternal). None are open. |
+| Working branch convention | one branch per round, e.g. `claude/roadmap-closures`, `claude/canonical-figures`, `claude/calendar-sandhi-closures`. Create it from `origin/main` and restart per round. |
 | Lean | `leanprover/lean4:v4.35.0`. No Mathlib and no dependencies. |
-| Registered modules | 97 (L0 9 · L1 15 · L2 7 · L3 13 · L4 53) in `lean/Scripture/Audit/Layers.lean` |
-| Gate output | `Gate 0 ok: 97 registered modules` · `Gates 2–3 ok: 11032 declarations audited; sorryAx confined to [Scripture.Biblical.Theology.Eschatology.revelation_22_20]` |
-| Lean size | 101 files, 18,358 lines, 1,108 authored theorems, 79 examples |
+| Registered modules | 113 (L0 9 · L1 22 · L2 9 · L3 20 · L4 53) in `lean/Scripture/Audit/Layers.lean` |
+| Gate output | `Gate 0 ok: 113 registered modules` · `Gates 2–3 ok: 15036 declarations audited; sorryAx confined to [Scripture.Biblical.Theology.Eschatology.revelation_22_20]` |
+| Lean size | 117 files, 29,802 lines, 1,432 authored theorems, 81 examples |
 | Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`) and one tracked `sorry` (`revelation_22_20`). Nothing else is allowed. |
 | Corpora | 23 pinned shards, 96,267 content addresses (97,454 source units) |
-| Python | 186 tests pass, 98.9% branch coverage of `src/` (floor 90%) |
-| Formalization map | 176 claims (`docs/FORMALIZATION_MAP.md`) |
-| Manuscript | 59-page PDF. Theorem 1–42, Proposition 1–35, Definition 1–16, numbered equations. 505 injected variables, 100 formalism labels. Template Stage 04 passes 9/9 checks. |
+| Python | 248 tests pass, 98.6% branch coverage of `src/` (floor 90%) |
+| Formalization map | 255 claims (`docs/FORMALIZATION_MAP.md`) |
+| Manuscript | Figures 1–29 all data-generated (including the canonical-machinery trio and `calendar_patterns`); the LKu⁺ completeness path has its own section (05, `#sec:lku-completeness`). Stage 04 passes 9/9. |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` @ `b150186d2544e7efeddd31e5d14a8b9ecbb100f7` |
-
+| Release | `v0.2.2` (2026-12-08, tag on the merge of PR #25; CHANGELOG entry covers #23 and #24). |
 **History note.** After PR #5 merged as `5aaf27f`, `main` was rewritten on the owner's side to `e86adc8`. The rewrite has the same 44 commits, messages and tree, but new hashes, so the old and new histories share no ancestor.
 - A clone made before the rewrite must be reset: `git fetch origin && git checkout -B main origin/main`.
 - Rebuild any branch by cherry-picking its own commits onto the new `main`. Merging across the two histories fails with "no history in common".
@@ -181,8 +181,7 @@ uv run --locked python scripts/build_manifest.py
 # drift checks (CI runs the same set):
 for c in "axiom_ledger.py --check" "formalization_map.py --check" "stats.py --check" "evidence.py --check" \
          "check_layers.py" "ingest.py --check" "corpora.py check" "apparatus_gen.py --check" \
-         "gate4_log.py --check" "gate4_log.py --set llm --check" "notes_port_check.py --check" \
-         "notes_port_check.py --lean" "menger_certs.py --check" "manuscript_vars.py --check"; do
+         "gate4_log.py --check" "gate4_log.py --set llm --check" "gate4_log.py --set llm2 --check" "notes_port_check.py --check" \
   uv run --locked --extra dev python scripts/$c || echo "FAILED: $c"; done
 (cd lean && for f in ../data/corpus/shards/*.bin; do lake exe scripture-lookup verify "$f"; done)
 ```
@@ -193,7 +192,7 @@ After that, render and validate (§2). Any change to `src/candidate_gate.py` req
 
 ## 7. Git, PR and session conventions
 
-- Push only to the working branch, then open a **draft** PR with `gh api repos/docxology/Lean_Scripture/pulls -X POST -f head=<branch> -f base=main -F draft=true …`. The GraphQL `gh pr` commands are unavailable; use REST `gh api`. To mark a PR ready, call `POST …/pulls/{n}/ccr/ready_for_review`. To merge, call `PUT …/pulls/{n}/merge -f merge_method=merge`, and only when the user asks.
+- Push only to the working branch, then open a PR with `gh api repos/docxology/Lean_Scripture/pulls -X POST -f head=<branch> -f base=main -f draft=false …`. The GraphQL `gh pr` commands are unavailable; use REST `gh api`. REST-created PRs may still register as drafts and `POST …/pulls/{n}/ccr/ready_for_review` 404s — the working route is the GraphQL mutation `markPullRequestReadyForReview` with the PR's `node_id`. To merge, call `PUT …/pulls/{n}/merge -f merge_method=merge`, and only when the user asks.
 - Commit messages end with the Co-Authored-By and Claude-Session trailers the harness supplies. Put no model identifiers in commits, PRs or code.
 - A **stop hook** demands that every change be committed and pushed whenever the agent stops. During parallel work, label such commits "WIP snapshot …" and replace them with the integrated version. `main`'s history contains such WIP commits from rounds 4 and 5.
 - **Memory is shared.** An OOM kill happened when about 6 workers ran Lean or Agda at once. Run at most one Lean process per worker, and never run a package-wide `lake build` while others are writing modules.
@@ -210,8 +209,7 @@ After that, render and validate (§2). Any change to `src/candidate_gate.py` req
   - package registries.
 
   `api.github.com` REST works only for repos in the session's scope.
-- **Allowed in the cloud environment `daf-stack`:** `openproblems.space`, `arxiv.org`, `export.arxiv.org`, `api.openalex.org`, `journals.plos.org`, `repositum.tuwien.at` and `data.mendeley.com`. The user approved adding the last two. Even so, the session's auto-mode safety classifier refused `curl` to them, twice, the second time despite the user's explicit "download the PDF here". The WebFetch tool cannot resolve them either.
-  - **To unblock:** have the user switch the permission mode to *Accept edits*, so that a download becomes an approvable prompt, or upload the files.
+- **`repositum.tuwien.at` is unblocked on the owner's Mac** (plain `curl` works there; the cloud session's classifier was the blocker, not the host). The paper is vendored at `data/upstream/jlli2023/` (CC BY 4.0) with the fetch command in its NOTICE — nothing needs downloading.
   - **Do not** work around a refusal.
 - **Blocked:** GRETIL, CText, Springer, crossref, dblp, ijcai.org, sblgnt.com, ebible.org, logos.com, kanripo.org, ISI Chennai, Hugging Face.
 
@@ -221,15 +219,13 @@ After that, render and validate (§2). Any change to `src/candidate_gate.py` req
 
 | Item | State / exact pointers |
 |---|---|
-| **LKu / LPr** (Mīmāṃsā deontic logics) | Paper: van Berkel, Ciabattoni, Freschi, Gulisano, Olszewski, "Deontic Paradoxes in Mīmāṃsā Logics: There and Back Again", *JLLI* (2022/23). The open PDF is at `https://repositum.tuwien.at/bitstream/20.500.12708/135848/1/van%20Berkel-2022-Journal%20of%20Logic%2c%20Language%20and%20Information-vor.pdf`. Build on `lean/Scripture/Vedic/BMDL.lean` and `GbMDL.lean`, which already have soundness, completeness, cut admissibility and decidability for bMDL. Do not write axioms from memory. |
-| **Multi-IsnadSet** | Mendeley dataset `gzprcr93zn` v2: two Excel files with 7,748 and 77,797 records, 2,092 narrators (Farooqi et al., *Data in Brief* 54:110439). The loader hook is `chains_from_records` in `src/menger_certs.py`; the schema is documented there. Lean certificates are capped at about 30 vertices, because larger graphs exhausted memory in `decide`. Certify per-hadith bundles. |
-| Whole-corpus Menger value | The 106-vertex Muhaddithat graph has corroboration 13 by max-flow only, not kernel-certified. That would need a non-`decide` certificate check, e.g. a checked flow decomposition. |
-| GbMDL | Remaining: syntactic cut elimination and the EXPTIME bound. |
-| Pāṇini | Remaining: the vārttika making 8.4.45 obligatory before nasal suffixes; 8.2.36 ff., 8.2.66 ff., 8.4.4 ff., 8.4.59, 8.4.62; internal sandhi beyond book 8. See `Vedic/Tripadi.lean` and `Tripadi2.lean`; Tripadi's 9-sūtra traces are fixed by existing theorems. |
+| **The `inter` condition (issue #12's last piece)** | The truth lemma and LKu⁺ completeness reduce to the single `inter` frame condition; its standard proof needs the `dia`-witness `∃ u, u(φ∧ψ)`, undetermined by the condition's own `∃ v, X v ∧ Y v` hypothesis for the canonical ∃⊆-neighbourhoods. Appendix A of the vendored JLLI paper asserts the conditions but proves only (vii) — the proof is absent from the document. Close it with a different canonical-neighbourhood definition or an independent argument; see `LKuCanonicalModel.lean`'s tail and the figures `canonical_frame.png` / `canonical_model.png`. |
+| GbMDL | Remaining: syntactic cut elimination only (the EXPTIME bound and FMP are proved). The naive permutative route is closed on kernel-checked ground (`GbMDLCutSynth`: rule 4 has no initial premisses, pure Δ = [] stays non-invertible, impL/impR/T are invertible). A different route would be genuine research. |
+| Pāṇini | The vārttika, 8.2.36 ff., 8.4.4 ff., 8.4.59 and word-internal sandhi are done (`Tripadi3`, `SandhiInternal`). Remaining: non-adjacent-trigger ṇatva (needs an intervening-segment extension of the two-segment `apply`), 8.3.60–63, accent, and sandhi beyond the mechanized scope. |
 | Kanseki Repository (Mozi, Daodejing, Zhouyi) | Blocked: none of its repos states a licence, and kanripo.org is unreachable. |
 | Bhagavad Gītā | Skipped: the GRETIL mirror (`sanskrit-texts/gretil-corpus`) has it only interleaved with commentary. |
-| Calendars | Possible extensions: observed calendars, Hebrew month lengths, other tabular Hijri schemes, Piṅgala's saṅkhyā and adhvan. |
-| Gate 4 | Iterated loops in which the proposer sees the verdicts. The blind single-shot run is in `data/gate4/llm/`: 8 accepted, 2 rejected. |
+| Calendars | Remaining: the month-by-month indexing of the liturgical year, and a physically calibrated visibility model for the observed calendar (needs observational data no pin certifies; the structural band is in `HijriSchemes`). |
+| Gate 4 | More iterated proposer-sees-verdicts rounds; the harness and the logged exemplars are in `data/gate4/llm2/` and `scripts/gate4_loop.py`. |
 | Tradition depth check | Nothing tests that each shard's locus depth equals `Tradition.unitDepth` in `lean/Scripture/Core/Corpus/Tradition.lean`. It was checked by hand in round 5; add a test. |
 | HTML equation numbers | Would need the template's MathJax to enable AMS tags, which is a template-side change. |
 
@@ -253,6 +249,6 @@ After that, render and validate (§2). Any change to `src/candidate_gate.py` req
 
 ## 11. First moves for the next agent
 
-1. Clone, set up (§2), and run §6 end to end on `main`. Expect everything green and 186 tests passing.
-2. Decide with the user how to unblock LKu/LPr and Multi-IsnadSet (§8). They are the two highest-value blocked items.
-3. Otherwise pick from §9, using parallel workers with strict file ownership. Integrate in this order: register modules, then claims, then manuscript (with placeholders, formalisms and domain facts), then the §6 pipeline, render and validate, draft PR, CI, and merge only on the user's instruction.
+1. Clone, set up (§2), and run §6 end to end on `main`. Expect everything green and 248 tests passing.
+2. The `inter` condition is the highest-value open item (§9) — it needs either the owner's Appendix A insight or a new canonical-neighbourhood definition. Do not close it by assumption.
+3. Otherwise pick from §9, using parallel workers with strict file ownership. Integrate in this order: register modules, then claims, then manuscript (with placeholders, formalisms and domain facts), then the §6 pipeline, render and validate, PR, CI, and merge only on the user's instruction.

@@ -30,6 +30,8 @@ Contents:
 * `hetucakra` — Dignāga's nine cells with their verdicts;
 * `easter` — Gregorian and Julian Easter for 1583–4099 (`Christian.Computus`);
 * `hebrew_years` — weekday of Rosh Hashanah and year length for AM 5001–6000 (`Judaic.Calendar`);
+* `hebrew_month_patterns` — the month-length pattern of each Hebrew year length (`Core.Calendar.HebrewMonths`);
+* `hijri_variants` — the tabular Hijri scheme variants with their leap-year residues (`Islamic.HijriSchemes`);
 * `oshb_coverage` — the verified OSHB parser run over every distinct morphology
   code of the committed `oshb` shard (parse, print, well-formedness).
 -/
@@ -257,12 +259,27 @@ def hebrewTable : Json :=
     let j := 5000 + i
     Json.mkObj [("am", toJson (j + 1)), ("weekday", toJson (rosh j % 7)), ("length", toJson (yearLength j))]
 
+open Scripture.Core.Calendar.HebrewMonths in
+/-- The month-length pattern of each Hebrew year length (ḥaser 353/383, kesidrah 354/384, shalem 355/385). -/
+def monthPatternTable : Json :=
+  toJson <| [353, 354, 355, 383, 384, 385].map fun L =>
+    Json.mkObj [("length", toJson L), ("months", toJson (monthPattern L))]
+
+open Scripture.Islamic.HijriSchemes in
+/-- The tabular Hijri scheme variants: leap-year residues in the 30-year cycle and the epoch. -/
+def hijriVariantTable : Json :=
+  toJson <| [("standard", standard), ("movedOne", movedOne), ("movedTwo", movedTwo)].map fun p =>
+    Json.mkObj [("name", toJson p.1), ("residues", toJson p.2.residues),
+      ("leapYears", toJson (leapYears p.2)), ("epochJDN", toJson p.2.epochJDN)]
+
 def exportAll : Json :=
   Json.mkObj [("schema", toJson "lean-scripture-domain-export-v1"),
     ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
     ("af_census", afCensus), ("syadvada", syadvadaPairs), ("logic_profile", logicProfile),
     ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains), ("menger", mengerTable),
-    ("faraid", faraidTable), ("easter", easterTable), ("hebrew_years", hebrewTable), ("syllogistic", syllogisticTable), ("hetucakra", hetucakraTable)]
+    ("faraid", faraidTable), ("easter", easterTable), ("hebrew_years", hebrewTable), ("syllogistic", syllogisticTable), ("hetucakra", hetucakraTable),
+    ("hebrew_month_patterns", monthPatternTable), ("hijri_variants", hijriVariantTable)]
+
 
 end Scripture.Reports
 
