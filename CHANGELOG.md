@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Reach-witness cut checker** (`Scripture.Core.Provenance.Menger`): `checkCutBy`
+  states a cut's soundness against an explicit reachable set (source inside, target
+  outside, one-pass closure over the edges), and `checkCutBy_sound` kernel-checks that
+  this implies the blind-closure checker, via `le_reach_of_closed` and the closure
+  monotonicity lemmas. This is the route to certifying the 106-vertex whole-corpus
+  bundle without running `decide` on the blind closure.
+
+### Changed
+
+- The whole-corpus bundle's certification stays open: its family's
+  decidable-instance chains exceed the elaborator's recursion budget even with a
+  raised `maxRecDepth`, so its value (13) remains computed in Python only. The
+  novel-findings card states this honestly.
+
 ## [0.2.10] — 2026-12-09
 
 Roadmap closure: the blocked items resolved to terminal states, round 8 of the

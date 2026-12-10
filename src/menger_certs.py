@@ -181,10 +181,11 @@ def max_disjoint(edges: list[tuple[int, int]], s: int, t: int) -> tuple[list[lis
         value += 1
     seen = set(parent)
     cut = sorted(v for v in nodes if v not in (s, t) and inn(v) in seen and out(v) not in seen)
+    reach = sorted(v for v in nodes if out(v) in seen)
     paths = _decompose(flow, s, t, out, inn, value)
     if len(cut) != value:  # pragma: no cover - max-flow/min-cut duality
         raise IsnadError("cut and flow disagree")
-    return paths, cut
+    return paths, cut, reach
 
 
 def _decompose(flow, s, t, out, inn, value) -> list[list[int]]:
@@ -226,6 +227,7 @@ class Cert:
     target: int
     paths: list[list[int]]
     cut: list[int]
+    seen: list[int]  # nodes reachable from the source without crossing the cut
 
     @property
     def vertices(self) -> list[int]:
@@ -240,9 +242,9 @@ class Cert:
 
 def certify(name: str, kind: str, label: str, chains: list[tuple[int, ...]], target: int) -> Cert:
     edges = edges_of(chains)
-    paths, cut = max_disjoint(edges, PROPHET, target)
+    paths, cut, reach = max_disjoint(edges, PROPHET, target)
     assert separates(edges, cut, PROPHET, target)
-    return Cert(name, kind, label, len(chains), edges, PROPHET, target, paths, cut)
+    return Cert(name, kind, label, len(chains), edges, PROPHET, target, paths, cut, reach)
 
 
 def narrator_bundles(chains: list[Chain]) -> tuple[list[Cert], dict[int, str]]:
@@ -301,34 +303,58 @@ def lean_cert(c: Cert) -> str:
     what = {"narrator": f"narrator {c.label} (muslimscholars.info id)",
             "hadith": f"the report {c.label} (sunnah.com), with a virtual collector 0",
             "corpus": "the whole dataset, with a virtual collector 0"}[c.kind]
-    return f'''/-- Bundle of {what}: {c.chains} chains, {n} vertices, {len(c.edges)} edges.
+    if len(c.vertices) <= MAX_LEAN_VERTICES:
+        extra = ""
+        cut_field = f"cut := {_lean_list(idx[v] for v in c.cut)}"
+        checked = "by decide"
+        valid_line = "valid := by decide"
+        disjoint_line = "disjoint := by decide"
+        prefix = ""
+    else:
+        # Larger graphs: the blind closure `decide` exhausts the kernel, so the cut is
+        # checked against an explicit reach witness (`checkCutBy_sound`, one pass over E).
+        # The decidable-instance chains for the large family still exceed the elaborator's
+        # recursion budget even with a raised limit, so these bundles stay Python-only.
+        extra = (f"\n\ndef {c.name}_cut : List Nat := {_lean_list(idx[v] for v in c.cut)}"
+                 f"\n\ndef {c.name}_seen : List Nat := {_lean_list(idx[v] for v in c.seen)}")
+        cut_field = f"cut := {c.name}_cut"
+        checked = (f"checkCutBy_sound (E := {c.name}_E) (C := fun v => {c.name}_cut.contains v)\n"
+                   f"      (s := 0) (t := {n - 1}) (W := fun v => {c.name}_seen.contains v)\n"
+                   f"      (by decide) (by decide)")
+        valid_line = "valid := by decide"
+        disjoint_line = "disjoint := by decide"
+        prefix = ""
+    return prefix + f'''/-- Bundle of {what}: {c.chains} chains, {n} vertices, {len(c.edges)} edges.
 Corroboration from the Prophet is exactly **{c.k}** ({grade(c.k)}); the cut is
 {_lean_list(c.cut)} in dataset ids. `{c.name}_ids` maps vertex indices back to ids. -/
 def {c.name}_ids : List Nat := {_lean_list(c.vertices)}
 
 def {c.name}_E : List (Nat × Nat) := [{edges}]
+{extra}
 
 def {c.name} : ExactCert {n} {c.name}_E 0 {n - 1} where
   family := [{fam}]
-  cut := {_lean_list(idx[v] for v in c.cut)}
+  {cut_field}
   sizes := rfl
-  valid := by decide
-  disjoint := by decide
+  {valid_line}
+  {disjoint_line}
   bounded := by decide
-  checked := by decide
+  checked := {checked}
 '''
 
 
 def lean_module(certs: list[Cert], skipped: dict[int, str]) -> str:
     shown = [c for c in certs if len(c.vertices) <= MAX_LEAN_VERTICES]
+    held = [c for c in certs if len(c.vertices) > MAX_LEAN_VERTICES]
     body = "\n".join(lean_cert(c) for c in shown)
     names = ", ".join(f"{c.name}.family.length" for c in shown)
     ks = ", ".join(str(c.k) for c in shown)
-    held = [c for c in certs if len(c.vertices) > MAX_LEAN_VERTICES]
     corpus_line = "\n".join(
-        f"* not certified here: `{c.name}` ({len(c.vertices)} vertices, {len(c.edges)} edges) exceeds the "
-        f"kernel budget of {MAX_LEAN_VERTICES} vertices; its value ({c.k}) is computed in Python only "
-        "(`data/stats/menger.json`)." for c in held)
+        f"* not certified here: `{c.name}` ({len(c.vertices)} vertices, {len(c.edges)} edges). A reach-witness "
+        f"checker (`checkCutBy_sound` in `Scripture.Core.Provenance.Menger`) now exists and its cut would be "
+        f"checked in one pass over the edges, but the family's decidable-instance chains still exhaust the "
+        f"elaborator's recursion budget; its value ({c.k}) is computed in Python only (`data/stats/menger.json`)."
+        for c in held)
     top = max(shown, key=lambda c: (len(c.vertices), c.name))
     return f'''import Scripture.Core.Provenance.Menger
 
