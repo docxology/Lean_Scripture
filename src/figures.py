@@ -868,7 +868,7 @@ def fig_canonical_frame(decls: list[dict], out: Path) -> Path:
         ("complO", "completeness of N_O (AP3O)", "canonNo_compl"),
         ("complF", "completeness of N_F", None),
         ("disj", "N_O, N_F disjoint (AP4)", "canon_disj"),
-        ("inter", "AP6 aggregation of duties", "ap6_step — kernel only"),
+        ("inter", "AP6 aggregation of duties", "canonNo_inter"),
         ("upE", "upward closure of N_E (AK7)", "canonNe_up"),
         ("nonE", "nonemptiness of N_E (AK8)", "canonNe_nonempty"),
     ]
@@ -884,7 +884,7 @@ def fig_canonical_frame(decls: list[dict], out: Path) -> Path:
             fontsize=7, color=INK2)
     lx, cw, gap = 1.78, 2.30, 0.18
     ax.text(lx + cw / 2, H - 0.90, "on the full world set", ha="center", fontsize=7.2, fontweight="bold", color=INK)
-    ax.text(lx + cw / 2, H - 1.06, "LKuCanonical.lean", ha="center", fontsize=6.0, color=INK2,
+    ax.text(lx + cw / 2, H - 1.06, "LKuCanonical / LKuInter", ha="center", fontsize=6.0, color=INK2,
             fontfamily="DejaVu Sans Mono")
     ax.text(lx + cw + gap + cw / 2, H - 0.90, "on the generated submodel", ha="center", fontsize=7.2,
             fontweight="bold", color=INK)
@@ -896,30 +896,26 @@ def fig_canonical_frame(decls: list[dict], out: Path) -> Path:
         ax.text(0.08, y + 0.02, field, fontsize=6.6, color=INK, va="center", fontfamily="DejaVu Sans Mono",
                 fontweight="bold")
         ax.text(1.70, y + 0.02, gloss, fontsize=5.4, color=INK2, va="center", ha="right")
-        gap_row = field == "inter"
         open_row = thm is None
+        submodel_ok = field == "inter"
         _box(ax, lx, y - 0.015, cw, rh - 0.07,
-             facecolor=("#f3f7fd" if thm and not gap_row else SURFACE),
-             edgecolor=(SERIES[0] if thm and not gap_row else (SERIES[1] if gap_row else BASELINE)),
-             dashed=(open_row or gap_row), rounding=0.05)
-        if thm and not gap_row:
+             facecolor=("#f3f7fd" if thm else SURFACE),
+             edgecolor=(SERIES[0] if thm else BASELINE),
+             dashed=open_row, rounding=0.05)
+        if thm:
             ax.text(lx + cw / 2, y + 0.02, "✓ " + thm, ha="center", va="center", fontsize=5.6, color=INK,
-                    fontfamily="DejaVu Sans Mono")
-        elif gap_row:
-            ax.text(lx + cw / 2, y + 0.02, "partial: " + thm, ha="center", va="center", fontsize=5.6, color=INK,
                     fontfamily="DejaVu Sans Mono")
         else:
             ax.text(lx + cw / 2, y + 0.02, "open", ha="center", va="center", fontsize=5.8, color=INK2)
-        _box(ax, lx + cw + gap, y - 0.015, cw, rh - 0.07, facecolor=SURFACE, edgecolor=BASELINE, dashed=True,
-             rounding=0.05)
-        note = ("expected to transfer via class-reflection" if not (open_row or gap_row)
-                else "reduces to inter (Appendix A pending)" if field == "inter"
-                else "same route as complO, not yet mechanized" if open_row else "")
+        _box(ax, lx + cw + gap, y - 0.015, cw, rh - 0.07, facecolor=("#f3f7fd" if submodel_ok else SURFACE),
+             edgecolor=(SERIES[0] if submodel_ok else BASELINE), dashed=not submodel_ok, rounding=0.05)
+        note = ("✓ classFrame_inter (LKuInter.lean)" if submodel_ok
+                else "expected to transfer via class-reflection" if not open_row
+                else "same route as complO, not yet mechanized")
         ax.text(lx + cw + gap + cw / 2, y + 0.02, note or "—", ha="center", va="center", fontsize=5.5, color=INK2)
-    ax.text(0.08, top - len(rows) * rh - 0.16, "The class frame's LKuFrame instance is not yet built: the truth "
-            "lemma and completeness reduce to the one open inter condition; closing it (or finding the right\n"
-            "canonical-neighbourhood definition) is the content of Appendix A of van Berkel et al. (JLLI) — "
-            "the vendored copy does not give the proof.", fontsize=6.0, color=INK2)
+    ax.text(0.08, top - len(rows) * rh - 0.16, "The inter condition is closed in Scripture.Vedic.LKuInter, on the full world set and on the generated "
+            "submodel: its dia-witness is derivable from (AP1)+(AP3O), so the\ncondition's nonemptiness premise is redundant. "
+            "Still open: complF, the class-frame transfer of the other seven conditions, and the truth lemma.", fontsize=6.0, color=INK2)
     return _save(fig, out)
 
 
@@ -2066,6 +2062,8 @@ FIGURES = [
      "Four small multiples of registered modules, authored theorems, test functions and registered figures across the released versions, each latest value annotated."),
     ("fig:panday-ghosh", "panday_ghosh.png", "The Cubical Agda port's census of the Panday-Ghosh theorems",
      "One row of the port's fifteen numbered theorems in theorem order, green for verified as stated and red hatched for false as stated, each false one with a counterexample and a corrected version."),
+    ("fig:cutranks", "cutranks.png", "The measure landscape of GbMDL cut elimination",
+     "Layered strip of cut ranks from rank k down to the highlighted rank-zero strip of atoms and bottom; the inset shows the constant measure on the Prop-valued Der, and build-time counts from GbMDLMulticut annotate the figure."),
 ]
 
 
@@ -2149,6 +2147,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_coverage_matrix(root / "data" / "stats" / "declarations.jsonl", out_dir / "coverage_matrix.png"),
         fig_release_ladder(root / "data" / "stats" / "releases.json", out_dir / "release_ladder.png"),
         fig_panday_ghosh(root / "data" / "stats" / "panday_ghosh.json", out_dir / "panday_ghosh.png"),
+        fig_cutranks(root / "lean", decls, out_dir / "cutranks.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2341,4 +2340,112 @@ def fig_panday_ghosh(data_path: Path, out: Path) -> Path:
     _headline(fig, f"The Panday–Ghosh port: {n - len(false)} verified, {len(false)} false as stated",
               f"All {n} numbered theorems of arXiv:2605.12548 in order; each of the {len(false)} false "
               "ones carries a counterexample and a corrected version", y=head_y)
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- cut-rank measure landscape
+
+def fig_cutranks(lean_root: Path, decls: list[dict], out: Path) -> Path:
+    """The measure landscape of GbMDL cut elimination: a flat Prop measure against the reified rank descent.
+
+    Every displayed count is measured from ``Scripture.Vedic.GbMDLMulticut`` at build time:
+    the module's line count from the source file, and the declarations, reified rules,
+    cut-rank equations and size-decrease lemmas from the declaration export.
+    """
+    mod = "Scripture.Vedic.GbMDLMulticut"
+    src = lean_root / "Scripture" / "Vedic" / "GbMDLMulticut.lean"
+    lines = len(src.read_text(encoding="utf-8").splitlines())
+    rows = [d for d in decls if d["module"] == mod and not d.get("generated")]
+    names = [d["name"].rsplit(".", 1)[-1] for d in rows if d["kind"] == "theorem"]
+    rules = sum(1 for d in rows if d["kind"] == "constructor"
+                and d["name"].startswith("Scripture.Vedic.GbMDL.TDer."))
+    crk_eq = sum(1 for n in names if n.startswith("crk_") and not n.endswith("_le"))
+    size_lt = sum(1 for n in names if n.startswith("size_") and n.endswith("_lt"))
+
+    W, H = 7.3, 3.9
+    fig = plt.figure(figsize=(W, H))
+    head_y = _top_band(fig, 0.72)
+    ax = fig.add_axes([0.0, 0.13, 0.66, 0.76])
+    ax.set_xlim(0, 7.1)
+    ax.set_ylim(0, 5.1)
+    ax.axis("off")
+
+    x0, w, h = 1.02, 5.12, 0.52
+    bands = [
+        (4.28, "rank k", "a cut on a formula of rank k", False),
+        (3.30, "rank k−1", "one rank drop: size strictly smaller, crk bounded", False),
+        (1.62, "rank 1", "box, implication or obligation cut: the rule-4 step is needed", False),
+        (0.58, "rank 0", "atoms and ⊥ — cut eliminated syntactically", True),
+    ]
+    for y, label, note, closed in bands:
+        ax.add_patch(FancyBboxPatch(
+            (x0, y), w, h, boxstyle="round,pad=0,rounding_size=0.07",
+            facecolor=SERIES[2] if closed else SERIES[1] + "14", edgecolor=SERIES[2] if closed else SERIES[1],
+            linewidth=0.8, linestyle="solid" if closed else (0, (2, 2))))
+        ax.text(x0 - 0.12, y + h / 2, label, ha="right", va="center", fontsize=8.4,
+                fontweight="bold", color=SERIES[5] if closed else INK)
+        ax.text(x0 + 0.16, y + h - 0.14, note, ha="left", va="center", fontsize=6.3,
+                color="#ffffff" if closed else INK)
+        if closed:
+            ax.text(x0 + w - 0.14, y + h - 0.14, "closed", ha="right", va="center",
+                    fontsize=7.0, fontweight="bold", color="#ffffff")
+            ax.text(x0 + 0.16, y + 0.14, "gderiv_rank_zero_cut", ha="left", va="center",
+                    fontsize=5.9, color="#ffffff", fontfamily="DejaVu Sans Mono")
+        else:
+            ax.text(x0 + w - 0.14, y + h - 0.14, "open", ha="right", va="center",
+                    fontsize=7.0, fontweight="bold", color=SERIES[1])
+
+    arrow_x = 1.34
+    steps = [(4.28, 3.30, "size ↓ · crk ≤"), (3.30, 1.62, "size ↓ · ⋮"), (1.62, 0.58, "size ↓ · crk = 0")]
+    for ytop, ybot, label in steps:
+        dashed = ytop - ybot > 1.2
+        ax.annotate("", xy=(arrow_x, ybot + h + 0.02), xytext=(arrow_x, ytop - 0.02),
+                    arrowprops=dict(arrowstyle="-|>", color=INK2, lw=0.9, mutation_scale=8,
+                                    linestyle="dashed" if dashed else "solid"))
+        ax.text(arrow_x + 0.14, (ytop + ybot + h) / 2, label, ha="left", va="center",
+                fontsize=5.9, color=INK2)
+
+    bx = 6.42
+    ax.plot([bx, bx], [0.58 + h, 4.80], color=SERIES[1], linewidth=0.7)
+    for y in (0.58 + h, 4.80):
+        ax.plot([bx, bx - 0.09], [y, y], color=SERIES[1], linewidth=0.7)
+    ax.text(bx + 0.07, (0.58 + h + 4.80) / 2, "above rank 0: open", rotation=90,
+            ha="center", va="center", fontsize=5.8, color=SERIES[1])
+    ax.text(0.02, 0.02, "size = rule nodes · crk = maximum cut rank, zero without a cut",
+            fontsize=6.1, color=INK2, ha="left", va="bottom")
+    ax.text(0.02, 4.98, "reified TDer (Type)", fontsize=8.0, fontweight="bold", color=INK)
+    ax.text(0.02, 4.86, "the pair (size, crk) descends lexicographically", fontsize=6.1, color=INK2)
+
+    # inset: a Prop-valued derivation admits only a flat, constant measure
+    iax = fig.add_axes([0.705, 0.30, 0.28, 0.52])
+    iax.set_xlim(0, 1)
+    iax.set_ylim(0, 1)
+    iax.axis("off")
+    iax.add_patch(FancyBboxPatch((0.01, 0.01), 0.98, 0.98, boxstyle="round,pad=0,rounding_size=0.03",
+                                 facecolor=PAGE, edgecolor=BASELINE, linewidth=0.6,
+                                 linestyle=(0, (3, 2))))
+    iax.text(0.06, 0.91, "Prop-valued Der", fontsize=8.2, fontweight="bold", color=INK)
+    iax.text(0.06, 0.83, "no structural measure", fontsize=6.6, color=INK2)
+    iax.plot([0.12, 0.88], [0.46, 0.46], color=SERIES[1], linewidth=1.4)
+    for x, lab in ((0.34, "d1"), (0.66, "d2")):
+        iax.plot([x], [0.46], "o", color=SERIES[1], markersize=6, markeredgecolor=SURFACE,
+                 markeredgewidth=1.0)
+        iax.text(x, 0.40, lab, ha="center", va="center", fontsize=7.4, color=INK)
+        iax.text(x, 0.58, "Γ ⇒ Δ", ha="center", va="center", fontsize=5.8, color=INK2)
+    iax.text(0.5, 0.70, "f(d1) = f(d2)", ha="center", va="center", fontsize=7.0,
+             fontweight="bold", color=INK)
+    iax.text(0.5, 0.23, "every f : Der true Γ Δ → Nat is constant", ha="center", va="center",
+             fontsize=6.1, color=INK2)
+    iax.text(0.5, 0.12, "derivation_measure_is_constant", ha="center", va="center",
+             fontsize=5.9, color=INK2, fontfamily="DejaVu Sans Mono")
+
+    fig.add_artist(plt.Line2D([0.0, 1.0], [0.105, 0.105], transform=fig.transFigure,
+                              color=GRID, linewidth=0.6))
+    fig.text(0.0, 0.045,
+             f"measured at build time: {lines:,} lines · {len(names):,} theorems · {rules} reified rules · "
+             f"{crk_eq} cut-rank equations · {size_lt} strict size-decrease lemmas",
+             fontsize=6.4, color=INK2, ha="left", va="bottom")
+    _headline(fig, "The measure landscape of GbMDL cut elimination",
+              "Prop-valued Der admits only constant measures; reified TDer carries size and cut rank "
+              "down to the rank-zero strip", y=head_y)
     return _save(fig, out)
