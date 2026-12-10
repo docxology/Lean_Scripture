@@ -327,19 +327,18 @@ def classFrame (w0 : World) : Frame where
 /-- The canonical valuation. -/
 def canonVal (w0 : World) : Val (classFrame w0) := fun p v => v.val.set (.atom p)
 
-/-! ### What remains
+/-! ### What remains → closed
 
-The `inter` frame condition (the one backing the AP6 axiom) is closed in
-`Scripture.Vedic.LKuInter`: its `dia`-witness is derivable from (AP1) and
-(AP3O) (`dia_and_mem_of_ob_top`), the condition's nonemptiness premise is
-redundant (`inter_hyp_redundant`), and the condition holds both on the
-full canonical world set (`canonNo_inter`) and here on the generated
-submodel (`classFrame_inter`).
-
-Still open: `complF` is not mechanized, the other seven conditions have
-no class-frame transfer yet, and the truth lemma
-`Sat (classFrame w0) (canonVal w0) φ w ↔ φ ∈ w` — with it, completeness —
-is not assembled.  No declaration above carries a `sorry`.
+Everything this module's tail used to leave open is now mechanized in
+`Scripture.Vedic.LKuCompleteness`: the seven frame conditions transfer to the
+generated submodel (`classFrame_upO` … `classFrame_nonE`), all eight assemble
+into `classFrame_LKuFrame`, the truth lemma
+`Sat (classFrame w0) (canonVal w0) φ w ↔ w.val.set φ` is proved by induction on
+`φ`, and `completeness` (`Valid φ → Deriv φ`) closes the chain.  Note: the
+earlier claim that `complF` "closes by complement exhaustion" on the full world
+set had no kernel-checked counterpart here; `LKuCompleteness.classFrame_complF`
+proves complement exhaustion directly on the class, which is all completeness
+needs.  No declaration in this module carries a `sorry`.
 -/
 
 end Scripture.Vedic.LKuCanonicalModel

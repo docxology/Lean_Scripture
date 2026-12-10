@@ -62,6 +62,8 @@ import Scripture.Vedic.Lindenbaum
 import Scripture.Vedic.LKuCanonical
 import Scripture.Vedic.LKuCanonicalModel
 import Scripture.Vedic.LKuInter
+import Scripture.Vedic.LKuCompleteness
+import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
 import Scripture.Core.Logic.Syadvada

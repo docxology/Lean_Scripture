@@ -92,6 +92,8 @@ def layers : List (Name × Nat) := [
   (`Scripture.Vedic.GbMDLMulticut, 3),
   (`Scripture.Vedic.LKuInter, 3),
   (`Scripture.Vedic.GbMDLCutVariant, 3),
+  (`Scripture.Vedic.GbMDLCutRank, 3),
+  (`Scripture.Vedic.LKuCompleteness, 3),
   -- L4: non-classical logics and doctrinal kernels
   (`Scripture.Core.Logic.Modal, 4),
   (`Scripture.Core.Logic.FDE, 4),
