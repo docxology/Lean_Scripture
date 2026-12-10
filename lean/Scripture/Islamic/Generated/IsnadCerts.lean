@@ -14,7 +14,7 @@ internally disjoint chains and a cut of the same size, checked by `decide`, so
 
 * 2 hadith bundles (reports with several chains, virtual collector `0`);
 * 31 narrator bundles (chain prefixes ending at the narrator);
-* not certified here: `corpus` (106 vertices, 231 edges). Validity, disjointness and bounds are now checkable by explicit membership inversion, and the cut is checkable by `checkCutBy` against an explicit reach witness with the boolean `List.all` closure (flat in the edge count) - but that check still exhausts the elaborator's recursion budget on the 231-edge membership list, so its value (13) remains computed in Python only (`data/stats/menger.json`).
+* `corpus` (106 vertices, 231 edges): its whole-graph value is kernel-certified separately, in `Scripture.Islamic.Generated.CorpusFlow`, by checked flow decomposition with explicit witness lists (its family is too large for this module's blind-closure certificates, and the reach-witness checker's cut check still exhausts the elaborator on the 231-edge membership list).
 
 6 narrators reached by several chains are adjacent to the Prophet in some chain
 (they heard directly), so no interior cut exists for them and they are omitted.

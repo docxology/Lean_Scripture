@@ -3,7 +3,7 @@
 d3959d0756ad6c61c4d42fc9b74549bbe0a84fffba2f05697aca6a81df325396  ./.gitignore
 a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135  ./.python-version
 57373b61c0c40f95cc858e6c540d9f639bd7f5f49e35fc42685d0f36d6d340ad  ./AGENTS.md
-6fa3f5fb2c7e236d51750c4da3e0834fbdeb682f9ba6b524316a61300d1b0fc2  ./CHANGELOG.md
+047b33d80de5ba46a0e85a8a588f4eb8ada16a59dd4c56199f67e6a3b842b489  ./CHANGELOG.md
 ef17288ae6f8278535ab84890107ae3e34a86a1e21abe26e242397bce1e98b0c  ./CITATION.cff
 5cd3e603c8a267a7217a5e6dd1ed30628e965da8d1d50792acba48b1966b00c6  ./LICENSE
 a5b1587af0a510f93814b6adb396fb79bdb85be861c108a8bef3bab92d7da60e  ./README.md
@@ -154,7 +154,7 @@ aae0e65a7a2cc735af81ef6bbdf6eacecef7d876c0b49c765751ef6776a4dd99  ./data/gate4/l
 74159e58d24c0571b15e2ed663ca95f5d2c5e595866c3be18aeadd76ad7f3813  ./data/gate4/loop/round8/shijing-1-1-ordered-delight.lean
 0b84db01206501442ba27cdcd5a65324545b010ea8dead5309343db340f3f6e6  ./data/gate4/loop/summary.json
 6035ecde085ee952299834f50268400a574e9196fafe5e86bac64b4c6a3f64a5  ./data/gate4/summary.json
-9883bc6b43d8e5f3b3006b55b5410498a62c7b913e874c7066a0a74e0af521a7  ./data/novel_findings.yaml
+bd7ef4c922d994f59d61ebf385cdc0511fb06e17be80e006883bee0758a1ff74  ./data/novel_findings.yaml
 37ee0793228ee7e13884f687bcbad005c99de8be87027ea304ecad29864b82c3  ./data/stats/NOTICE.md
 3b96dcdab8273ce26e5048a23bb760eea1b8df6508eda2178a33711213c51ce4  ./data/stats/apparatus.json
 56004a55b03096a85a62ad60d9b00339033a8172059d8fc974da33c6b7409708  ./data/stats/corpus_flow.json
@@ -344,7 +344,7 @@ d53c539c9391e404f991132b4910ce1ddb690c66da504b056fb021d3008de860  ./lean/Scriptu
 a41ec757780f774188076f78b85b22e5dc5d583b725d07cbd1d59ab1adfb4d4e  ./lean/Scripture/Islamic/Faraid.lean
 a570279cc99135eb538f195b3821bedda694916f7c5ec9cdcc402bec13f3a524  ./lean/Scripture/Islamic/Fiqh.lean
 8b7b9545a3f17364b2a8576aa9418e0d0d38ab5894ba15bd25202ed197ad57c0  ./lean/Scripture/Islamic/Generated/CorpusFlow.lean
-b0bfab3beecbe7f25f5736dc251cc02d921b388610926934a0c477388fbdff0d  ./lean/Scripture/Islamic/Generated/IsnadCerts.lean
+7fd7c22bdd88b0e7e9e38ab08ed76f527cb205322b4b09d98517a5c4165fd39d  ./lean/Scripture/Islamic/Generated/IsnadCerts.lean
 d406b94b16913e805e357ce7f4616ae247f1f202bde30970aca9f9f5245619c9  ./lean/Scripture/Islamic/Generated/IsnadMIS.lean
 cb88077d889de3d600ab98d2fb1f2e044f371e7bf6d3d7efd0cf882e052d986c  ./lean/Scripture/Islamic/Hijri.lean
 4b4622790ef65548ad404d8bd928cd2c1e86cdf48c7f37286d17bd4089c74ed9  ./lean/Scripture/Islamic/HijriSchemes.lean
@@ -421,7 +421,7 @@ bdaa22ade92fe39933261bbde95421a315d632287a8df26d98c6e02def7b6071  ./src/gate4_lo
 25d95995c3f798d6aca74e82008a064f94f43623a8d2524d4d30d2f8033d67bd  ./src/lake_orchestrator.py
 6cb71142aacc304029b6559469d01652bd2c98eddcf52bc82431ddff7edee79a  ./src/manifest.py
 afe7f2e1049ccf903ed3626a377208d4cd15c0666070b655dd65f49c1e38d5bd  ./src/manuscript_vars.py
-ee296cfb38f15ca3ef305a154317e56efab44638a74bfa1381e51de935f04aee  ./src/menger_certs.py
+d7ae37850b29a7f98905243907dbb03eb27686d9da231677a4404ee0b305f79b  ./src/menger_certs.py
 8bd1e5cb2c262edd323bfc6528f7f61d5a6402090c2dda58718f444733f452cf  ./src/mis_certs.py
 8e37da15ca1dab13e952d651cdf31c7bc8a3ab753babb68b844ac84dbe254802  ./src/notes_port.py
 fb2fa42beb8623a8595f3324ca71e349b1fe5184e533c47ddc97ea95dfa1961a  ./src/premises.py
