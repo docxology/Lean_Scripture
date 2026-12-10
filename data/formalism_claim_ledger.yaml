@@ -249,7 +249,11 @@ claims:
 - claim_id: prop:gbmdl-blocker
   kind: citation
   value: prop:gbmdl-blocker
-  source: 'docs/manuscript/05_executable_law.md: proposition (Why full syntactic cut elimination remains open); Lean: four_not_invertible'
+  source: 'docs/manuscript/05_executable_law.md: proposition (Why full syntactic cut elimination remains open); Lean: SDer, Scripture.Vedic.GbMDLSatVariant, T, deriv_iff, four_not_invertible'
+- claim_id: thm:gbmdl-sat
+  kind: citation
+  value: thm:gbmdl-sat
+  source: 'docs/manuscript/05_executable_law.md: theorem (The saturated variant is derivability-equivalent); Lean: D₂, NoCopy, SDer, SDer.sound, Scripture.Vedic.GbMDLSatVariant, T, deriv_iff, sfour_st_clash, smon_d1_clash, smon_mon_clash'
 - claim_id: def:lpr
   kind: citation
   value: def:lpr
@@ -257,7 +261,7 @@ claims:
 - claim_id: thm:lpr-sound
   kind: citation
   value: thm:lpr-sound
-  source: 'docs/manuscript/05_executable_law.md: theorem (LPr⁺ is sound); Lean: Scripture.Vedic.LPr.soundness, ap1_valid, ap6_valid, canonicalModelSketch, lemma1_1, lemma1_3'
+  source: 'docs/manuscript/05_executable_law.md: theorem (LPr⁺ is sound); Lean: Scripture.Vedic.LPr.soundness, Scripture.Vedic.LPrCompleteness.completeness, ap1_valid, ap6_valid, deriv_erase, lemma1_1, lemma1_3, valid_embed'
 - claim_id: thm:lku-sound
   kind: citation
   value: thm:lku-sound

@@ -404,7 +404,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     cols = 3 if len(openings) > 12 else 2
     col_w = (W - 0.1) / cols
     rows_n = math.ceil(len(openings) / cols)
-    top = min(H - 0.78, find_bottom - 0.08)
+    top = min(H - 0.86, find_bottom - 0.20)
     line_h = min(0.2, 2.1 / max(rows_n, 1))
     pts = 5.6 if cols == 2 else 5.0
     label_w = 0.86 if cols == 2 else 0.78
@@ -468,22 +468,29 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     # --- band 3: keys and totals, all computed
     ly = 0.24
     lx = 0.05
-    step = 0.031
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    to_inches = ax.transData.inverted()
+
+    def advance(t, gap: float) -> None:
+        """Step the legend cursor past a label's measured width, so entries never collide."""
+        nonlocal lx
+        bb = t.get_window_extent(renderer)
+        lx = to_inches.transform((bb.x1, bb.y0))[0] + gap
+
     for name in PROFILE_ORDER:
         n = sum(1 for t in order for it in by_trad[t] if PROFILE_ORDER[it[1]] == name)
         if not n:
             continue
         ax.add_patch(Rectangle((lx, ly - 0.032), 0.064, 0.064, facecolor=PROFILE_COLORS[name], edgecolor="none"))
-        label = f"{PROFILE_SHORT[name]} {n:,}"
-        ax.text(lx + 0.09, ly, label, fontsize=4.7, color=INK2, va="center")
-        lx += 0.16 + step * len(label)
-    lx += 0.08
+        t = ax.text(lx + 0.09, ly, f"{PROFILE_SHORT[name]} {n:,}", fontsize=4.7, color=INK2, va="center")
+        advance(t, 0.09)
+    lx += 0.06
     for layer in range(5):
         n = sum(1 for t in order for it in by_trad[t] if it[0] == layer)
         ax.add_patch(Rectangle((lx, ly - 0.022), 0.13, 0.044, facecolor=SERIES[layer], edgecolor="none"))
-        label = f"{LAYER_NAMES[layer]} {n:,}"
-        ax.text(lx + 0.16, ly, label, fontsize=4.7, color=INK2, va="center")
-        lx += 0.20 + step * len(label)
+        t = ax.text(lx + 0.16, ly, f"{LAYER_NAMES[layer]} {n:,}", fontsize=4.7, color=INK2, va="center")
+        advance(t, 0.10)
     sh = shards or shard_summary(root)
     ax.text(0.05, 0.15, "One square per authored theorem, coloured by the strongest axiom it uses; "
             "the bands behind each tradition mark its layer runs.", fontsize=4.8, color=INK2, va="center")
@@ -1343,8 +1350,8 @@ def fig_logic_profile(domain: dict, out: Path) -> Path:
 DEONTIC_CALCULI = [
     ("bMDL",  "BMDL",  {"Soundness": "proved", "Completeness": "via", "Cut admissibility": "via", "Decidability": "via"}),
     ("GbMDL", "GbMDL", {"Soundness": "proved", "Completeness": "proved", "Cut admissibility": "proved", "Decidability": "proved"}),
-    ("LPr⁺",  "LPr",   {"Soundness": "proved", "Completeness": "open", "Cut admissibility": "open", "Decidability": "open"}),
-    ("LKu⁺",  "LKu",   {"Soundness": "proved", "Completeness": "open", "Cut admissibility": "open", "Decidability": "open"}),
+    ("LPr⁺",  "LPr",   {"Soundness": "proved", "Completeness": "proved", "Cut admissibility": "open", "Decidability": "open"}),
+    ("LKu⁺",  "LKu",   {"Soundness": "proved", "Completeness": "proved", "Cut admissibility": "open", "Decidability": "open"}),
 ]
 DEONTIC_PROPS = ["Soundness", "Completeness", "Cut admissibility", "Decidability"]
 # status -> (fill colour, fill alpha, cell label, text colour)
@@ -2160,6 +2167,8 @@ FIGURES = [
      "One row of the port's fifteen numbered theorems in theorem order, green for verified as stated and red hatched for false as stated, each false one with a counterexample and a corrected version."),
     ("fig:cutranks", "cutranks.png", "The measure landscape of GbMDL cut elimination",
      "Layered strip of cut ranks from rank k down to the highlighted rank-zero strip of atoms and bottom; the inset shows the constant measure on the Prop-valued Der, and build-time counts from GbMDLMulticut annotate the figure."),
+    ("fig:cut-obstruction", "cut_obstruction.png", "What the kernel proves, refutes and leaves open in GbMDL cut elimination",
+     "Three panels. Green, left: the proved territory, the rank-zero base on both derivation types, the 4/4 principal clash, the obligation principal clashes and the rank-step assembly conditional on CutElim k. Red, middle: the two closing principles the rank step needs and the kernel refutes, principal copying (with the reified strengthening counterexample) and boxed-context erasure. Dashed, right: the open saturated variant after Lellmann and Pattinson, whose principal formulas are not copied into the premisses. Each chip and every count is gated on the declaration export."),
 ]
 
 
@@ -2244,6 +2253,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_release_ladder(root / "data" / "stats" / "releases.json", out_dir / "release_ladder.png"),
         fig_panday_ghosh(root / "data" / "stats" / "panday_ghosh.json", out_dir / "panday_ghosh.png"),
         fig_cutranks(root / "lean", decls, out_dir / "cutranks.png"),
+        fig_cut_obstruction(decls, out_dir / "cut_obstruction.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2544,4 +2554,179 @@ def fig_cutranks(lean_root: Path, decls: list[dict], out: Path) -> Path:
     _headline(fig, "The measure landscape of GbMDL cut elimination",
               "Prop-valued Der admits only constant measures; reified TDer carries size and cut rank "
               "down to the rank-zero strip", y=head_y)
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- the cut obstruction
+
+CUT_FAMILY = "Scripture.Vedic.GbMDL"
+# What the export must carry for a chip to count as kernel-checked: the declaration
+# short names, audited in GbMDLCutVariant and GbMDLCutRank (plus GbMDL for the shared
+# structural lemmas). A chip whose names are absent is drawn in the neutral "not in
+# export" state instead of asserting a result the data does not hold.
+CUT_PROVED = [
+    ("Rank-zero base", "the cut is eliminated outright on atoms and ⊥",
+     ["gderiv_multicut_rank_zero", "tder_multicut_rank_zero"]),
+    ("The 4/4 principal clash", "the boxed 4-premise clash reduces and finishes",
+     ["four_four_reduces", "fourFourReduce", "fourFourFinish"]),
+    ("Obligation principal clashes", "Mon, D₁ and D₂: every clash reduces to cuts on the immediate subformulas",
+     ["mon_mon_clash", "mon_d1_clash", "mon_d2_clash_of_mem", "mon_d2_clash_of_second_eq", "mon_d2_clash_of_eq"]),
+    ("Rank-step assembly", "from CutElim k, every rank ≤ k descends",
+     ["step_of_cutElim", "gderiv_of_cutElim", "gderiv_cut_elimination_of_cutElim"]),
+]
+CUT_REFUTED = [
+    ("Principal copying", "Left rules copy their principal into the premisses, so the permutative cut "
+     "needs strengthening — and p ⇒ p does not give ⇒ p.",
+     ["principal_copy_blocks", "tder_strengthening_false"],
+     "Independent of rule 4: the propositional principal cut cannot close as stated."),
+    ("Boxed-context erasure", "Rule 4's premise has already discarded the non-boxed context and no "
+     "structural step restores it: [p] ⇒ [p] does not give [] ⇒ [p].",
+     ["four_context_box_not_invertible", "box_context_erasure_false"],
+     "The inversion failure above, as a missing commutation lemma of the rank step."),
+]
+CUT_OPEN = ("Saturated variant after Lellmann–Pattinson",
+            "A calculus whose principal formulas are not copied into the premisses: the permutative "
+            "rank step then needs no strengthening.",
+            ["CutElim", "cutElim_zero"])
+
+
+def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
+    """Where the syntactic cut-elimination argument closes, where the kernel refutes it, and what is open.
+
+    Three panels read the GbMDL cut record from the declaration export: the proved
+    territory (the rank-zero base on both derivation types, the 4/4 principal clash,
+    the obligation principal clashes, the rank-step assembly), the two commutation
+    principles the rank step still needs and that the kernel refutes, and the open
+    saturated-variant route. Every chip is gated on its declarations and every count
+    is measured from ``data/stats/declarations.jsonl``.
+    """
+    family = [d for d in decls if d["module"].startswith(CUT_FAMILY) and not d.get("generated")]
+    names_in = {d["name"].rsplit(".", 1)[-1] for d in family}
+    home: dict[str, str] = {}
+    for d in family:
+        home.setdefault(d["name"].rsplit(".", 1)[-1], d["module"].rsplit(".", 1)[-1])
+    clash = sorted({n for n in names_in if n.startswith("mon_") and "clash" in n})
+    ax_order = ["propext", "Quot.sound", "Classical.choice"]
+    used = {a for d in family for a in (d.get("axioms") or [])}
+    axiom_txt = " · ".join(a for a in ax_order if a in used) or "none"
+    for a in sorted(used - set(ax_order)):
+        axiom_txt += f" · {a}"
+
+    proved = [(title, note, names, all(n in names_in for n in names)) for title, note, names in CUT_PROVED]
+    refuted = [(title, note, names, all(n in names_in for n in names), why) for title, note, names, why in CUT_REFUTED]
+    n_proved = sum(1 for _, _, _, ok in proved if ok)
+    n_ref = sum(1 for _, _, _, ok, _ in refuted if ok)
+
+    W, H = 7.3, 4.25
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+    ax.text(0.05, H - 0.24, "What the kernel proves, refutes and leaves open in GbMDL cut elimination",
+            fontsize=10, fontweight="bold", color=INK, va="center")
+    ax.text(0.05, H - 0.40, f"{n_proved} of {len(CUT_PROVED)} proved groups kernel-checked · "
+            f"{n_ref} of {len(CUT_REFUTED)} closing principles kernel-refuted · "
+            "the saturated variant the open route",
+            fontsize=7.0, color=INK2, va="center")
+
+    xs, ws = [0.05, 3.16, 5.19], [2.80, 1.72, 2.06]
+    top, bottom = 3.42, 0.52
+    green = SERIES[2] + "14"
+
+    def heading(i: int, label: str, sub: str, color: str) -> None:
+        ax.text(xs[i], top + 0.20, label, fontsize=6.3, fontweight="bold", color=color, va="top")
+        ax.text(xs[i], top + 0.10, sub, fontsize=5.5, color=INK2, va="top")
+        ax.plot([xs[i], xs[i] + ws[i]], [top + 0.03, top + 0.03], color=color, linewidth=0.8)
+
+    def modules_of(names) -> str:
+        """The declaring modules of a chip's names, with the shared GbMDL prefix dropped."""
+        mods = sorted({home.get(n, "—") for n in names})
+        return " · ".join(m[5:] if m.startswith("GbMDL") and len(m) > 5 else m for m in mods)
+
+    def chip(x, y, w, h, ok, status_ok, status_bad, scol, face, edge, title, note, names, wrap, why=""):
+        _box(ax, x, y, w, h, facecolor=face if ok else NEUTRAL, edgecolor=edge if ok else BASELINE, lw=0.6)
+        ax.text(x + 0.09, y + h - 0.05, status_ok if ok else status_bad, fontsize=5.6,
+                fontweight="bold", color=scol if ok else INK2, va="top")
+        ax.text(x + w - 0.09, y + h - 0.06, modules_of(names), fontsize=4.6, color=INK2,
+                va="top", ha="right")
+        ax.text(x + 0.09, y + h - 0.19, title, fontsize=6.7, fontweight="bold", color=INK,
+                va="top", linespacing=1.2)
+        ax.text(x + 0.09, y + h - 0.33, textwrap.fill(note, wrap), fontsize=5.15, color=INK2,
+                va="top", linespacing=1.32)
+        if why and ok:
+            ax.plot([x + 0.09, x + w - 0.09], [y + 0.66, y + 0.66], color=GRID, linewidth=0.5)
+            ax.text(x + 0.09, y + 0.60, textwrap.fill(why, wrap), fontsize=5.0, color=INK, va="top",
+                    linespacing=1.3)
+        listed = [n for n in names if n in names_in]
+        if listed:
+            # DejaVu Sans Mono advances 0.602 em: fit the names to the chip's inner width.
+            mono_wrap = int((w - 0.18) * 72 / (4.8 * 0.602))
+            mono = "\n".join(textwrap.wrap(" · ".join(listed), mono_wrap, break_long_words=False,
+                                            break_on_hyphens=False))
+            ax.text(x + 0.09, y + 0.05, mono, fontsize=4.8, color=INK2, va="bottom",
+                    fontfamily="DejaVu Sans Mono", linespacing=1.25)
+
+    # --- panel 1: the proved territory
+    heading(0, "KERNEL-CHECKED", "the rank step is assembled from complete parts", SERIES[5])
+    heights = [0.58, 0.58, 0.84, 0.70]
+    gap = (top - bottom - sum(heights)) / (len(heights) - 1)
+    y = top
+    for (title, note, names, ok), h in zip(proved, heights):
+        y -= h
+        chip(xs[0], y, ws[0], h, ok, "✓ proved", "— not in export", SERIES[5], green, SERIES[2] + "66",
+             title, note, names, 46)
+        y -= gap
+
+    # --- panel 2: the closing principles the kernel refutes
+    heading(1, "KERNEL-REFUTED", "precisely the commutations the rank step needs", SERIES[7])
+    heights = [1.40] * len(refuted)
+    gap = (top - bottom - sum(heights)) / (len(heights) - 1) if len(heights) > 1 else 0
+    y = top
+    for (title, note, names, ok, why), h in zip(refuted, heights):
+        y -= h
+        chip(xs[1], y, ws[1], h, ok, "✗ refuted", "— not in export", SERIES[7],
+             SERIES[7] + "12", SERIES[7] + "55", title, note, names, 37, why)
+        y -= gap
+
+    # --- panel 3: the open route, dashed for a reason
+    heading(2, "OPEN ROUTE", "one calculus, not yet mechanized here", INK2)
+    _box(ax, xs[2], bottom, ws[2], top - bottom, facecolor=SURFACE, edgecolor=BASELINE, lw=0.7,
+         dashed=True, rounding=0.06)
+    ox = xs[2] + 0.09
+    ax.text(ox, top - 0.10, "○ open", fontsize=5.6, fontweight="bold", color=INK2, va="top")
+    ax.text(xs[2] + ws[2] - 0.09, top - 0.11, "no declarations", fontsize=4.6, color=INK2,
+            va="top", ha="right")
+    ax.text(ox, top - 0.30, textwrap.fill(CUT_OPEN[0], 32), fontsize=6.7, fontweight="bold",
+            color=INK, va="top", linespacing=1.2)
+    ax.text(ox, top - 0.62, textwrap.fill(CUT_OPEN[1], 38), fontsize=5.15, color=INK2,
+            va="top", linespacing=1.32)
+    ax.plot([ox, xs[2] + ws[2] - 0.09], [top - 1.02, top - 1.02], color=GRID, linewidth=0.6)
+    ax.text(ox, top - 1.10, "the criteria it changes", fontsize=5.0, color=INK2, va="top")
+    for k, line in enumerate(["principal formulas stay out of the premisses",
+                             "every rule is invertible by construction",
+                             "no strengthening in the permutative step"]):
+        yy = top - 1.28 - k * 0.17
+        ax.plot([ox + 0.02], [yy], marker="o", markersize=1.6, color=INK2)
+        ax.text(ox + 0.10, yy, textwrap.fill(line, 52), fontsize=5.0, color=INK2, va="center")
+    ax.text(ox, bottom + 0.42, "target of the rank step: CutElim k, k ≥ 1", fontsize=5.0,
+            color=INK2, va="center")
+    if "cutElim_zero" in names_in:
+        ax.text(ox, bottom + 0.26, "proved so far: cutElim_zero (the rank-zero instance)",
+                fontsize=5.0, color=INK2, va="center")
+    if not all(n in names_in for n in CUT_OPEN[2]):
+        ax.text(ox, bottom + 0.10, "— CutElim not in this export", fontsize=4.8, color=INK2, va="center")
+
+    # --- connectors: proved → needs → refuted → so → the variant
+    _arrow(ax, xs[0] + ws[0] + 0.02, 2.06, xs[1] - 0.02, 2.06, color=INK2, lw=0.8)
+    ax.text(xs[0] + ws[0] + 0.155, 2.15, "needs", fontsize=4.7, color=INK2, ha="center", va="center")
+    ax.annotate("", xy=(xs[2] - 0.02, 1.74), xytext=(xs[1] + ws[1] + 0.02, 1.74),
+                arrowprops=dict(arrowstyle="-|>", color=BASELINE, lw=0.8, mutation_scale=8,
+                                linestyle=(0, (3, 2))))
+    ax.text(xs[1] + ws[1] + 0.155, 1.83, "so", fontsize=4.7, color=INK2, ha="center", va="center")
+
+    ax.plot([0.05, W - 0.05], [0.42, 0.42], color=GRID, linewidth=0.6)
+    ax.text(0.05, 0.22, f"measured from the export: {len(family):,} declarations in the GbMDL cut family · "
+            f"{len(names_in):,} distinct names · {len(clash)} obligation principal clashes · "
+            f"axioms used: {axiom_txt}", fontsize=6.3, color=INK2, va="center")
     return _save(fig, out)
