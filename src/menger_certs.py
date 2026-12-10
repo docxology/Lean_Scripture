@@ -310,6 +310,7 @@ def lean_cert(c: Cert) -> str:
         valid_line = "valid := by decide"
         disjoint_line = "disjoint := by decide"
         prefix = ""
+        bounded_line = "bounded := by decide"
     else:
         # Larger graphs: the blind closure `decide` exhausts the kernel, so the cut is
         # checked against an explicit reach witness (`checkCutBy_sound`, one pass over E).
@@ -320,10 +321,30 @@ def lean_cert(c: Cert) -> str:
         cut_field = f"cut := {c.name}_cut"
         checked = (f"checkCutBy_sound (E := {c.name}_E) (C := fun v => {c.name}_cut.contains v)\n"
                    f"      (s := 0) (t := {n - 1}) (W := fun v => {c.name}_seen.contains v)\n"
-                   f"      (by decide) (by decide)")
-        valid_line = "valid := by decide"
+                   f"      (by rfl) (by decide)")
+        # `valid` gets explicit membership inversion: the family-level decidable
+        # instance synthesized by `decide` exceeds the elaborator's recursion
+        # budget, while each path's own `Valid` check compiles shallowly.
+        names = ["rfl"] + [f"h{i + 1}" for i in range(1, len(c.paths))]
+        cases = "\n".join("    · exact ⟨by decide, rfl, rfl⟩"
+                          for _ in c.paths)
+        valid_line = ("valid := by\n"
+                      "    intro c hc\n"
+                      f"    obtain {' | '.join(names)} | hnil := hc\n"
+                      + cases + "\n"
+                      "    · exact absurd hnil (by simp)")
         disjoint_line = "disjoint := by decide"
-        prefix = ""
+        # `bounded` gets the same explicit inversion: the 231-edge decidable
+        # instance chain exceeds the elaborator budget, while each edge's own
+        # bounds check compiles shallowly.
+        names_b = ["rfl"] + [f"h{i + 1}" for i in range(1, len(c.edges))]
+        bcases = "\n".join("    · exact ⟨by decide, by decide⟩" for _ in c.edges)
+        bounded_line = ("bounded := by\n"
+                        "    intro e he\n"
+                        f"    obtain {' | '.join(names_b)} | hnil := he\n"
+                        + bcases + "\n"
+                        "    · exact absurd hnil (by simp)")
+        prefix = "set_option maxRecDepth 20000 in\n"
     return prefix + f'''/-- Bundle of {what}: {c.chains} chains, {n} vertices, {len(c.edges)} edges.
 Corroboration from the Prophet is exactly **{c.k}** ({grade(c.k)}); the cut is
 {_lean_list(c.cut)} in dataset ids. `{c.name}_ids` maps vertex indices back to ids. -/
@@ -338,10 +359,9 @@ def {c.name} : ExactCert {n} {c.name}_E 0 {n - 1} where
   sizes := rfl
   {valid_line}
   {disjoint_line}
-  bounded := by decide
+  {bounded_line}
   checked := {checked}
 '''
-
 
 def lean_module(certs: list[Cert], skipped: dict[int, str]) -> str:
     shown = [c for c in certs if len(c.vertices) <= MAX_LEAN_VERTICES]
@@ -350,12 +370,15 @@ def lean_module(certs: list[Cert], skipped: dict[int, str]) -> str:
     names = ", ".join(f"{c.name}.family.length" for c in shown)
     ks = ", ".join(str(c.k) for c in shown)
     corpus_line = "\n".join(
-        f"* not certified here: `{c.name}` ({len(c.vertices)} vertices, {len(c.edges)} edges). A reach-witness "
-        f"checker (`checkCutBy_sound` in `Scripture.Core.Provenance.Menger`) now exists and its cut would be "
-        f"checked in one pass over the edges, but the family's decidable-instance chains still exhaust the "
-        f"elaborator's recursion budget; its value ({c.k}) is computed in Python only (`data/stats/menger.json`)."
+        f"* not certified here: `{c.name}` ({len(c.vertices)} vertices, {len(c.edges)} edges). "
+        f"Validity, disjointness and bounds are now checkable by explicit membership inversion, "
+        f"and the cut is checkable by `checkCutBy` against an explicit reach witness with the "
+        f"boolean `List.all` closure (flat in the edge count) - but that check still exhausts the "
+        f"elaborator's recursion budget on the 231-edge membership list, so its value ({c.k}) "
+        f"remains computed in Python only (`data/stats/menger.json`)."
         for c in held)
     top = max(shown, key=lambda c: (len(c.vertices), c.name))
+
     return f'''import Scripture.Core.Provenance.Menger
 
 /-!

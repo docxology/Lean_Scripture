@@ -14,7 +14,7 @@ internally disjoint chains and a cut of the same size, checked by `decide`, so
 
 * 2 hadith bundles (reports with several chains, virtual collector `0`);
 * 31 narrator bundles (chain prefixes ending at the narrator);
-* not certified here: `corpus` (106 vertices, 231 edges). A reach-witness checker (`checkCutBy_sound` in `Scripture.Core.Provenance.Menger`) now exists and its cut would be checked in one pass over the edges, but the family's decidable-instance chains still exhaust the elaborator's recursion budget; its value (13) is computed in Python only (`data/stats/menger.json`).
+* not certified here: `corpus` (106 vertices, 231 edges). Validity, disjointness and bounds are now checkable by explicit membership inversion, and the cut is checkable by `checkCutBy` against an explicit reach witness with the boolean `List.all` closure (flat in the edge count) - but that check still exhausts the elaborator's recursion budget on the 231-edge membership list, so its value (13) remains computed in Python only (`data/stats/menger.json`).
 
 6 narrators reached by several chains are adjacent to the Prophet in some chain
 (they heard directly), so no interior cut exists for them and they are omitted.

@@ -244,9 +244,10 @@ theorem le_reach_of_closed {s : Nat} {W : Nat → Bool} (hs : W s = true)
 
 /-- Witness-checked cut: an explicit reachable set `W` with the source inside it, the target
 outside it, and one-pass closure over the edges. Cheaper than `checkCut`'s blind closure for
-graphs too large to `decide` the closure; directly `decide`-able. -/
+graphs too large to `decide` the closure. The edge closure uses a boolean `List.all`, so its
+decidable instance is flat in the edge count, not a nested chain over the edges. -/
 def checkCutBy (E : List (Nat × Nat)) (C : Nat → Bool) (s t : Nat) (W : Nat → Bool) : Prop :=
-  W s = true ∧ W t = false ∧ ∀ e ∈ E, W e.1 = true → C e.2 = true ∨ W e.2 = true
+  W s = true ∧ W t = false ∧ E.all (fun e => !(W e.1) || C e.2 || W e.2) = true
 
 /-- A witness-checked cut is sound: the witness contains the reach, so the target is not
 reachable from the source without crossing the cut. -/
@@ -254,6 +255,10 @@ theorem checkCutBy_sound {E : List (Nat × Nat)} {C : Nat → Bool} {s t : Nat} 
     (hCt : C t = false) (h : checkCutBy E C s t W) :
     reach E.length E C t s t = false := by
   obtain ⟨hs, ht, hall⟩ := h
+  have hallv : ∀ e ∈ E, W e.1 = true → C e.2 = true ∨ W e.2 = true := by
+    intro e he h1
+    have hall_e := List.all_eq_true.mp hall e he
+    simp_all [Bool.or_eq_true]
   have hcl : Closed (E := E) (C := C) (t := t) W := by
     intro v
     by_cases hvt : W v = true
@@ -267,7 +272,7 @@ theorem checkCutBy_sound {E : List (Nat × Nat)} {C : Nat → Bool} {s t : Nat} 
           obtain ⟨e, he, hbody⟩ := hex
           simp only [Bool.and_eq_true, beq_iff_eq] at hbody
           obtain ⟨⟨h1'', h2⟩, h3⟩ := hbody
-          have hall_e := hall e he h2
+          have hall_e := hallv e he h2
           simp only [Bool.or_eq_true, beq_iff_eq] at h3
           rw [h1''] at hall_e
           rcases h3 with h3 | h3
