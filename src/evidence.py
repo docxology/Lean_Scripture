@@ -20,7 +20,7 @@ from pathlib import Path
 GATE_RE = re.compile(r"Gate 0 ok: (\d+) registered modules")
 AUDIT_RE = re.compile(r"Gates 2.3 ok: (\d+) declarations audited")
 LAYER_RE = re.compile(r"\(`(Scripture(?:\.\w+)+),\s*(\d)\)")
-THEOREM_RE = re.compile(r"^\s*theorem ", re.M)
+THEOREM_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?theorem ", re.M)
 EXAMPLE_RE = re.compile(r"^\s*example", re.M)
 # Doc and block comments (`/- … -/`, `/-- … -/`, `/-! … -/`) and line comments: prose that
 # happens to start a line with "theorem" must not be counted as a declaration.
@@ -47,7 +47,18 @@ def lean_stats(lean_root: Path) -> dict:
         "registered_modules": len(layers),
         "lean_files": len(files),
         "lean_lines": sum(len(f.read_text(encoding="utf-8").splitlines()) for f in files),
-        "theorems": sum(r["theorems"] for r in per_layer.values()),
+        # Top-level theorem count comes from the kernel-side export (Stats.lean,
+        # written by scripts/stats.py, which must run first): the line regex
+        # undercounts declarations whose attribute precedes `theorem` on the
+        # same line, so it is retired for the total. Ad-hoc fixtures without a
+        # summary file fall back to the regex count.
+        "theorems": (
+            json.loads(
+                (lean_root.parent / "data" / "stats" / "summary.json").read_text(encoding="utf-8")
+            )["declarations"]["authored_theorems"]
+            if (lean_root.parent / "data" / "stats" / "summary.json").exists()
+            else sum(r["theorems"] for r in per_layer.values())
+        ),
         "examples": sum(r["examples"] for r in per_layer.values()),
         "per_layer": per_layer,
     }
