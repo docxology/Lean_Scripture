@@ -4,16 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.11] — 2026-12-10
+
+The `inter` condition closes; GbMDL's rank step gets its kernel-checked
+reduction; the measure landscape gets its figure.
 
 ### Added
 
+- **The `inter` frame condition is closed** (`Scripture.Vedic.LKuInter`, ten
+  declarations, kernel-checked, no sorries): the `dia`-witness the standard
+  proof wants is *derivable* from (AP1) and (AP3O) (`dia_and_mem_of_ob_top`),
+  the condition's nonemptiness premise is redundant (`inter_hyp_redundant`),
+  and the condition holds on the full canonical world set (`canonNo_inter`)
+  and on the generated submodel (`classFrame_inter`). (AP6)'s `◊(φ∧ψ)`
+  conjunct is likewise derivable, not an extra premise.
+- **GbMDL rank-step reduction** (`GbMDLCutVariant`, fourteen declarations over
+  the shared `Scripture.Vedic.GbMDL` namespace): the 4/4 principal cut clash
+  reduces kernel-checked (`four_four_reduces`, `four_four_finish`) via the
+  idempotence of the boxed context; the rank-zero base is generalized to the
+  context-merging multicut (`gderiv_multicut_rank_zero`); the box instance of
+  the contextual inversion is refuted (`four_context_box_not_invertible`);
+  the premise-sharing shadow rule 4 is refuted as unsound
+  (`premise_sharing_four_unsound`). The build order for the remaining rank
+  step is in the module's docstring.
 - **Reach-witness cut checker** (`Scripture.Core.Provenance.Menger`): `checkCutBy`
   states a cut's soundness against an explicit reachable set (source inside, target
   outside, one-pass closure over the edges), and `checkCutBy_sound` kernel-checks that
   this implies the blind-closure checker, via `le_reach_of_closed` and the closure
-  monotonicity lemmas. This is the route to certifying the 106-vertex whole-corpus
-  bundle without running `decide` on the blind closure.
+  monotonicity lemmas.
+- **`fig:cutranks`** (`cutranks.png`): the measure landscape of cut elimination —
+  the constant-measure impossibility for `Prop`-valued derivations against the
+  reified `TDer` descent to the rank-zero strip.
 
 ### Changed
 
@@ -24,6 +45,10 @@ All notable changes to this project are documented here. The format follows
   disjointness and bounds are now emitted as explicit membership inversions; the
   cut check still exhausts the elaborator's recursion budget on the 231-element
   membership list, so that bundle stays in its own module.
+- `evidence.py`'s theorem counter reads the kernel export instead of a line regex
+  (the regex undercounted declarations with a preceding attribute line).
+- Manuscript roadmap rows (05, 09), the canonical-frame figure and the HANDOFF/TODO
+  open-work rows updated to the new state.
 
 ## [0.2.10] — 2026-12-09
 

@@ -249,7 +249,7 @@ claims:
 - claim_id: prop:gbmdl-blocker
   kind: citation
   value: prop:gbmdl-blocker
-  source: 'docs/manuscript/05_executable_law.md: proposition (Why syntactic cut elimination remains open); Lean: four_not_invertible'
+  source: 'docs/manuscript/05_executable_law.md: proposition (Why full syntactic cut elimination remains open); Lean: four_not_invertible'
 - claim_id: def:lpr
   kind: citation
   value: def:lpr

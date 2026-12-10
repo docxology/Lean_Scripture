@@ -57,9 +57,11 @@ import Scripture.Vedic.LKu
 import Scripture.Vedic.GbMDLCut
 import Scripture.Vedic.GbMDLCutSynth
 import Scripture.Vedic.GbMDLMulticut
+import Scripture.Vedic.GbMDLCutVariant
 import Scripture.Vedic.Lindenbaum
 import Scripture.Vedic.LKuCanonical
 import Scripture.Vedic.LKuCanonicalModel
+import Scripture.Vedic.LKuInter
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
 import Scripture.Core.Logic.Syadvada
