@@ -11,13 +11,13 @@
     "corpus_units": 17,
     "formalization_map_claims": 261,
     "gates": {
-      "declarations_audited": 15057,
+      "declarations_audited": 15067,
       "gate0_registered_modules": 113
     },
     "lean": {
       "examples": 81,
       "lean_files": 117,
-      "lean_lines": 29920,
+      "lean_lines": 30028,
       "per_layer": {
         "0": {
           "examples": 5,
@@ -33,9 +33,9 @@
         },
         "2": {
           "examples": 5,
-          "lines": 9310,
+          "lines": 9418,
           "modules": 9,
-          "theorems": 64
+          "theorems": 68
         },
         "3": {
           "examples": 5,
@@ -51,7 +51,7 @@
         }
       },
       "registered_modules": 113,
-      "theorems": 1441
+      "theorems": 1445
     },
     "ledger": {
       "axiom_usage": {
@@ -210,8 +210,8 @@
     }
   },
   "python": {
-    "coverage_percent": 97.3,
-    "tests_passed": 254
+    "coverage_percent": 97.0,
+    "tests_passed": 245
   },
   "schema": "lean-scripture-evidence-v1"
 }

@@ -49,6 +49,23 @@ theorem iter_ext : ∀ k (R : Nat → Bool), Le R (iter E C t k R)
   | 0, _ => fun _ h => h
   | k + 1, R => fun v h => iter_ext k _ v (step_ext R v h)
 
+/-- The closure step is monotone in the reachable set. -/
+theorem step_mono {R S : Nat → Bool} (h : Le R S) : Le (step E C t R) (step E C t S) := by
+  intro v hv
+  simp only [step, Bool.or_eq_true, List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at hv ⊢
+  rcases hv with hv | ⟨e, he, hbody⟩
+  · exact Or.inl (h v hv)
+  · obtain ⟨⟨h1, h2⟩, h3⟩ := hbody
+    exact Or.inr ⟨e, he, ⟨⟨h1, h e.1 h2⟩, h3⟩⟩
+
+/-- Iteration of the closure is monotone. -/
+theorem iter_mono {R S : Nat → Bool} (h : Le R S) :
+    ∀ k, Le (iter E C t k R) (iter E C t k S)
+  | 0 => h
+  | k + 1 => by
+      show Le (iter E C t k (step E C t R)) (iter E C t k (step E C t S))
+      exact iter_mono (step_mono h) k
+
 theorem countP_le {l : List Nat} {R S : Nat → Bool} (h : Le R S) :
     l.countP (fun v => R v) ≤ l.countP (fun v => S v) := by
   induction l with
@@ -209,6 +226,64 @@ theorem mem_dropLast_of_ne_getLast : ∀ {l : List Nat} {v : Nat}, v ∈ l → l
     · have : v ∈ (y :: l).dropLast :=
         mem_dropLast_of_ne_getLast h (by simpa [List.getLast?_cons_cons] using hl)
       simp [List.dropLast, this]
+
+/-- A closed set containing the source contains the whole reach. -/
+theorem le_reach_of_closed {s : Nat} {W : Nat → Bool} (hs : W s = true)
+    (hcl : Closed (E := E) (C := C) (t := t) W) : Le (reach n E C t s) W := by
+  intro v hv
+  unfold reach at hv
+  have base : Le (fun v => v == s) W := by
+    intro w hw
+    have hws : w = s := by simpa using hw
+    rw [hws]; exact hs
+  have hmono := iter_mono (E := E) (C := C) (t := t) (R := fun v => v == s) (S := W) base n
+  have hfixed : iter E C t n W = W := iter_closed hcl n
+  have h1 := hmono v hv
+  rw [hfixed] at h1
+  exact h1
+
+/-- Witness-checked cut: an explicit reachable set `W` with the source inside it, the target
+outside it, and one-pass closure over the edges. Cheaper than `checkCut`'s blind closure for
+graphs too large to `decide` the closure; directly `decide`-able. -/
+def checkCutBy (E : List (Nat × Nat)) (C : Nat → Bool) (s t : Nat) (W : Nat → Bool) : Prop :=
+  W s = true ∧ W t = false ∧ ∀ e ∈ E, W e.1 = true → C e.2 = true ∨ W e.2 = true
+
+/-- A witness-checked cut is sound: the witness contains the reach, so the target is not
+reachable from the source without crossing the cut. -/
+theorem checkCutBy_sound {E : List (Nat × Nat)} {C : Nat → Bool} {s t : Nat} {W : Nat → Bool}
+    (hCt : C t = false) (h : checkCutBy E C s t W) :
+    reach E.length E C t s t = false := by
+  obtain ⟨hs, ht, hall⟩ := h
+  have hcl : Closed (E := E) (C := C) (t := t) W := by
+    intro v
+    by_cases hvt : W v = true
+    · exact (step_ext W v hvt).trans hvt.symm
+    · have hkey : ¬(step E C t W v = true) := by
+        intro hstep
+        simp only [step, Bool.or_eq_true] at hstep
+        rcases hstep with h1' | hany
+        · exact hvt h1'
+        · have hex := List.any_eq_true.mp hany
+          obtain ⟨e, he, hbody⟩ := hex
+          simp only [Bool.and_eq_true, beq_iff_eq] at hbody
+          obtain ⟨⟨h1'', h2⟩, h3⟩ := hbody
+          have hall_e := hall e he h2
+          simp only [Bool.or_eq_true, beq_iff_eq] at h3
+          rw [h1''] at hall_e
+          rcases h3 with h3 | h3
+          · have hcv : C v = false := by
+              cases hcv : C v with
+              | false => rfl
+              | true => simp [hcv] at h3
+            simp [hcv, hvt] at hall_e
+          · rw [h3] at hall_e
+            simp [hCt, ht] at hall_e
+      exact Bool.eq_false_iff.mpr hkey |>.trans (Bool.eq_false_iff.mpr hvt).symm
+  have hsub := le_reach_of_closed (n := E.length) hs hcl
+  cases hr : reach E.length E C t s t with
+  | false => rfl
+  | true =>
+    simp [hsub t hr] at ht
 
 /-- An exact corroboration certificate: `k` disjoint chains and a checked cut of size `k`. -/
 structure ExactCert (n : Nat) (E : List (Nat × Nat)) (s t : Nat) where
