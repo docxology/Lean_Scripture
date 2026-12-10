@@ -23,6 +23,13 @@
           "R4:accepted"
         ]
       },
+      "genesis-1-5-gematria-additive": {
+        "accepted_at_round": 9,
+        "converged": true,
+        "trajectory": [
+          "R9:accepted"
+        ]
+      },
       "itivuttaka-1-1-abandoning-greed": {
         "accepted_at_round": 7,
         "converged": true,
@@ -30,11 +37,25 @@
           "R7:accepted"
         ]
       },
+      "leviticus-25-8-jubilee-calendar": {
+        "accepted_at_round": 9,
+        "converged": true,
+        "trajectory": [
+          "R9:accepted"
+        ]
+      },
       "lunyu-1-1-learned-joy": {
         "accepted_at_round": 6,
         "converged": true,
         "trajectory": [
           "R6:accepted"
+        ]
+      },
+      "matthew-12-25-divided-kingdom-barbara": {
+        "accepted_at_round": 9,
+        "converged": true,
+        "trajectory": [
+          "R9:accepted"
         ]
       },
       "mengzi-1-1-why-call-it-profit": {
@@ -64,6 +85,13 @@
         "converged": true,
         "trajectory": [
           "R3:accepted"
+        ]
+      },
+      "rigveda-3-62-10-gayatri-prosody": {
+        "accepted_at_round": 9,
+        "converged": true,
+        "trajectory": [
+          "R9:accepted"
         ]
       },
       "shijing-1-1-ordered-delight": {
@@ -96,7 +124,7 @@
       }
     }
   },
-  "records": 14,
+  "records": 18,
   "rounds": [
     {
       "accepted": 0,
@@ -145,6 +173,12 @@
       "candidates": 2,
       "rejected": 0,
       "round": 8
+    },
+    {
+      "accepted": 4,
+      "candidates": 4,
+      "rejected": 0,
+      "round": 9
     }
   ],
   "schema": "lean-scripture-gate4-loop-v1"

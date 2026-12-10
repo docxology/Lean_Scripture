@@ -249,11 +249,15 @@ claims:
 - claim_id: prop:gbmdl-blocker
   kind: citation
   value: prop:gbmdl-blocker
-  source: 'docs/manuscript/05_executable_law.md: proposition (Why full syntactic cut elimination remains open); Lean: SDer, Scripture.Vedic.GbMDLSatVariant, T, deriv_iff, four_not_invertible'
+  source: 'docs/manuscript/05_executable_law.md: proposition (Why full syntactic cut elimination remains open); Lean: NoCopy, SDer, SatStep, Scripture.Vedic.GbMDLCutElim, Scripture.Vedic.GbMDLSatVariant, deriv_iff, four_not_invertible, satStep_semantic'
 - claim_id: thm:gbmdl-sat
   kind: citation
   value: thm:gbmdl-sat
-  source: 'docs/manuscript/05_executable_law.md: theorem (The saturated variant is derivability-equivalent); Lean: D₂, NoCopy, SDer, SDer.sound, Scripture.Vedic.GbMDLSatVariant, T, deriv_iff, sfour_st_clash, smon_d1_clash, smon_mon_clash'
+  source: 'docs/manuscript/05_executable_law.md: theorem (The saturated variant is derivability-equivalent); Lean: D₂, NoCopy, SDer, SDer.sound, SatStep, Scripture.Vedic.GbMDLCutElim, Scripture.Vedic.GbMDLSatVariant, T, deriv_iff, impImp_reduce, sfour_st_clash, smon_d1_clash, smon_mon_clash'
+- claim_id: thm:gbmdl-cutelim
+  kind: citation
+  value: thm:gbmdl-cutelim
+  source: 'docs/manuscript/05_executable_law.md: theorem (The saturated rank step closes for all ranks); Lean: NoCopy, SatStep, Scripture.Vedic.GbMDLCutElim, T, ax, botL, gderiv_of_deriv, gderiv_of_saturated, impImp_reduce, satStep_semantic, sder_crk_zero, sfour_st_clash, tder_crk_zero'
 - claim_id: def:lpr
   kind: citation
   value: def:lpr
