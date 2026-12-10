@@ -51,13 +51,13 @@ def test_two_strand_corpus_saturates_the_cut() -> None:
 def test_verify_rejects_tampered_decomposition() -> None:
     cert = _toy_cert()
     short = mc.Cert(cert.name, cert.kind, cert.label, cert.chains, cert.edges,
-                    cert.source, cert.target, cert.paths, cert.cut[:1])
+                    cert.source, cert.target, cert.paths, cert.cut[:1], cert.seen)
     with pytest.raises(cf.DecompositionError, match="disagree"):
         cf.verify(short)
     dup = [list(p) for p in cert.paths]
     dup[1] = list(dup[0])                     # both routes now share every interior vertex
     overlap = mc.Cert(cert.name, cert.kind, cert.label, cert.chains, cert.edges,
-                      cert.source, cert.target, dup, cert.cut)
+                      cert.source, cert.target, dup, cert.cut, cert.seen)
     with pytest.raises(cf.DecompositionError, match="interior"):
         cf.verify(overlap)
 
