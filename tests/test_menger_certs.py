@@ -99,7 +99,7 @@ def test_lean_rendering_and_held_graphs() -> None:
     certs, skipped = mc.all_certs(chains)
     text = mc.lean_module(certs, skipped)
     assert "import Scripture.Core.Provenance.Menger" in text
-    assert "not certified here: `corpus`" in text            # > MAX_LEAN_VERTICES
+    assert "kernel-certified separately, in `Scripture.Islamic.Generated.CorpusFlow`" in text  # > MAX_LEAN_VERTICES
     assert "theorem corroboration_numbers" in text and "_exact (fam : List Chain)" in text
     n10 = next(c for c in certs if c.name == "narrator_10")
     block = mc.lean_cert(n10)
