@@ -4,6 +4,39 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.15] — 2026-12-10
+
+The `SatStep` link is characterized exactly, the local route is refuted, and
+the syntactic endgame is rerouted through the subformula-closure invariant.
+
+### Added
+
+- **The `SatStep` characterization** (`Scripture.Vedic.GbMDLSatStep`, 1044
+  lines, kernel-checked, no sorries): `satStep_syntactic` proves that
+  `SatStep` at every rank is *equivalent to cut elimination* for the
+  saturated fragment (`satStep_zero_iff` — even the rank-zero instance is
+  cut elimination), so no cheaper discharge exists; and the local
+  single-formula invariant is kernel-refuted (`local_sat_preservation_false`
+  with the `refL` countermodels) — the naive route is provably closed.
+- **The corrected invariant `SatCl`**: closure over the cut formula's whole
+  subformula set (`satCl_merge_iff`: a retained cut is `SatCl` exactly when
+  both premises avoid `sub a`). Every principal clash's retained cuts are
+  `SatCl`-closed (seven `*_satCl` theorems), and the induction delivers
+  `SatClStep` with the syntactic endgame
+  `gderiv_cut_elimination_of_satClStep` — no semantic lemma cited;
+  `satClStep_of_satStep` (no loss) and `satClStep_iff_cutfree`.
+- **New figure** `fig:elim-pipeline`: the syntactic cut-elimination
+  architecture as a presence-gated pipeline (deep embedding → reification →
+  saturation → all-ranks case matrix → cut-free endgame), with the `SatStep`
+  link drawn on the export's state; the cut-obstruction figure's open panel
+  is now outcome-conditional.
+
+### Changed
+
+- Manuscript section 05 gains the `thm:gbmdl-satcl` formalism and its
+  cut-elimination prose is rewritten to the characterized state; roadmap
+  rows (09), TODO and HANDOFF updated. Version 0.2.15.
+
 ## [0.2.14] — 2026-12-10
 
 The saturated variant's full rank-step case matrix is proved for all ranks;
@@ -220,6 +253,7 @@ Revision-loop round 6 and a coverage map of the library.
   MMK 1.1's eight negations as one conjunction over conditions. All ten
   candidates across six rounds converged.
 - **`fig:coverage-matrix`** (`coverage_matrix.png`): every authored theorem
+
   counted by its top-level namespace and its audit layer — the coverage map
   of the library, in the statistics section.
 
