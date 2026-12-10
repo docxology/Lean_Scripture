@@ -370,12 +370,11 @@ def lean_module(certs: list[Cert], skipped: dict[int, str]) -> str:
     names = ", ".join(f"{c.name}.family.length" for c in shown)
     ks = ", ".join(str(c.k) for c in shown)
     corpus_line = "\n".join(
-        f"* not certified here: `{c.name}` ({len(c.vertices)} vertices, {len(c.edges)} edges). "
-        f"Validity, disjointness and bounds are now checkable by explicit membership inversion, "
-        f"and the cut is checkable by `checkCutBy` against an explicit reach witness with the "
-        f"boolean `List.all` closure (flat in the edge count) - but that check still exhausts the "
-        f"elaborator's recursion budget on the 231-edge membership list, so its value ({c.k}) "
-        f"remains computed in Python only (`data/stats/menger.json`)."
+        f"* `{c.name}` ({len(c.vertices)} vertices, {len(c.edges)} edges): its whole-graph value is "
+        f"kernel-certified separately, in `Scripture.Islamic.Generated.CorpusFlow`, by checked flow "
+        f"decomposition with explicit witness lists (its family is too large for this module's "
+        f"blind-closure certificates, and the reach-witness checker's cut check still exhausts the "
+        f"elaborator on the 231-edge membership list)."
         for c in held)
     top = max(shown, key=lambda c: (len(c.vertices), c.name))
 

@@ -20,7 +20,7 @@
   pointer: "Vedic.GbMDL"
 - title: "Exact corroboration certificates on real isnad data"
   badge: kernel-certified
-  claim: "{certs} kernel-checked Menger certificates reconstructed from {chains} sanad chains of the Multi-IsnadSet corpus. The whole-corpus value (13) is computed in Python only: its cut now reduces to a flat reach-witness check, but that check still exhausts the elaborator budget on the 231-edge membership list."
+  claim: "{certs} kernel-checked Menger certificates reconstructed from {chains} sanad chains of the Multi-IsnadSet corpus; the whole-corpus value certified by checked flow decomposition (CorpusFlow.lean), with the reach-witness checker now upgraded to a flat boolean closure."
   pointer: "Islamic.Generated.IsnadCerts"
 - title: "The eschaton without a sorry"
   badge: kernel-checked
