@@ -9,15 +9,15 @@
       "verified_items": 18
     },
     "corpus_units": 17,
-    "formalization_map_claims": 281,
+    "formalization_map_claims": 306,
     "gates": {
-      "declarations_audited": 15309,
-      "gate0_registered_modules": 116
+      "declarations_audited": 15490,
+      "gate0_registered_modules": 118
     },
     "lean": {
       "examples": 81,
-      "lean_files": 120,
-      "lean_lines": 31531,
+      "lean_files": 122,
+      "lean_lines": 32700,
       "per_layer": {
         "0": {
           "examples": 5,
@@ -39,9 +39,9 @@
         },
         "3": {
           "examples": 5,
-          "lines": 8307,
-          "modules": 23,
-          "theorems": 552
+          "lines": 9470,
+          "modules": 25,
+          "theorems": 596
         },
         "4": {
           "examples": 46,
@@ -50,8 +50,8 @@
           "theorems": 526
         }
       },
-      "registered_modules": 116,
-      "theorems": 1550
+      "registered_modules": 118,
+      "theorems": 1606
     },
     "ledger": {
       "axiom_usage": {
