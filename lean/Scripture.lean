@@ -64,6 +64,7 @@ import Scripture.Vedic.LKuInter
 import Scripture.Vedic.LKuCompleteness
 import Scripture.Vedic.LPrCompleteness
 import Scripture.Vedic.GbMDLSatVariant
+import Scripture.Vedic.GbMDLCutElim
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE

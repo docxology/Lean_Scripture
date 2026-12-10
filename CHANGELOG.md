@@ -4,6 +4,39 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.14] — 2026-12-10
+
+The saturated variant's full rank-step case matrix is proved for all ranks;
+one syntactic link (`SatStep`) remains, isolated and supplied semantically.
+
+### Added
+
+- **The GbMDL saturated rank-step assembly** (`Scripture.Vedic.GbMDLCutElim`,
+  1225 lines, kernel-checked, no sorries): the full heterogeneous case matrix
+  `cutElim_all : ∀ k, CutElim k` — `ax`/`botL` outright, imp/imp by two
+  retained subformula cuts (`impImp_reduce`), `4`/`T` through the variant's
+  `sfour_st_clash` (`4`/`4` is not a principal pair in the non-cumulative
+  calculus), the five obligation clashes at the merged boxed context, every
+  non-principal pair by permutation, nested cuts with a retained cut; the
+  saturated rank-zero base `sder_crk_zero`; and the endgame transports
+  `gderiv_of_saturated` / `gderiv_of_deriv` (every derivable GbMDL sequent
+  has a cut-free derivation), unconditional through the semantic
+  `satStep_semantic`. The syntactic `SatStep` lemma — `NoCopy`-preservation
+  of the retained subformula cuts — is stated, isolated and documented as
+  the one remaining link.
+- **Gate 4 round 9**: four fresh candidates (jubilee calendar identity,
+  gāyatrī prosody recurrences, Barbara with an explicit countermodel,
+  additive gematria laws), all anchors verified against the pinned shards,
+  all four accepted by the gate — 18 records over 9 rounds, all converged.
+
+### Changed
+
+- The cut-obstruction figure now shows five proved groups (including the
+  saturated route and the all-ranks case matrix) and the open panel points
+  at `SatStep` rather than the built route; manuscript section 05 gains the
+  `thm:gbmdl-cutelim` formalism and its prose is rewritten; roadmap rows
+  (09), TODO and HANDOFF updated. Version 0.2.14.
+
 ## [0.2.13] — 2026-12-10
 
 Both Mīmāṃsā completeness converses are closed, and the saturated-variant
