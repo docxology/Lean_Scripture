@@ -20,21 +20,21 @@ S, T = 1, 99
 def test_bottleneck_caps_corroboration_at_one() -> None:
     # five chains all pass through narrator 4 (the hadith of intentions shape)
     edges = mc.edges_of([(S, 2, 3, 4, x, T) for x in (5, 6, 7, 8, 9)])
-    paths, cut = mc.max_disjoint(edges, S, T)
+    paths, cut, _reach = mc.max_disjoint(edges, S, T)
     assert len(paths) == 1 and cut in ([2], [3], [4])
     assert mc.separates(edges, cut, S, T) and not mc.separates(edges, [], S, T)
 
 
 def test_aziz_diamond_with_cross_edge() -> None:
     edges = [(S, 2), (2, T), (S, 3), (3, T), (2, 3)]
-    paths, cut = mc.max_disjoint(edges, S, T)
+    paths, cut, _reach = mc.max_disjoint(edges, S, T)
     assert paths == [[S, 2, T], [S, 3, T]] and cut == [2, 3]
 
 
 def test_augmenting_path_needs_cancellation() -> None:
     # BFS first routes s→2→4→t; the second path must reroute 2 through 5
     edges = [(S, 2), (S, 3), (2, 4), (2, 5), (3, 4), (4, T), (5, T)]
-    paths, cut = mc.max_disjoint(edges, S, T)
+    paths, cut, _reach = mc.max_disjoint(edges, S, T)
     assert len(paths) == 2 == len(cut)
     interiors = [set(p[1:-1]) for p in paths]
     assert not interiors[0] & interiors[1]
@@ -45,7 +45,7 @@ def test_augmenting_path_needs_cancellation() -> None:
 def test_adjacent_and_unreachable() -> None:
     with pytest.raises(mc.IsnadError, match="adjacent"):
         mc.max_disjoint([(S, T), (S, 2), (2, T)], S, T)
-    assert mc.max_disjoint([(S, 2), (3, T)], S, T) == ([], [])
+    assert mc.max_disjoint([(S, 2), (3, T)], S, T) == ([], [], [S, 2])
 
 
 def test_parsing_and_refs() -> None:
