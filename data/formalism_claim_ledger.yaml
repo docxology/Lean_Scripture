@@ -261,7 +261,7 @@ claims:
 - claim_id: thm:lku-sound
   kind: citation
   value: thm:lku-sound
-  source: 'docs/manuscript/05_executable_law.md: theorem (LKu⁺ is sound); Lean: Scripture.Vedic.LKu.soundness, ak8_valid'
+  source: 'docs/manuscript/05_executable_law.md: theorem (LKu⁺ is sound); Lean: Scripture.Vedic.LKu.soundness, Scripture.Vedic.LKuCompleteness.completeness, ak8_valid'
 - claim_id: thm:scott
   kind: citation
   value: thm:scott
