@@ -41,8 +41,8 @@ corpus_flow:
   grade: mashhur
   vertices: '106'
 decl:
-  audited: 15,835
-  authored: 6,624
+  audited: 16,017
+  authored: 6,665
   axiom_free_rank:
     first:
       layer: '0'
@@ -51,7 +51,7 @@ decl:
       theorems: '39'
     rest_layers: 1, 2 and 3
     rest_max: 30.9%
-    rest_min: 9.5%
+    rest_min: 9.2%
     second:
       layer: '4'
       n: '179'
@@ -59,20 +59,20 @@ decl:
       theorems: '526'
   axiom_profile:
     choice:
-      n: '509'
-      pct: 30.1%
+      n: '516'
+      pct: 29.9%
     none:
-      n: '370'
-      pct: 21.9%
+      n: '371'
+      pct: 21.5%
     premise:
       n: '2'
       pct: 0.1%
     propext:
-      n: '448'
+      n: '458'
       pct: 26.5%
     quot:
-      n: '364'
-      pct: 21.5%
+      n: '380'
+      pct: 22.0%
     sorry:
       n: '0'
       pct: 0.0%
@@ -93,26 +93,26 @@ decl:
       proof_median: '52'
       theorems: '68'
     l3:
-      axiom_free: '66'
-      axiom_free_pct: 9.5%
-      proof_median: '118'
-      theorems: '694'
+      axiom_free: '67'
+      axiom_free_pct: 9.2%
+      proof_median: '126'
+      theorems: '728'
     l4:
       axiom_free: '179'
       axiom_free_pct: 34.0%
       proof_median: '110.5'
       theorems: '526'
   constructors: '840'
-  definitions: 3,772
-  generated: 9,211
+  definitions: 3,779
+  generated: 9,352
   inductives: '318'
   proof_size:
     max: 41,219
-    median: '109'
+    median: '110'
     q1: '57'
-    q3: '221'
-  spearman: '0.331'
-  theorems: 1,693
+    q3: '227'
+  spearman: '0.343'
+  theorems: 1,727
 dom:
   af:
     acyclic: '25'
@@ -347,7 +347,7 @@ dom:
     hexagrams: '64'
     reversal_symmetric: '8'
 fmap:
-  claims: '317'
+  claims: '325'
 gate4:
   accepted:
     Words: Six
@@ -380,15 +380,15 @@ gate4:
     n: '8'
     words: eight
 lean:
-  declarations: 15,835
-  declarations_raw: '15835'
+  declarations: 16,017
+  declarations_raw: '16017'
   examples: '81'
-  files: '124'
-  lines: 33,974
+  files: '125'
+  lines: 35,202
   modules:
-    Words: '120'
-    n: '120'
-    words: '120'
+    Words: '121'
+    n: '121'
+    words: '121'
   per_layer:
     l0:
       lines: '974'
@@ -403,14 +403,14 @@ lean:
       modules: '9'
       theorems: '68'
     l3:
-      lines: 10,738
-      modules: '27'
-      theorems: '671'
+      lines: 11,963
+      modules: '28'
+      theorems: '705'
     l4:
       lines: 7,101
       modules: '53'
       theorems: '526'
-  theorems: 1,693
+  theorems: 1,727
 ledger:
   choice: '224'
   entries: '527'
@@ -456,18 +456,18 @@ llm:
     words: two
 loop:
   accepted:
-    Words: Thirteen
-    n: '13'
-    words: thirteen
+    Words: Seventeen
+    n: '17'
+    words: seventeen
   candidates:
-    Words: Fourteen
-    n: '14'
-    words: fourteen
+    Words: Eighteen
+    n: '18'
+    words: eighteen
   rejected:
     Words: One
     n: '1'
     words: one
-  rounds: '8'
+  rounds: '9'
 menger:
   certificates: '33'
   corpus:

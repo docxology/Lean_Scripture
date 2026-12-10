@@ -2565,14 +2565,16 @@ CUT_FAMILY = "Scripture.Vedic.GbMDL"
 # structural lemmas). A chip whose names are absent is drawn in the neutral "not in
 # export" state instead of asserting a result the data does not hold.
 CUT_PROVED = [
-    ("Rank-zero base", "the cut is eliminated outright on atoms and ⊥",
-     ["gderiv_multicut_rank_zero", "tder_multicut_rank_zero"]),
+    ("Rank-zero base", "atoms and ⊥ cut outright, on both derivation types and the saturated mirror",
+     ["gderiv_multicut_rank_zero", "tder_multicut_rank_zero", "sder_crk_zero"]),
     ("The 4/4 principal clash", "the boxed 4-premise clash reduces and finishes",
      ["four_four_reduces", "fourFourReduce", "fourFourFinish"]),
-    ("Obligation principal clashes", "Mon, D₁ and D₂: every clash reduces to cuts on the immediate subformulas",
-     ["mon_mon_clash", "mon_d1_clash", "mon_d2_clash_of_mem", "mon_d2_clash_of_second_eq", "mon_d2_clash_of_eq"]),
-    ("Rank-step assembly", "from CutElim k, every rank ≤ k descends",
-     ["step_of_cutElim", "gderiv_of_cutElim", "gderiv_cut_elimination_of_cutElim"]),
+    ("Obligation principal clashes", "Mon, D₁, D₂: every clash reduces to subformula cuts, in both calculi",
+     ["mon_mon_clash", "mon_d1_clash", "mon_d2_clash_of_mem", "mon_d2_clash_of_second_eq", "mon_d2_clash_of_eq", "smon_mon_clash", "smon_d1_clash", "smon_d2_clash_of_eq", "sfour_st_clash"]),
+    ("The saturated route", "derivability-equivalent (deriv_iff) and sound; imp/imp reduces to retained cuts",
+     ["deriv_iff", "impImp_reduce"]),
+    ("Rank-step assembly", "the case matrix closes for all k (cutElim_all)",
+     ["step_of_cutElim", "gderiv_of_cutElim", "cutElim_all"]),
 ]
 CUT_REFUTED = [
     ("Principal copying", "Left rules copy their principal into the premisses, so the permutative cut "
@@ -2584,21 +2586,21 @@ CUT_REFUTED = [
      ["four_context_box_not_invertible", "box_context_erasure_false"],
      "The inversion failure above, as a missing commutation lemma of the rank step."),
 ]
-CUT_OPEN = ("Saturated variant after Lellmann–Pattinson",
-            "A calculus whose principal formulas are not copied into the premisses: the permutative "
-            "rank step then needs no strengthening.",
-            ["CutElim", "cutElim_zero"])
+CUT_OPEN = ("The SatStep link",
+            "NoCopy-preservation of the retained subformula cuts: the reduct must re-enter the "
+            "saturated fragment. Supplied semantically (satStep_semantic); the syntactic lemma is open.",
+            ["SatStep", "satStep_semantic"])
 
 
 def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
     """Where the syntactic cut-elimination argument closes, where the kernel refutes it, and what is open.
 
     Three panels read the GbMDL cut record from the declaration export: the proved
-    territory (the rank-zero base on both derivation types, the 4/4 principal clash,
-    the obligation principal clashes, the rank-step assembly), the two commutation
-    principles the rank step still needs and that the kernel refutes, and the open
-    saturated-variant route. Every chip is gated on its declarations and every count
-    is measured from ``data/stats/declarations.jsonl``.
+    territory (the rank-zero bases, the principal clashes in both calculi, the saturated
+    route built and its case matrix closed for all k), the two commutation principles the
+    cumulative rank step needs and that the kernel refutes, and the one syntactic link
+    still open — the SatStep NoCopy-preservation, supplied semantically. Every chip is
+    gated on its declarations and every count is measured from ``data/stats/declarations.jsonl``.
     """
     family = [d for d in decls if d["module"].startswith(CUT_FAMILY) and not d.get("generated")]
     names_in = {d["name"].rsplit(".", 1)[-1] for d in family}
@@ -2627,7 +2629,7 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
             fontsize=10, fontweight="bold", color=INK, va="center")
     ax.text(0.05, H - 0.40, f"{n_proved} of {len(CUT_PROVED)} proved groups kernel-checked · "
             f"{n_ref} of {len(CUT_REFUTED)} closing principles kernel-refuted · "
-            "the saturated variant the open route",
+            "the saturated variant built, one syntactic link open",
             fontsize=7.0, color=INK2, va="center")
 
     xs, ws = [0.05, 3.16, 5.19], [2.80, 1.72, 2.06]
@@ -2668,8 +2670,8 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
                     fontfamily="DejaVu Sans Mono", linespacing=1.25)
 
     # --- panel 1: the proved territory
-    heading(0, "KERNEL-CHECKED", "the rank step is assembled from complete parts", SERIES[5])
-    heights = [0.58, 0.58, 0.84, 0.70]
+    heading(0, "KERNEL-CHECKED", "the rank step is assembled — and closes for all k in the saturated variant", SERIES[5])
+    heights = [0.52, 0.50, 0.56, 0.56, 0.56]
     gap = (top - bottom - sum(heights)) / (len(heights) - 1)
     y = top
     for (title, note, names, ok), h in zip(proved, heights):
@@ -2690,7 +2692,7 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
         y -= gap
 
     # --- panel 3: the open route, dashed for a reason
-    heading(2, "OPEN ROUTE", "one calculus, not yet mechanized here", INK2)
+    heading(2, "OPEN LINK", "one syntactic lemma, stated and isolated", INK2)
     _box(ax, xs[2], bottom, ws[2], top - bottom, facecolor=SURFACE, edgecolor=BASELINE, lw=0.7,
          dashed=True, rounding=0.06)
     ox = xs[2] + 0.09
@@ -2702,20 +2704,20 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
     ax.text(ox, top - 0.62, textwrap.fill(CUT_OPEN[1], 38), fontsize=5.15, color=INK2,
             va="top", linespacing=1.32)
     ax.plot([ox, xs[2] + ws[2] - 0.09], [top - 1.02, top - 1.02], color=GRID, linewidth=0.6)
-    ax.text(ox, top - 1.10, "the criteria it changes", fontsize=5.0, color=INK2, va="top")
-    for k, line in enumerate(["principal formulas stay out of the premisses",
-                             "every rule is invertible by construction",
-                             "no strengthening in the permutative step"]):
+    ax.text(ox, top - 1.10, "what the link needs", fontsize=5.0, color=INK2, va="top")
+    for k, line in enumerate(["retained cuts must not copy principals into rule tails",
+                              "the reduct must re-enter the NoCopy (saturated) fragment",
+                              "supplied semantically: satStep_semantic closes the endgame"]):
         yy = top - 1.28 - k * 0.17
         ax.plot([ox + 0.02], [yy], marker="o", markersize=1.6, color=INK2)
         ax.text(ox + 0.10, yy, textwrap.fill(line, 52), fontsize=5.0, color=INK2, va="center")
-    ax.text(ox, bottom + 0.42, "target of the rank step: CutElim k, k ≥ 1", fontsize=5.0,
+    ax.text(ox, bottom + 0.42, "the syntactic iteration needs: SatStep (NoCopy-preservation)", fontsize=5.0,
             color=INK2, va="center")
-    if "cutElim_zero" in names_in:
-        ax.text(ox, bottom + 0.26, "proved so far: cutElim_zero (the rank-zero instance)",
+    if "cutElim_all" in names_in:
+        ax.text(ox, bottom + 0.26, "proved so far: cutElim_all — the case matrix closes for all k",
                 fontsize=5.0, color=INK2, va="center")
     if not all(n in names_in for n in CUT_OPEN[2]):
-        ax.text(ox, bottom + 0.10, "— CutElim not in this export", fontsize=4.8, color=INK2, va="center")
+        ax.text(ox, bottom + 0.10, "— SatStep not in this export", fontsize=4.8, color=INK2, va="center")
 
     # --- connectors: proved → needs → refuted → so → the variant
     _arrow(ax, xs[0] + ws[0] + 0.02, 2.06, xs[1] - 0.02, 2.06, color=INK2, lw=0.8)
