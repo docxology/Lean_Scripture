@@ -17,10 +17,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- The whole-corpus bundle's certification stays open: its family's
+- The whole-corpus bundle's certification stays open: its family's and edges'
   decidable-instance chains exceed the elaborator's recursion budget even with a
-  raised `maxRecDepth`, so its value (13) remains computed in Python only. The
-  novel-findings card states this honestly.
+  raised `maxRecDepth`. `checkCutBy` was rewritten to a boolean `List.all` closure
+  (flat in the edge count, with a kernel-checked bridge from the witness form), and
+  validity/disjointness/bounds are now checkable by explicit membership inversion -
+  the remaining wall is the 231-element cut-membership elaboration itself, so the
+  value (13) remains computed in Python only. The novel-findings card states this.
 
 ## [0.2.10] — 2026-12-09
 

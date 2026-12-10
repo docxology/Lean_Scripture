@@ -88,7 +88,7 @@ and fails on any difference.
 | L2 | All | Weak Menger duality: disjoint chains ≤ any hitting set | `disjoint_le_cut` | [`lean/Scripture/Core/Provenance/Corroboration.lean:48`](../lean/Scripture/Core/Provenance/Corroboration.lean#L48) |
 | L2 | Islamic | A shared bottleneck narrator caps corroboration at 1 | `bottleneck` | [`lean/Scripture/Core/Provenance/Corroboration.lean:71`](../lean/Scripture/Core/Provenance/Corroboration.lean#L71) |
 | L2 | All | The reachability cut checker is sound | `cut_sound` | [`lean/Scripture/Core/Provenance/Menger.lean:200`](../lean/Scripture/Core/Provenance/Menger.lean#L200) |
-| L2 | All | An exact Menger certificate bounds every disjoint chain family | `maximal` | [`lean/Scripture/Core/Provenance/Menger.lean:300`](../lean/Scripture/Core/Provenance/Menger.lean#L300) |
+| L2 | All | An exact Menger certificate bounds every disjoint chain family | `maximal` | [`lean/Scripture/Core/Provenance/Menger.lean:305`](../lean/Scripture/Core/Provenance/Menger.lean#L305) |
 | L2 | Islamic | 33 exact corroboration certificates on a real isnād dataset, checked by the kernel | `corroboration_numbers` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:592`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L592) |
 | L2 | Islamic | The largest certified bundle (11 chains) has exactly 6 independent routes | `narrator_20001_exact` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:596`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L596) |
 | L2 | Islamic | Two chains of bukhari:427 meet at one companion: corroboration exactly 1 | `hadith_bukhari_427` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:53`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L53) |

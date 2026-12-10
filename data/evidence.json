@@ -17,7 +17,7 @@
     "lean": {
       "examples": 81,
       "lean_files": 117,
-      "lean_lines": 30028,
+      "lean_lines": 30033,
       "per_layer": {
         "0": {
           "examples": 5,
@@ -33,7 +33,7 @@
         },
         "2": {
           "examples": 5,
-          "lines": 9418,
+          "lines": 9423,
           "modules": 9,
           "theorems": 68
         },
@@ -211,7 +211,7 @@
   },
   "python": {
     "coverage_percent": 97.0,
-    "tests_passed": 245
+    "tests_passed": 255
   },
   "schema": "lean-scripture-evidence-v1"
 }
