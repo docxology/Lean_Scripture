@@ -4,6 +4,43 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.12] — 2026-12-10
+
+LKu⁺ completeness is proved end to end; GbMDL's rank step advances to the
+assembly, with both candidate closing principles kernel-refuted.
+
+### Added
+
+- **LKu⁺ completeness** (`Scripture.Vedic.LKuCompleteness`, kernel-checked,
+  no sorries): all eight frame conditions transfer to the URel-generated
+  submodel (`classFrame_upO` … `classFrame_nonE`, assembling with
+  `LKuInter.classFrame_inter` into `classFrame_LKuFrame`), the truth lemma
+  `Sat (classFrame w0) (canonVal w0) φ w ↔ w.val.set φ` is proved by
+  induction on `φ` via `class_reflects` and `URel_class_universal`, and
+  `completeness` (`Valid φ → Deriv φ`) closes the chain. LPr⁺'s converse
+  remains documented open.
+- **`GbMDLCutRank`** (46 declarations over the shared `GbMDL` namespace): the
+  TDer-reified rank-zero base closes (`tder_crk_zero`,
+  `tder_multicut_rank_zero`) and all obligation-rule principal clashes reduce
+  (`mon_mon_clash`, `mon_d1_clash`, three D2 configurations). The rank-step
+  assembly is delivered conditionally (`step_of_cutElim`,
+  `gderiv_of_cutElim`); both candidate closing principles — principal
+  copying and boxed-context erasure — are kernel-refuted
+  (`principal_copy_blocks`, `tder_strengthening_false`,
+  `box_context_erasure_false`), so the naive permutation induction provably
+  cannot close, and the Lellmann–Pattinson saturated-variant route remains
+  the documented path.
+- The deontic figure gains a "Syntactic cut · the 4/4 case" panel; the
+  canonical-frame and canonical-model figures show all eight conditions
+  closed on the generated submodel and the completeness chain fully solid.
+- Cover and the three graphical abstracts redesigned (three-tier cover
+  header, tiled theorem mosaic with layer bands, per-tradition layer-mix
+  glyphs, print-size refinements).
+
+### Changed
+
+- Manuscript section 05's completeness-path section rewritten to the closed
+  state; roadmap rows (09), TODO and HANDOFF updated.
 ## [0.2.11] — 2026-12-10
 
 The `inter` condition closes; GbMDL's rank step gets its kernel-checked

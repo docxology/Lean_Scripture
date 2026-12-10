@@ -352,38 +352,46 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
     ax.axis("off")
-    # --- hero stats: the largest type on the cover, all computed
+    # --- hero stats: three type sizes, a rule, and a computed version
     m = evidence["measured"]
     thm_n = sum(len(v) for v in by_trad.values())
-    ax.text(0.05, H - 0.15, f"{thm_n:,} authored theorems · {m['lean']['registered_modules']} modules · "
-            f"{m['gates']['declarations_audited']:,} declarations kernel-audited", fontsize=9.2, color=INK,
-            fontweight="bold", va="center")
     try:
         version = next(l.split(":", 1)[1].strip() for l in (root / "CITATION.cff").read_text(encoding="utf-8").splitlines()
                        if l.startswith("version:"))
     except StopIteration:
         version = ""
-    ax.text(0.05, H - 0.27, f"The five-layer proof archive across twelve scriptural traditions · v{version}",
-            fontsize=7.2, color=INK2, va="center")
+    ax.add_patch(Rectangle((0.05, H - 0.095), 0.30, 0.032, facecolor=SERIES[0], edgecolor="none"))
+    ax.text(0.05, H - 0.15, "LEAN SCRIPTURE · THE FIVE-LAYER PROOF ARCHIVE", fontsize=6.2,
+            color=INK, fontweight="bold", va="center")
+    ax.text(0.05, H - 0.29, f"{thm_n:,} theorems · {m['lean']['registered_modules']} modules · "
+            f"{m['gates']['declarations_audited']:,} declarations kernel-audited", fontsize=11.2,
+            color=INK, fontweight="bold", va="center")
+    ax.text(0.05, H - 0.385, "One square per authored theorem, coloured by the strongest axiom it uses",
+            fontsize=7.0, color=INK2, va="center")
+    if version:
+        ax.text(W - 0.05, H - 0.385, f"v{version}", fontsize=7.0, color=INK2, ha="right", va="center")
+    ax.plot([0.05, W - 0.05], [H - 0.46, H - 0.46], color=GRID, linewidth=0.6)
 
-    # --- hero band 2: the novel findings, one line with certification badges (from the findings data)
+    # --- hero band 2: the novel findings on a fixed three-column grid, with a badge key
     findings_path = root / "data" / "novel_findings.yaml"
+    find_bottom = H - 0.50
     if findings_path.exists():
         import yaml as _yaml
         mis = json.loads((root / "data" / "stats" / "mis.json").read_text(encoding="utf-8"))
         fmt = {"certs": str(mis.get("in_lean", 0)), "chains": f"{mis.get('dataset', {}).get('chains', 0):,}"}
         finds = _yaml.safe_load(findings_path.read_text(encoding="utf-8"))
         badges = {"kernel-checked": "#0f4a96", "counterexample": SERIES[7], "kernel-certified": SERIES[1]}
-        fx, fy, step_y = 0.05, H - 0.415, 0.115
-        for f in finds:
+        cols, fy0, step_y = 3, H - 0.56, 0.105
+        col_w = (W - 0.1) / cols
+        for i, f in enumerate(finds):
             dot = badges.get(f["badge"], INK2)
             label = f["title"].format(**fmt)
-            seg_w = 0.115 + 0.041 * len(label)
-            if fx + seg_w > W - 0.08:
-                fx, fy = 0.05, fy - step_y
-            ax.add_patch(Rectangle((fx, fy - 0.02), 0.055, 0.055, facecolor=dot, edgecolor="none"))
-            ax.text(fx + 0.085, fy + 0.008, label, fontsize=4.9, color=INK, va="center")
-            fx += seg_w
+            fx = 0.05 + (i % cols) * col_w
+            fy = fy0 - (i // cols) * step_y
+            ax.add_patch(Rectangle((fx, fy - 0.018), 0.05, 0.05, facecolor=dot, edgecolor="none"))
+            ax.text(fx + 0.075, fy + 0.007, label, fontsize=4.9 if len(label) <= 58 else 4.7,
+                    color=INK, va="center")
+        find_bottom = fy0 - (math.ceil(len(finds) / cols) - 1) * step_y - 0.02
 
     openings = []
     for r, t in corpus_openings(root):
@@ -396,7 +404,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     cols = 3 if len(openings) > 12 else 2
     col_w = (W - 0.1) / cols
     rows_n = math.ceil(len(openings) / cols)
-    top = H - 0.72
+    top = min(H - 0.78, find_bottom - 0.08)
     line_h = min(0.2, 2.1 / max(rows_n, 1))
     pts = 5.6 if cols == 2 else 5.0
     label_w = 0.86 if cols == 2 else 0.78
@@ -412,65 +420,76 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
             ax.add_artist(box)
     sep = top - rows_n * line_h - 0.06
     ax.add_patch(Rectangle((-0.06, sep - 0.03), W + 0.12, top - sep + 0.09, facecolor=PAGE, edgecolor="none", zorder=-2))
+    ax.text(0.05, top + 0.045, "OPENINGS OF THE CORPORA", fontsize=4.6, color=INK2,
+            fontweight="bold", va="center")
 
     # --- band 2: the theorem mosaic, one square per authored theorem, filled to the band
-    base, band_top = 0.62, sep - 0.14
+    base, band_top = 0.64, sep - 0.16
     gap = 0.16
     labels = [TRADITION_LABEL.get(t, t) for t in order]
-    min_w = [0.068 * len(lab) * 0.62 + 0.05 for lab in labels]
+    min_w = [0.072 * len(lab) * 0.62 + 0.05 for lab in labels]
     cell, rows_per_col = _mosaic_geometry([len(by_trad[t]) for t in order], W - 0.1, band_top - base, gap, min_w)
     widths = [math.ceil(len(by_trad[t]) / rows_per_col) * cell for t in order]
     while sum(max(w, m) for w, m in zip(widths, min_w)) + gap * (len(order) - 1) > W - 0.1:
         gap *= 0.8
         min_w = [m * 0.85 for m in min_w]
     slots = [max(w, m) for w, m in zip(widths, min_w)]
-    label_pts = 5.3 if len(order) <= 10 else 4.4
+    label_pts = 5.3 if len(order) <= 10 else 4.8
     x = (W - (sum(slots) + gap * (len(order) - 1))) / 2
     for t, bw, slot, lab in zip(order, widths, slots, labels):
         items = sorted(by_trad[t])
         bx = x + (slot - bw) / 2
-        for k, (layer, prof, _) in enumerate(items):
-            cx, cy = bx + (k // rows_per_col) * cell, base + (k % rows_per_col) * cell
-            ax.add_patch(FancyBboxPatch((cx, cy), cell * 0.82, cell * 0.82, boxstyle="round,pad=0,rounding_size=0.035",
-                                        facecolor=PROFILE_COLORS[PROFILE_ORDER[prof]], edgecolor="none"))
-        runs: list[list[int]] = []
+        # layer bands behind the tiles: the white gaps between squares take the layer's tint,
+        # so a tradition's layer runs read as bands without a second chart
+        col_rows: dict[int, list[tuple[int, int]]] = defaultdict(list)
         for k, (layer, _, _) in enumerate(items):
-            colk = k // rows_per_col
-            if not runs or runs[-1][0] != layer:
-                runs.append([layer, colk, colk])
-            runs[-1][2] = colk
-        for layer, c0, c1 in runs:
-            ax.plot([bx + c0 * cell, bx + (c1 + 1) * cell - cell * 0.18], [base - 0.05] * 2, color=SERIES[layer],
-                    linewidth=1.5, solid_capstyle="butt")
-        ax.text(x + slot / 2, base - 0.11, lab, ha="center", va="top", fontsize=label_pts, color=INK, fontweight="bold")
-        ax.text(x + slot / 2, base - 0.24, f"{len(items):,}", ha="center", va="top", fontsize=6, color=INK,
-                fontweight="bold")
+            col_rows[k // rows_per_col].append((k % rows_per_col, layer))
+        for colk, rows_ in col_rows.items():
+            start = 0
+            for j in range(1, len(rows_) + 1):
+                if j == len(rows_) or rows_[j][1] != rows_[start][1]:
+                    layer, r0, r1 = rows_[start][1], rows_[start][0], rows_[j - 1][0]
+                    ax.add_patch(Rectangle((bx + colk * cell - 0.008, base + r0 * cell - 0.006),
+                                           cell * 0.84 + 0.016, (r1 - r0) * cell + cell * 0.84 + 0.012,
+                                           facecolor=SERIES[layer] + "2e", edgecolor=SERIES[layer] + "99",
+                                           linewidth=0.45, zorder=1))
+                    start = j
+        # square tiles, tight enough to read as a texture and still separated by white
+        for k, (_layer, prof, _) in enumerate(items):
+            cx, cy = bx + (k // rows_per_col) * cell, base + (k % rows_per_col) * cell
+            ax.add_patch(Rectangle((cx, cy), cell * 0.84, cell * 0.84,
+                                   facecolor=PROFILE_COLORS[PROFILE_ORDER[prof]], edgecolor="none", zorder=2))
+        total = len(items)
+        ax.text(x + slot / 2, base - 0.10, lab, ha="center", va="top", fontsize=label_pts,
+                color=INK, fontweight="bold")
+        ax.text(x + slot / 2, base - 0.19, f"{total:,}", ha="center", va="top", fontsize=5.6, color=INK2)
         x += slot + gap
 
     # --- band 3: keys and totals, all computed
-    ly = 0.255
+    ly = 0.24
     lx = 0.05
-    step = 0.038
+    step = 0.031
     for name in PROFILE_ORDER:
         n = sum(1 for t in order for it in by_trad[t] if PROFILE_ORDER[it[1]] == name)
         if not n:
             continue
-        ax.add_patch(Rectangle((lx, ly - 0.035), 0.07, 0.07, facecolor=PROFILE_COLORS[name], edgecolor="none"))
+        ax.add_patch(Rectangle((lx, ly - 0.032), 0.064, 0.064, facecolor=PROFILE_COLORS[name], edgecolor="none"))
         label = f"{PROFILE_SHORT[name]} {n:,}"
-        ax.text(lx + 0.1, ly, label, fontsize=4.8, color=INK2, va="center")
-        lx += 0.2 + step * len(label)
-    lx += 0.1
+        ax.text(lx + 0.09, ly, label, fontsize=4.7, color=INK2, va="center")
+        lx += 0.16 + step * len(label)
+    lx += 0.08
     for layer in range(5):
-        ax.plot([lx, lx + 0.14], [ly] * 2, color=SERIES[layer], linewidth=1.5, solid_capstyle="butt")
-        ax.text(lx + 0.17, ly, LAYER_NAMES[layer], fontsize=4.8, color=INK2, va="center")
-        lx += 0.24 + step * len(LAYER_NAMES[layer])
+        n = sum(1 for t in order for it in by_trad[t] if it[0] == layer)
+        ax.add_patch(Rectangle((lx, ly - 0.022), 0.13, 0.044, facecolor=SERIES[layer], edgecolor="none"))
+        label = f"{LAYER_NAMES[layer]} {n:,}"
+        ax.text(lx + 0.16, ly, label, fontsize=4.7, color=INK2, va="center")
+        lx += 0.20 + step * len(label)
     sh = shards or shard_summary(root)
-    ax.text(0.05, 0.155, f"One square per authored theorem ({thm_n:,}), coloured by "
-            f"the strongest axiom it uses, grouped by tradition and layer. Opening lines: the first unit of each "
-            f"corpus, read from the committed shards.", fontsize=4.6, color=INK2, va="center")
-    ax.text(0.05, 0.08, f"{m['gates']['declarations_audited']:,} declarations audited · "
+    ax.text(0.05, 0.15, "One square per authored theorem, coloured by the strongest axiom it uses; "
+            "the bands behind each tradition mark its layer runs.", fontsize=4.8, color=INK2, va="center")
+    ax.text(0.05, 0.06, f"{m['gates']['declarations_audited']:,} declarations audited · "
             f"{m['lean']['registered_modules']} modules · {sh['total_units']:,} content addresses · "
-            f"{len(sh['by_shard'])} pinned corpora", fontsize=4.6, color=INK2, va="center", ha="left")
+            f"{len(sh['by_shard'])} pinned corpora", fontsize=4.8, color=INK2, va="center", ha="left")
     return _save(fig, out, dpi=300)
 
 
@@ -500,28 +519,41 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
         c["theorems"] += len(thms.get(mod, []))
     trads = tradition_order({t for t, _ in cells})
     fig = plt.figure(figsize=(7.3, 8.5))
-    ax = fig.add_axes([0.0, 0.0, 1.0, 0.945])
+    ax = fig.add_axes([0.0, 0.0, 1.0, 0.925])
     nrow, ncol = len(trads), 5
     left = 1.35
     ax.set_xlim(0, left + ncol)
-    ax.set_ylim(-0.25, nrow + 0.75)
+    ax.set_ylim(-0.25, nrow + 0.78)
     ax.axis("off")
     max_t = max(c["theorems"] for c in cells.values()) or 1
+    fig.text(0.0, 0.985, "The library at a glance", fontsize=11, fontweight="bold", color=INK, va="top")
+    fig.text(0.0, 0.953, "Rows are traditions, columns the five layers; each occupied cell gives its authored "
+             "theorems, modules and one certified result. The left bar is each tradition's layer mix.",
+             fontsize=6.8, color=INK2, va="top")
     for j in range(ncol):
         tot_t = sum(c["theorems"] for (t, l), c in cells.items() if l == j)
         tot_m = sum(c["modules"] for (t, l), c in cells.items() if l == j)
-        ax.add_patch(Rectangle((left + j + 0.03, nrow + 0.08), 0.94, 0.55, facecolor=SERIES[j], edgecolor="none"))
-        ax.text(left + j + 0.5, nrow + 0.44, LAYER_NAMES[j], ha="center", va="center", fontsize=7.4,
+        ax.add_patch(Rectangle((left + j + 0.03, nrow + 0.11), 0.94, 0.58, facecolor=SERIES[j], edgecolor="none"))
+        ax.text(left + j + 0.5, nrow + 0.49, LAYER_NAMES[j], ha="center", va="center", fontsize=7.4,
                 fontweight="bold", color=label_ink(SERIES[j]))
-        ax.text(left + j + 0.5, nrow + 0.2, f"{tot_m} modules · {tot_t} thm", ha="center", va="center",
-                fontsize=5.6, color=label_ink(SERIES[j]))
+        ax.text(left + j + 0.5, nrow + 0.25, f"{tot_m} modules · {tot_t} thm", ha="center", va="center",
+                fontsize=5.5, color=label_ink(SERIES[j]))
     for i, t in enumerate(trads):
         y = nrow - 1 - i
         tot = sum(c["theorems"] for (tt, l), c in cells.items() if tt == t)
         mods = sum(c["modules"] for (tt, l), c in cells.items() if tt == t)
-        ax.text(0.02, y + 0.62, TRADITION_LABEL.get(t, t), fontsize=8, fontweight="bold", color=INK, va="center")
-        ax.text(0.02, y + 0.38, f"{mods} module{'s' * (mods != 1)}\n{tot} theorem{'s' * (tot != 1)}", fontsize=6,
-                color=INK2, va="center", linespacing=1.25)
+        ax.text(0.02, y + 0.66, TRADITION_LABEL.get(t, t), fontsize=8.2, fontweight="bold", color=INK, va="center")
+        ax.text(0.02, y + 0.46, f"{mods} module{'s' * (mods != 1)} · {tot} theorem{'s' * (tot != 1)}",
+                fontsize=6.1, color=INK2, va="center")
+        gx, gw = 0.02, 1.10
+        for layer in range(5):
+            n = cells.get((t, layer), {}).get("theorems", 0)
+            if not n:
+                continue
+            seg = gw * n / max(tot, 1)
+            ax.add_patch(Rectangle((gx, y + 0.20), max(seg - 0.009, 0.015), 0.05,
+                                   facecolor=SERIES[layer], edgecolor="none"))
+            gx += seg
         ax.plot([0, left + ncol], [y, y], color=GRID, linewidth=0.6)
         for j in range(ncol):
             c = cells.get((t, j))
@@ -529,22 +561,20 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
             if not c:
                 continue
             ax.add_patch(FancyBboxPatch((x0 + 0.04, y + 0.05), 0.92, 0.9, boxstyle="round,pad=0,rounding_size=0.05",
-                                        facecolor=SERIES[j] + "1a", edgecolor=SERIES[j] + "66", linewidth=0.6))
+                                        facecolor=SERIES[j] + "24", edgecolor=SERIES[j] + "5c", linewidth=0.6))
             frac = math.sqrt(c["theorems"] / max_t)
-            ax.add_patch(Rectangle((x0 + 0.08, y + 0.11), 0.05, 0.78 * max(frac, 0.02), facecolor=SERIES[j],
+            ax.add_patch(Rectangle((x0 + 0.10, y + 0.12), 0.045, 0.76, facecolor=GRID, edgecolor="none"))
+            ax.add_patch(Rectangle((x0 + 0.10, y + 0.12), 0.045, 0.76 * max(frac, 0.02), facecolor=SERIES[j],
                                    edgecolor="none"))
-            ax.text(x0 + 0.17, y + 0.83, f"{c['theorems']}", fontsize=8.5, fontweight="bold", color=INK, va="center")
-            ax.text(x0 + 0.17 + 0.075 * len(str(c["theorems"])) + 0.03, y + 0.825,
-                    f"thm · {c['modules']} mod.",
-                    fontsize=5.2, color=INK2, va="center")
+            ax.text(x0 + 0.18, y + 0.83, f"{c['theorems']}", fontsize=8.8, fontweight="bold", color=INK, va="center")
+            ax.text(x0 + 0.18 + 0.075 * len(str(c["theorems"])) + 0.03, y + 0.825,
+                    f"thm · {c['modules']} mod.", fontsize=5.4, color=INK2, va="center")
             cell_claims = claims.get((t, j)) or [""]
             claim = min(cell_claims, key=len)  # the shortest certified result the cell can show without truncation
             if claim:
-                ax.text(x0 + 0.17, y + 0.70, textwrap.fill(claim, 26, max_lines=3, placeholder=" …"),
-                        fontsize=5.0, color=INK, va="top", linespacing=1.18)
+                ax.text(x0 + 0.18, y + 0.71, textwrap.fill(claim, 24, max_lines=3, placeholder=" …"),
+                        fontsize=5.3, color=INK, va="top", linespacing=1.18)
     ax.plot([0, left + ncol], [nrow, nrow], color=BASELINE, linewidth=0.6)
-    fig.text(0.0, 0.975, "Each cell: authored theorems (bar height ∝ √count), modules, and one certified result "
-             "from the formalization map", fontsize=7.5, color=INK2, va="top")
     return _save(fig, out)
 
 
@@ -587,23 +617,25 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
          "no sorryAx"),
         ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted'] + loop_a} of "
          f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates'] + loop_c} accepted",
-         f"hand-written {hand['accepted']}/{gate4['candidates']} · blind model {llm['accepted']}/{gate4_llm['candidates']}",
+         f"hand-written {hand['accepted']}/{gate4['candidates']} · blind {llm['accepted']}/{gate4_llm['candidates']}",
          f"revision loop {loop_a}/{loop_c}\nthe proposer sees the verdicts"),
     ]
-    w = 1.78
+    w = 1.84
     for i, (title, big, mid, small) in enumerate(stages):
         x0 = 0.05 + i * 1.99
         ax.add_patch(FancyBboxPatch((x0, 0.15), w, 1.75, boxstyle="round,pad=0,rounding_size=0.08",
                                     facecolor=PAGE, edgecolor=BASELINE, linewidth=0.6))
         ax.add_patch(Rectangle((x0, 1.68), w, 0.22, facecolor=SERIES[0] if i < 4 else SERIES[2], edgecolor="none"))
+        ax.text(x0 + 0.09, 1.79, f"{i + 1:02d}", ha="left", va="center", fontsize=5.6, color="#ffffff", alpha=0.72)
         ax.text(x0 + w / 2, 1.79, title, ha="center", va="center", fontsize=7, fontweight="bold", color="#ffffff")
-        ax.text(x0 + w / 2, 1.3, big, ha="center", va="center", fontsize=8.6, fontweight="bold", color=INK)
-        ax.text(x0 + w / 2, 0.86, mid, ha="center", va="center", fontsize=6.3, color=INK)
-        ax.text(x0 + w / 2, 0.46, small, ha="center", va="center", fontsize=5.8, color=INK2)
+        ax.text(x0 + w / 2, 1.30, big, ha="center", va="center", fontsize=8.8, fontweight="bold", color=INK)
+        ax.text(x0 + w / 2, 0.84, mid, ha="center", va="center", fontsize=5.9, color=INK)
+        ax.text(x0 + w / 2, 0.44, small, ha="center", va="center", fontsize=5.4, color=INK2, linespacing=1.25)
         if i < len(stages) - 1:
-            ax.annotate("", xy=(x0 + w + 0.2, 1.02), xytext=(x0 + w + 0.01, 1.02),
+            ax.annotate("", xy=(x0 + w + 0.18, 1.02), xytext=(x0 + w + 0.01, 1.02),
                         arrowprops=dict(arrowstyle="-|>", color=INK2, lw=0.8, mutation_scale=7))
-    ax.text(0.05, 2.12, "The pipeline", fontsize=9, fontweight="bold", color=INK)
+    ax.text(0.05, 2.13, "The pipeline", fontsize=9, fontweight="bold", color=INK)
+    ax.plot([0.05, 9.95], [2.03, 2.03], color=GRID, linewidth=0.6)
 
     # --- Sankey: layers → axiom profiles (same unit on both sides: authored theorems)
     sx = fig.add_axes([0.0, 0.0, 1.0, 0.64])
@@ -633,13 +665,13 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
             n = by[str(l)]["axiom_profile"].get(p, 0)
             if not n:
                 continue
-            _ribbon(sx, xl + nodew, cur_l[l], cur_l[l] - n, xr, cur_r[p], cur_r[p] - n, SERIES[l])
+            _ribbon(sx, xl + nodew, cur_l[l], cur_l[l] - n, xr, cur_r[p], cur_r[p] - n, SERIES[l], alpha=0.42)
             cur_l[l] -= n
             cur_r[p] -= n
     for l in range(5):
         a, b = yl[l]
         sx.add_patch(FancyBboxPatch((xl, a), nodew, b - a, boxstyle="round,pad=0,rounding_size=0.09",
-                                    facecolor=SERIES[l], edgecolor="none"))
+                                    facecolor=SERIES[l], edgecolor=SURFACE, linewidth=0.8))
         sx.text(xl - 0.08, (a + b) / 2, f"{LAYER_NAMES[l]}\n{int(round(b - a)):,} theorems", ha="right",
                 va="center", fontsize=6.8, color=INK, linespacing=1.2)
     # right labels: centred on their node, pushed apart where small nodes crowd together
@@ -652,7 +684,7 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
     for p, ly in zip(profiles, ys):
         a, b = yr[p]
         sx.add_patch(FancyBboxPatch((xr, a), nodew, max(b - a, total * 0.004), boxstyle="round,pad=0,rounding_size=0.09",
-                                    facecolor=PROFILE_COLORS[p], edgecolor="none"))
+                                    facecolor=PROFILE_COLORS[p], edgecolor=SURFACE, linewidth=0.8))
         n = int(round(b - a))
         if abs(ly - (a + b) / 2) > total * 0.01:
             sx.plot([xr + nodew + 0.02, xr + nodew + 0.12], [(a + b) / 2, ly], color=BASELINE, linewidth=0.5)
@@ -663,6 +695,8 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
     sx.text(0.05, total + 6 * gap + 0.012 * total,
             "Ribbons carry authored theorems from their layer to the strongest axiom they use "
             "(Lean.collectAxioms); width ∝ count", fontsize=7, color=INK2, va="bottom")
+    sx.text(xr + nodew + 0.15, total + 6 * gap + 0.05 * total, "strongest axiom used",
+            fontsize=6.2, color=INK2, va="bottom")
     return _save(fig, out)
 
 
@@ -672,8 +706,8 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
                  notes: dict, out: Path, gate4_llm2: dict | None = None,
                  gate4_loop: dict | None = None) -> Path:
     """Six results, six small multiples, each with a computed headline."""
-    fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.9, "wspace": 0.42})
-    fig.subplots_adjust(top=0.93, bottom=0.06, left=0.09)
+    fig, axes = plt.subplots(3, 2, figsize=(7.3, 7.6), gridspec_kw={"hspace": 0.72, "wspace": 0.40})
+    fig.subplots_adjust(top=0.925, bottom=0.06, left=0.10, right=0.975)
     (a1, a2), (a3, a4), (a5, a6) = axes
 
     census = summary["domain"]["af_census"]
@@ -682,10 +716,17 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     cf = [sum(census["cf2_counts"][g].get(str(k), 0) for g in census["cf2_counts"]) for k in ks]
     for s, (vals, name, color) in enumerate([(st, "stable", SERIES[1]), (cf, "CF2", SERIES[0])]):
         xs = [k + (s - 0.5) * 0.38 for k in ks]
-        a1.bar(xs, vals, width=0.36, color=color, edgecolor=SURFACE, linewidth=1.5, label=name)
+        a1.bar(xs, vals, width=0.36, color=color, edgecolor=SURFACE, linewidth=1.2, label=name)
+        for x, v in zip(xs, vals):
+            if v >= 24:
+                a1.text(x, v - 12, f"{v}", ha="center", va="top", fontsize=5.8, color="#ffffff")
+            elif v:
+                a1.text(x, v + 8, f"{v}", ha="center", va="bottom", fontsize=5.8, color=INK2)
     a1.set_xticks(ks)
+    a1.set_ylim(0, max(max(st), max(cf)) * 1.12)
     a1.set_xlabel("extensions per framework")
-    a1.legend(frameon=False, loc="upper right")
+    a1.legend(frameon=False, loc="upper right", fontsize=6.5, handlelength=1.0, handletextpad=0.5,
+              borderaxespad=0.2)
     _grid(a1)
     _panel_title(a1, "Argumentation, all three-argument frameworks",
                  f"{census['no_stable']} of {census['frameworks']} lack a stable extension; "
@@ -696,10 +737,10 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     a2.hlines(range(len(eds)), 0, vals, color=GRID, linewidth=2)
     a2.scatter(vals, range(len(eds)), s=36, color=SERIES[0], zorder=3, edgecolor=SURFACE, linewidth=1)
     for i, v in enumerate(vals):
-        a2.text(v + 2, i, f"{v:g}%", va="center", fontsize=6.5, color=INK)
+        a2.text(v + 1.8, i, f"{v:g}%", va="center", fontsize=6.6, color=INK)
     a2.set_yticks(range(len(eds)), eds)
     a2.invert_yaxis()
-    a2.set_xlim(0, 112)
+    a2.set_xlim(0, 108)
     a2.set_xlabel("apparatus units where the edition prints the SBLGNT reading")
     _grid(a2, "x")
     _panel_title(a2, "Greek New Testament apparatus",
@@ -708,22 +749,33 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     certs = [c for c in menger["certificates"] if c["in_lean"]]
     pts = Counter((c["chains"], c["corroboration"]) for c in certs)
     top = max(c["chains"] for c in certs) + 1
-    a3.plot([0, top], [0, top], color=GRID, linewidth=1)
+    ytop = max(c["corroboration"] for c in certs) + 1
+    a3.fill_between([0, top], [0, top], [ytop, ytop], color=PAGE, zorder=0)
+    a3.text(0.4, ytop - 0.35, "above the diagonal: impossible", fontsize=5.6, color=INK2, va="top")
+    a3.plot([0, top], [0, top], color=GRID, linewidth=1, zorder=1)
     for (x, y), n in pts.items():
         a3.scatter([x], [y], s=14 + 16 * n, color=SERIES[2], alpha=0.9, edgecolor=SURFACE, linewidth=0.8, zorder=3)
+    (bx, by), bn = max(pts.items(), key=lambda kv: kv[1])
+    if bn >= 8:
+        a3.text(bx, by, f"{bn}", ha="center", va="center", fontsize=5.6, color="#ffffff", zorder=4)
     a3.set_xlim(0, top)
-    a3.set_ylim(0, max(c["corroboration"] for c in certs) + 1)
+    a3.set_ylim(0, ytop)
     a3.set_xlabel("chains counted")
     a3.set_ylabel("certified corroboration")
     _grid(a3, "both")
     _panel_title(a3, "Isnād corroboration (exact)", f"{menger['narrator_chains_total']} chains → "
                  f"{menger['narrator_corroboration_total']} independent routes, {len(certs)} certificates")
 
-    stems = sorted((r for r in domain["oshb_coverage"]["stem_tokens"] if r["lang"] == "hebrew"),
-                   key=lambda r: -r["tokens"])[:7][::-1]
+    heb = [r for r in domain["oshb_coverage"]["stem_tokens"] if r["lang"] == "hebrew"]
+    heb_total = sum(r["tokens"] for r in heb)
+    stems = sorted(heb, key=lambda r: -r["tokens"])[:7][::-1]
     a4.barh(range(len(stems)), [r["tokens"] for r in stems], color=SERIES[0], height=0.66)
+    for i, r in enumerate(stems):
+        a4.text(r["tokens"] * 1.12, i, f"{r['tokens']:,} · {100 * r['tokens'] / heb_total:.1f}%",
+                va="center", fontsize=5.8, color=INK)
     a4.set_yticks(range(len(stems)), [r["stem"] for r in stems])
     a4.set_xscale("log")
+    a4.set_xlim(1, max(r["tokens"] for r in stems) * 9)
     a4.set_xlabel("verbal forms (log scale)")
     _grid(a4, "x")
     cov = domain["oshb_coverage"]
@@ -737,8 +789,8 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
            "rejection_categories": {}})] if gate4_loop else [])
     for i, (name, s) in enumerate(sets):
         acc, rej = s["verdicts"]["accepted"], s["verdicts"]["rejected"]
-        a5.barh(i, acc, color=SERIES[2], height=0.55, edgecolor=SURFACE, linewidth=1.5)
-        a5.barh(i, rej, left=acc, color=SERIES[7], height=0.55, edgecolor=SURFACE, linewidth=1.5)
+        a5.barh(i, acc, color=SERIES[2], height=0.55, edgecolor=SURFACE, linewidth=1.0)
+        a5.barh(i, rej, left=acc, color=SERIES[7], height=0.55, edgecolor=SURFACE, linewidth=1.0)
         if acc >= 3:
             a5.text(acc / 2, i, f"{acc} accepted", ha="center", va="center", fontsize=6.3, color=label_ink(SERIES[2]))
         else:
@@ -767,10 +819,11 @@ def fig_ga_atlas(summary: dict, domain: dict, apparatus: dict, menger: dict, gat
     order = sorted(fams, key=lambda f: -sum(fams[f]))
     a6.barh(range(len(order)), [sum(fams[f]) for f in order], color=SERIES[4], height=0.6)
     for i, f in enumerate(order):
-        a6.text(sum(fams[f]) + 2, i, f"{len(fams[f])} modules", va="center", fontsize=6.2, color=INK2)
+        a6.text(sum(fams[f]) + 2, i, f"{sum(fams[f]):,} thm · {len(fams[f])} mod", va="center",
+                fontsize=5.8, color=INK2)
     a6.set_yticks(range(len(order)), order)
     a6.invert_yaxis()
-    a6.set_xlim(0, max(sum(v) for v in fams.values()) * 1.35)
+    a6.set_xlim(0, max(sum(v) for v in fams.values()) * 1.62)
     a6.set_xlabel("theorems ported")
     _grid(a6, "x")
     _panel_title(a6, "Ontological arguments, premises explicit",
@@ -888,7 +941,7 @@ def fig_canonical_frame(decls: list[dict], out: Path) -> Path:
             fontfamily="DejaVu Sans Mono")
     ax.text(lx + cw + gap + cw / 2, H - 0.90, "on the generated submodel", ha="center", fontsize=7.2,
             fontweight="bold", color=INK)
-    ax.text(lx + cw + gap + cw / 2, H - 1.06, "LKuCanonicalModel.lean", ha="center", fontsize=6.0, color=INK2,
+    ax.text(lx + cw + gap + cw / 2, H - 1.06, "LKuCompleteness.lean", ha="center", fontsize=6.0, color=INK2,
             fontfamily="DejaVu Sans Mono")
     rh, top = 0.30, H - 1.30
     for r, (field, gloss, thm) in enumerate(rows):
@@ -897,7 +950,10 @@ def fig_canonical_frame(decls: list[dict], out: Path) -> Path:
                 fontweight="bold")
         ax.text(1.70, y + 0.02, gloss, fontsize=5.4, color=INK2, va="center", ha="right")
         open_row = thm is None
-        submodel_ok = field == "inter"
+        submod = {"upO": "classFrame_upO", "downF": "classFrame_downF", "complO": "classFrame_complO",
+                  "complF": "classFrame_complF", "disj": "classFrame_disj", "inter": "classFrame_inter",
+                  "upE": "classFrame_upE", "nonE": "classFrame_nonE"}[field]
+        submodel_ok = True
         _box(ax, lx, y - 0.015, cw, rh - 0.07,
              facecolor=("#f3f7fd" if thm else SURFACE),
              edgecolor=(SERIES[0] if thm else BASELINE),
@@ -909,13 +965,12 @@ def fig_canonical_frame(decls: list[dict], out: Path) -> Path:
             ax.text(lx + cw / 2, y + 0.02, "open", ha="center", va="center", fontsize=5.8, color=INK2)
         _box(ax, lx + cw + gap, y - 0.015, cw, rh - 0.07, facecolor=("#f3f7fd" if submodel_ok else SURFACE),
              edgecolor=(SERIES[0] if submodel_ok else BASELINE), dashed=not submodel_ok, rounding=0.05)
-        note = ("✓ classFrame_inter (LKuInter.lean)" if submodel_ok
-                else "expected to transfer via class-reflection" if not open_row
-                else "same route as complO, not yet mechanized")
+        note = "✓ " + submod + ("  (LKuInter.lean)" if field == "inter" else "  (LKuCompleteness.lean)")
         ax.text(lx + cw + gap + cw / 2, y + 0.02, note or "—", ha="center", va="center", fontsize=5.5, color=INK2)
-    ax.text(0.08, top - len(rows) * rh - 0.16, "The inter condition is closed in Scripture.Vedic.LKuInter, on the full world set and on the generated "
-            "submodel: its dia-witness is derivable from (AP1)+(AP3O), so the\ncondition's nonemptiness premise is redundant. "
-            "Still open: complF, the class-frame transfer of the other seven conditions, and the truth lemma.", fontsize=6.0, color=INK2)
+    ax.text(0.08, top - len(rows) * rh - 0.16, "All eight conditions are kernel-checked on the generated submodel: the seven transfers in\n"
+            "Scripture.Vedic.LKuCompleteness plus inter (LKuInter.lean) assemble into classFrame_LKuFrame. The full-world-set\n"
+            "column keeps its honest gap: complF was never mechanized there — the class-level proof is the one completeness needs.",
+            fontsize=6.0, color=INK2)
     return _save(fig, out)
 
 
@@ -930,8 +985,8 @@ def fig_canonical_model(decls: list[dict], out: Path) -> Path:
     ax.axis("off")
     ax.text(0.08, H - 0.36, "The canonical model restricted to a URel-class", fontsize=10, fontweight="bold",
             color=INK)
-    ax.text(0.08, H - 0.57, f"{n_thm} kernel-checked theorems in Scripture.Vedic.LKuCanonicalModel — the "
-            "class machinery for the completeness endgame", fontsize=7, color=INK2)
+    ax.text(0.08, H - 0.57, f"{n_thm} kernel-checked theorems in Scripture.Vedic.LKuCanonicalModel — the class machinery; "
+            "the endgame closes in LKuCompleteness", fontsize=7, color=INK2)
 
     # --- left: the world sets
     wx, wy, ww, wh = 0.30, 1.06, 3.30, 3.26
@@ -987,15 +1042,15 @@ def fig_canonical_model(decls: list[dict], out: Path) -> Path:
     for i, (lab, wd) in enumerate(zip(labels, widths)):
         last = i == len(labels) - 1
         _box(ax, bx, yb, wd, 0.56, facecolor=("#f3f7fd" if last else SURFACE),
-             edgecolor=(SERIES[0] if last else (SERIES[1] if i >= 4 else BASELINE)),
-             dashed=(i >= 4), rounding=0.07)
+             edgecolor=(SERIES[0] if last else (SERIES[0] if i >= 4 else BASELINE)),
+             dashed=False, rounding=0.07)
         ax.text(bx + wd / 2, yb + 0.28, lab, ha="center", va="center", fontsize=5.9,
                 color=INK, fontfamily="DejaVu Sans Mono")
         if i < len(labels) - 1:
             _arrow(ax, bx + wd + 0.015, yb + 0.28, bx + wd + bgap - 0.015, yb + 0.28)
         bx += wd + bgap
-    ax.text(bx - bw2 - bgap, yb - 0.22, "dashed: the two steps that reduce to the open inter condition",
-            fontsize=5.4, color=SERIES[1], ha="right")
+    ax.text(bx - bw2 - bgap, yb - 0.22, "every step kernel-checked — the chain closes in Scripture.Vedic.LKuCompleteness",
+            fontsize=5.4, color=SERIES[0], ha="right")
     return _save(fig, out)
 
 
@@ -1298,15 +1353,27 @@ DEONTIC_STYLE = {
     "via":    (SERIES[2], 0.28, "◇ via GbMDL", INK),
     "open":   (NEUTRAL,    1.00, "○ open", INK2),
 }
+# The syntactic 4/4 case, audited against the declarations exported from GbMDLCutVariant.
+# (label, required theorem names, status of the proposition) — the lower panel renders each
+# chip only when its names are present in data/stats/declarations.jsonl.
+DEONTIC_CUT_MODULE = "Scripture.Vedic.GbMDLCutVariant"
+DEONTIC_CUT_FACTS = [
+    ("Boxed contexts distribute", ("boxes_append", "boxes_boxes"), "proved"),
+    ("A 4-premise re-feeds itself", ("four_self_reduces",), "proved"),
+    ("The 4/4 clash reduces", ("four_four_reduces", "four_four_finish"), "proved"),
+    ("Rank-zero multicut", ("gderiv_multicut_rank_zero",), "proved"),
+    ("Boxed contextual rule 4 invertible", ("four_context_box_not_invertible",), "refuted"),
+    ("Premise-sharing rule 4 sound", ("premise_sharing_four_unsound",), "unsound"),
+]
 
 
 def fig_deontic(decls: list[dict], out: Path) -> Path:
-    """The meta-theory proved for each Mīmāṃsā deontic calculus, with authored-theorem counts."""
+    """The meta-theory per Mīmāṃsā calculus, with the syntactic 4/4 cut case read from the export."""
     counts: Counter = Counter(d["module"].rsplit(".", 1)[-1] for d in decls
                               if d["kind"] == "theorem" and not d.get("generated"))
     nrow, ncol = len(DEONTIC_CALCULI), len(DEONTIC_PROPS)
-    fig, ax = plt.subplots(figsize=(7.2, 0.66 * nrow + 1.85))
-    fig.subplots_adjust(top=0.80)
+    fig = plt.figure(figsize=(7.2, 0.66 * nrow + 2.85))
+    ax = fig.add_axes([0.02, 0.335, 0.96, 0.51])
     for i, (name, mod, props) in enumerate(DEONTIC_CALCULI):
         y = nrow - 1 - i
         ax.text(-0.62, y + 0.5, name, ha="right", va="center", fontsize=9.5, fontweight="bold", color=INK)
@@ -1328,7 +1395,36 @@ def fig_deontic(decls: list[dict], out: Path) -> Path:
         ax.text(j + 0.5, -0.4, f"{t} / {nrow}", ha="center", va="center", fontsize=8, fontweight="bold", color=INK)
     ax.text(-0.62, -0.4, "settled", ha="right", va="center", fontsize=6.8, color=INK2)
     _headline(fig, "What is proved about each Mīmāṃsā deontic calculus",
-              "Deep embeddings over the bMDL core; bMDL's completeness, cut and decidability ride on GbMDL; counts are authored theorems.", y=0.9)
+              "Deep embeddings over the bMDL core; counts are authored theorems. Below: the syntactic 4/4 cut case.",
+              y=0.965)
+
+    # --- lower panel: the syntactic-cut reductions, present only when the export carries them
+    cut_theorems = {d["name"].rsplit(".", 1)[-1] for d in decls
+                    if d["module"] == DEONTIC_CUT_MODULE and d["kind"] == "theorem" and not d.get("generated")}
+    fig.text(0.02, 0.292, "Syntactic cut · the 4/4 case", fontsize=8.4, fontweight="bold", color=INK)
+    fig.text(0.02, 0.265, f"GbMDLCutVariant · {len(cut_theorems)} kernel-checked theorems: what closes, "
+             "and the two repairs that cannot", fontsize=6.4, color=INK2)
+    cax = fig.add_axes([0.02, 0.03, 0.96, 0.195])
+    cax.set_xlim(0, 3)
+    cax.set_ylim(0, 2)
+    cax.axis("off")
+    styles = {
+        "proved": (SERIES[2] + "1c", SERIES[2] + "66", "✓ proved", SERIES[5]),
+        "refuted": (SERIES[7] + "14", SERIES[7] + "55", "✗ refuted", SERIES[7]),
+        "unsound": (SERIES[7] + "14", SERIES[7] + "55", "✗ unsound", SERIES[7]),
+        "missing": (NEUTRAL, BASELINE, "— not in export", INK2),
+    }
+    for k, (label, names, verdict) in enumerate(DEONTIC_CUT_FACTS):
+        state = verdict if all(name in cut_theorems for name in names) else "missing"
+        face, edge, status, scol = styles[state]
+        x0, y0 = k % 3, 1 - k // 3
+        cax.add_patch(FancyBboxPatch((x0 + 0.02, y0 + 0.04), 0.96, 0.92, boxstyle="round,pad=0,rounding_size=0.05",
+                                     facecolor=face, edgecolor=edge, linewidth=0.6))
+        cax.text(x0 + 0.07, y0 + 0.82, status, fontsize=6.2, fontweight="bold", color=scol, va="center")
+        cax.text(x0 + 0.07, y0 + 0.58, textwrap.fill(label, 38, max_lines=2), fontsize=6.4, color=INK,
+                 va="center", linespacing=1.15)
+        cax.text(x0 + 0.07, y0 + 0.20, " · ".join(names), fontsize=4.9, color=INK2, va="center",
+                 fontfamily="DejaVu Sans Mono")
     return _save(fig, out)
 
 
@@ -2041,7 +2137,7 @@ FIGURES = [
     ("fig:syadvada", "syadvada.png", "Non-compositionality of sevenfold predication",
      "Grid of the bhaṅga of p against the bhaṅga of q listing the possible bhaṅgas of their conjunction; darker cells admit two outcomes."),
     ("fig:deontic", "deontic.png", "What is proved about each Mīmāṃsā deontic calculus",
-     "Grid of bMDL, GbMDL, LPr⁺ and LKu⁺ against soundness, completeness, cut admissibility and decidability; solid cells are theorems proved in that calculus's own module, pale ◇ cells are established through the GbMDL embedding (bMDL's completeness, cut admissibility and decidability), and ○ cells are recorded but not yet proved, with each calculus's authored-theorem count."),
+     "Grid of bMDL, GbMDL, LPr⁺ and LKu⁺ against soundness, completeness, cut admissibility and decidability; solid cells are theorems proved in that calculus's own module, pale ◇ cells are established through the GbMDL embedding (bMDL's completeness, cut admissibility and decidability), and ○ cells are recorded but not yet proved, with each calculus's authored-theorem count. Below, the syntactic 4/4 cut case from GbMDLCutVariant: the boxed-context reductions, the rank-zero multicut and the 4/4 clash are proved, while contextual rule-4 invertibility and the premise-sharing repair are refuted."),
     ("fig:lindenbaum", "lindenbaum.png", "Lindenbaum's lemma by explicit enumeration",
      "Two panels: the computed enumeration of the language (Formula, the Gödel numbering code via 2^a(2b+1), the least-valid-code selection kthCode, and the surjection enumF, each annotated with its kernel-checked theorem) and the two-case extension step that decides one formula per round while keeping consistency, ending at the maximal complete union."),
     ("fig:canonical-frame", "canonical_frame.png", "The eight frame conditions of the canonical construction",
