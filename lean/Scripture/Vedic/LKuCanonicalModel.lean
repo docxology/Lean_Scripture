@@ -329,20 +329,17 @@ def canonVal (w0 : World) : Val (classFrame w0) := fun p v => v.val.set (.atom p
 
 /-! ### What remains
 
-The truth lemma `Sat (classFrame w0) (canonVal w0) φ w ↔ φ ∈ w`, and with
-it completeness, reduce to the single `inter` frame condition (the one
-backing the AP6 axiom): for the theory-generated neighbourhoods its
-standard proof needs the `dia`-witness `∃ u, u(φ∧ψ)`, which the
-condition's own hypothesis `∃ v, X v ∧ Y v` does not determine — the
-witnesses' first arguments only satisfy `‖φ‖ ⊆ X`, so membership in `X`
-does not decide `φ`.  The other seven conditions are proved in
-`Scripture.Vedic.LKuCanonical` (on the full world set) and transfer here
-through the class-reflection machinery above.  Closing the `inter` gap —
-or finding the right canonical-neighbourhood definition — is the content
-of Appendix A of van Berkel et al. (JLLI), whose download remains blocked
-(see `Scripture.Vedic.LKuCanonical` and `docs/HANDOFF.md` §8/§9).
+The `inter` frame condition (the one backing the AP6 axiom) is closed in
+`Scripture.Vedic.LKuInter`: its `dia`-witness is derivable from (AP1) and
+(AP3O) (`dia_and_mem_of_ob_top`), the condition's nonemptiness premise is
+redundant (`inter_hyp_redundant`), and the condition holds both on the
+full canonical world set (`canonNo_inter`) and here on the generated
+submodel (`classFrame_inter`).
 
-No declaration above carries a `sorry`.
+Still open: `complF` is not mechanized, the other seven conditions have
+no class-frame transfer yet, and the truth lemma
+`Sat (classFrame w0) (canonVal w0) φ w ↔ φ ∈ w` — with it, completeness —
+is not assembled.  No declaration above carries a `sorry`.
 -/
 
 end Scripture.Vedic.LKuCanonicalModel
