@@ -4,6 +4,45 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.13] — 2026-12-10
+
+Both Mīmāṃsā completeness converses are closed, and the saturated-variant
+route for GbMDL's syntactic cut elimination is built.
+
+### Added
+
+- **LPr⁺ completeness** (`Scripture.Vedic.LPrCompleteness`, kernel-checked,
+  no sorries): validity transports from LPr⁺ frames to LKu⁺ frames
+  (`valid_embed` over `forget`), the LKu⁺ canonical model supplies the
+  derivation, and `deriv_erase` erases it back — all 18 constructors, the
+  elective schemata mapping to LPr⁺ theorems (`deriv_k_dia` from (K) and
+  necessitation). `completeness : Valid φ → Deriv φ`; the roadmap's LPr⁺
+  converse is closed.
+- **The GbMDL saturated variant** (`Scripture.Vedic.GbMDLSatVariant`, 981
+  declarations' worth of kernel-checked content, no sorries): the `SDer`
+  calculus with membership-parametric conclusions and explicit tail/subsat
+  premises makes the `→L`/`→R`/`T`/`4` premises non-cumulative, so the two
+  commutation principles the cumulative rank step needs — and the kernel
+  refutes (`principal_copy_blocks`, `box_context_erasure_false`) — never
+  arise at the rule level. The variant is derivability-equivalent to GbMDL
+  (`deriv_iff`) and sound (`SDer.sound`); its obligation principal clashes
+  (`smon_mon_clash`, `smon_d1_clash`, three D2 configurations) and the
+  `4`/`T` clash (`sfour_st_clash`) close at cut rank `k+1`. The remaining
+  rule-pair assembly (`CutElim (k+1)`) and `NoCopy`-preservation are
+  documented build-ordered in the module docstring.
+- **New figure** `fig:cut-obstruction`: the syntactic-cut-elimination record
+  of GbMDL — kernel-checked territory, the two kernel-refuted commutation
+  principles, and the now-constructed saturated-variant route — gated on
+  declaration presence in the kernel export.
+
+### Changed
+
+- The deontic meta-theory matrix marks completeness proved for both LPr⁺
+  and LKu⁺ (the LKu⁺ cell was stale at "open"); cover spacing defects fixed
+  on measured extents; manuscript section 05's cut-elimination and
+  LKu/LPr prose rewritten to the new state; roadmap rows (09), TODO and
+  HANDOFF updated. Version 0.2.13.
+
 ## [0.2.12] — 2026-12-10
 
 LKu⁺ completeness is proved end to end; GbMDL's rank step advances to the
