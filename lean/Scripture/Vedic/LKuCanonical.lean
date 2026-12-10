@@ -15,8 +15,8 @@ Status against the four-step plan of Issue #12:
    closure of `N_F` (AP2), completeness of `N_O` (AP3O), disjointness of
    `N_O`/`N_F` (AP4), upward closure of `N_E` (AK7), nonemptiness of
    `N_E` (AK8) — plus the AP6 kernel of the `inter` condition
-   (`ap6_step`);
-3. 🔶 `complF`, `inter`, and the truth lemma
+   (`ap6_step`; the full condition is closed in `Scripture.Vedic.LKuInter`);
+3. 🔶 `complF` and the truth lemma
    `Sat F V φ w ↔ φ ∈ w` are handled in `Scripture.Vedic.LKuCanonicalModel`
    over the *generated submodel* (the `URel`-class of the countermodel
    world, `URel w v := ∀ ψ, univ ψ ∈ w → ψ ∈ v`).  The class-closure
@@ -25,14 +25,14 @@ Status against the four-step plan of Issue #12:
    extensions land in the class by transitivity, and class-universal
    membership reflects into `univ`-membership.  `complF` closes by
    complement exhaustion; `complO`, `disj`, `upO`, `downF`, `upE`, `nonE`
-   transfer.  The single remaining gap is `inter` (the AP6 condition):
-   its standard proof needs the `dia`-witness `∃ u, u(φ∧ψ)`, which the
-   condition's hypothesis `∃ v, X v ∧ Y v` does not determine for
-   `‖φ‖ ⊆ X`-style neighbourhoods; Appendix A of van Berkel et al.,
-   JLLI — the download recorded as blocked in `docs/HANDOFF.md` §8/§9 —
-   is the authority for closing it;
+   transfer.  The `inter` condition is closed in `Scripture.Vedic.LKuInter`:
+   its `dia`-witness is derivable from (AP1)+(AP3O) (`dia_and_mem_of_ob_top`),
+   the condition's nonemptiness premise is redundant (`inter_hyp_redundant`),
+   and it holds on the full world set (`canonNo_inter`) and on the generated
+   submodel (`classFrame_inter`).
 4. 🔜 completeness `Valid φ → Deriv φ` — reduced in
-   `LKuCanonicalModel` to the `inter` hypothesis alone.
+   `LKuCanonicalModel` to `complF`, the class-frame transfer, and the
+   truth lemma; `inter` no longer blocks it.
 
 No declaration below carries a `sorry`.
 -/

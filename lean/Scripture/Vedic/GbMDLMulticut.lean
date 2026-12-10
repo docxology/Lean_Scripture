@@ -20,7 +20,7 @@ combining `gderiv_atom_cut` for atoms and `gderiv_bot_cut` for `⊥`).  The full
 elimination problem is not closed; the contextual principle that the
 permutation step needs is isolated and refuted in general
 (`four_context_not_invertible`), while the specific instance of that principle
-needed for box cut formulas is left open.
+needed for box cut formulas is refuted in `GbMDLCutVariant.four_context_box_not_invertible`.
 
 ## Step 1 — measures
 
@@ -84,8 +84,9 @@ equations, and the strict decrease of `size` along every rule premise
   whose principal `□b` lies in the cut's right context and the cut formula `a`
   is a box: then `Γ^□ ⇒ a, b` would have to follow from the left premise.  The
   counterexample above refutes the principle only for an atomic `a` — which is
-  why it does not contradict `gderiv_atom_cut` — so the box instance of the
-  principle, and with it the rank-`0` → rank-`S` step, is left open here.
+  why it does not contradict `gderiv_atom_cut` — and `GbMDLCutVariant.four_context_box_not_invertible`
+  refutes the box instance as well; the rank step therefore runs through the
+  multicut reduction (`GbMDLCutVariant.four_four_reduces`), not contextual inversion.
 
   The other unclosed cluster is the obligation rules: in the principal cases
   where both premises end with `Mon`/`D₁`/`D₂` and the cut formula is
