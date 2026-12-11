@@ -4,6 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.24] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLEscapeFold` (Layer 3, 680 lines): the escape fold is
+  not a rank problem — erasure reaches the `→R` premise transitively and trims
+  the cut formula out at the row's own rank (`impRFold_of_notUses`), while the
+  escape construction is rank-inadequate by a lower bound (`escapeCut_scrk_eq`:
+  every reduct it returns carries the cut's exact rank). The exact residual is
+  `DeepUseFold` — an escape principal whose right premise essentially uses the
+  cut formula — with an inhabited kernel-checked instance (`inst_row_instance`).
+
+- `Scripture.Vedic.GbMDLCutFold` (Layer 3, 686 lines, 23 declarations): the
+  `→L`-at-`a` root is a theorem at rank `k` (`rowReduct_R_sImpL_root`); the
+  cut-root fold is exactly its two premise obligations (`cutFold_iff_premises`),
+  the cut-on-`a` route costing exactly `k+1`, its one named ingredient at that
+  rank kernel-shown independent of the row's data (`cf_no_left_closure`); the
+  row rests exactly on the two parent-shaped folds
+  (`rootImpRRow_of_residualFolds`).
+
+- `Scripture.Vedic.GbMDLStripeSix` (Layer 3, 1453 lines): the redundant-free
+  family at atom cut formulas is exactly `Settled` ∪ `HardShape` (`atom_case`),
+  and `HardShape` contains a kernel-checked weight-ten residual
+  (`hard_cutResidual`) — the unconditional rung at weight sum four is *false*,
+  not merely unclaimed: every stripe beyond the third rung stops, permanently.
+
+### Changed
+
+- Figure labels and registry captions refreshed: the family is the settled
+  union of the hard shape, whose named member is the weight-ten residual.
+
 ## [0.2.23] — 2026-12-11
 
 ### Added
