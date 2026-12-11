@@ -70,6 +70,8 @@ import Scripture.Vedic.GbMDLInput
 import Scripture.Vedic.GbMDLNestedCut
 import Scripture.Vedic.GbMDLCbB
 import Scripture.Vedic.GbMDLInputSat
+import Scripture.Vedic.GbMDLNonRoot
+import Scripture.Vedic.GbMDLPromote
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
