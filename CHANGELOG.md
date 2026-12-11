@@ -4,6 +4,29 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.17] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLCbB` (Layer 3, 1608 lines): the component-trace
+  discipline closing the nested merge reducts unconditionally; every
+  commutation proven component-lossy; the passive/essential dichotomy —
+  passive cuts deleted by erasure with the same cut rank and full invariant,
+  the essential cut isolated; the `→R` splice a theorem for passive
+  premises; every trim sound.
+- `Scripture.Vedic.GbMDLInputSat` (Layer 3, 1852 lines): the additive
+  support closure (same conclusion, shape and rank preserved); the
+  antitone-tail refutations; the slack witness and its correct rule-
+  relocation witness; the generalized relocation operator with termination;
+  the discharge calculus; and the unconditional class endgame
+  (`gderiv_of_badCutFree`).
+
+### Changed
+
+- Manuscript section 05 gains the `thm:gbmdl-frontier` formalism;
+  cut-elimination prose and figure labels updated to the dichotomy state;
+  roadmap rows (09), TODO and HANDOFF updated. Version 0.2.17.
+
 ## [0.2.16] — 2026-12-10
 
 ### Added
