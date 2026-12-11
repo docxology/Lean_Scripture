@@ -75,6 +75,9 @@ import Scripture.Vedic.GbMDLNonRoot
 import Scripture.Vedic.GbMDLPromote
 import Scripture.Vedic.GbMDLDeepUse
 import Scripture.Vedic.GbMDLOpenCut
+import Scripture.Vedic.GbMDLInnermost
+import Scripture.Vedic.GbMDLImpRSplice
+import Scripture.Vedic.GbMDLCutResidual
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
