@@ -2736,14 +2736,14 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
         ax.plot([ox + 0.02], [yy], marker="o", markersize=1.6, color=INK2)
         ax.text(ox + 0.10, yy, textwrap.fill(line, 60), fontsize=5.0, color=INK2, va="center")
     ax.text(ox, bottom + 0.42,
-            ("SatStep characterized: equivalent to cut elimination (satStep_syntactic)" if sat_syn
+            ("SatStep = cut elimination (satStep_syntactic); the nested c=b position is the kernel-checked remainder" if sat_syn
              else "the syntactic iteration needs: SatStep (NoCopy-preservation)"), fontsize=5.0,
             color=INK2, va="center")
     if "cutElim_all" in names_in:
         ax.text(ox, bottom + 0.26, "proved so far: cutElim_all — the case matrix closes for all k",
                 fontsize=5.0, color=INK2, va="center")
     if sat_syn:
-        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — the SatCl endgame is syntactic; gderiv_of_deriv stays semantic",
+        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — SatCl endgame syntactic; nested shapes close under the carried SatClS with the c=b position open; input side = single-cut admissibility",
                 fontsize=4.8, color=SERIES[5], va="center")
     elif not all(n in names_in for n in CUT_OPEN[2]):
         ax.text(ox, bottom + 0.10, "— SatStep not in this export", fontsize=4.8, color=INK2, va="center")
@@ -2852,7 +2852,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
     xs.append(xs[3] + bw + link_gap)
 
     if sat_syn:
-        sat_note = "SatStep characterized; the SatCl route syntactic"
+        sat_note = "SatStep = cut elimination; SatCl endgame syntactic; nested c=b position open"
     elif sat_sem:
         sat_note = "SatStep supplied semantically"
     else:
@@ -2890,7 +2890,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
     mid = (lx0 + lx1) / 2
     if sat_syn:
         link_col = SERIES[2]
-        note, note_col, note_fw = "✓ characterized: SatStep = cut elimination;\nthe SatCl endgame is syntactic", SERIES[5], "bold"
+        note, note_col, note_fw = "✓ SatStep = cut elimination;\nSatCl endgame syntactic — nested c=b open", SERIES[5], "bold"
     elif sat_sem:
         link_col = INK2
         note, note_col, note_fw = "supplied semantically\n(satStep_semantic)", INK2, "normal"
@@ -2908,7 +2908,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
 
     # what the gated link buys the endgame
     if sat_syn:
-        end_txt, end_col, end_fw = "syntactic endgame on the saturated fragment", SERIES[5], "bold"
+        end_txt, end_col, end_fw = "syntactic endgame on the SatCl fragment (nested c=b open)", SERIES[5], "bold"
     elif sat_sem:
         end_txt, end_col, end_fw = "endgame via the semantic SatStep", INK2, "normal"
     else:

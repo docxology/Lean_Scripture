@@ -4,6 +4,29 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.16] — 2026-12-10
+
+### Added
+
+- `Scripture.Vedic.GbMDLNestedCut` (Layer 3, 1372 lines): the nested-cut
+  commutation shapes characterized exactly — the reduct is `SatCl` iff the
+  sibling premise avoids the inner formula's whole subformula closure — with
+  the component's non-derivability kernel-refuted, the two-component invariant
+  `SatClS` closing both shapes when carried, its endgame transfer, and the
+  c=b position kernel-obstructed in both directions.
+- `Scripture.Vedic.GbMDLInput` (Layer 3, 802 lines): the input side
+  decomposed exactly as single-cut admissibility for cut-free premises,
+  equivalent to the saturated rank step plus the input closure; the
+  rank-zero fragment syntactic; the identity-tail shortcut and both tail
+  repairs kernel-refuted.
+
+### Changed
+
+- Manuscript section 05 gains the `thm:gbmdl-nested` and `thm:gbmdl-input`
+  formalisms; the cut-elimination prose and both figure captions are
+  rewritten to the characterized state; roadmap rows (09), TODO and HANDOFF
+  updated. Version 0.2.16.
+
 ## [0.2.15] — 2026-12-10
 
 The `SatStep` link is characterized exactly, the local route is refuted, and
