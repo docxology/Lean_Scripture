@@ -4,6 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.22] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLResidual` (Layer 3, 16 declarations): the residual's
+  `→R` row reduces to a shared-context splice — `SharedSplice`, sufficient
+  for the row (`spliceStep_of_sharedSplice`) — and the splice is
+  kernel-refuted as a *uniform* sufficient condition (`not_sharedSplice`: at
+  the live-use counterexample the spliced derivant would be an undecidable
+  atom-to-atom sequent), while the instance's own row conclusion still has a
+  cut-free reduct (`sharedSpliceCounter_reduct`). The remaining live case is
+  the root-use `→R`, where every explicit tail must avoid the cut formula.
+- `Scripture.Vedic.GbMDLStripeFour` (Layer 3, 961 lines): the stripe ladder's
+  fourth rung on the closable family — a leaf premise supplies exactly the
+  weakening datum the premise's last rule needs (`settled_of_sCut_of_left_light_of_right_three`
+  and the `ax`-premise row), every cut with premise-weight sum at most four
+  is settled or in the named `Obstructed` family
+  (`settled_or_obstructed_of_premise_sum_le_four`), the boundary is exact
+  (`cutResidual_obstructed_of_weight_le_ten`: a residual of weight at most
+  ten is obstructed, its shape pinned), the obstructed members are
+  kernel-inhabited (`obstructed_openCut`, the `⊥`-head witnesses), and on the
+  closable family every residual weighs at least eleven
+  (`cutResidual_weight_ge_eleven_of_not_obstructed`).
+- The figure labels and registry captions refreshed to the reduction and the
+  floor of ten; the floor-ten reference constant registered.
+
+### Changed
+
+- The roadmap row and the frontier prose state the narrowed splice route and
+  the fourth rung. **v0.2.22**.
+
 ## [0.2.21] — 2026-12-11
 
 ### Added
