@@ -2171,6 +2171,8 @@ FIGURES = [
      "Three panels. Green, left: the proved territory, the rank-zero base on both derivation types, the 4/4 principal clash, the obligation principal clashes and the rank-step assembly conditional on CutElim k. Red, middle: the two closing principles the rank step needs and the kernel refutes, principal copying (with the reified strengthening counterexample) and boxed-context erasure. Dashed, right: the open saturated variant after Lellmann and Pattinson, whose principal formulas are not copied into the premisses. Each chip and every count is gated on the declaration export."),
     ("fig:elim-pipeline", "elim_pipeline.png", "The syntactic cut-elimination pipeline of GbMDL",
      "Five stages read left to right: the Prop-valued deep embedding Der; its reification as the Type-valued TDer, where size and crk are computable; the saturated SDer, whose premises are not copied, derivability-equivalent to the cumulative calculus and sound; the rank step cutElim_all, which closes the rule-pair case matrix for every k; and the cut-free GDeriv extracted by gderiv_of_saturated and gderiv_of_deriv. The SatStep link between the rank step and the endgame is drawn solid green and the endgame labelled syntactic end to end when satStep_syntactic is in the declaration export, dashed with the note that it is supplied semantically (satStep_semantic) when only that is exported, and neutral otherwise. Every stage state is gated on the export."),
+    ("fig:frontier", "frontier.png", "The GbMDL cut-elimination frontier at the Settled-class round",
+     "Three stacked panels, qualitative only. Top: the deep-use case matrix over the rules, one column per rule and one row per regime — delete outright, delete iff passive, kernel-obstructed with a live use — with L and R marking the side holding the cut formula's position and the nested cut noted as component-transparent but still a cut. Middle: the Settled class at a cut node, its Discharge clause and its RelocStep clause at strictly smaller weight, under the open cut's supplied rebuild (openCut_relocStep, the →R over ax at the same sequent ⊢ p → p, with no Discharge). Bottom: the merged-conclusion rank step (SatClSStep, exactly ImpRSplice: a context trim on the merged conclusion) and CutResidual, the complement of the class with no known inhabitant. No measured quantity is drawn.", "Statistics and visualizations"),
 ]
 
 
@@ -2257,6 +2259,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_cutranks(root / "lean", decls, out_dir / "cutranks.png"),
         fig_cut_obstruction(decls, out_dir / "cut_obstruction.png"),
         fig_elim_pipeline(decls, out_dir / "elim_pipeline.png"),
+        fig_frontier(out_dir / "frontier.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2736,14 +2739,14 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
         ax.plot([ox + 0.02], [yy], marker="o", markersize=1.6, color=INK2)
         ax.text(ox + 0.10, yy, textwrap.fill(line, 60), fontsize=5.0, color=INK2, va="center")
     ax.text(ox, bottom + 0.42,
-            ("deep-use matrix closes by deletion; the open cut is settled — the residual is exact" if sat_syn
+            ("deletion-class endgame syntactic (allDel); the literal splice refuted, the generalized form sufficient; the residual floored" if sat_syn
              else "the syntactic iteration needs: SatStep (NoCopy-preservation)"), fontsize=5.0,
             color=INK2, va="center")
     if "cutElim_all" in names_in:
         ax.text(ox, bottom + 0.26, "proved so far: cutElim_all — the case matrix closes for all k",
                 fontsize=5.0, color=INK2, va="center")
     if sat_syn:
-        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — SatCl endgame syntactic; deep-use matrix (deep_left_sFour, erase_first_deep); the open cut settled (settled_sderOpenCut)",
+        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — SatCl endgame syntactic; deletion class: allDel_step, gderiv_of_allDel; ImpRSplice refuted → ImpRSpliceGen; CutResidual empty on DerBounded, weight-floored",
                 fontsize=4.8, color=SERIES[5], va="center")
     elif not all(n in names_in for n in CUT_OPEN[2]):
         ax.text(ox, bottom + 0.10, "— SatStep not in this export", fontsize=4.8, color=INK2, va="center")
@@ -2890,7 +2893,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
     mid = (lx0 + lx1) / 2
     if sat_syn:
         link_col = SERIES[2]
-        note, note_col, note_fw = "✓ SatStep = cut elimination;\ndeep-use matrix — open cut settled", SERIES[5], "bold"
+        note, note_col, note_fw = "✓ SatStep = cut elimination;\ndeletion-class endgame — splice refuted, residual floored", SERIES[5], "bold"
     elif sat_sem:
         link_col = INK2
         note, note_col, note_fw = "supplied semantically\n(satStep_semantic)", INK2, "normal"
@@ -2908,7 +2911,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
 
     # what the gated link buys the endgame
     if sat_syn:
-        end_txt, end_col, end_fw = "unconditional on the class; the residual named exactly (CutResidual)", SERIES[5], "bold"
+        end_txt, end_col, end_fw = "syntactic on the deletion class; the splice repaired (ImpRSpliceGen); the residual floored", SERIES[5], "bold"
     elif sat_sem:
         end_txt, end_col, end_fw = "endgame via the semantic SatStep", INK2, "normal"
     else:
@@ -2920,4 +2923,178 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
     ax.text(0.05, 0.11, f"measured from the export: {len(family):,} declarations under "
             f"Scripture.Vedic.GbMDL · {len(names_in):,} distinct names · axioms used: {axiom_txt}",
             fontsize=6.0, color=INK2, va="center")
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- the Settled-class frontier
+
+def fig_frontier(out: Path | None = None) -> Path:
+    """The GbMDL cut-elimination frontier at the Settled-class round, as structure only.
+
+    Three stacked panels carry no measured quantity. The deep-use case matrix reads on
+    the last rule of the premise that hosts the cut formula: a non-copying rule deletes
+    the cut outright, a copying rule deletes it only when the premise is passive, and
+    with a live use the merge-based commutant is kernel-obstructed. Below it, the
+    ``Settled`` class at a cut node has two clauses — a ``Discharge`` at the conclusion,
+    or a ``RelocStep`` to a settled target at strictly smaller weight — and the open cut
+    shows the supplied rebuild: the two-node ``→R`` over ``ax`` settling ``⊢ p → p``
+    without closing it. The last panel names the residuals: the merged-conclusion rank
+    step (``SatClSStep``, exactly ``ImpRSplice``) and the complement ``CutResidual``,
+    which has no known inhabitant. Every label names a declaration or a reduction.
+    """
+    W, H = 7.3, 6.55
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+
+    green, red, blue = SERIES[2], SERIES[7], SERIES[0]
+
+    # ---- headline and the shared status key
+    ax.text(0.05, H - 0.19, "The GbMDL syntactic cut-elimination frontier", fontsize=10.5,
+            fontweight="bold", color=INK, va="center")
+    ax.text(0.05, H - 0.35, "at the Settled-class round: proven deletions, the repaired-cut class, "
+            "and the named residuals", fontsize=7.1, color=INK2, va="center")
+    for x, fill, edge, dashed, txt in (
+            (5.28, green, green, False, "kernel-checked"),
+            (5.98, red, red, False, "kernel-refuted"),
+            (6.68, "none", BASELINE, True, "open")):
+        ax.add_patch(Rectangle((x, H - 0.225), 0.07, 0.07, facecolor=fill, edgecolor=edge, linewidth=0.7,
+                               linestyle=(0, (2, 1.5)) if dashed else "solid"))
+        ax.text(x + 0.10, H - 0.19, txt, fontsize=4.9, color=INK2, va="center")
+
+    # ---- panel A: the deep-use case matrix
+    ax.text(0.05, 5.92, "The deep-use case matrix", fontsize=8.6, fontweight="bold", color=INK, va="center")
+    ax.text(0.05, 5.77, "read on the last rule of the premise that hosts the cut formula · "
+            "L / R = the side holding the cut formula's position · L·R = both",
+            fontsize=5.3, color=INK2, va="center")
+
+    rules = [("ax", "ax"), ("⊥", "botL"), ("→L", "sImpL"), ("→R", "sImpR"),
+             ("4", "sFour"), ("T", "sT"), ("Mon", "sMon"), ("D1", "sD1"), ("D2", "sD2")]
+    regimes = ["delete outright", "delete iff passive", "kernel-obstructed"]
+    marks = {
+        0: {"ax": "L·R", "botL": "L·R", "sImpL": "R", "sImpR": "L", "sFour": "L·R",
+            "sT": "R", "sMon": "L·R", "sD1": "L·R", "sD2": "L·R"},
+        1: {"sImpL": "L", "sT": "L", "sImpR": "R"},
+        2: {"sImpL": "L", "sT": "L", "sImpR": "R"},
+    }
+    fills = {0: (green, green, "#0b0b0b"), 1: (green + "1f", green + "77", "#0a6b57"),
+             2: (red + "1f", red + "77", "#a52828")}
+
+    gx = 1.55
+    grid_r = 7.25
+    cw = (grid_r - gx) / len(rules)
+    row_h = 0.285
+    top = 5.45
+    for i in range(len(rules) + 1):
+        ax.plot([gx + i * cw, gx + i * cw], [top, top - len(regimes) * row_h], color=GRID, linewidth=0.6)
+    for r in range(len(regimes) + 1):
+        ax.plot([0.05, grid_r], [top - r * row_h, top - r * row_h], color=GRID, linewidth=0.6)
+    for i, (sym, name) in enumerate(rules):
+        cx = gx + (i + 0.5) * cw
+        ax.text(cx, 5.69, sym, ha="center", va="center", fontsize=7.0, fontweight="bold", color=INK)
+        ax.text(cx, 5.555, name, ha="center", va="center", fontsize=4.2, color=INK2,
+                fontfamily="DejaVu Sans Mono")
+    for r, label in enumerate(regimes):
+        cy = top - (r + 0.5) * row_h
+        face, edge, txt_col = fills[r]
+        ax.add_patch(Rectangle((0.05, cy - 0.075), 0.055, 0.15, facecolor=face, edgecolor=edge, linewidth=0.6))
+        ax.text(0.15, cy, label, va="center", ha="left", fontsize=6.1, fontweight="bold", color=INK)
+        for i, (sym, name) in enumerate(rules):
+            x = gx + i * cw
+            mark = marks[r].get(name)
+            if not mark:
+                continue
+            _box(ax, x + 0.035, cy - 0.115, cw - 0.07, 0.23, facecolor=face, edgecolor=edge,
+                 lw=0.6, rounding=0.03)
+            ax.text(x + cw / 2, cy, mark, ha="center", va="center", fontsize=6.1, fontweight="bold",
+                    color=txt_col)
+
+    ax.text(0.05, 4.47, "outright: every premise reused verbatim, the rule re-fired at the cut's own conclusion · "
+            "iff passive: the copied occurrence is erased only when the premise is ¬Uses",
+            fontsize=4.6, color=INK2, va="center")
+    ax.text(0.05, 4.35, "obstructed: with a live use the merge-based commutant provably loses the component · "
+            "Cut, nested, is component-transparent but retains a cut, closed only by the trace discipline",
+            fontsize=4.6, color=INK2, va="center")
+
+    # ---- panel B: the Settled class at a cut node
+    ax.text(0.05, 4.12, "The Settled class at a cut node", fontsize=8.6, fontweight="bold", color=INK, va="center")
+    ax.text(0.05, 3.98, "settled iff the conclusion is closed or a RelocStep reaches a settled target "
+            "(settled_sCut_iff); the premises of a rebuilt cut are discarded",
+            fontsize=5.3, color=INK2, va="center")
+
+    _box(ax, 0.05, 2.96, 0.95, 0.86, facecolor=PAGE, edgecolor=BASELINE, lw=0.7, rounding=0.06)
+    ax.text(0.525, 3.58, "cut node", ha="center", va="center", fontsize=6.4, fontweight="bold", color=INK)
+    ax.text(0.525, 3.43, "sCut u v", ha="center", va="center", fontsize=5.0, color=INK2,
+            fontfamily="DejaVu Sans Mono")
+    ax.text(0.525, 3.25, "Settled (sCut u v)", ha="center", va="center", fontsize=4.6, color=blue)
+
+    clauses = [
+        (3.40, green, "closed cut — a Discharge at the conclusion", "sCut_closed",
+         "the BadCutFree case: the cut's sequent is closed, so the node is settled with no rebuild"),
+        (2.96, blue, "rebuilt pair — a RelocStep at the cut node, its target settled", "sCut_rebuilt",
+         "same conclusion · weight strictly smaller · SatCl and NoCopyAll transported · premises discarded"),
+    ]
+    for y, accent, title, ident, gloss in clauses:
+        _box(ax, 1.22, y, 6.03, 0.42, facecolor=SURFACE, edgecolor=BASELINE, lw=0.6, rounding=0.05)
+        ax.add_patch(Rectangle((1.22, y), 0.035, 0.42, facecolor=accent, edgecolor="none"))
+        ax.text(1.34, y + 0.30, title, va="center", ha="left", fontsize=6.3, fontweight="bold", color=INK)
+        ax.text(7.19, y + 0.30, ident, va="center", ha="right", fontsize=4.8, color=INK2,
+                fontfamily="DejaVu Sans Mono")
+        ax.text(1.34, y + 0.13, gloss, va="center", ha="left", fontsize=4.8, color=INK2)
+    _arrow(ax, 1.00, 3.61, 1.21, 3.61, color=INK2, lw=0.8)
+    _arrow(ax, 1.00, 3.17, 1.21, 3.17, color=INK2, lw=0.8)
+
+    # the open cut: the class's rebuilt clause, with the step supplied
+    _box(ax, 0.05, 1.92, 7.20, 0.90, facecolor=PAGE, edgecolor=GRID, lw=0.6, rounding=0.05)
+    ax.text(0.18, 2.70, "the open cut — settled through the rebuilt clause", fontsize=5.8,
+            fontweight="bold", color=INK, va="center")
+    _box(ax, 0.18, 2.40, 0.82, 0.17, facecolor=SURFACE, edgecolor=BASELINE, lw=0.6, rounding=0.03)
+    ax.text(0.59, 2.485, "ax: p ⊢ p", ha="center", va="center", fontsize=4.5,
+            fontfamily="DejaVu Sans Mono", color=INK)
+    _arrow(ax, 0.59, 2.395, 0.59, 2.295, color=INK2, lw=0.7)
+    _box(ax, 0.18, 2.11, 0.82, 0.17, facecolor=SURFACE, edgecolor=green + "aa", lw=0.7, rounding=0.03)
+    ax.text(0.59, 2.195, "→R: ⊢ p → p", ha="center", va="center", fontsize=4.5,
+            fontfamily="DejaVu Sans Mono", color=INK)
+    ax.text(1.12, 2.55, "openCut_relocStep supplies the RelocStep; settled_sderOpenCut settles the open cut "
+            "by the rebuilt clause", fontsize=4.6, color=INK2, va="center")
+    ax.text(1.12, 2.40, "its cut node is not closed — ⊢ p → p admits no Discharge (relocation_gap) — "
+            "and the supplied rebuild is →R over ax", fontsize=4.6, color=INK2, va="center")
+    ax.text(1.12, 2.25, "at the same sequent, so the class settles the open cut without ever closing it",
+            fontsize=4.6, color=INK2, va="center")
+
+    # ---- panel C: the named residuals
+    ax.text(0.05, 1.70, "The named residuals", fontsize=8.6, fontweight="bold", color=INK, va="center")
+    ax.text(0.05, 1.56, "what the class leaves open, named exactly rather than assumed away",
+            fontsize=5.3, color=INK2, va="center")
+
+    residual_cards = [
+        (0.05, 3.55, "the merged-conclusion rank step", "SatClSStep · ImpRSplice",
+         ["the re-fired →R must carry the component at a right context strictly inside",
+          "the merged tail — a context trim on the merged conclusion; the standard",
+          "commutation gives only the fixed tail Δ₁ ++ S₀ (permuteR_sImpR_tail_leak)."],
+         "open — the one place a genuinely new reduction can enter"),
+        (3.68, 3.57, "CutResidual — the complement of the class", "CutResidual · settled_iff_not_residual",
+         ["a cut node whose conclusion is not closed and whose every lighter",
+          "same-conclusion derivation is unsettled: settled exactly where the",
+          "residual fails, and empty at the open cut (openCut_settled_boundary)."],
+         "no known inhabitant"),
+    ]
+    for x, w, title, ident, body, status in residual_cards:
+        _box(ax, x, 0.46, w, 0.98, facecolor=SURFACE, edgecolor=BASELINE, lw=0.7, rounding=0.05, dashed=True)
+        ax.text(x + 0.12, 1.28, title, va="center", ha="left", fontsize=6.5, fontweight="bold", color=INK)
+        ax.text(x + 0.12, 1.14, ident, va="center", ha="left", fontsize=4.7, color=INK2,
+                fontfamily="DejaVu Sans Mono")
+        for k, line in enumerate(body):
+            ax.text(x + 0.12, 0.99 - 0.105 * k, line, va="center", ha="left", fontsize=4.6, color=INK2)
+        ax.text(x + 0.12, 0.58, status, va="center", ha="left", fontsize=4.9, fontweight="bold", color=INK)
+
+    ax.plot([0.05, 7.25], [0.33, 0.33], color=GRID, linewidth=0.6)
+    ax.text(0.05, 0.20, "GbMDLDeepUse · GbMDLCbB · GbMDLNestedCut · GbMDLOpenCut", fontsize=5.0,
+            color=INK2, va="center")
+    ax.text(7.25, 0.20, "qualitative structure: declarations and reductions only, no measured quantities",
+            fontsize=5.0, color=INK2, va="center", ha="right")
+
+    out = out or Path(__file__).resolve().parents[1] / "output" / "figures" / "frontier.png"
     return _save(fig, out)
