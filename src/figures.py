@@ -2172,9 +2172,9 @@ FIGURES = [
     ("fig:elim-pipeline", "elim_pipeline.png", "The syntactic cut-elimination pipeline of GbMDL",
      "Five stages read left to right: the Prop-valued deep embedding Der; its reification as the Type-valued TDer, where size and crk are computable; the saturated SDer, whose premises are not copied, derivability-equivalent to the cumulative calculus and sound; the rank step cutElim_all, which closes the rule-pair case matrix for every k; and the cut-free GDeriv extracted by gderiv_of_saturated and gderiv_of_deriv. The SatStep link between the rank step and the endgame is drawn solid green and the endgame labelled syntactic end to end when satStep_syntactic is in the declaration export, dashed with the note that it is supplied semantically (satStep_semantic) when only that is exported, and neutral otherwise. Every stage state is gated on the export."),
     ("fig:frontier", "frontier.png", "The GbMDL cut-elimination frontier at the Settled-class round",
-     "Three stacked panels, qualitative only. Top: the deep-use case matrix over the rules, one column per rule and one row per regime — delete outright, delete iff passive, kernel-obstructed with a live use — with L and R marking the side holding the cut formula's position and the nested cut noted as component-transparent but still a cut. Middle: the Settled class at a cut node, its Discharge clause and its RelocStep clause at strictly smaller weight, under the open cut's supplied rebuild (openCut_relocStep, the →R over ax at the same sequent ⊢ p → p, with no Discharge). Bottom: the merged-conclusion rank step (SatClSStep, exactly ImpRSplice: a context trim on the merged conclusion) and CutResidual, the complement of the class with no known inhabitant. No measured quantity is drawn.", "Statistics and visualizations"),
+    "Three stacked panels, qualitative only. Top: the deep-use case matrix over the rules, one column per rule and one row per regime — delete outright, delete iff passive, kernel-obstructed with a live use — with L and R marking the side holding the cut formula's position and the nested cut noted as component-transparent but still a cut. Middle: the Settled class at a cut node, its Discharge clause and its RelocStep clause at strictly smaller weight, under the open cut's supplied rebuild (openCut_relocStep, the →R over ax at the same sequent ⊢ p → p, with no Discharge). Bottom: the merged-conclusion rank step (SatClSStep, reduced exactly to the residual obligation by satClSStep_all_iff_residualCut) and CutResidual, the complement of the class with no known inhabitant and a floor of ten. No measured quantity is drawn.", "Statistics and visualizations"),
     ("fig:elimination", "elimination.png", "The three routes to syntactic cut elimination",
-     "Three route cards read left to right — commuting/merge, deletion and relocation — each listing the fragment where it closes and the position where it stops, with the two kernel-refuted closing principles under the commuting route. Below, the two residual cards: the →R rank step, whose literal splice is kernel-refuted and whose generalized repair closes the passive splice and the leaf classes, and the CutResidual stripe above the weight-nine floor. Each residual carries an orange strip naming this round's attack route. Qualitative: declarations and reductions only, with the weight floor as the registered reference constant.", "Statistics and visualizations"),
+    "Three route cards read left to right — commuting/merge, deletion and relocation — each listing the fragment where it closes and the position where it stops, with the two kernel-refuted closing principles under the commuting route. Below, the two residual cards: the →R rank step, whose literal splice is kernel-refuted and whose generalized repair closes the passive splice and the leaf classes, and the CutResidual stripe above the weight-ten floor, the weight-nine stripe being empty. Each residual carries an orange strip naming this round's attack route. Qualitative: declarations and reductions only, with the weight floor as the registered reference constant.", "Statistics and visualizations"),
 ]
 
 
@@ -2742,14 +2742,14 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
         ax.plot([ox + 0.02], [yy], marker="o", markersize=1.6, color=INK2)
         ax.text(ox + 0.10, yy, textwrap.fill(line, 60), fontsize=5.0, color=INK2, va="center")
     ax.text(ox, bottom + 0.42,
-            ("deletion-class endgame syntactic (allDel); the literal splice refuted, the generalized form sufficient; the residual floored" if sat_syn
+            ("deletion-class endgame syntactic (allDel); the step is the residual (satClSStep_all_iff_residualCut); weight-nine empty, floor ten" if sat_syn
              else "the syntactic iteration needs: SatStep (NoCopy-preservation)"), fontsize=5.0,
             color=INK2, va="center")
     if "cutElim_all" in names_in:
         ax.text(ox, bottom + 0.26, "proved so far: cutElim_all — the case matrix closes for all k",
                 fontsize=5.0, color=INK2, va="center")
     if sat_syn:
-        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — SatCl endgame syntactic; deletion class: allDel_step, gderiv_of_allDel; ImpRSplice refuted → ImpRSpliceGen; CutResidual empty on DerBounded, weight-floored",
+        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — deletion class closes syntactically (allDel_step, gderiv_of_allDel); the step is exactly the residual (satClSStep_all_iff_residualCut); weight-nine empty, floor ten",
                 fontsize=4.8, color=SERIES[5], va="center")
     elif not all(n in names_in for n in CUT_OPEN[2]):
         ax.text(ox, bottom + 0.10, "— SatStep not in this export", fontsize=4.8, color=INK2, va="center")
@@ -2896,7 +2896,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
     mid = (lx0 + lx1) / 2
     if sat_syn:
         link_col = SERIES[2]
-        note, note_col, note_fw = "✓ SatStep = cut elimination;\ndeletion-class endgame — splice refuted, residual floored", SERIES[5], "bold"
+        note, note_col, note_fw = "✓ SatStep = cut elimination;\ndeletion class syntactic; step is the residual; floor ten", SERIES[5], "bold"
     elif sat_sem:
         link_col = INK2
         note, note_col, note_fw = "supplied semantically\n(satStep_semantic)", INK2, "normal"
@@ -2914,7 +2914,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
 
     # what the gated link buys the endgame
     if sat_syn:
-        end_txt, end_col, end_fw = "syntactic on the deletion class; the splice repaired (ImpRSpliceGen); the residual floored", SERIES[5], "bold"
+        end_txt, end_col, end_fw = "syntactic on the deletion class; the step is the residual (satClSStep_all_iff_residualCut); floor ten", SERIES[5], "bold"
     elif sat_sem:
         end_txt, end_col, end_fw = "endgame via the semantic SatStep", INK2, "normal"
     else:
@@ -3177,14 +3177,14 @@ def fig_elimination(out: Path | None = None) -> Path:
                  ("closes on", green, False, [
                      ("every deletable deep-use row", "allDel_step · gderiv_of_allDel"),
                      ("the passive subclass, unconditionally", "gderiv_of_allPassive"),
-                     ("the whole low-weight fragment", "settled_of_weight_le_eight")]),
-                 ("floored from below", green, False, [
-                     ("the floor is kernel-checked and sharp", "cutResidual_weight_ge_nine"),
-                     ("everything lighter is settled", "settled_of_weight_le_eight")]),
+                     ("the whole low-weight fragment", "settled_of_weight_le_nine")]),
+                 ("floored at ten", green, False, [
+                     ("weight nine settles; the stripe is empty", "settled_of_weight_le_nine"),
+                     ("the floor is kernel-checked and sharp", "cutResidual_weight_ge_ten")]),
                  ("stops at", amber, True, [
-                     ("the first unclosed stripe — one", ""),
-                     ("unary-over-leaf premise and one leaf,", ""),
-                     ("or dually; its closure is the target.", "")]),
+                     ("the first unclosed stripe — premise", ""),
+                     ("weights summing to four: (1,3), (2,2),", ""),
+                     ("or (3,1); its closure is the target.", "")]),
              ]),
         dict(x=4.89, w=2.37, accent=blue, title="relocation", tag="GbMDLOpenCut · GbMDLInputSat",
              sub=["reaches a settled same-conclusion target", "at strictly smaller weight."],
@@ -3237,7 +3237,7 @@ def fig_elimination(out: Path | None = None) -> Path:
     rtop, rh = 3.10, 2.30
     residuals = [
         dict(x=0.05, w=3.42, title="the →R rank step",
-             ident="SatClSStep · ImpRSplice · ImpRSpliceGen",
+             ident="SatClSStep · satClSStep_all_iff_residualCut",
              origin="left open by the commuting route — the merged-conclusion rank step",
              items=[
                  ("the literal splice is false at a live instance", "impRSplice_false · not_impRSplice_uniform"),
@@ -3247,17 +3247,17 @@ def fig_elimination(out: Path | None = None) -> Path:
              ],
              attack=["attack this round — close the live non-leaf case",
                      "via the generalized splice, with the leaf classes as witnesses"]),
-        dict(x=3.72, w=3.53, title="the CutResidual weight-9 stripe",
-             ident="CutResidual · cutResidual_weight_ge_nine",
+        dict(x=3.72, w=3.53, title="the CutResidual stripe above ten",
+             ident="CutResidual · cutResidual_weight_ge_ten",
              origin="left open by the deletion and relocation routes",
              items=[
                  ("the exact complement of Settled at a cut node", "settled_iff_not_residual · no_rebuild"),
-                 ("floored at weight 9; everything lighter settles", "cutResidual_weight_ge_nine · settled_of_weight_le_eight"),
-                 ("the first stripe: a unary-over-leaf premise and", "one leaf, or dually — not closed in the export"),
+                 ("the weight-nine stripe is empty; the floor is ten", "settled_of_weight_le_nine · cutResidual_weight_ge_ten"),
+                 ("the first stripe: premise weights (1,3), (2,2),", "or (3,1) · cutResidual_weight_ge_of_stripe"),
                  ("an inhabitant bounds every cut-free proof", "cutResidual_lower_bound · cutResidual_ssize_bound"),
              ],
-             attack=["attack this round — close the first stripe",
-                     "via the unary-rule case split, then lower the floor"]),
+             attack=["attack this round — close the weight-ten stripe",
+                     "via the unary-rule case split, then lift the floor"]),
     ]
     for r in residuals:
         x0, w = r["x"], r["w"]
@@ -3291,8 +3291,8 @@ def fig_elimination(out: Path | None = None) -> Path:
     ax.plot([0.05, 7.25], [0.60, 0.60], color=GRID, linewidth=0.6)
     ax.text(0.05, 0.47, "GbMDLMulticut · GbMDLInnermost · GbMDLOpenCut · GbMDLImpRSplice", fontsize=4.8,
             color=INK2, va="center", fontfamily="DejaVu Sans Mono")
-    ax.text(7.25, 0.47, "qualitative: declarations and reductions only · weight 9 is the registered "
-            "reference constant", fontsize=4.8, color=INK2, va="center", ha="right")
+    ax.text(7.25, 0.47, "qualitative: declarations and reductions only · the weight floor is the "
+            "registered reference constant", fontsize=4.8, color=INK2, va="center", ha="right")
 
     out = out or Path(__file__).resolve().parents[1] / "output" / "figures" / "elimination.png"
     return _save(fig, out)
