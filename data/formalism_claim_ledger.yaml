@@ -261,7 +261,15 @@ claims:
 - claim_id: thm:gbmdl-satcl
   kind: citation
   value: thm:gbmdl-satcl
-  source: 'docs/manuscript/05_executable_law.md: theorem (The subformula-closure invariant carries the syntactic endgame on the saturated fragment); Lean: GbMDLSatStep, SDer.merge, Sat, SatCl, SatClStep, SatStep, deriv_iff, gderiv_cut_elimination_of_satClStep, gderiv_of_deriv, local_sat_preservation_false, nested_cut_obligation, refL, satClStep_iff_cutfree, satClStep_of_satStep, satCl_merge_iff, satStep_syntactic, satStep_zero_iff'
+  source: 'docs/manuscript/05_executable_law.md: theorem (The subformula-closure invariant carries the syntactic endgame on the saturated fragment); Lean: GbMDLSatStep, SDer.merge, Sat, SatCl, SatClStep, SatStep, deriv_iff, gderiv_cut_elimination_of_satClStep, local_sat_preservation_false, refL, satClStep_iff_cutfree, satClStep_of_satStep, satCl_merge_iff, satStep_syntactic, satStep_zero_iff'
+- claim_id: thm:gbmdl-nested
+  kind: citation
+  value: thm:gbmdl-nested
+  source: 'docs/manuscript/05_executable_law.md: theorem (The nested cuts close exactly when the sibling carries the inner subformula closure — and the component must be carried, not derived); Lean: GbMDLNestedCut, NoCopy, NoCopyAll, SatCl, SatClS, T, gderiv_cut_elimination_of_satClSStep, nestedLReduct_satClS, nestedLReduct_satCl_iff_sibling, nestedLReduct_satCl_of_mem_sub, nestedL_obligation_false, nestedRReduct_satClS, nestedRReduct_satCl_iff_sibling, nested_canonical_reduct_not_satCl, nested_ctx_obstruction, permuteL_sCut, permuteR_sCut, permuteR_sImpR_nested_leak, satClStep_of_satClSStep'
+- claim_id: thm:gbmdl-input
+  kind: citation
+  value: thm:gbmdl-input
+  source: 'docs/manuscript/05_executable_law.md: theorem (The input side is exactly single-cut admissibility for cut-free premises); Lean: GbMDLInput, SingleCut, cut, fullTail_saturation_false, gderiv_of_lowCuts, gderiv_of_satClSStep_and_inputSatClDer, inputTransfer_iff_satClStep_and_inputSatClDer, inputTransfer_iff_singleCut, inputTransfer_of_singleCut, left_tail_trim_false, right_tail_trim_false, singleCut_iff_satClStep_and_inputSat, singleCut_rank_zero'
 - claim_id: def:lpr
   kind: citation
   value: def:lpr

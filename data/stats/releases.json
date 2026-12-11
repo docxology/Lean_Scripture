@@ -95,6 +95,14 @@
    "tag": "v0.2.14",
    "tests": 203,
    "theorems": 1663
+  },
+  {
+   "date": "2026-12-10",
+   "figures": 39,
+   "modules": 122,
+   "tag": "v0.2.15",
+   "tests": 203,
+   "theorems": 1727
   }
  ],
  "schema": 1
