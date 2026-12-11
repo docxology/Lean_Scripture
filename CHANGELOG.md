@@ -4,6 +4,36 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.19] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLDeepUse` (Layer 3, 1289 lines): the essential
+  deep-use case attacked in the same-conclusion discipline — the
+  first-rule dichotomy (`UsesRoot`/`UsesBelow`), the case matrix
+  `RectLeft`/`RectRight` deleting every non-copying row outright and the
+  copying rows exactly under passivity, the `4` row closing by deletion
+  without the contextual inversion, the three obstructed rows
+  kernel-named (the merged commutant loses the conjured component), and
+  the descent `erase_first_deep` with rank non-increasing and the full
+  invariant preserved.
+- `Scripture.Vedic.GbMDLOpenCut` (Layer 3, 719 lines): the class
+  `Settled` — every cut node either a closed cut or a rebuilt pair of
+  strictly smaller weight — closed under every rule with the measured
+  endgame (`cutfree_le_of_settled`, `gderiv_of_settled`); the
+  variant-level open cut is settled through its two-node rebuild
+  (`settled_sderOpenCut`, weight 2 < 10), so `relocation_gap` no longer
+  blocks the class endgame; the exact residual `CutResidual` with the
+  dichotomy `settled_or_residual`, no inhabitant constructed;
+  `badCutFree_openCut` corrects the `Der`-level reading.
+
+### Fixed
+
+- `GbMDLPromote` §5's informal claim that the open cut lies outside
+  `BadCutFree` is corrected: at the `Der` level the class transports
+  (sequent property, proof irrelevance); the honest residual lives at
+  the `SDer` nodes.
+
 ## [0.2.18] — 2026-12-11
 
 ### Added
