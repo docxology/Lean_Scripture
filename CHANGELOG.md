@@ -4,6 +4,41 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.21] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLFullElim` (Layer 3, 35 declarations): the full rank
+  step is an exact equivalent reduction — `SatClSStep` for every rank holds
+  iff every non-deletable essential cut admits a same-conclusion reduct of
+  smaller rank (`satClSStep_all_iff_residualCut`) — assembled by strong
+  induction on size (`satClSStep_of_cutDeletion`), with every row whose cut
+  formula is not copied into a premise tail closed at maximal rank and no
+  class hypothesis (`cutDeletion_of_left_sImpR` and its dual, the box and
+  modal rows, both contractions); the deletion-class row carries
+  `GbMDLInnermost`'s endgame into the reduction (`cutDeletion_of_delCut`),
+  and the endforms compose on the residual
+  (`gderiv_cut_elimination_of_residualCut`); the unconditional endgame is the
+  semantic route, labelled as such (`gderiv_cut_elimination_semantic`).
+- `Scripture.Vedic.GbMDLCutStripe` (Layer 3, 19 declarations): the weight-nine
+  stripe is empty — every cut of weight at most nine is settled
+  (`settled_of_weight_le_nine`), the residual floor moves to ten
+  (`cutResidual_weight_ge_ten`), and the ladder rung that iterates the
+  argument is proved once, in general form (`cutResidual_weight_ge_of_stripe`:
+  if every cut with premise-weight sum at most `k` is settled, every residual
+  weighs at least `k+7`). The weight-ten boundary is attained by the open cut
+  (`openCut_at_ten`), settled through its supplied rebuild.
+- The elimination-architecture figure `fig:elimination`: the three routes
+  (commuting/merge, deletion, relocation), where each closes, and the two
+  residual positions with their current attack routes.
+- `GbMDLCutResidual`'s docstring record corrected: the stripe case split it
+  left unmechanized is mechanized in `GbMDLCutStripe`.
+
+### Changed
+
+- The roadmap row and the frontier prose state the exact reduction and the
+  new threshold. **v0.2.21**.
+
 ## [0.2.20] — 2026-12-11
 
 ### Added
