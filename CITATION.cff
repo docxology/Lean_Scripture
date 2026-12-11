@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Lean Scripture: A Five-Layer, Axiom-Audited Lean 4 Formalization of Eight Scriptural and Philosophical-Logical Traditions"
-version: 0.2.18
+version: 0.2.19
 date-released: 2026-12-11
 license: Apache-2.0
 repository-code: "https://github.com/docxology/Lean_Scripture"

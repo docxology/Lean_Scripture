@@ -89,7 +89,9 @@ reconstruction.)
 
 `GbMDLInputSat.derOpenCut` is the `Der`-level open cut `⊢ p → p`; its cut
 conclusion `[] ⊢ [p → p]` has no `Discharge` (`not_discharge_open`, restated as
-`not_discharge_openCut`), so it lies outside `BadCutFree`.  Its `SDer` proxy is
+`not_discharge_openCut`) — at the `SDer` level the class must live on
+derivation nodes, and the `Der`-level `BadCutFree` transports (see
+`GbMDLOpenCut.badCutFree_openCut`).  Its `SDer` proxy is
 `sderOpenCut`.  Two kernel-checked facts settle its status:
 
 * `not_parentWrap_cut` (with `not_parentWrap_openCut` as its open-cut
