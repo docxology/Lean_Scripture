@@ -80,6 +80,8 @@ import Scripture.Vedic.GbMDLImpRSplice
 import Scripture.Vedic.GbMDLCutResidual
 import Scripture.Vedic.GbMDLFullElim
 import Scripture.Vedic.GbMDLCutStripe
+import Scripture.Vedic.GbMDLResidual
+import Scripture.Vedic.GbMDLStripeFour
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
