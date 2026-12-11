@@ -93,3 +93,5 @@ facts:
   - {statement: "Abjad: 28 letters, the last 1000; basmala = 786", values: [28, 27, 1000, 786, 22], lean: Scripture.Islamic.Abjad.abjad_place}
   - {statement: "Gematria: echad = ahava = 13, YHWH = 26, Eliezer = 318 (Gen 14:14; Nedarim 32a)", values: [13, 26, 318, 14, 32], lean: Scripture.Judaic.Gematria.gematria_examples}
   - {statement: "Atbash (i <-> 21 - i): Jer 25:26, 51:41, 51:1", values: [21, 25, 26, 51, 41, 1], lean: Scripture.Judaic.Gematria.jeremiah_atbash}
+  - {statement: "GbMDL cut residual: any inhabitant weighs at least this much; everything lighter is settled", values: [9], lean: Scripture.Vedic.GbMDLCutResidual.cutResidual_weight_ge_nine}
+  - {statement: "GbMDL cut residual: empty on every DerBounded-n conclusion", values: [7], lean: Scripture.Vedic.GbMDLCutResidual.cutResidual_not_derBounded}

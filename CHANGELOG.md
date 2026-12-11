@@ -4,6 +4,56 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.20] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLInnermost` (Layer 3, 2,246 lines): the deletion route
+  closes the same-conclusion endgame on its own class. All twenty deletion rows
+  are reproved with all three measures at once — rank at most the maximum of
+  the two premises, cut count at most the sum (strictly below the node,
+  `delCut_cutCount_lt`), size at most the maximum — with `SatClS` and every
+  `NoCopy` obligation carried (`EraseData`, the twenty `*_sharp` rows), and an
+  innermost-first strong induction on size runs the elimination: from the
+  all-deletable class alone a same-conclusion reduct at every rank
+  (`allDel_reduce`), the `SatClSStep` conclusion without the rank hypothesis
+  (`allDel_step`), and syntactic cut elimination with no semantic ingredient
+  (`gderiv_of_allDel`, `gderiv_of_allPassive`). The boundary is exact
+  (`not_delCut_iff`), and the nested c=b witness — the derivation that refuted
+  the merge-based recovery — is in the class and is eliminated
+  (`gderiv_nested_parent`): the residual isolated in `GbMDLNestedCut` is a
+  residual of the commuting proof of the rank step, not of the cut.
+- `Scripture.Vedic.GbMDLImpRSplice` (Layer 3, 46 declarations): the right side
+  of the merged-conclusion step is corrected, not closed. The literal
+  `GbMDLCbB.ImpRSplice` is kernel-refuted (`impRSplice_false`): a live-use
+  counterexample satisfies every hypothesis at rank one with no spliced
+  premise, and the obstruction is characterized generally
+  (`not_spliceBody_of_countervaluation` — one world satisfying the spliced
+  left context and falsifying every non-component member of the merged
+  context), so rule relocation cannot repair the route. The residual is
+  repaired as `ImpRSpliceGen`, read off the merged context: sufficient for
+  the `→R` row (`impRRow_of_ImpRSpliceGen`), strictly weaker than the literal
+  form (`spliceGenBody_of_spliceBody`), closed in the passive case and at both
+  leaf classes, with its live non-leaf case coinciding with the `→R` row of
+  `SatClSStep`.
+- `Scripture.Vedic.GbMDLCutResidual` (Layer 3): the residual is floored and
+  emptied on a fragment. A residual is a lower bound — every cut-free
+  empty-tailed proof of its conclusion is at least as heavy as the cut node
+  (`cutResidual_lower_bound`); any inhabitant weighs at least the
+  kernel-checked weight floor (`cutResidual_weight_ge_nine`) — everything
+  lighter is settled — and `CutResidual` has no inhabitant at any
+  `DerBounded 7` conclusion, a fragment strictly exceeding the closed class
+  (`cutResidual_not_derBounded`, `settled_of_derBounded`,
+  `derBounded_seven_nonclosed_rich`).
+- A new frontier figure (`fig:frontier`): the deep-use case matrix, the
+  Settled class with its two clauses and the open-cut rebuild, and the two
+  named residuals, qualitative throughout.
+
+### Fixed
+
+- The docstring record in `GbMDLCbB`: the literal `ImpRSplice` is refuted, and
+  the build-order route is the generalized splice.
+
 ## [0.2.19] — 2026-12-11
 
 ### Added
