@@ -4,6 +4,43 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.23] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLStripeFive` (Layer 3, 1066 lines): the obstructed family
+  attacked on the leaf-rebuild device — a weight-≤2 premise is a unary rule over
+  a leaf, and a leaf rebuilds at a smaller context (`refitRight`/`refitLeft`).
+  All three bottom-headed shapes are settled by stripping the injected `⊥` from
+  the premise tails and re-firing the root at the cut's own conclusion
+  (`settled_of_sCut_botImpL`/`-botT`/`-botImpR`); the two-two pair settles
+  whenever the cut formula is redundant in a conclusion context
+  (`settled_of_pairTwoTwo_of_cut_redundant`); the family shrinks to
+  `ObstructedFive` — exactly the two-two pairs with the cut formula in neither
+  context (`obstructedFive_iff`) — with the rung restated on it, a residual of
+  weight at most ten forcing premise weights two and two
+  (`cutResidual_weights_at_ten_five`), and the open cut's rebuild kernel-checked
+  a genuine cut-free reduct (`openCut_reduct_cutfree`).
+
+- `Scripture.Vedic.GbMDLResidualRoot` (Layer 3, 992 lines, 54 declarations):
+  the root-use `→R` row — `RootImpRRow`, built on the exact invariant
+  conjunction (`rootImpR_invariants`) — closes its whole matrix around three
+  folds (`rootImpRRow_of_folds`): the escape reduct when `x → y` is already in
+  the right context (`rowReduct_of_mem_right`), the cut-root fold, or the direct
+  reduct. The fold at the parent's principal is always available
+  (`impRFold_self`), the escape classes (`⊤`, `p → p`) are theorems, the escape
+  re-firing exists at the parent's own rank with the full tail
+  (`escapeReduct_at_succ`), and the inhabited implication-free instance
+  (`rootImpR_instance`) shows the escape principal may not exist. Remaining: the
+  one-rank-step escape fold, the cut-root fold, or a direct reduct at the
+  `→L`-at-`a` root.
+
+### Changed
+
+- Figure labels and registry captions refreshed: the obstructed family is now
+  exactly the two-two pairs avoiding both contexts, the bottom heads settled,
+  the root-use row one rank step wide.
+
 ## [0.2.22] — 2026-12-11
 
 ### Added

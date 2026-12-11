@@ -82,6 +82,8 @@ import Scripture.Vedic.GbMDLFullElim
 import Scripture.Vedic.GbMDLCutStripe
 import Scripture.Vedic.GbMDLResidual
 import Scripture.Vedic.GbMDLStripeFour
+import Scripture.Vedic.GbMDLResidualRoot
+import Scripture.Vedic.GbMDLStripeFive
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
