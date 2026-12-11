@@ -1,23 +1,23 @@
 {
   "declarations": {
-    "authored": 7585,
-    "authored_theorems": 2462,
-    "axiom_free_theorems": 391,
+    "authored": 7644,
+    "authored_theorems": 2513,
+    "axiom_free_theorems": 398,
     "axiom_profile": {
-      "no axioms": 391,
-      "propext + Quot.sound": 877,
-      "propext only": 619,
+      "no axioms": 398,
+      "propext + Quot.sound": 895,
+      "propext only": 631,
       "registered premise": 2,
       "tracked sorry": 0,
-      "uses Classical.choice": 573
+      "uses Classical.choice": 587
     },
     "axiom_profile_percent": {
-      "no axioms": 15.9,
+      "no axioms": 15.8,
       "propext + Quot.sound": 35.6,
       "propext only": 25.1,
       "registered premise": 0.1,
       "tracked sorry": 0.0,
-      "uses Classical.choice": 23.3
+      "uses Classical.choice": 23.4
     },
     "by_layer": {
       "0": {
@@ -117,36 +117,36 @@
         "types": 17
       },
       "3": {
-        "authored": 2422,
-        "axiom_free_percent": 5.9,
+        "authored": 2481,
+        "axiom_free_percent": 6.2,
         "axiom_profile": {
-          "no axioms": 87,
-          "propext + Quot.sound": 685,
-          "propext only": 466,
+          "no axioms": 94,
+          "propext + Quot.sound": 703,
+          "propext only": 478,
           "registered premise": 0,
           "tracked sorry": 0,
-          "uses Classical.choice": 225
+          "uses Classical.choice": 239
         },
-        "declarations": 5585,
-        "definitions": 668,
+        "declarations": 5710,
+        "definitions": 671,
         "proof_size": {
           "max": 18638,
-          "median": 135.0,
+          "median": 136.5,
           "min": 1,
-          "n": 1463,
-          "q1": 69.0,
-          "q3": 305.0
+          "n": 1514,
+          "q1": 70.0,
+          "q3": 307.0
         },
         "statement_size": {
           "max": 424,
           "median": 44.0,
           "min": 1,
-          "n": 1463,
+          "n": 1514,
           "q1": 28.0,
-          "q3": 77.0
+          "q3": 77.75
         },
-        "theorems": 1463,
-        "types": 58
+        "theorems": 1514,
+        "types": 59
       },
       "4": {
         "authored": 1868,
@@ -181,14 +181,14 @@
         "types": 203
       }
     },
-    "declarations": 17959,
-    "generated": 10374,
+    "declarations": 18084,
+    "generated": 10440,
     "kinds": {
       "axiom": 1,
-      "constructor": 892,
-      "def": 3902,
-      "inductive": 328,
-      "theorem": 2462
+      "constructor": 896,
+      "def": 3905,
+      "inductive": 329,
+      "theorem": 2513
     },
     "largest_proofs": [
       {
@@ -219,20 +219,20 @@
     ],
     "proof_size": {
       "max": 41219,
-      "median": 117.5,
+      "median": 118.0,
       "min": 1,
-      "n": 2462,
+      "n": 2513,
       "q1": 61.0,
-      "q3": 251.0
+      "q3": 253.0
     },
-    "spearman_statement_vs_proof": 0.432,
+    "spearman_statement_vs_proof": 0.438,
     "statement_size": {
       "max": 3819,
       "median": 41.0,
       "min": 1,
-      "n": 2462,
+      "n": 2513,
       "q1": 26.0,
-      "q3": 67.0
+      "q3": 68.0
     }
   },
   "domain": {
