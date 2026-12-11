@@ -4,6 +4,32 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.18] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLNonRoot` (Layer 3, 773 lines): the descent into
+  non-root cuts closes unconditionally — `erase_first_passive` finds the
+  first `Uses`-passive cut anywhere below the root by a size induction
+  whose rebuilds keep explicit tails verbatim, erasing it with rank
+  non-increasing and every `NoCopy` obligation preserved; the trace
+  discipline generalizes (`noCopyAll_sub_of_traceOK`) and the five
+  obligation principal clashes close with rank bound, `SatCl` and the
+  component in hand (the six `*_trace` lemmas).
+- `Scripture.Vedic.GbMDLPromote` (Layer 3, ~780 lines): the promotion of
+  the four context-carrying children (`→R`, `→L`, `T`, `Cut`) built
+  relative to an explicit weakening datum `CtxLe` — tails verbatim,
+  every obligation transported as an iff — and the unconditional version
+  kernel-refuted: `CtxLe` at every shell is equivalent to the shell's
+  principal already occurring in its conclusion, which every introduction
+  violates; no promotion sits above a cut; `openCut_boundary` pins the
+  exact remaining shape.
+
+### Changed
+
+- Manuscript section 05 gains the frontier follow-up; section 09 and
+  HANDOFF updated. Version 0.2.18.
+
 ## [0.2.17] — 2026-12-11
 
 ### Added
