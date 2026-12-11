@@ -270,6 +270,10 @@ claims:
   kind: citation
   value: thm:gbmdl-input
   source: 'docs/manuscript/05_executable_law.md: theorem (The input side is exactly single-cut admissibility for cut-free premises); Lean: GbMDLInput, SingleCut, cut, fullTail_saturation_false, gderiv_of_lowCuts, gderiv_of_satClSStep_and_inputSatClDer, inputTransfer_iff_satClStep_and_inputSatClDer, inputTransfer_iff_singleCut, inputTransfer_of_singleCut, left_tail_trim_false, right_tail_trim_false, singleCut_iff_satClStep_and_inputSat, singleCut_rank_zero'
+- claim_id: thm:gbmdl-frontier
+  kind: citation
+  value: thm:gbmdl-frontier
+  source: 'docs/manuscript/05_executable_law.md: theorem (Passive cuts are deleted, essential cuts isolated, and one class eliminated unconditionally); Lean: BadCutFree, Discharge, GbMDLCbB, GbMDLInputSat, NoCopy, RelocStep, SatCl, SatClSStep, TraceOK, Uses, cb_position_dilemma, coreAt, coreCtx, coreSat_false, cut_elim_of_notUses_left, cut_elim_of_notUses_right, cut_passive_or_essential, erase_left, erase_right, gderiv_of_badCutFree, gderiv_of_satClSStep_and_badCutFree, gderiv_of_trim, nestedL_trace_closed, nestedR_trace_closed, noCopyAll_merge_iff, noCopy_sT_not_of_mem, permuteR_sImpR_tail_leak, relocStep_terminates, relocation_gap, satClS_of_trim, scrk_coreAt, sder_satCl_of_badCutFree, slackRelocated, splice_sImpR_of_passive'
 - claim_id: def:lpr
   kind: citation
   value: def:lpr
