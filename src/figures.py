@@ -2736,14 +2736,14 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
         ax.plot([ox + 0.02], [yy], marker="o", markersize=1.6, color=INK2)
         ax.text(ox + 0.10, yy, textwrap.fill(line, 60), fontsize=5.0, color=INK2, va="center")
     ax.text(ox, bottom + 0.42,
-            ("descent unconditional; clashes carry; promotion refuted — essential cut and open cut remain" if sat_syn
+            ("deep-use matrix closes by deletion; the open cut is settled — the residual is exact" if sat_syn
              else "the syntactic iteration needs: SatStep (NoCopy-preservation)"), fontsize=5.0,
             color=INK2, va="center")
     if "cutElim_all" in names_in:
         ax.text(ox, bottom + 0.26, "proved so far: cutElim_all — the case matrix closes for all k",
                 fontsize=5.0, color=INK2, va="center")
     if sat_syn:
-        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — SatCl endgame syntactic; passive cuts deleted; descent unconditional (erase_first_passive), clashes carry their components; promotion built and kernel-refuted",
+        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — SatCl endgame syntactic; deep-use matrix (deep_left_sFour, erase_first_deep); the open cut settled (settled_sderOpenCut)",
                 fontsize=4.8, color=SERIES[5], va="center")
     elif not all(n in names_in for n in CUT_OPEN[2]):
         ax.text(ox, bottom + 0.10, "— SatStep not in this export", fontsize=4.8, color=INK2, va="center")
@@ -2890,7 +2890,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
     mid = (lx0 + lx1) / 2
     if sat_syn:
         link_col = SERIES[2]
-        note, note_col, note_fw = "✓ SatStep = cut elimination;\ndescent unconditional — clashes carry — promotion refuted", SERIES[5], "bold"
+        note, note_col, note_fw = "✓ SatStep = cut elimination;\ndeep-use matrix — open cut settled", SERIES[5], "bold"
     elif sat_sem:
         link_col = INK2
         note, note_col, note_fw = "supplied semantically\n(satStep_semantic)", INK2, "normal"
@@ -2908,7 +2908,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
 
     # what the gated link buys the endgame
     if sat_syn:
-        end_txt, end_col, end_fw = "unconditional on the closed-cut class; essential cut and open cut kernel-checked", SERIES[5], "bold"
+        end_txt, end_col, end_fw = "unconditional on the class; the residual named exactly (CutResidual)", SERIES[5], "bold"
     elif sat_sem:
         end_txt, end_col, end_fw = "endgame via the semantic SatStep", INK2, "normal"
     else:
