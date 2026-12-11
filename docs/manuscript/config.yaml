@@ -5,7 +5,7 @@
 paper:
   title: "Lean Scripture"
   subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
-  version: "0.2.17"
+  version: "0.2.18"
   date: ""
   cover:
     image: "output/figures/cover.png"
@@ -24,7 +24,7 @@ authors:
 
 publication:
   release_status: "unreleased"
-  intended_version: "0.2.17"
+  intended_version: "0.2.18"
   doi: ""
   github_repository: "docxology/Lean_Scripture"
   repository_url: "https://github.com/docxology/Lean_Scripture"
