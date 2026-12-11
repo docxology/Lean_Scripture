@@ -103,6 +103,14 @@
    "tag": "v0.2.15",
    "tests": 203,
    "theorems": 1727
+  },
+  {
+   "date": "2026-12-10",
+   "figures": 39,
+   "modules": 124,
+   "tag": "v0.2.16",
+   "tests": 203,
+   "theorems": 1877
   }
  ],
  "schema": 1
