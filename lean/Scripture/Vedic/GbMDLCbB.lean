@@ -127,10 +127,12 @@ lost.  With §3 this covers the three classes of conjuring commutations.
 ### §7. The residual, named and mechanized
 
 * `noCopyAll_sImpR_iff` — the list-lifted `→R` clause.
-* `ImpRSplice S k` — **the exact residual**: a reduct of the cut on `a` between
-  `L : Γ₁ ⊢ a :: Δ₁` and the `→R` premise `Q : x :: a :: Γ₂ ⊢ y :: S₀` whose right
-  context `y :: Δ₁'` satisfies `Δ₁' ⊆ Δ₁ ++ Δ₂` (what the re-fired `→R` needs) and
-  `Δ₁' ∩ S = ∅` (what the component needs), at cut rank `≤ k`.
+* `ImpRSplice S k` — the residual as originally stated: a reduct of the cut on
+  `a` between `L : Γ₁ ⊢ a :: Δ₁` and the `→R` premise `Q : x :: a :: Γ₂ ⊢ y :: S₀`
+  whose right context `y :: Δ₁'` satisfies `Δ₁' ⊆ Δ₁ ++ Δ₂` (what the re-fired
+  `→R` needs) and `Δ₁' ∩ S = ∅` (what the component needs), at cut rank `≤ k`.
+  **Refuted in v0.2.20** (`GbMDLImpRSplice.impRSplice_false`); the corrected,
+  sufficient form is `GbMDLImpRSplice.ImpRSpliceGen`.
 * `permuteR_sImpR_step_of_splice` — the splice discharges the `→R` shape: the
   re-fired `→R` carries `SatCl` and `NoCopyAll S` at the required cut rank.  The
   standard commutation supplies the splice only at the fixed tail `Δ₁ ++ S₀`, and
@@ -969,12 +971,11 @@ theorem gderiv_of_satClSStep_and_inputSatClDer (HS : ∀ k, SatClSStep k)
 
 Build order for a full `SatClSStep`:
 
-1. Prove `ImpRSplice` (equivalently: a trim of the merged conclusion that keeps
-   the component).  The refutations of the trim available in the repository
-   (`GbMDLInput.left_tail_trim_false`, `GbMDLInput.right_tail_trim_false`) are
-   about *dropping a copied principal*; the splice needs a trim only where the
-   component meets the left premise's right context, so the two are not yet in
-   contradiction — this is the one place a genuinely new reduction can enter.
+1. ~~Prove `ImpRSplice`~~ **Refuted in v0.2.20** (`GbMDLImpRSplice.impRSplice_false`):
+   a live-use counterexample satisfies every hypothesis with no spliced premise,
+   blocked by a countervaluation (`not_spliceBody_of_countervaluation`). The
+   route is the generalized splice `ImpRSpliceGen`, sufficient for the `→R`
+   row; its live non-leaf case is the open row.
 2. Supply `TraceOK` on the input side, or replace it by the rank-filtered
    component (`SatClS` at `cutSubs` of the current rank) so that the certificate
    becomes a theorem about saturated derivations.
