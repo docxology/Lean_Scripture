@@ -2173,6 +2173,8 @@ FIGURES = [
      "Five stages read left to right: the Prop-valued deep embedding Der; its reification as the Type-valued TDer, where size and crk are computable; the saturated SDer, whose premises are not copied, derivability-equivalent to the cumulative calculus and sound; the rank step cutElim_all, which closes the rule-pair case matrix for every k; and the cut-free GDeriv extracted by gderiv_of_saturated and gderiv_of_deriv. The SatStep link between the rank step and the endgame is drawn solid green and the endgame labelled syntactic end to end when satStep_syntactic is in the declaration export, dashed with the note that it is supplied semantically (satStep_semantic) when only that is exported, and neutral otherwise. Every stage state is gated on the export."),
     ("fig:frontier", "frontier.png", "The GbMDL cut-elimination frontier at the Settled-class round",
      "Three stacked panels, qualitative only. Top: the deep-use case matrix over the rules, one column per rule and one row per regime — delete outright, delete iff passive, kernel-obstructed with a live use — with L and R marking the side holding the cut formula's position and the nested cut noted as component-transparent but still a cut. Middle: the Settled class at a cut node, its Discharge clause and its RelocStep clause at strictly smaller weight, under the open cut's supplied rebuild (openCut_relocStep, the →R over ax at the same sequent ⊢ p → p, with no Discharge). Bottom: the merged-conclusion rank step (SatClSStep, exactly ImpRSplice: a context trim on the merged conclusion) and CutResidual, the complement of the class with no known inhabitant. No measured quantity is drawn.", "Statistics and visualizations"),
+    ("fig:elimination", "elimination.png", "The three routes to syntactic cut elimination",
+     "Three route cards read left to right — commuting/merge, deletion and relocation — each listing the fragment where it closes and the position where it stops, with the two kernel-refuted closing principles under the commuting route. Below, the two residual cards: the →R rank step, whose literal splice is kernel-refuted and whose generalized repair closes the passive splice and the leaf classes, and the CutResidual stripe above the weight-nine floor. Each residual carries an orange strip naming this round's attack route. Qualitative: declarations and reductions only, with the weight floor as the registered reference constant.", "Statistics and visualizations"),
 ]
 
 
@@ -2260,6 +2262,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_cut_obstruction(decls, out_dir / "cut_obstruction.png"),
         fig_elim_pipeline(decls, out_dir / "elim_pipeline.png"),
         fig_frontier(out_dir / "frontier.png"),
+        fig_elimination(out_dir / "elimination.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -3097,4 +3100,199 @@ def fig_frontier(out: Path | None = None) -> Path:
             fontsize=5.0, color=INK2, va="center", ha="right")
 
     out = out or Path(__file__).resolve().parents[1] / "output" / "figures" / "frontier.png"
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- the elimination architecture
+
+def fig_elimination(out: Path | None = None) -> Path:
+    """The three routes to syntactic cut elimination, where each closes, and the two residuals.
+
+    Three route cards read left to right. The **commuting/merge** route permutes the cut
+    above the last rule and merges the contexts; it closes the rank-zero base and the
+    saturated case matrix at every rank, but its cumulative closing principles are
+    kernel-refuted, so it stops at the ``→R`` row of the merged-conclusion rank step.
+    The **deletion** route deletes a deletable cut at its own conclusion with the tails
+    reused verbatim; it closes every deletable deep-use row, the passive subclass and the
+    whole low-weight fragment, and stops at the first stripe the weight floor does not
+    reach. The **relocation** route reaches a settled same-conclusion target at strictly
+    smaller weight; it closes the ``Settled`` class and the open cut's rebuild, and leaves
+    exactly ``CutResidual``.
+
+    Below, the two residual cards name the open positions and the attack route of this
+    round: the live, non-leaf ``→R`` rank step beyond the refuted literal splice and its
+    generalized repair, and the first unclosed ``CutResidual`` stripe. Every status is
+    qualitative — declarations and reductions only. The one number, the residual weight
+    floor, is the reference constant registered in ``data/domain_facts.yaml``.
+    """
+    W, H = 7.3, 7.4
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+
+    green, red, blue, amber = SERIES[2], SERIES[7], SERIES[0], SERIES[1]
+
+    # ---- headline and status key
+    ax.text(0.05, H - 0.20, "Three routes to syntactic cut elimination", fontsize=10.5,
+            fontweight="bold", color=INK, va="center")
+    ax.text(0.05, H - 0.355, "GbMDL: how each route closes, where it stops, and the two positions "
+            "this round attacks", fontsize=7.0, color=INK2, va="center")
+    for x, fill, edge, dashed, txt in (
+            (4.30, green, green, False, "kernel-checked"),
+            (5.10, red, red, False, "kernel-refuted"),
+            (5.95, "none", BASELINE, True, "open"),
+            (6.62, amber, amber, False, "attack")):
+        ax.add_patch(Rectangle((x, H - 0.235), 0.07, 0.07, facecolor=fill, edgecolor=edge, linewidth=0.7,
+                               linestyle=(0, (2, 1.5)) if dashed else "solid"))
+        ax.text(x + 0.10, H - 0.20, txt, fontsize=4.9, color=INK2, va="center")
+
+    def status(x: float, y: float, text: str, color: str, dashed: bool = False) -> None:
+        ax.add_patch(Rectangle((x, y - 0.022), 0.07, 0.044,
+                               facecolor="none" if dashed else color + "22", edgecolor=color, linewidth=0.7,
+                               linestyle=(0, (2, 1.5)) if dashed else "solid"))
+        ax.text(x + 0.10, y, text, fontsize=5.1, fontweight="bold", color=color, va="center")
+
+    # ---- the three routes
+    top, ch = 6.72, 3.02
+    routes = [
+        dict(x=0.05, w=2.37, accent=blue, title="commuting / merge", tag="GbMDLMulticut · GbMDLCutElim",
+             sub=["permutes the cut above the last rule and", "merges the two contexts into one conclusion."],
+             sections=[
+                 ("closes on", green, False, [
+                     ("the rank-zero base on both derivations", "gderiv_rank_zero_cut"),
+                     ("the saturated case matrix at every rank", "cutElim_all")]),
+                 ("refuted on the way", red, False, [
+                     ("", "principal_copy_blocks"),
+                     ("", "four_context_box_not_invertible")]),
+                 ("stops at", amber, True, [
+                     ("the →R row of the merged-conclusion", ""),
+                     ("rank step: the literal splice is false,", ""),
+                     ("and only its generalized repair survives.", "")]),
+             ]),
+        dict(x=2.47, w=2.37, accent=green, title="deletion", tag="GbMDLInnermost · GbMDLDeepUse",
+             sub=["deletes a deletable cut at its own", "conclusion; no merge, tails reused verbatim."],
+             sections=[
+                 ("closes on", green, False, [
+                     ("every deletable deep-use row", "allDel_step · gderiv_of_allDel"),
+                     ("the passive subclass, unconditionally", "gderiv_of_allPassive"),
+                     ("the whole low-weight fragment", "settled_of_weight_le_eight")]),
+                 ("floored from below", green, False, [
+                     ("the floor is kernel-checked and sharp", "cutResidual_weight_ge_nine"),
+                     ("everything lighter is settled", "settled_of_weight_le_eight")]),
+                 ("stops at", amber, True, [
+                     ("the first unclosed stripe — one", ""),
+                     ("unary-over-leaf premise and one leaf,", ""),
+                     ("or dually; its closure is the target.", "")]),
+             ]),
+        dict(x=4.89, w=2.37, accent=blue, title="relocation", tag="GbMDLOpenCut · GbMDLInputSat",
+             sub=["reaches a settled same-conclusion target", "at strictly smaller weight."],
+             sections=[
+                 ("closes on", green, False, [
+                     ("the Settled class at a cut node", "settled_iff_not_residual"),
+                     ("closed cuts and rebuilt pairs", "sCut_rebuilt"),
+                     ("the open cut itself, through its rebuild", "settled_sderOpenCut")]),
+                 ("leaves open", red, True, [
+                     ("CutResidual, the exact complement", "CutResidual.no_rebuild"),
+                     ("no known inhabitant and no refutation", "cutResidual_lower_bound")]),
+                 ("leaves", amber, True, [
+                     ("the complement itself: an inhabitant", ""),
+                     ("would force every cut-free proof of its", ""),
+                     ("conclusion to be at least as heavy.", "")]),
+             ]),
+    ]
+    for r in routes:
+        x0, w = r["x"], r["w"]
+        _box(ax, x0, top - ch, w, ch, facecolor=SURFACE, edgecolor=BASELINE, lw=0.6, rounding=0.05)
+        ax.add_patch(Rectangle((x0, top - ch), 0.035, ch, facecolor=r["accent"], edgecolor="none"))
+        ax.text(x0 + 0.14, top - 0.22, r["title"], fontsize=6.9, fontweight="bold", color=INK, va="center")
+        ax.text(x0 + w - 0.12, top - 0.22, r["tag"], fontsize=4.1, color=INK2, va="center", ha="right",
+                fontfamily="DejaVu Sans Mono")
+        for k, line in enumerate(r["sub"]):
+            ax.text(x0 + 0.14, top - 0.40 - 0.11 * k, line, fontsize=4.8, color=INK2, va="center")
+
+        y = top - 0.76
+        for label, color, dashed, items in r["sections"]:
+            status(x0 + 0.14, y, label, color, dashed)
+            y -= 0.155
+            for prose, mono in items:
+                if prose:
+                    ax.text(x0 + 0.14, y, prose, fontsize=4.7, color=INK, va="center")
+                    y -= 0.105
+                if mono:
+                    ax.text(x0 + 0.22 if prose else x0 + 0.14, y, mono, fontsize=4.3, color=INK2,
+                            va="center", fontfamily="DejaVu Sans Mono")
+                    y -= 0.110
+                else:
+                    y -= 0.010
+            y -= 0.10
+
+    # ---- the two residual positions and this round's attack routes
+    ax.text(0.05, 3.48, "Where the routes stop: the two residual positions", fontsize=8.2,
+            fontweight="bold", color=INK, va="center")
+    ax.text(0.05, 3.34, "each a named open position, not an assumption; the attack route is marked in orange",
+            fontsize=5.2, color=INK2, va="center")
+
+    rtop, rh = 3.10, 2.30
+    residuals = [
+        dict(x=0.05, w=3.42, title="the →R rank step",
+             ident="SatClSStep · ImpRSplice · ImpRSpliceGen",
+             origin="left open by the commuting route — the merged-conclusion rank step",
+             items=[
+                 ("the literal splice is false at a live instance", "impRSplice_false · not_impRSplice_uniform"),
+                 ("repaired: the principal read off the merged context", "ImpRSpliceGen · impRRow_of_ImpRSpliceGen"),
+                 ("closes: the passive splice and the leaf classes", "spliceBody_of_passive · spliceGenBody_of_top_mem"),
+                 ("open: the live, non-leaf instance, guarded by the", "countervaluation criterion · not_spliceBody_of_countervaluation"),
+             ],
+             attack=["attack this round — close the live non-leaf case",
+                     "via the generalized splice, with the leaf classes as witnesses"]),
+        dict(x=3.72, w=3.53, title="the CutResidual weight-9 stripe",
+             ident="CutResidual · cutResidual_weight_ge_nine",
+             origin="left open by the deletion and relocation routes",
+             items=[
+                 ("the exact complement of Settled at a cut node", "settled_iff_not_residual · no_rebuild"),
+                 ("floored at weight 9; everything lighter settles", "cutResidual_weight_ge_nine · settled_of_weight_le_eight"),
+                 ("the first stripe: a unary-over-leaf premise and", "one leaf, or dually — not closed in the export"),
+                 ("an inhabitant bounds every cut-free proof", "cutResidual_lower_bound · cutResidual_ssize_bound"),
+             ],
+             attack=["attack this round — close the first stripe",
+                     "via the unary-rule case split, then lower the floor"]),
+    ]
+    for r in residuals:
+        x0, w = r["x"], r["w"]
+        _box(ax, x0, rtop - rh, w, rh, facecolor=SURFACE, edgecolor=BASELINE, lw=0.7, rounding=0.05)
+        ax.text(x0 + 0.14, rtop - 0.20, r["title"], fontsize=6.8, fontweight="bold", color=INK, va="center")
+        ax.text(x0 + 0.14, rtop - 0.36, r["ident"], fontsize=4.5, color=INK2, va="center",
+                fontfamily="DejaVu Sans Mono")
+        ax.text(x0 + 0.14, rtop - 0.50, r["origin"], fontsize=4.5, color=INK2, va="center")
+
+        y = rtop - 0.68
+        for prose, mono in r["items"]:
+            ax.add_patch(Rectangle((x0 + 0.14, y - 0.022), 0.055, 0.044, facecolor=blue + "33",
+                                   edgecolor=blue, linewidth=0.6))
+            ax.text(x0 + 0.25, y, prose, fontsize=4.8, color=INK, va="center")
+            ax.text(x0 + 0.25, y - 0.105, mono, fontsize=4.2, color=INK2, va="center",
+                    fontfamily="DejaVu Sans Mono")
+            y -= 0.28
+
+        _box(ax, x0 + 0.10, 0.86, w - 0.20, 0.40, facecolor=amber + "1f", edgecolor=amber + "88",
+             lw=0.7, rounding=0.04)
+        ax.text(x0 + 0.18, 1.135, "▸", fontsize=5.2, color=amber, va="center")
+        ax.text(x0 + 0.30, 1.135, r["attack"][0], fontsize=5.0, fontweight="bold", color=INK, va="center")
+        ax.text(x0 + 0.30, 0.995, r["attack"][1], fontsize=4.6, color=INK2, va="center")
+
+    # the two attack routes enter the residual cards from above
+    for x in (1.76, 5.49):
+        _arrow(ax, x, 3.30, x, 3.04, color=amber, lw=1.2)
+        ax.text(x + 0.04, 3.17, "attack", fontsize=4.5, color=amber, va="center")
+
+    # ---- provenance and the qualitative note
+    ax.plot([0.05, 7.25], [0.60, 0.60], color=GRID, linewidth=0.6)
+    ax.text(0.05, 0.47, "GbMDLMulticut · GbMDLInnermost · GbMDLOpenCut · GbMDLImpRSplice", fontsize=4.8,
+            color=INK2, va="center", fontfamily="DejaVu Sans Mono")
+    ax.text(7.25, 0.47, "qualitative: declarations and reductions only · weight 9 is the registered "
+            "reference constant", fontsize=4.8, color=INK2, va="center", ha="right")
+
+    out = out or Path(__file__).resolve().parents[1] / "output" / "figures" / "elimination.png"
     return _save(fig, out)
