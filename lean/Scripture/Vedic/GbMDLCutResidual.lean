@@ -81,14 +81,13 @@ member.
    `GbMDLNestedCut`) leave the essential deep-use/principal rows open.
 2. **The weight-nine stripe is not closed.**  `settled_of_weight_le_eight`
    covers the two-leaf cut; the next stripe has one unary-over-leaf premise
-   (`weight = 2`) and one leaf (`weight = 1`), or dually.  Closing it requires a
-   case split over the four unary rules and their leaf subcases, constructing a
-   same-conclusion cut-free proof of weight at most `3` (or transporting the
-   cut node's `NoCopy` obligations into the rebuilt tail); that case split is
-   not mechanized here.  What is mechanized is the sharpened floor
-   `cutResidual_weight_ge_nine`: no residual of weight `8`, and the open cut of
-   weight `10` is already rebuilt (`settled_sderOpenCut`), so the first possible
-   residual has weight at least `9`.
+   (`weight = 2`) and one leaf (`weight = 1`), or dually.  That case split is
+   mechanized in `GbMDLCutStripe`: every cut of weight at most `9` is settled
+   (`settled_of_weight_le_nine`), the residual floor moves to
+   `cutResidual_weight_ge_ten`, and the iteratable rung is
+   `cutResidual_weight_ge_of_stripe`.  What remains here is the record of the
+   sharpened floor: no residual of weight `8`, and the open cut of weight `10`
+   is already rebuilt (`settled_sderOpenCut`).
 3. **The clean sufficient condition is one-sided.**  A *light cut-free
    empty-tailed* proof is sufficient to destroy residuality; a light *settled*
    proof is not necessarily packageable as a `RelocStep` because the
