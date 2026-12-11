@@ -2169,6 +2169,8 @@ FIGURES = [
      "Layered strip of cut ranks from rank k down to the highlighted rank-zero strip of atoms and bottom; the inset shows the constant measure on the Prop-valued Der, and build-time counts from GbMDLMulticut annotate the figure."),
     ("fig:cut-obstruction", "cut_obstruction.png", "What the kernel proves, refutes and leaves open in GbMDL cut elimination",
      "Three panels. Green, left: the proved territory, the rank-zero base on both derivation types, the 4/4 principal clash, the obligation principal clashes and the rank-step assembly conditional on CutElim k. Red, middle: the two closing principles the rank step needs and the kernel refutes, principal copying (with the reified strengthening counterexample) and boxed-context erasure. Dashed, right: the open saturated variant after Lellmann and Pattinson, whose principal formulas are not copied into the premisses. Each chip and every count is gated on the declaration export."),
+    ("fig:elim-pipeline", "elim_pipeline.png", "The syntactic cut-elimination pipeline of GbMDL",
+     "Five stages read left to right: the Prop-valued deep embedding Der; its reification as the Type-valued TDer, where size and crk are computable; the saturated SDer, whose premises are not copied, derivability-equivalent to the cumulative calculus and sound; the rank step cutElim_all, which closes the rule-pair case matrix for every k; and the cut-free GDeriv extracted by gderiv_of_saturated and gderiv_of_deriv. The SatStep link between the rank step and the endgame is drawn solid green and the endgame labelled syntactic end to end when satStep_syntactic is in the declaration export, dashed with the note that it is supplied semantically (satStep_semantic) when only that is exported, and neutral otherwise. Every stage state is gated on the export."),
 ]
 
 
@@ -2254,6 +2256,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_panday_ghosh(root / "data" / "stats" / "panday_ghosh.json", out_dir / "panday_ghosh.png"),
         fig_cutranks(root / "lean", decls, out_dir / "cutranks.png"),
         fig_cut_obstruction(decls, out_dir / "cut_obstruction.png"),
+        fig_elim_pipeline(decls, out_dir / "elim_pipeline.png"),
     ]
     registry = {}
     for i, entry in enumerate(FIGURES):
@@ -2598,12 +2601,16 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
     Three panels read the GbMDL cut record from the declaration export: the proved
     territory (the rank-zero bases, the principal clashes in both calculi, the saturated
     route built and its case matrix closed for all k), the two commutation principles the
-    cumulative rank step needs and that the kernel refutes, and the one syntactic link
-    still open — the SatStep NoCopy-preservation, supplied semantically. Every chip is
-    gated on its declarations and every count is measured from ``data/stats/declarations.jsonl``.
+    cumulative rank step needs and that the kernel refutes, and the SatStep link. The link
+    panel is outcome-conditional: it is drawn closed and solid when ``satStep_syntactic``
+    is in the export, and dashed otherwise, noting the semantic supply when only
+    ``satStep_semantic`` is present. Every chip is gated on its declarations and every
+    count is measured from ``data/stats/declarations.jsonl``.
     """
     family = [d for d in decls if d["module"].startswith(CUT_FAMILY) and not d.get("generated")]
     names_in = {d["name"].rsplit(".", 1)[-1] for d in family}
+    sat_syn = "satStep_syntactic" in names_in
+    sat_sem = "satStep_semantic" in names_in
     home: dict[str, str] = {}
     for d in family:
         home.setdefault(d["name"].rsplit(".", 1)[-1], d["module"].rsplit(".", 1)[-1])
@@ -2629,7 +2636,8 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
             fontsize=10, fontweight="bold", color=INK, va="center")
     ax.text(0.05, H - 0.40, f"{n_proved} of {len(CUT_PROVED)} proved groups kernel-checked · "
             f"{n_ref} of {len(CUT_REFUTED)} closing principles kernel-refuted · "
-            "the saturated variant built, one syntactic link open",
+            "the saturated variant built, "
+            + ("the link closed syntactically" if sat_syn else "one syntactic link open"),
             fontsize=7.0, color=INK2, va="center")
 
     xs, ws = [0.05, 3.16, 5.19], [2.80, 1.72, 2.06]
@@ -2691,32 +2699,53 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
              SERIES[7] + "12", SERIES[7] + "55", title, note, names, 37, why)
         y -= gap
 
-    # --- panel 3: the open route, dashed for a reason
-    heading(2, "OPEN LINK", "one syntactic lemma, stated and isolated", INK2)
-    _box(ax, xs[2], bottom, ws[2], top - bottom, facecolor=SURFACE, edgecolor=BASELINE, lw=0.7,
-         dashed=True, rounding=0.06)
+    # --- panel 3: the SatStep link, closed and solid only when the export carries it
+    if sat_syn:
+        heading(2, "CLOSED LINK", "the syntactic SatStep is kernel-checked", SERIES[5])
+        _box(ax, xs[2], bottom, ws[2], top - bottom, facecolor=SERIES[2] + "10",
+             edgecolor=SERIES[2] + "66", lw=0.7, dashed=False, rounding=0.06)
+        status, scol = "✓ closed syntactically", SERIES[5]
+    else:
+        heading(2, "OPEN LINK", "one syntactic lemma, stated and isolated", INK2)
+        _box(ax, xs[2], bottom, ws[2], top - bottom, facecolor=SURFACE, edgecolor=BASELINE, lw=0.7,
+             dashed=True, rounding=0.06)
+        status, scol = "○ open", INK2
     ox = xs[2] + 0.09
-    ax.text(ox, top - 0.10, "○ open", fontsize=5.6, fontweight="bold", color=INK2, va="top")
-    ax.text(xs[2] + ws[2] - 0.09, top - 0.11, "no declarations", fontsize=4.6, color=INK2,
+    ax.text(ox, top - 0.10, status, fontsize=5.6, fontweight="bold", color=scol, va="top")
+    if sat_syn:
+        head_mod = home.get("satStep_syntactic", "—")
+    else:
+        present = [n for n in CUT_OPEN[2] if n in names_in]
+        head_mod = modules_of(present) if present else "— not in export"
+    ax.text(xs[2] + ws[2] - 0.09, top - 0.11, head_mod, fontsize=4.6, color=INK2,
             va="top", ha="right")
     ax.text(ox, top - 0.30, textwrap.fill(CUT_OPEN[0], 32), fontsize=6.7, fontweight="bold",
             color=INK, va="top", linespacing=1.2)
-    ax.text(ox, top - 0.62, textwrap.fill(CUT_OPEN[1], 38), fontsize=5.15, color=INK2,
+    open_note = CUT_OPEN[1]
+    if sat_syn:
+        open_note = ("NoCopy-preservation of the retained subformula cuts is kernel-checked: "
+                     "every reduct re-enters the saturated fragment.")
+    ax.text(ox, top - 0.62, textwrap.fill(open_note, 44), fontsize=5.15, color=INK2,
             va="top", linespacing=1.32)
-    ax.plot([ox, xs[2] + ws[2] - 0.09], [top - 1.02, top - 1.02], color=GRID, linewidth=0.6)
-    ax.text(ox, top - 1.10, "what the link needs", fontsize=5.0, color=INK2, va="top")
+    ax.plot([ox, xs[2] + ws[2] - 0.09], [top - 1.14, top - 1.14], color=GRID, linewidth=0.6)
+    ax.text(ox, top - 1.22, "what the link needs", fontsize=5.0, color=INK2, va="top")
     for k, line in enumerate(["retained cuts must not copy principals into rule tails",
                               "the reduct must re-enter the NoCopy (saturated) fragment",
-                              "supplied semantically: satStep_semantic closes the endgame"]):
-        yy = top - 1.28 - k * 0.17
+                              "supplied semantically (satStep_semantic)"]):
+        yy = top - 1.40 - k * 0.17
         ax.plot([ox + 0.02], [yy], marker="o", markersize=1.6, color=INK2)
-        ax.text(ox + 0.10, yy, textwrap.fill(line, 52), fontsize=5.0, color=INK2, va="center")
-    ax.text(ox, bottom + 0.42, "the syntactic iteration needs: SatStep (NoCopy-preservation)", fontsize=5.0,
+        ax.text(ox + 0.10, yy, textwrap.fill(line, 60), fontsize=5.0, color=INK2, va="center")
+    ax.text(ox, bottom + 0.42,
+            ("SatStep characterized: equivalent to cut elimination (satStep_syntactic)" if sat_syn
+             else "the syntactic iteration needs: SatStep (NoCopy-preservation)"), fontsize=5.0,
             color=INK2, va="center")
     if "cutElim_all" in names_in:
         ax.text(ox, bottom + 0.26, "proved so far: cutElim_all — the case matrix closes for all k",
                 fontsize=5.0, color=INK2, va="center")
-    if not all(n in names_in for n in CUT_OPEN[2]):
+    if sat_syn:
+        ax.text(ox, bottom + 0.10, "✓ satStep_syntactic — the SatCl endgame is syntactic; gderiv_of_deriv stays semantic",
+                fontsize=4.8, color=SERIES[5], va="center")
+    elif not all(n in names_in for n in CUT_OPEN[2]):
         ax.text(ox, bottom + 0.10, "— SatStep not in this export", fontsize=4.8, color=INK2, va="center")
 
     # --- connectors: proved → needs → refuted → so → the variant
@@ -2731,4 +2760,164 @@ def fig_cut_obstruction(decls: list[dict], out: Path) -> Path:
     ax.text(0.05, 0.22, f"measured from the export: {len(family):,} declarations in the GbMDL cut family · "
             f"{len(names_in):,} distinct names · {len(clash)} obligation principal clashes · "
             f"axioms used: {axiom_txt}", fontsize=6.3, color=INK2, va="center")
+    return _save(fig, out)
+
+
+# ---------------------------------------------------------------- the syntactic-elimination pipeline
+
+def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
+    """The GbMDL syntactic-cut-elimination architecture as a gated left-to-right pipeline.
+
+    Five cards read in order: the ``Prop``-valued deep embedding ``Der``; its reification as
+    the ``Type``-valued ``TDer``, where ``size`` and ``crk`` are computable (the constant-measure
+    lemma ``derivation_measure_is_constant`` motivates the move); the saturated ``SDer``, whose
+    premises are not copied, with ``deriv_iff`` and ``sound``; the rank step
+    ``cutElim_all : ∀ k, CutElim k`` with its principal clashes; and the cut-free ``GDeriv``
+    extracted by ``gderiv_of_saturated``/``gderiv_of_deriv``. The SatStep link between the rank
+    step and the endgame is read from the declaration export: solid green and the endgame
+    labelled "syntactic end to end" when ``satStep_syntactic`` is present, dashed with the note
+    that the premise is supplied semantically (``satStep_semantic``) when only that is present,
+    and neutral otherwise. Every stage state is gated on its declarations and every count is
+    measured from ``data/stats/declarations.jsonl``.
+    """
+    family = [d for d in decls if d["module"].startswith(CUT_FAMILY) and not d.get("generated")]
+    declared = {(d["module"].rsplit(".", 1)[-1], d["name"].rsplit(".", 1)[-1]) for d in family}
+    names_in = {d["name"].rsplit(".", 1)[-1] for d in family}
+    home: dict[str, str] = {}
+    for d in family:
+        home.setdefault(d["name"].rsplit(".", 1)[-1], d["module"].rsplit(".", 1)[-1])
+
+    sat_syn = "satStep_syntactic" in names_in
+    sat_sem = "satStep_semantic" in names_in
+
+    ax_order = ["propext", "Quot.sound", "Classical.choice"]
+    used = {a for d in family for a in (d.get("axioms") or [])}
+    axiom_txt = " · ".join(a for a in ax_order if a in used) or "none"
+    for a in sorted(used - set(ax_order)):
+        axiom_txt += f" · {a}"
+
+    # (modules that may declare the stage's names, card title, gated names, gloss)
+    stages = [
+        (["GbMDL"], "GbMDL", ["Der", "sound"],
+         "deep embedding: Der is Prop-valued"),
+        (["GbMDLMulticut"], "Reify", ["TDer", "size", "crk", "derivation_measure_is_constant"],
+         "TDer : Type, so size and crk are computable"),
+        (["GbMDLSatVariant"], "Saturate", ["SDer", "deriv_iff", "sound"],
+         "SDer: premises are not copied, derivability equivalent"),
+        (["GbMDLCutElim", "GbMDLCutRank", "GbMDLSatVariant"], "Rank step",
+         ["cutElim_all", "impImp_reduce", "sfour_st_clash", "mon_mon_clash", "smon_mon_clash"],
+         "cutElim_all : ∀ k, CutElim k closes the case matrix"),
+        (["GbMDL", "GbMDLCutElim"], "Cut-free", ["GDeriv", "gderiv_of_saturated", "gderiv_of_deriv"],
+         "GDeriv: the cut-free derivation"),
+    ]
+
+    def have(mods: list[str], n: str) -> bool:
+        return any((m, n) in declared for m in mods)
+
+    info = []
+    for mods, _, names, _ in stages:
+        shown = [n for n in names if have(mods, n)]
+        info.append((shown, len(shown) == len(names)))
+    n_ok = sum(1 for _, ok in info if ok)
+
+    def mono_block(items: list[str], width: int) -> str:
+        """Identifiers one per line, long ones wrapped after an underscore so the name survives."""
+        lines: list[str] = []
+        for item in items:
+            if len(item) <= width:
+                lines.append(item)
+                continue
+            part = ""
+            for seg in item.split("_"):
+                cand = f"{part}_{seg}" if part else seg
+                if not part or len(cand) <= width - 1:
+                    part = cand
+                else:
+                    lines.append(part + "_")
+                    part = seg
+            lines.append(part)
+        return "\n".join(lines)
+
+    W, H = 7.3, 3.15
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.axis("off")
+
+    bw, bh = 1.08, 1.45
+    y0, gap, link_gap = 0.86, 0.22, 1.00
+    top = y0 + bh
+    xs = [0.05 + i * (bw + gap) for i in range(4)]
+    xs.append(xs[3] + bw + link_gap)
+
+    if sat_syn:
+        sat_note = "SatStep characterized; the SatCl route syntactic"
+    elif sat_sem:
+        sat_note = "SatStep supplied semantically"
+    else:
+        sat_note = "SatStep not in this export"
+    ax.text(0.05, H - 0.18, "The syntactic cut-elimination pipeline of GbMDL",
+            fontsize=10, fontweight="bold", color=INK, va="center")
+    ax.text(0.05, H - 0.32, f"{n_ok} of {len(stages)} stages in the export · {sat_note} · "
+            "solid: kernel-checked, dashed: supplied semantically, pale: not in export",
+            fontsize=6.6, color=INK2, va="center")
+
+    green_face = SERIES[2] + "12"
+    for i, ((mods, title, names, gloss), (shown, ok)) in enumerate(zip(stages, info)):
+        x = xs[i]
+        _box(ax, x, y0, bw, bh, facecolor=green_face if ok else NEUTRAL,
+             edgecolor=SERIES[2] + "66" if ok else BASELINE, lw=0.7, rounding=0.06)
+        status = "✓ in export" if ok else ("— not in export" if not shown else "— partial export")
+        ax.text(x + 0.08, top - 0.07, status, fontsize=5.2, fontweight="bold",
+                color=SERIES[5] if ok else INK2, va="top")
+        mod = home.get(names[0], "—")
+        ax.text(x + bw - 0.07, top - 0.08,
+                mod[5:] if mod.startswith("GbMDL") and len(mod) > 5 else mod,
+                fontsize=4.3, color=INK2, va="top", ha="right")
+        ax.text(x + 0.08, top - 0.25, title, fontsize=7.6, fontweight="bold", color=INK, va="top")
+        ax.text(x + 0.08, top - 0.40, textwrap.fill(gloss, 21), fontsize=4.9, color=INK2,
+                va="top", linespacing=1.3)
+        if shown:
+            ax.text(x + 0.08, top - 0.93, mono_block(shown, 23), fontsize=4.5, color=INK2,
+                    va="top", fontfamily="DejaVu Sans Mono", linespacing=1.3)
+
+    # the four reified transitions, then the gated SatStep link into the endgame
+    for i in range(3):
+        _arrow(ax, xs[i] + bw + 0.02, y0 + bh / 2, xs[i + 1] - 0.02, y0 + bh / 2, color=INK2, lw=0.9)
+
+    lx0, lx1 = xs[3] + bw, xs[4]
+    mid = (lx0 + lx1) / 2
+    if sat_syn:
+        link_col = SERIES[2]
+        note, note_col, note_fw = "✓ characterized: SatStep = cut elimination;\nthe SatCl endgame is syntactic", SERIES[5], "bold"
+    elif sat_sem:
+        link_col = INK2
+        note, note_col, note_fw = "supplied semantically\n(satStep_semantic)", INK2, "normal"
+    else:
+        link_col = BASELINE
+        note, note_col, note_fw = "— not in export", INK2, "normal"
+    ax.annotate("", xy=(lx1 - 0.02, y0 + bh / 2), xytext=(lx0 + 0.02, y0 + bh / 2),
+                arrowprops=dict(arrowstyle="-|>", color=link_col,
+                                lw=1.3 if sat_syn else 0.9, mutation_scale=8,
+                                linestyle="solid" if sat_syn else (0, (3, 2))))
+    ax.text(mid, y0 + bh / 2 - 0.10, "SatStep", ha="center", va="top", fontsize=5.6,
+            fontweight="bold", color=INK)
+    ax.text(mid, y0 + bh / 2 - 0.26, note, ha="center", va="top", fontsize=4.6,
+            color=note_col, fontweight=note_fw, linespacing=1.25)
+
+    # what the gated link buys the endgame
+    if sat_syn:
+        end_txt, end_col, end_fw = "syntactic endgame on the saturated fragment", SERIES[5], "bold"
+    elif sat_sem:
+        end_txt, end_col, end_fw = "endgame via the semantic SatStep", INK2, "normal"
+    else:
+        end_txt, end_col, end_fw = "endgame: SatStep unresolved", INK2, "normal"
+    ax.text(xs[4] + bw / 2, 0.58, textwrap.fill(end_txt, 24), ha="center", va="center",
+            fontsize=5.1, color=end_col, fontweight=end_fw, linespacing=1.25)
+
+    ax.plot([0.05, W - 0.05], [0.24, 0.24], color=GRID, linewidth=0.6)
+    ax.text(0.05, 0.11, f"measured from the export: {len(family):,} declarations under "
+            f"Scripture.Vedic.GbMDL · {len(names_in):,} distinct names · axioms used: {axiom_txt}",
+            fontsize=6.0, color=INK2, va="center")
     return _save(fig, out)
