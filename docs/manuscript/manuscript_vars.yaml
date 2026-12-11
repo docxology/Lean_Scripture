@@ -41,8 +41,8 @@ corpus_flow:
   grade: mashhur
   vertices: '106'
 decl:
-  audited: 18,084
-  authored: 7,644
+  audited: 18,441
+  authored: 7,750
   axiom_free_rank:
     first:
       layer: '0'
@@ -59,20 +59,20 @@ decl:
       theorems: '526'
   axiom_profile:
     choice:
-      n: '587'
+      n: '605'
       pct: 23.4%
     none:
-      n: '398'
-      pct: 15.8%
+      n: '402'
+      pct: 15.5%
     premise:
       n: '2'
       pct: 0.1%
     propext:
-      n: '631'
-      pct: 25.1%
+      n: '642'
+      pct: 24.8%
     quot:
-      n: '895'
-      pct: 35.6%
+      n: '935'
+      pct: 36.2%
     sorry:
       n: '0'
       pct: 0.0%
@@ -93,26 +93,26 @@ decl:
       proof_median: '52'
       theorems: '68'
     l3:
-      axiom_free: '94'
+      axiom_free: '98'
       axiom_free_pct: 6.2%
-      proof_median: '136.5'
-      theorems: 1,514
+      proof_median: '140'
+      theorems: 1,587
     l4:
       axiom_free: '179'
       axiom_free_pct: 34.0%
       proof_median: '110.5'
       theorems: '526'
-  constructors: '896'
-  definitions: 3,905
-  generated: 10,440
-  inductives: '329'
+  constructors: '901'
+  definitions: 3,928
+  generated: 10,691
+  inductives: '334'
   proof_size:
     max: 41,219
-    median: '118'
-    q1: '61'
-    q3: '253'
-  spearman: '0.438'
-  theorems: 2,513
+    median: '121'
+    q1: '62'
+    q3: '258.5'
+  spearman: '0.441'
+  theorems: 2,586
 dom:
   af:
     acyclic: '25'
@@ -347,7 +347,7 @@ dom:
     hexagrams: '64'
     reversal_symmetric: '8'
 fmap:
-  claims: '456'
+  claims: '470'
 gate4:
   accepted:
     Words: Six
@@ -380,15 +380,15 @@ gate4:
     n: '8'
     words: eight
 lean:
-  declarations: 18,084
-  declarations_raw: '18084'
+  declarations: 18,441
+  declarations_raw: '18441'
   examples: '81'
-  files: '141'
-  lines: 51,912
+  files: '143'
+  lines: 53,976
   modules:
-    Words: '137'
-    n: '137'
-    words: '137'
+    Words: '139'
+    n: '139'
+    words: '139'
   per_layer:
     l0:
       lines: '974'
@@ -403,14 +403,14 @@ lean:
       modules: '9'
       theorems: '68'
     l3:
-      lines: 28,625
-      modules: '44'
-      theorems: 1,483
+      lines: 30,683
+      modules: '46'
+      theorems: 1,556
     l4:
       lines: 7,101
       modules: '53'
       theorems: '526'
-  theorems: 2,513
+  theorems: 2,586
 ledger:
   choice: '224'
   entries: '527'
