@@ -4,6 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.35] — 2026-12-12
+
+### Added
+
+- `Scripture.Vedic.GbMDLEssRows` (Layer 3, 1055 lines): DelCut alone suffices for the
+  deletable class (`rowReduct_of_delCut` — the `AllDel` conjuncts redundant); the
+  frontier is unchanged (`frontierEssRows_iff_frontierFailRows`); every non-deletable
+  both-essential row is one of four census shapes
+  (`frontierEssRows_iff_censusRows`), with the rank axis pinned at exactly the
+  successor rank (`recut_rank_succ`) and the universe axis excluded
+  (`essRows_residual_meets_univ`); the census instance is inhabited with every named
+  route failing (`ess_verdict`, `ess_routes_fail`).
+- `Scripture.Vedic.GbMDLFoldConstr` (Layer 3, 1013 lines): the fold premises are
+  exactly the two `BranchClosed` closed forms over `sub c ++ S`
+  (`cutFold_iff_branchClosed_pair`); the tail discipline is equivalent to its
+  restriction to the subformula universe deficit (`foldTail_deficit_iff`); a new
+  alphabet-avoids-universe route closes the fold at every rank
+  (`cutFold_of_alphabet_off_univ`, non-vacuous via `fr_row`/`fr_cutFold`); every
+  canonical transport route is kernel-refuted (`no_construct_of_erasure`,
+  `validity_not_sufficient_foldPremise`); the rank axis is closed
+  (`foldPremises_at_succ`).
+- `Scripture.Vedic.GbMDLCandList` (Layer 3, 949 lines): the uniform finite
+  candidate list — every rank-at-most-k formula over the end atoms plus one fresh
+  atom — with the fresh-atom collapse taming the contravariance that refuted the
+  naive alphabet closure (`branchClosedA_map`); `branchClosed_uniform`/
+  `branchClosed_iff_candList`; the exact closed form decidable at every alphabet,
+  rank and context pair (`branchClosed_decidable`); both exact branch obligations
+  decided with no extra hypotheses (`leftBranch_decidable`,
+  `rightBranch_decidable`); the escape instance bounded uniformly
+  (`branchClosedA_fresh_uniform`).
+
 ## [0.2.34] — 2026-12-11
 
 ### Added
