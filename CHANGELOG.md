@@ -4,6 +4,41 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.34] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLFailRows` (Layer 3, 813 lines): the erased passive
+  premise is itself a reduct — same conclusion, the passive premise's cut
+  rank, saturation and the component preserved, no tail conjured, no
+  discipline consumed (`rowReduct_of_passive_side`) — so every failing
+  re-firing or nested row closes under the discipline or the passive other
+  side (`leftImpL_row_of_avoid_or_passive` and its four siblings); the
+  occupied failing row is resolved (`obs_failing_row_resolved`); the
+  cut-elimination step for all ranks is exactly the fail-rows frontier — the
+  undisciplined rows with both premises using the cut formula, plus the
+  deletable cuts outside `AllDel`
+  (`satClSStep_all_iff_frontierFailRows`) — a range inhabited by a true,
+  fold-positive instance (`ess_frontierFail_antecedents`).
+- `Scripture.Vedic.GbMDLBranchObl` (Layer 3, 894 lines): the two branch
+  obligations are exactly the pair of outer-subformula-closed fold premises
+  (`branchPair_iff_foldPremises`) — a datum that never mentions `Q` — and
+  they follow from the row's own premises without any tail closure whenever
+  a component is passive or the consequent lies in the shared context
+  (`branchPair_of_passive_y`, `branchPair_of_passive_x`,
+  `branchPair_of_mem_y`); the direct merge of the two inner premises is
+  structurally impossible (`no_shared_left`); no inhabited row with a failing
+  branch is known or refuted.
+- `Scripture.Vedic.GbMDLBranchTerm` (Layer 3, 1361 lines): the bounded branch
+  recursion terminates on the set-equality quotient of its state space —
+  decidable at every finite candidate list, alphabet, rank and context pair
+  (`branchClosedA_decidable`, via the finite canonical fixpoint `iter3` over
+  the subformula-closed universe) — while the list-level context growth is
+  kernel-shown unbounded (`state_space_infinite`); the only remaining step
+  for the exact criterion is the uniform finite candidate list
+  (`branchClosed_decidable_of_bound`, `leftBranch_decidable_of_bound`), not
+  termination.
+
 ## [0.2.33] — 2026-12-11
 
 ### Added
