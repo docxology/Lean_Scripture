@@ -4,6 +4,36 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.26] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLDeepUseTransfer` (Layer 3, 577 lines): the deep-use
+  residual is exactly the rank-parameterized target transfer on the inhabited
+  `→R` row shapes (`deepUseFoldResidual_iff_targetTransfer`); the rank-zero
+  transfer implies it (`deepUseFoldResidual_of_rankZeroOnInhabited`) and the
+  missing converse is exactly the rank drop; the data-free transfer premise is
+  kernel-refuted at the fold's own target (`not_foldTransferAtAllTargets`) —
+  valid and cut-free derivable, yet carrying no rank-zero `S`-avoiding
+  derivation (`not_noCopyDerivable_refutedSegment`).
+- `Scripture.Vedic.GbMDLCutEssential` (Layer 3, 1021 lines): the cut-root
+  obligation is exactly its essential restriction
+  (`cutFoldObligation_iff_essential`); the contraction side closes at rank `k`
+  (`cutFold_of_mem_left`); the `→L`-root shape closes at rank `k` under the
+  right-premise tail closure (`foldLeft_of_sImpL_root`) and unconditionally
+  when `c ∈ sub a` (`cutFold_of_both_sImpL_roots_of_mem_sub`); the canonical
+  cut route is pinned at exactly the successor rank
+  (`scrk_cut_route_eq_of_rank_succ`), and an inhabited instance carries
+  essential use with failing closures while the fold still holds at the row's
+  rank (`es_instance`).
+- `Scripture.Vedic.GbMDLLeafSeq` (Layer 3, 1301 lines): identity completeness
+  on atomic sequents (`exists_cutfree_atomic_iff`), the atomic leaf no-go
+  (`no_cutfree_of_atom_tail`), and the tail-alphabet criterion
+  (`settled_iff_tail_or_leaf`) decide the hard-shape split as a bounded search,
+  hence decidable (`settled_decidable`); the redundant tail and the
+  exposed-principal member settle (`red_settled_leaf`, `self_settled`) and the
+  tail-minimal member is a residual (`hard_cutResidual_leaf`).
+
 ## [0.2.25] — 2026-12-11
 
 ### Added
