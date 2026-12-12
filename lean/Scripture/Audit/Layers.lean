@@ -142,6 +142,9 @@ def layers : List (Name × Nat) := [
  (`Scripture.Vedic.GbMDLCopyRows, 3),
  (`Scripture.Vedic.GbMDLObligationPairs, 3),
  (`Scripture.Vedic.GbMDLBranchBound, 3),
+ (`Scripture.Vedic.GbMDLStrengthened, 3),
+ (`Scripture.Vedic.GbMDLSibling, 3),
+ (`Scripture.Vedic.GbMDLEssLeftRoot, 3),
   -- L4: non-classical logics and doctrinal kernels
   (`Scripture.Core.Logic.Modal, 4),
   (`Scripture.Core.Logic.FDE, 4),
