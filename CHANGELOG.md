@@ -4,6 +4,39 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.28] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLBranchBuild` (Layer 3, 1362 lines): the two branch
+  obligations are exactly their derivational core — validity of the branch
+  sequent, cut-free and saturated at rank zero on every inhabited row — plus
+  the two tail-closure groups (`leftBranch_content`,
+  `leftBranchCore_nil_iff_sValid`); six context shapes close the cut-root fold
+  at rank `k` for every component (`cutFold_of_bot_mem`, `cutFold_of_atom_mem`,
+  `cutFold_of_atom_right_mem`, `cutFold_of_sT_bot_mem`, `cutFold_of_atom_eq`,
+  `cutFold_of_selfImp_mem`); every route through `Q` costs exactly the
+  off-`sub a` closure (`cutFold_of_q_closure`); the rank-zero refutation is
+  unrealizable at an inhabited row (`not_satClS_distinguished`).
+- `Scripture.Vedic.GbMDLDeepBranch` (Layer 3, 755 lines): the escape branch is
+  the row's own premise — free, but the uniform branch-to-fold construction is
+  the cut on `a` itself, of rank exactly the successor
+  (`escapeBranch_of_row`); the root-use shapes are theorems at the row's own
+  rank (`impRFold_of_usesRoot`, via the component cuts); the ranked deep-use
+  residual is exactly its strictly-deep part
+  (`rankedDeepUseFoldResidual_iff_rankedStrict`); the residual is a theorem
+  unconditionally wherever `S` avoids the target's subformula universe
+  (`impRFold_of_avoid_univ`).
+- `Scripture.Vedic.GbMDLLeafSeq3` (Layer 3, 1322 lines): the disciplined
+  implication leaf closes exactly when `⊥ ∈ Γ`, the cut atom sits in `Γ`, or
+  `atom u ∈ Γ` with `atom u` already in an explicit tail
+  (`exists_cutfree_singleton_imp_disciplined_iff`); the criterion extends to
+  both principals in the one-implication fragment with a decidable split
+  (`settled_iff_tail_or_leaf_frag2`, `settled_decidable_frag2`); settled is
+  exactly the existence of a disciplined cut-free reconstruction of smaller
+  weight, for arbitrary contexts (`settled_iff_disciplined_cutfree`),
+  collapsing over atomic `Γ`.
+
 ## [0.2.27] — 2026-12-11
 
 ### Added

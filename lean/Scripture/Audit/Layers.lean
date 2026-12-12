@@ -127,6 +127,9 @@ def layers : List (Name × Nat) := [
  (`Scripture.Vedic.GbMDLTargetRank, 3),
  (`Scripture.Vedic.GbMDLEssentialRoot, 3),
  (`Scripture.Vedic.GbMDLLeafSeq2, 3),
+ (`Scripture.Vedic.GbMDLBranchBuild, 3),
+ (`Scripture.Vedic.GbMDLDeepBranch, 3),
+ (`Scripture.Vedic.GbMDLLeafSeq3, 3),
   -- L4: non-classical logics and doctrinal kernels
   (`Scripture.Core.Logic.Modal, 4),
   (`Scripture.Core.Logic.FDE, 4),
