@@ -110,6 +110,9 @@ import Scripture.Vedic.GbMDLEssCompound
 import Scripture.Vedic.GbMDLCopyRows
 import Scripture.Vedic.GbMDLObligationPairs
 import Scripture.Vedic.GbMDLBranchBound
+import Scripture.Vedic.GbMDLStrengthened
+import Scripture.Vedic.GbMDLSibling
+import Scripture.Vedic.GbMDLEssLeftRoot
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
