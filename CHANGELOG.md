@@ -4,6 +4,42 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.33] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLStrengthened` (Layer 3, 686 lines): the cut-elimination
+  step strengthened with the tail discipline on both hypothesis and conclusion
+  sides (`SatClSStepTail`) closes the node-size induction with the five
+  disciplined rows consuming the strengthened hypothesis
+  (`cutStepUpTo_all_of_frontierTail`); the component-carrying step for all
+  ranks is exactly the strengthened frontier
+  (`satClSStep_all_iff_frontierTail`); where the invariant breaks is
+  kernel-checked — the component grows by the cut formula's subformulas while
+  the cut formula sits at the head of the premise context, so the discipline
+  cannot be pushed through the cut rule
+  (`seqAvoid_premise_left_impossible`/`_right_impossible`), with an inhabited
+  row exhibiting the failing discipline
+  (`refireRow_discipline_not_implied`).
+- `Scripture.Vedic.GbMDLSibling` (Layer 3, 822 lines): the nested-cut rows'
+  sibling closure is supplied on exactly two routes — from the row data when
+  the inner cut formula sits in the outer's subformulas
+  (`leftCut_sibling_of_mem_sub`), and under the trace certificate
+  (`leftCut_sibling_of_trace`) — with a family lower bound: the canonical
+  nested reduct is saturated iff the sibling closure holds and every cut on
+  the inner formula over a merge against the sibling requires it
+  (`leftCutComm_satCl_iff_sibling_of_row`,
+  `bCutMerge_satCl_imp_sibling_left`); no global lower bound exists (both
+  witnesses' obligations hold by cut-free derivations).
+- `Scripture.Vedic.GbMDLEssLeftRoot` (Layer 3, 1394 lines): in the essential
+  left-root compound shape the branch is exactly its strong-premise form
+  (`leftBranch_iff_strongPremise`); new erasure and weakening routes compose
+  (`cutFold_of_passive_y`, `cutFold_of_passive_x`, `cutFold_of_mem_y`); the
+  implication-left cell is inhabited with the closure failing and the fold
+  true (`rl_instance`); the transport fails at exactly the inner formula's
+  subformulas outside the outer's at the right premise's premise — no
+  congruence or compression repairs it.
+
 ## [0.2.32] — 2026-12-11
 
 ### Added
