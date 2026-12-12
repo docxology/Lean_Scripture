@@ -4,6 +4,43 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.29] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLStrictDeep` (Layer 3, 790 lines): the strictly-deep
+  surface is **inhabited** — a kernel-checked instance satisfies the residual's
+  whole hypothesis list with a fold-positive witness
+  (`sd_strictDeepInhabited`, `strictDeepInhabited_exists`); the root census is
+  complete (`deepUse_root_shape`, the eight root iffs — cut roots never
+  root-use, boxed roots carry deep uses with no passivity), so no root-level
+  decomposition closes the residual; the only located refuting edge is the
+  refuted transfer target, giving an exact open dichotomy
+  (`rankedStrictDeep_forbids_refuted`,
+  `not_row_at_refuted_of_satClSStep_of_inputSatCl`).
+- `Scripture.Vedic.GbMDLQFree` (Layer 3, 1351 lines): twelve new shape
+  families close the cut-root fold Q-free (shared atoms, conclusion
+  implications with atomic consequents, box shapes, the double implication
+  modulo one avoidance condition, five right-principal families, the atomic
+  inner formula, the `x = c`/`y = c` degeneracies), composed into fifteen fold
+  theorems including the mixed passive shapes; the branch pair implies the
+  fold under no closure hypothesis (`cutFold_of_branchPair_no_closure`); the
+  off-universe closure is pinned exactly — determined on `sub a`, equal to the
+  full `sub c` closure, sufficient, not necessary, and not a function of the
+  row's shape data (`offSub_boundary`, `offSub_closure_independent`).
+- `Scripture.Vedic.GbMDLLeafSeq4` (Layer 3, 1114 lines): the closed form
+  `CutFree T Γ Δ k` — a budget-indexed cut-free search with one constructor
+  per root rule and the discipline compiled into the contexts — characterizes
+  exactly the cut-free derivations whose tails lie in the alphabet
+  (`cutFree_iff_deriv_le`, both directions including the previously open
+  completeness direction `cutFree_complete`); the criterion over
+  one-implication contexts becomes settled iff a tail principal, a leaf test,
+  or the bounded search (`settled_iff_tail_or_leaf_or_cutFree`); the settled
+  counterexample satisfies the new disjunct while failing the other three
+  (`sq_criterion_only_cutFree`), the canonical residual fails it
+  (`hard_cutResidual_leaf_cutFree`), and the split is decidable
+  (`settled_decidable_frag1`).
+
 ## [0.2.28] — 2026-12-11
 
 ### Added
