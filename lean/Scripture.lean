@@ -101,6 +101,9 @@ import Scripture.Vedic.GbMDLLeafSeq3
 import Scripture.Vedic.GbMDLStrictDeep
 import Scripture.Vedic.GbMDLQFree
 import Scripture.Vedic.GbMDLLeafSeq4
+import Scripture.Vedic.GbMDLBranchGeneral
+import Scripture.Vedic.GbMDLRefutedEdge
+import Scripture.Vedic.GbMDLGenShape
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
