@@ -4,6 +4,35 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.25] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLDeepUseFold` (Layer 3, 780 lines): the essential use is
+  not the obstruction — the deep-use fold's sequent is valid unconditionally
+  (`sValid_escapeFold`), validity lifts to a cut-free saturated derivation at
+  rank zero (`sder_cutfree_of_sValid`), the fold closes at the empty component
+  at every rank (`deepUseFold_nil`) and at the cut formula in the left context
+  for every component (`impRFold_of_mem_left`), and the root-use `→R` row
+  reduces exactly to the cut-root obligation and the deep-use residual
+  (`rootImpRRow_of_cutFold_deepUseResidual`); the remaining content is the
+  `S`-avoiding tail discipline `NoCopyAll S`, kernel-checked strictly stronger
+  than derivability (`not_noCopyDerivable_distinguished`).
+- `Scripture.Vedic.GbMDLCutRoot` (Layer 3, 593 lines): the cut-root fold holds
+  at its own rank when the inner cut is passive in the cut formula
+  (`cutFold_of_passive`) and when the inner formula is the outer one
+  (`cutFold_of_inner_eq`), with the exact dichotomy fold-or-essential-use
+  (`cutFold_or_essential`), the missing ingredient implied whenever the inner
+  formula sits in the outer's subformula closure (`cutFold_succ_of_sub`), and
+  both fold premises always cut-free at rank zero (`foldPremises_rank_zero`).
+- `Scripture.Vedic.GbMDLStripeSeven` (Layer 3, 754 lines): the settled/residual
+  split inside the hard shape is proper and tail-sensitive — the exact
+  cut-node criterion (`hardShape_settled_iff`), every member settled or
+  residual-shaped (`hardShape_settled_or_residual`), the two sides meeting at
+  one conclusion sequent (`same_conclusion_split`), every tail-minimal member a
+  kernel-checked residual (`hardShapeMin_cutResidual`), and the redundant-tail
+  member settled by a weight-three reconstruction (`red_settled`).
+
 ## [0.2.24] — 2026-12-11
 
 ### Added
