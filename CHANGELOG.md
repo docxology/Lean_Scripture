@@ -4,6 +4,37 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.27] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLTargetRank` (Layer 3, 527 lines): the rank drop — a
+  rank-`k` component-avoiding derivation of the fold's target yielding a
+  rank-zero one — follows from the component-carrying cut-elimination step
+  (`targetRankDrop_of_satClSStep`) and, with the carried input closure, yields
+  the deep-use residual exactly (`deepUseFoldResidual_of_satClSStep_of_inputSatCl`);
+  unconditionally it holds when the component is disjoint from the target's
+  subformula universe (`foldTargetTransfer_drop_of_avoid_univ`), at the empty
+  component, and at the bottom and initial leaf targets, while every
+  counterexample must have positive rank and meet that universe.
+- `Scripture.Vedic.GbMDLEssentialRoot` (Layer 3, 1200 lines): the
+  implication-left-root shape's fold at rank `k` is exactly its two branch
+  obligations — tail-disciplined derivations of `x :: Γ ⊢ y :: c :: Δ` and
+  `x :: c :: Γ ⊢ y :: Δ` (`foldLeft_of_leftBranch`, `foldRight_of_rightBranch`,
+  closed converse `leftBranch_of_foldLeft_closed`); the branch sequents are
+  necessary in every root shape (`leftTail_of_cutFold`); the row supplies the
+  tail closure on `sub a` (`noCopy_Q_of_mem_sub_a`); the root-use census pins
+  implication use at the two implication rules only; the frontier instance
+  satisfies both branches while failing the old closure (`es_frontier`).
+- `Scripture.Vedic.GbMDLLeafSeq2` (Layer 3, 1361 lines): identity completeness
+  extends exactly one implication layer on the left
+  (`exists_cutfree_frag1_iff`, via the hypothesis-closure relation), with the
+  singleton right implication (`exists_cutfree_imp_right_iff`), the generalized
+  leaf no-go (`no_cutfree_leaf_imp`), and the widened criterion
+  (`settled_iff_tail_or_leaf_frag1`); the criterion is false beyond, by a
+  kernel-checked counterexample over a self-implicational left context
+  (`frag1_left_context_breaks_criterion`).
+
 ## [0.2.26] — 2026-12-11
 
 ### Added

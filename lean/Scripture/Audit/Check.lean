@@ -93,6 +93,9 @@ import Scripture.Vedic.GbMDLStripeSeven
 import Scripture.Vedic.GbMDLDeepUseTransfer
 import Scripture.Vedic.GbMDLCutEssential
 import Scripture.Vedic.GbMDLLeafSeq
+import Scripture.Vedic.GbMDLTargetRank
+import Scripture.Vedic.GbMDLEssentialRoot
+import Scripture.Vedic.GbMDLLeafSeq2
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
