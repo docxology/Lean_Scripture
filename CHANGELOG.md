@@ -4,6 +4,39 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.30] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLRefutedEdge` (Layer 3, 766 lines): the strictly-deep
+  dichotomy decided on the non-inhabitation side — no strictly-deep row data
+  sits at the refuted transfer target (`not_strictDeepInhabited_refuted`); in
+  fact no use of the cut formula at all, the only possible use being an
+  implication-left node along a cut spine whose saturation forces its premise
+  tail into the singleton escape context, unsound in the one-world
+  all-atoms-false frame (`not_uses_row_shape`, `false_of_sder_esc_left`); the
+  residual's only located refuting edge is eliminated
+  (`refuted_edge_eliminated`), leaving the residual pinned to
+  `SatClSStep` and `InputSatClUniform` with no known counterexample anywhere.
+- `Scripture.Vedic.GbMDLBranchGeneral` (Layer 3, 1039 lines): the branch is
+  exactly its rule-by-rule closed form `BranchClosed` over the forbidden
+  alphabet with canonical tails and a rank-bounded cut constructor, sound and
+  complete in both directions (`leftBranch_iff_branchClosed`); the cut-free
+  transplant is a decidable-per-budget sufficient criterion composing to the
+  fold (`leftBranch_of_allowedCutFree`, `cutFold_of_allowedCutFree`);
+  validity alone is kernel-refuted as sufficient
+  (`validity_not_sufficient`).
+- `Scripture.Vedic.GbMDLGenShape` (Layer 3, 1435 lines): every Q-free family
+  is generic in the inner formula; the compound census adds seventeen fresh
+  shapes with the freshness condition forced by the inner implication's tail
+  discipline; the coverage folds compose with the essential dichotomy
+  (`compound_census_coverage`); and the next weight band closes — every cut
+  with premise-weight sum at most four and a compound inner formula is
+  settled (`settled_of_premise_sum_le_four_of_nonAtom`), every residual of
+  weight at most ten has an atom cut formula
+  (`cutResidual_atom_of_weight_le_ten`), and a compound-headed residual
+  weighs at least eleven (`cutResidual_weight_ge_eleven_of_nonAtom`).
+
 ## [0.2.29] — 2026-12-11
 
 ### Added
