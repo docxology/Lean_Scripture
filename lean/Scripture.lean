@@ -104,6 +104,9 @@ import Scripture.Vedic.GbMDLLeafSeq4
 import Scripture.Vedic.GbMDLBranchGeneral
 import Scripture.Vedic.GbMDLRefutedEdge
 import Scripture.Vedic.GbMDLGenShape
+import Scripture.Vedic.GbMDLEndgame
+import Scripture.Vedic.GbMDLBranchDecide
+import Scripture.Vedic.GbMDLEssCompound
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE

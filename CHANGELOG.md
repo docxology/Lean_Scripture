@@ -4,6 +4,41 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.31] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLEndgame` (Layer 3, 812 lines): the cut-elimination
+  step for all ranks is **exactly** the frontier cut
+  (`satClSStep_all_iff_frontierCut`) — the implication and box principal rows
+  are theorems at every rank and component
+  (`cutDeletion_of_principal_impR`, `cutDeletion_of_principal_box`), every
+  root-pair instance at an implication or a box is one of those two rows
+  (`principalPair_reduct`), the obligation-monotonicity row closes under the
+  boxed-context tail discipline (`cutDeletion_of_principal_mon`), both
+  contraction rows and the whole deletion class are theorems, and the
+  disjoint-universe fragment is settled unconditionally at every rank
+  (`satClSStep_of_avoid_univ`); the exact remaining frontier is the live-use
+  copying rows, the obligation-root pairs, and the deletable cuts outside
+  `AllDel` — rank-uniform.
+- `Scripture.Vedic.GbMDLBranchDecide` (Layer 3, 610 lines): the naive alphabet
+  closure for the branch recursion is kernel-refuted at rank zero by a
+  cut-free branch-shaped instance (`not_alphabet_closure`,
+  `alphabet_closure_false` — the forbidden alphabet is contravariant in the
+  canonical tails), so decidability of the exact criterion requires a finite
+  bound on the cut candidates; over the settled fragment the exact rank-zero
+  criterion is a shared atom or a bottom on the left, decidable
+  (`branchClosed_zero_atom_iff`, `branchClosed_zero_atom_decidable`, and both
+  branches at rank zero).
+- `Scripture.Vedic.GbMDLEssCompound` (Layer 3, 1175 lines): the essential
+  compound shape is **inhabited with the fold true in both root shapes**
+  (`mr_instance`, `lr_instance`, `essCompound_inhabited` — one with the
+  off-universe closure failing via the branch closed form); a new closed
+  route emerges on the right-root side by re-firing the outer
+  right-implication (`cutFold_of_mem_right_of_mem_sub`,
+  `cutFold_of_mem_right_of_offSub`); the residual is the left-root shape with
+  no route data plus the deep essential uses.
+
 ## [0.2.30] — 2026-12-11
 
 ### Added
