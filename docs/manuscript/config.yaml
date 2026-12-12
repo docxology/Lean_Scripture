@@ -5,7 +5,7 @@
 paper:
   title: "Lean Scripture"
   subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
-  version: "0.2.28"
+  version: "0.2.29"
   date: ""
   cover:
     image: "output/figures/cover.png"
