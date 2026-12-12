@@ -98,6 +98,9 @@ import Scripture.Vedic.GbMDLLeafSeq2
 import Scripture.Vedic.GbMDLBranchBuild
 import Scripture.Vedic.GbMDLDeepBranch
 import Scripture.Vedic.GbMDLLeafSeq3
+import Scripture.Vedic.GbMDLStrictDeep
+import Scripture.Vedic.GbMDLQFree
+import Scripture.Vedic.GbMDLLeafSeq4
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
