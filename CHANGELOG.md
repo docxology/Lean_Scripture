@@ -4,6 +4,38 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.32] — 2026-12-11
+
+### Added
+
+- `Scripture.Vedic.GbMDLObligationPairs` (Layer 3, 1318 lines): all three
+  obligation-root pairs — `Mon`/`Mon` including the tail-meeting case,
+  `Mon`/`D₁`, `Mon`/`D₂` in all principal configurations — are theorems at
+  every rank and component with no tail hypothesis
+  (`obligationRootPair_reduct`); the boxed-context tail discipline was an
+  artifact of the canonical merged construction, not of the rows
+  (`tailDiscipline_not_determined`); the cut-elimination step for all ranks is
+  now equivalent to the frontier with the obligation pairs removed
+  (`satClSStep_all_iff_frontierMinusObligation`).
+- `Scripture.Vedic.GbMDLCopyRows` (Layer 3, 1314 lines): the matrix complement
+  is exactly the five live-use copying rows (`leftCopyRow_census`); the three
+  re-firing rows are conditional on the residual at their strictly-smaller
+  inner cuts plus the tail avoidance at the commutant (kernel-shown not
+  implied); the two nested-cut rows are conditional on the sibling subformula
+  closure at the grown component — a component deficit, not a rank step; all
+  five close unconditionally on the disjoint-universe fragment; the rows are
+  self-similar descent steps with no new cut formula.
+- `Scripture.Vedic.GbMDLBranchBound` (Layer 3, 1080 lines): every branch
+  admits a finite candidate list of cut formulas of rank at most the budget
+  (`branchClosed_iff_exists_branchClosedA`), with the exact derivational
+  content (`branchClosedA_iff_deriv`); on the settled fragments the bound
+  lands with no candidates at all — both branches at rank zero decidable
+  through the bounded recursion (`branchClosed_zero_atom_decidable`,
+  `leftBranch_zero_atom_bounded_decidable`); the uniform subformula candidate
+  list is kernel-shown not implied (`not_cutsWithin_alphabet_freshW` — a
+  cut-ful escape instance whose cut formula leaves the end sequent's
+  universe).
+
 ## [0.2.31] — 2026-12-11
 
 ### Added
