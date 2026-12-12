@@ -116,6 +116,9 @@ import Scripture.Vedic.GbMDLEssLeftRoot
 import Scripture.Vedic.GbMDLFailRows
 import Scripture.Vedic.GbMDLBranchObl
 import Scripture.Vedic.GbMDLBranchTerm
+import Scripture.Vedic.GbMDLEssRows
+import Scripture.Vedic.GbMDLFoldConstr
+import Scripture.Vedic.GbMDLCandList
 import Scripture.Vedic.GbMDLCutRank
 import Scripture.Core.Logic.Modal
 import Scripture.Core.Logic.FDE
