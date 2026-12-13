@@ -32,7 +32,7 @@ syntactic link.
 Each lemma eliminates a cut on `a` between two saturated premises of cut rank at
 most `k` into the merged conclusion at cut rank at most `k`, when the cut is not
 principal in the re-fired rule.  The left-premise family re-fires the left rule
-at the merged conclusion (cutting its explicit premiss against the right premise
+at the merged conclusion (cutting its explicit premise against the right premise
 when it carries the cut formula):
 
 `permuteL_sImpL`, `permuteL_sT`, `permuteL_sMon`, `permuteL_sD1`,
@@ -48,8 +48,8 @@ The principal reductions and the merged targets:
 
 * `impImp_reduce` — the `→`/`→` principal clash.  The cut formula is `x → y`;
   the reduction cuts `x` (between the left premise and the right rule's first
-  premiss) and then `y` (between the resulting derivation and the right rule's
-  second premiss).  Both subformula cuts are *retained*: `rank x ≤ k` and
+  premise) and then `y` (between the resulting derivation and the right rule's
+  second premise).  Both subformula cuts are *retained*: `rank x ≤ k` and
   `rank y ≤ k` whenever `rank (x → y) = k + 1`, and the merged contexts absorb
   the duplicated `T` and `Δ₂` by saturation (`S ⊆ Δ₁`, `T ⊆ Γ₂`).
 
@@ -154,7 +154,7 @@ subformulas themselves — for instance a saturated cut rule with an explicit
 side condition that survives the commutations, or a derivational saturation
 condition strong enough to cover the subformulas of every cut formula.  Neither
 is available from `NoCopy` alone, and this module does not assume one: the
-missing link is stated exactly as `SatStep`, the semantic substitute is labelled
+missing link is stated exactly as `SatStep`, the semantic substitute is labeled
 `satStep_semantic`, and the endform is reached semantically (`gderiv_of_sder`,
 `gderiv_of_saturated`).  Build order for a full syntactic closure:
 

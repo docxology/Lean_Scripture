@@ -27,7 +27,7 @@ narrator.
 
 **Data.** `load_muhaddithat` reads `data/hadiths.csv` of the Muhaddithat Networks
 isnād dataset (github.com/muhaddithat/isnad-datasets, pinned in `PIN`; narrator
-ids are muslimscholars.info ids). The repository carries no licence file. Only
+ids are muslimscholars.info ids). The repository carries no license file. Only
 derived, factual structure is committed: narrator ids, hadith references and
 the certificates. Names, biographies and the CSV itself are not committed.
 

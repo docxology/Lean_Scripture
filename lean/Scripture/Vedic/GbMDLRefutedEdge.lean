@@ -12,9 +12,9 @@ open inputs refute that inhabitation
 structural obstruction suggested by the target's shape — the escape principal
 `escPrin ∈ Sref` forces the premise's tail to be empty, and a `→L` at the cut
 formula would need a premise over an `esc`-only context — but the semantic
-invariant needed to turn that into a proof was not formalised.
+invariant needed to turn that into a proof was not formalized.
 
-This module formalises it, and thereby settles the dichotomy: **there is no
+This module formalizes it, and thereby settles the dichotomy: **there is no
 strictly-deep row data at the refuted target**.  The refuting edge is eliminated.
 
 ## What is proved
@@ -34,7 +34,7 @@ strictly-deep row data at the refuted target**.  The refuting edge is eliminated
 and whose right context is atom-or-`⊥` is impossible.  In the one-world
 all-atoms-false m-frame `esc = p → q` is true while every atom and `⊥` is false,
 so `Holds` fails and soundness (`SDer.sound`) refutes the derivation.  This is
-the "un-sound premise" of `GbMDLStrictDeep`'s frontier note, fully formalised.
+the "un-sound premise" of `GbMDLStrictDeep`'s frontier note, fully formalized.
 
 ### §3. The strict-deep use cannot exist
 
@@ -713,7 +713,7 @@ theorem strictDeepInhabited_refuted_iff_false :
   ⟨not_strictDeepInhabited_refuted, False.elim⟩
 
 /-- **The refuting edge is eliminated.**  The only located counterexample shape
-of `RankedStrictDeepFoldResidual` cannot be realised: inhabitation at the refuted
+of `RankedStrictDeepFoldResidual` cannot be realized: inhabitation at the refuted
 target is impossible, so the residual has no counterexample there. -/
 theorem refuted_edge_eliminated :
     ¬ (StrictDeepInhabited Sref 0 Γref Δref esc q ∧ ¬ RankedStrictDeepFoldResidual) :=

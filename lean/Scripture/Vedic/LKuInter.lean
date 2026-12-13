@@ -16,14 +16,14 @@ Back Again*, JLLI 32 (2023), Definition 2 — the frame condition behind axiom
   `(∃ v, X v ∧ Y v) → N_O(w)(X, W) → N_O(w)(Y, W) → N_O(w)(X ∩ Y, W)`.
 
 The recorded obstruction was that the standard proof needs the `dia`-witness
-`∃ u, u(φ ∧ ψ)` for the *witness formulas* `φ`, `ψ` of the two neighbourhoods,
+`∃ u, u(φ ∧ ψ)` for the *witness formulas* `φ`, `ψ` of the two neighborhoods,
 and that the hypothesis `∃ v, X v ∧ Y v` does not determine it, since
 `N_O(w)(X, W)` only guarantees `‖φ‖ ⊆ X`.  This module shows that the
 obstruction dissolves on the existing definitions — no modified
-canonical-neighbourhood definition is needed — because the witness is supplied
+canonical-neighborhood definition is needed — because the witness is supplied
 by the axioms themselves, in two independent readings:
 
-* Semantically (`inter_hyp_redundant`), two neighbourhoods at the universal
+* Semantically (`inter_hyp_redundant`), two neighborhoods at the universal
   second argument cannot have disjoint first arguments in any frame: if
   `X ∩ Y = ∅` then `X ⊆ ¬Y`, so (i) turns `N_O(w)(X, W)` into
   `N_O(w)(¬Y, W)`, contradicting (iii) applied to `N_O(w)(Y, W)`.  Hence the
@@ -57,11 +57,11 @@ open Scripture.Vedic.LKuCanonicalModel
 /-! ## Redundancy of (v)'s nonemptiness premise
 
 Condition (v) hypothesizes `∃ v, X v ∧ Y v`.  In a frame with (i) and (iii)
-this is automatic whenever both neighbourhoods live at the universal second
+this is automatic whenever both neighborhoods live at the universal second
 argument: complementary first arguments cannot both be obligatory. -/
 
 /-- In any LKu⁺-frame the nonemptiness premise of condition (v) is redundant:
-two `N_O`-neighbourhoods at the universal second argument have intersecting
+two `N_O`-neighborhoods at the universal second argument have intersecting
 first arguments. -/
 theorem inter_hyp_redundant {F : Frame} (hF : LKuFrame F) {w : F.W} {X Y : F.W → Prop}
     (h1 : F.no w X (fun _ => True)) (h2 : F.no w Y (fun _ => True)) :
@@ -107,7 +107,7 @@ theorem ob_top_of_univ_second (w : World) {φ θ : Formula} (hOb : w.set (.ob φ
     w.mem_thm (Deriv.nec (deriv_and h1 h2))
   exact w.mp_mem (w.mem_thm (Deriv.ap5O φ θ .top)) (w.and_mem hU hOb)
 
-/-- The `dia`-witness of condition (v), isolated: two canonical neighbourhoods
+/-- The `dia`-witness of condition (v), isolated: two canonical neighborhoods
 at the universal second argument have intersecting first arguments.  This is
 `inter_hyp_redundant` with (i) discharged by `canonNo_up` and (iii) by
 `canonNo_compl` — no reference to the condition's own hypothesis and none to
@@ -151,9 +151,9 @@ theorem deriv_dia_and_of_ob_top (φ ψ : Formula) :
 
 /-! ## Condition (v) -/
 
-/-- **`inter` on the canonical frame.**  If two canonical `N_O`-neighbourhoods
+/-- **`inter` on the canonical frame.**  If two canonical `N_O`-neighborhoods
 share the universal second argument, then the intersection of their first
-arguments is again such a neighbourhood.  The standard proof's `dia`-witness is
+arguments is again such a neighborhood.  The standard proof's `dia`-witness is
 supplied by `dia_and_mem_of_ob_top` at the two generator formulas, so the
 nonemptiness hypothesis of (v) is not merely unused but unnecessary. -/
 theorem canonNo_inter (w : World) {X Y : World → Prop}

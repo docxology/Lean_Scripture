@@ -4,7 +4,7 @@ import Scripture.Vedic.Lindenbaum
 # Layer 3 — Canonical-frame foundations for LKu⁺ (Issue #12, step 2 of 4)
 
 World theory and the theory↔semantic bridge lemmas for the canonical-model
-completeness argument of Thm. 3, plus the canonical neighbourhood
+completeness argument of Thm. 3, plus the canonical neighborhood
 closures that are verifiable on the *full* world set.
 
 Status against the four-step plan of Issue #12:
@@ -262,7 +262,7 @@ theorem deriv_of_universal {φ : Formula} (h : ∀ w : World, w.set φ) : Deriv 
   obtain ⟨w, hw⟩ := world_of_consistent hcons
   exact w.neg_mp (h w) (hw _ rfl)
 
-/-! ## The canonical neighbourhoods (full world set)
+/-! ## The canonical neighborhoods (full world set)
 
 `N_O(w)(X, Z)` iff some `O(φ,θ) ∈ w` has `‖φ‖ ⊆ X` and `‖θ‖ = Z`; dually
 `N_F` with `X ⊆ ‖φ‖`; `N_E` with `‖φ‖ ⊆ X`. -/
@@ -355,7 +355,7 @@ theorem canonNe_up (w : World) {X Z Y : World → Prop}
   obtain ⟨φ, θ, hm, hX, hZ⟩ := h
   exact ⟨φ, θ, hm, fun v hv => hsub v (hX v hv), hZ⟩
 
-/-- AK8 step: the first argument of a canonical `N_E` neighbourhood is
+/-- AK8 step: the first argument of a canonical `N_E` neighborhood is
 nonempty. -/
 theorem canonNe_nonempty (w : World) {X Z : World → Prop} (h : canonNe w X Z) :
     ∃ v, X v := by

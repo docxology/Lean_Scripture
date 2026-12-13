@@ -7,9 +7,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lean-scripture"
-version = "0.2.1"
-description = "Five-layer Lean 4 formalization of scriptural and philosophical-logical traditions, with kernel-audited premise ledger"
+version = "0.3.0"
+description = "Python orchestration for Lean Scripture, a five-layer, axiom-audited Lean 4 formalization of scriptural and philosophical-logical traditions"
 authors = [{ name = "Daniel Ari Friedman" }]
+readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []

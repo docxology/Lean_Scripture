@@ -84,7 +84,7 @@ open Formula
 
 /-! ## Finite m-models -/
 
-/-- A finite frame: an accessibility relation and a neighbourhood function `η`
+/-- A finite frame: an accessibility relation and a neighborhood function `η`
 on pairs of subsets of `Fin n`. -/
 structure Frame (n : Nat) where
   R : Fin n → Fin n → Bool
@@ -579,7 +579,7 @@ theorem validIn_ax2 :
 
 /-- …and it refutes what bMDL does not prove: the S5 axiom `◇p → □◇p` fails on a
 non-symmetric reflexive–transitive frame.  (The śyena frame is total, so use a
-two-world chain with the empty neighbourhood.) -/
+two-world chain with the empty neighborhood.) -/
 def chainFrame : Frame 2 where
   R := fun u v => u.val ≤ v.val
   eta := fun _ _ _ => false

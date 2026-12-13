@@ -11,7 +11,7 @@ followed by the opening *slok*: ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ
 hereafter"), and pauṛī 1: ਸੋਚੈ ਸੋਚਿ ਨ ਹੋਵਈ ਜੇ ਸੋਚੀ ਲਖ ਵਾਰ ("by thinking it is not
 reached, though one think a hundred thousand times").
 
-What is formalised, and what is not:
+What is formalized, and what is not:
 
 * **Ik (੧) as a premise, not an axiom.** "One" is read as *exactly one*
   (`Ik`: existence and uniqueness of the creator, ਕਰਤਾ ਪੁਰਖੁ).  It is a hypothesis
@@ -30,7 +30,7 @@ What is formalised, and what is not:
 * The nine attributes are recorded in textual order, three of them privative
   (*nir-*, *a-*: without fear, without enmity, unborn).
 
-Not modelled: the theology of *nām* and *hukam*, the pauṛīs after the first, and
+Not modeled: the theology of *nām* and *hukam*, the pauṛīs after the first, and
 any claim about the meaning of ੴ beyond the numeral ੧.
 
 Layer: **L4** (doctrinal kernel; the premise is a hypothesis, no custom axioms).

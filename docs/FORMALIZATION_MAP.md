@@ -167,7 +167,7 @@ and fails on any difference.
 | L3 | Vedic | The canonical N_O is complete: X and its complement never share a second argument (AP3O) | `canonNo_compl` | [`lean/Scripture/Vedic/LKuCanonical.lean:296`](../lean/Scripture/Vedic/LKuCanonical.lean#L296) |
 | L3 | Vedic | The canonical N_O and N_F are disjoint (AP4) | `canon_disj` | [`lean/Scripture/Vedic/LKuCanonical.lean:326`](../lean/Scripture/Vedic/LKuCanonical.lean#L326) |
 | L3 | Vedic | The canonical N_E is upward closed in its first argument (AK7) | `canonNe_up` | [`lean/Scripture/Vedic/LKuCanonical.lean:353`](../lean/Scripture/Vedic/LKuCanonical.lean#L353) |
-| L3 | Vedic | The first argument of a canonical N_E neighbourhood is nonempty (AK8) | `canonNe_nonempty` | [`lean/Scripture/Vedic/LKuCanonical.lean:360`](../lean/Scripture/Vedic/LKuCanonical.lean#L360) |
+| L3 | Vedic | The first argument of a canonical N_E neighborhood is nonempty (AK8) | `canonNe_nonempty` | [`lean/Scripture/Vedic/LKuCanonical.lean:360`](../lean/Scripture/Vedic/LKuCanonical.lean#L360) |
 | L3 | Vedic | AP6 kernel: obligations of φ∧ψ follow from obligations of φ and ψ plus the dia-witness | `ap6_step` | [`lean/Scripture/Vedic/LKuCanonical.lean:378`](../lean/Scripture/Vedic/LKuCanonical.lean#L378) |
 | L3 | Vedic | The canonical univ-relation is reflexive (T) and transitive (4) | `URel_refl` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:228`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L228) |
 | L3 | Vedic | The canonical univ-relation is symmetric (5) | `URel_symm` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:231`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L231) |
@@ -259,7 +259,7 @@ and fails on any difference.
 | L1 | Vedic | Piṅgala's saṅkhyā agrees with the meru: the count of n-syllable metres with k gurus is the meru entry | `sankhya_eq_meru` | [`lean/Scripture/Vedic/PingalaSankhya.lean:46`](../lean/Scripture/Vedic/PingalaSankhya.lean#L46) |
 | L1 | Vedic | The saṅkhyā rows sum to 2^n, the length of the prastāra | `sankhya_total` | [`lean/Scripture/Vedic/PingalaSankhya.lean:56`](../lean/Scripture/Vedic/PingalaSankhya.lean#L56) |
 | L1 | Vedic | Recitation time is additive: every m-mora metre takes m mātrās (the adhvan) | `adhvan_mora` | [`lean/Scripture/Vedic/PingalaSankhya.lean:84`](../lean/Scripture/Vedic/PingalaSankhya.lean#L84) |
-| L3 | Vedic | Rule 4 of GbMDLCut has no initial premisses and stays non-invertible even when Δ = [] | `four_not_invertible_pure` | [`lean/Scripture/Vedic/GbMDLCutSynth.lean:78`](../lean/Scripture/Vedic/GbMDLCutSynth.lean#L78) |
+| L3 | Vedic | Rule 4 of GbMDLCut has no initial premises and stays non-invertible even when Δ = [] | `four_not_invertible_pure` | [`lean/Scripture/Vedic/GbMDLCutSynth.lean:78`](../lean/Scripture/Vedic/GbMDLCutSynth.lean#L78) |
 | L3 | Vedic | The propositional rules and T of GbMDLCut are invertible in the cut-free calculus | `impL_invertible` | [`lean/Scripture/Vedic/GbMDLCutSynth.lean:94`](../lean/Scripture/Vedic/GbMDLCutSynth.lean#L94) |
 | L3 | Vedic | Rank-zero syntactic cut elimination for GbMDL: atoms and bottom cut without semantic detours or rule-4 invertibility | `gderiv_rank_zero_cut` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:892`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L892) |
 | L3 | Vedic | An atomic cut is eliminated syntactically; the permutation cases re-point rule 4 to the cut's right context | `gderiv_atom_cut` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:701`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L701) |
@@ -441,7 +441,7 @@ and fails on any difference.
 | L3 | Vedic | The deletion-class row carries the all-deletable endgame into the reduction | `cutDeletion_of_delCut` | [`lean/Scripture/Vedic/GbMDLFullElim.lean:499`](../lean/Scripture/Vedic/GbMDLFullElim.lean#L499) |
 | L3 | Vedic | The step from the residual obligation to the full rank step | `cutDeletion_of_residualCut` | [`lean/Scripture/Vedic/GbMDLFullElim.lean:861`](../lean/Scripture/Vedic/GbMDLFullElim.lean#L861) |
 | L3 | Vedic | The syntactic endform composed on the residual obligation | `gderiv_cut_elimination_of_residualCut` | [`lean/Scripture/Vedic/GbMDLFullElim.lean:933`](../lean/Scripture/Vedic/GbMDLFullElim.lean#L933) |
-| L3 | Vedic | The unconditional endgame, explicitly labelled as the semantic route | `gderiv_cut_elimination_semantic` | [`lean/Scripture/Vedic/GbMDLFullElim.lean:961`](../lean/Scripture/Vedic/GbMDLFullElim.lean#L961) |
+| L3 | Vedic | The unconditional endgame, explicitly labeled as the semantic route | `gderiv_cut_elimination_semantic` | [`lean/Scripture/Vedic/GbMDLFullElim.lean:961`](../lean/Scripture/Vedic/GbMDLFullElim.lean#L961) |
 | L3 | Vedic | The weight-nine stripe is empty: every cut of weight at most nine is settled | `settled_of_weight_le_nine` | [`lean/Scripture/Vedic/GbMDLCutStripe.lean:720`](../lean/Scripture/Vedic/GbMDLCutStripe.lean#L720) |
 | L3 | Vedic | The residual floor moves to ten | `cutResidual_weight_ge_ten` | [`lean/Scripture/Vedic/GbMDLCutStripe.lean:735`](../lean/Scripture/Vedic/GbMDLCutStripe.lean#L735) |
 | L3 | Vedic | The ladder rung in general form: if every cut with premise-weight sum at most k is settled, every residual weighs at least k plus seven | `cutResidual_weight_ge_of_stripe` | [`lean/Scripture/Vedic/GbMDLCutStripe.lean:753`](../lean/Scripture/Vedic/GbMDLCutStripe.lean#L753) |

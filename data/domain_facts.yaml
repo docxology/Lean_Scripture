@@ -45,7 +45,7 @@ facts:
   - {statement: "SHA-256 per FIPS 180-4; Lean 4 toolchain v4.35.0", values: [180, 4, 4.35], lean: Scripture.Core.Corpus.SHA256.hexDigest}
   # --- Round 3: tripadi, OSHB stems, kinyan, CF2, bMDL, Godel, sources ---
   - {statement: "Tripadi sutras 6.1.158, 8.3.34, 8.4.1-2, 8.4.37, 8.4.40-41, 8.4.44, 8.4.66", values: [6.1, 158, 8.3, 34, 8.4, 1, 2, 37, 40, 41, 44, 66], lean: Scripture.Vedic.Tripadi.sutras}
-  - {statement: "Tripadi2 adds 8.2.30, 8.2.39, 8.3.23, 8.3.35-37, 8.4.3, 8.4.42-43, 8.4.45, 8.4.55-56, 8.4.63 (22 sutras in all); not modelled 8.2.36, 8.2.66, 8.4.4, 8.4.59, 8.4.62", values: [8.2, 30, 39, 8.3, 23, 35, 36, 37, 8.4, 3, 42, 43, 45, 55, 56, 63, 22, 66, 4, 59, 62], lean: Scripture.Vedic.Tripadi2.sutras}
+  - {statement: "Tripadi2 adds 8.2.30, 8.2.39, 8.3.23, 8.3.35-37, 8.4.3, 8.4.42-43, 8.4.45, 8.4.55-56, 8.4.63 (22 sutras in all); not modeled 8.2.36, 8.2.66, 8.4.4, 8.4.59, 8.4.62", values: [8.2, 30, 39, 8.3, 23, 35, 36, 37, 8.4, 3, 42, 43, 45, 55, 56, 63, 22, 66, 4, 59, 62], lean: Scripture.Vedic.Tripadi2.sutras}
   - {statement: "Rgveda 1.1.1 agnim ile", values: [1], lean: Scripture.Vedic.Tripadi.agnim_ile}
   - {statement: "OSHB stems: 27 Hebrew, 26 Aramaic (53)", values: [27, 26, 53], lean: Scripture.Biblical.Morphology.HebStem.count}
   - {statement: "Mishnah Kiddushin 1:3-5 (dispute in 1:4, agav in 1:5)", values: [1, 3, 4, 5], lean: Scripture.Talmudic.Kinyan.dispute_literal}

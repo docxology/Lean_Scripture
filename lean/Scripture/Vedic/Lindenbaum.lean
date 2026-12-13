@@ -63,7 +63,7 @@ theorem pairNat_inj_of_le {a b c d : Nat} (hle : a ≤ c)
     have h1 : c - a = (c - a - 1) + 1 := by omega
     have hp : 2 ^ (c - a) = 2 ^ (c - a - 1) * 2 := by
       rw [h1]
-      simp [Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      simp [Nat.pow_succ, Nat.mul_comm]
     rw [hp] at h2
     have h2' : 2 * b + 1 = 2 * (2 ^ (c - a - 1) * (2 * d + 1)) := by
       calc 2 * b + 1
@@ -417,12 +417,12 @@ noncomputable def lindSeq (S : Formula → Prop) : Nat → (Formula → Prop)
 /-- `lindStep` is the "yes" branch when the adjunction is consistent. -/
 theorem lindStep_pos {T : Formula → Prop} {φ : Formula}
     (h : Consistent (extend T φ)) : lindStep T φ = extend T φ := by
-  simp [lindStep, dif_pos h]
+  simp [lindStep, dite_eq_left h]
 
 /-- `lindStep` is the "no" branch when the adjunction is inconsistent. -/
 theorem lindStep_neg {T : Formula → Prop} {φ : Formula}
     (h : ¬ Consistent (extend T φ)) : lindStep T φ = extend T (Formula.neg φ) := by
-  simp [lindStep, dif_neg h]
+  simp [lindStep, dite_eq_right h]
 
 /-- The sequence starts at `S`. -/
 @[simp]
@@ -493,7 +493,7 @@ def lindUnion (S : Formula → Prop) : Formula → Prop :=
 
 /-- The Lindenbaum extension contains `S`. -/
 theorem lindUnion_sub (S : Formula → Prop) : ∀ φ, S φ → lindUnion S φ :=
-  fun φ hφ => ⟨0, hφ⟩
+  fun _ hφ => ⟨0, hφ⟩
 
 /-- The Lindenbaum extension is consistent. -/
 theorem lindUnion_consistent (S : Formula → Prop) (hS : Consistent S) :

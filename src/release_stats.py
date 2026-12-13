@@ -95,13 +95,27 @@ def _sum_grep(root: Path, tag: str, pattern: str, path: str) -> int:
     return total
 
 
+def release_tags(root: Path) -> list[str]:
+    """Release tags reachable from ``HEAD``, in version order, leaving out any tag on ``HEAD`` itself.
+
+    A release tag is created on the commit that already carries this report, so the
+    report measures the releases before it; leaving out the tag at ``HEAD`` keeps
+    ``--check`` valid both before and after that commit is tagged.
+    """
+    head = _git(root, "rev-parse", "HEAD").strip()
+    tags = []
+    for line in _git(root, "tag", "--list", "v*", "--merged", "HEAD",
+                     "--sort=version:refname").splitlines():
+        tag = line.strip()
+        if tag and _git(root, "rev-parse", f"{tag}^{{commit}}").strip() != head:
+            tags.append(tag)
+    return tags
+
+
 def measure(root: Path) -> list[dict]:
     """Measure every release tag from ``FIRST_RELEASE`` onwards in ``root``."""
-    tags = [line.strip() for line in
-            _git(root, "tag", "--list", "v0.2.*", "--sort=version:refname").splitlines()
-            if line.strip()]
     releases = []
-    for tag in tags:
+    for tag in release_tags(root):
         if version_key(tag) < FIRST_RELEASE:
             continue
         releases.append({

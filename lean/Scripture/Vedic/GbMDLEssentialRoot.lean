@@ -29,7 +29,7 @@ essential uses.  This module pins that shape to its exact content.
   off-`sub a` closure.
 * `q_closure_of_sub_subset` — if every subformula of `c` is a subformula of `a`,
   the whole `Q`-tail closure holds; `cutFold_of_both_sImpL_roots_of_sub_subset` —
-  the fold at rank `k` whenever `sub c ⊆ sub a`.  This strictly generalises the
+  the fold at rank `k` whenever `sub c ⊆ sub a`.  This strictly generalizes the
   closed case `c ∈ sub a` (`GbMDLCutEssential.q_closure_of_mem_sub`), which is
   its instance by `sub_subset_of_mem_sub`.
 
@@ -279,7 +279,7 @@ theorem cutFold_of_both_sImpL_roots_of_off_sub {S : List Formula} {k : Nat}
 
 /-- **The `Q`-tail closure holds whenever `sub c ⊆ sub a`.**  Every subformula
 of `c` is then a subformula of `a`, and the row closes the closure there.  This
-generalises `GbMDLCutEssential.q_closure_of_mem_sub`, whose hypothesis `c ∈ sub a`
+generalizes `GbMDLCutEssential.q_closure_of_mem_sub`, whose hypothesis `c ∈ sub a`
 implies the inclusion by `sub_subset_of_mem_sub`. -/
 theorem q_closure_of_sub_subset {S : List Formula} {Γ Δ Δ₁ : List Formula}
     {a x y c : Formula} {hm : Formula.imp x y ∈ a :: Δ}

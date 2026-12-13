@@ -80,7 +80,7 @@ Both are stated and composed with the row closures.
   component: no rank equation, tail discipline or choice of re-firing enters the
   iff.
 
-### §6. The component deficit is not an artefact of the canonical choice
+### §6. The component deficit is not an artifact of the canonical choice
 
 * `bCutMerge_satCl_imp_sibling_left` / `bCutMerge_satCl_imp_sibling_right` — a
   *family lower bound*: any reduct whose `b`-cut has as one premise **any**
@@ -514,7 +514,7 @@ theorem leftCutComm_satCl_imp_sibling {Γ Δ : List Formula} {a b : Formula}
   exact nestedLReduct_satCl_imp_sibling u v R
     (by simpa only [leftCutComm, leftCutCut₁, leftCutCut₂, nestedLReduct] using h)
 
-/-! ## 6. The deficit is not an artefact of the canonical choice -/
+/-! ## 6. The deficit is not an artifact of the canonical choice -/
 
 /-- **Family lower bound, left shape.**  Any reduct whose `b`-cut has as its first
 premise *any* `a`-merge against the sibling `R` — not necessarily the canonical

@@ -24,7 +24,8 @@ from lake_orchestrator import run_lake  # noqa: E402
 TARGET = ROOT / "data" / "evidence.json"
 
 
-def python_stats() -> dict:
+def python_stats() -> dict | None:
+    """Run the suite with coverage; ``None`` (and the suite's tail printed) unless every test passes."""
     with tempfile.TemporaryDirectory() as tmp:
         cov = Path(tmp) / "cov.json"
         proc = subprocess.run(
@@ -32,8 +33,11 @@ def python_stats() -> dict:
             cwd=ROOT, capture_output=True, text=True, check=False,
         )
         m = re.search(r"(\d+) passed", proc.stdout)
-        passed = int(m.group(1)) if m else 0
-        return {"tests_passed": passed, "coverage_percent": coverage_percent(json.loads(cov.read_text()))}
+        if proc.returncode != 0 or not m:
+            print((proc.stdout + proc.stderr)[-3000:])
+            print("the test suite did not pass; data/evidence.json not written")
+            return None
+        return {"tests_passed": int(m.group(1)), "coverage_percent": coverage_percent(json.loads(cov.read_text()))}
 
 
 def main(argv: list[str]) -> int:
@@ -49,7 +53,11 @@ def main(argv: list[str]) -> int:
             return 1
         print("evidence up to date")
         return 0
-    python = python_stats() if argv == ["--with-tests"] else None
+    python = None
+    if argv == ["--with-tests"]:
+        python = python_stats()
+        if python is None:
+            return 1
     if python is None and TARGET.exists():
         python = json.loads(TARGET.read_text(encoding="utf-8")).get("python")
     TARGET.write_text(render(facts, python), encoding="utf-8")

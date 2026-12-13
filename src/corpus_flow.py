@@ -30,7 +30,7 @@ exactly 13.  No `decide` runs the n-round closure, so the 106-vertex graph is
 within the kernel budget.
 
 Data: the pinned Muhaddithat Networks isnād dataset (see `menger_certs.PIN`).
-The repository carries no licence file; only derived, factual structure is
+The repository carries no license file; only derived, factual structure is
 committed.
 """
 

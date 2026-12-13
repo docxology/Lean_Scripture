@@ -6,7 +6,7 @@ The fixed shares (*furūḍ*) are stated in Q 4:11 (children and parents), 4:12
 Every denominator divides 24 (`quranic_denominators_divide_24`), so shares are
 kept **exactly** as numerators over 24 — the jurists' *aṣl al-masʾala* of 24.
 
-Modelled heirs: husband, wives (sharing one portion), sons, daughters, father,
+Modeled heirs: husband, wives (sharing one portion), sons, daughters, father,
 mother, full brothers, full sisters, uterine siblings.  Rules (Sunni majority):
 
 * spouse: husband ½ or ¼, wives ¼ or ⅛, the smaller when there are children;
@@ -48,7 +48,7 @@ eighth becomes a ninth), the two *ʿumariyyatān* (*gharrāwān*), *al-mubāhala
 (ʿawl to 32/24 = 8/6), a two-sister ʿawl to 7, *radd* with a wife, and the
 *ḥimāriyya*/*mushtaraka* configuration under the Ḥanafī–Ḥanbalī rule.
 
-Not modelled: grandparents (so not *al-akdariyya* or the grandfather–siblings
+Not modeled: grandparents (so not *al-akdariyya* or the grandfather–siblings
 question), grandchildren, consanguine siblings, *ʿaṣaba bi-l-wala*, the
 Mālikī–Shāfiʿī *mushtaraka* (full brothers sharing the uterine third), Ibn
 ʿAbbās's rejection of *ʿawl*, bequests, debts and the impediments (*mawāniʿ*).
@@ -404,7 +404,7 @@ theorem son_daughter_mother :
 
 /-- The *ḥimāriyya* configuration (husband, mother, two uterine siblings, a full
 brother): under the Ḥanafī–Ḥanbalī rule the fixed shares exhaust the estate and
-the full brother receives nothing.  (The Mālikī–Shāfiʿī *mushtaraka* is not modelled.) -/
+the full brother receives nothing.  (The Mālikī–Shāfiʿī *mushtaraka* is not modeled.) -/
 theorem himariyya_hanafi :
     let h : Heirs := { husband := true, mother := true, uterine := 2, fullBrothers := 1 }
     tot (fixedK h) = 24 ∧ shareIs (distribute .majority h) .fullBrothers 0 1 ∧

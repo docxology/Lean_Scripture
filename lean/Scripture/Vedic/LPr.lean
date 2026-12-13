@@ -16,7 +16,7 @@ obligatory given θ") and `F(φ/θ)` ("φ is forbidden given θ") and the schema
 * (AP5) `(U((ψ → θ) ∧ (θ → ψ)) ∧ X(φ/ψ)) → X(φ/θ)` for `X ∈ {O, F}`
 * (AP6) `(◊(φ ∧ θ) ∧ O(φ/⊤) ∧ O(θ/⊤)) → O(φ ∧ θ/⊤)`
 
-Their semantics (Def. 2–3) is a neighbourhood frame `℘ = (W, N_O, N_F)` with
+Their semantics (Def. 2–3) is a neighborhood frame `℘ = (W, N_O, N_F)` with
 `N_X : W → P(P(W) × P(W))` satisfying
 
 1. (i)  `(X, Z) ∈ N_O(w)` and `X ⊆ Y` imply `(Y, Z) ∈ N_O(w)`;
@@ -30,7 +30,7 @@ every world.  Conditions (i),(ii) correspond to (AP1),(AP2), (iii),(iv) to
 (AP3),(AP4), and (v) to (AP6); (AP5) needs no frame condition.
 
 This module is a **deep embedding** over arbitrary (not necessarily finite)
-neighbourhood frames, mirroring the architecture of `Scripture.Vedic.BMDL`:
+neighborhood frames, mirroring the architecture of `Scripture.Vedic.BMDL`:
 
 * `soundness` — every theorem of the Hilbert system (`Deriv`) is valid in every
   LPr⁺-model (Thm. 2, soundness half); each axiom schema is proved valid from
@@ -147,9 +147,9 @@ theorem tautB_sound {φ : Formula} (h : tautB φ = true) : Taut φ := by
   rw [← propEval_congr φ hfg]
   exact h f hf
 
-/-! ## Neighbourhood frames and models -/
+/-! ## Neighborhood frames and models -/
 
-/-- An LPr⁺-frame: a type of worlds and two neighbourhood functions
+/-- An LPr⁺-frame: a type of worlds and two neighborhood functions
 `N_O`, `N_F : W → (W → Prop) → (W → Prop) → Prop` (Def. 2). -/
 structure Frame where
   W : Type
@@ -189,7 +189,7 @@ def Sat (F : Frame) (V : Val F) : Formula → F.W → Prop
 
 /-- Validity on all LPr⁺-models: `φ` is true at every world of every model. -/
 def Valid (φ : Formula) : Prop :=
-  ∀ (F : Frame) (hF : LPrFrame F) (V : Val F) (w : F.W), Sat F V φ w
+  ∀ (F : Frame) (_ : LPrFrame F) (V : Val F) (w : F.W), Sat F V φ w
 
 /-! ## Bridging `Sat` and propositional tautologies -/
 
@@ -237,7 +237,7 @@ theorem propEval_iff (F : Frame) (V : Val F) (w : F.W) :
         have pb := ih_b.mpr (h ha)
         simp [pa, pb]
       · have pa : propEval (evalBool F V w) a = false := by
-          cases hpa : propEval (evalBool F V w) a <;> simp_all [ih_a]
+          cases hpa : propEval (evalBool F V w) a <;> simp_all
         simp [pa]
   | univ a =>
     simp only [propEval]
@@ -347,7 +347,7 @@ theorem ap4_valid (hF : LPrFrame F) (φ θ : Formula) :
   intro h
   obtain ⟨h1, h2⟩ := and_sat.mp h
   exact hF.disj w (fun v => Sat F V φ v) (fun v => Sat F V θ v) h1 h2
-theorem ap5O_valid (hF : LPrFrame F) (φ ψ θ : Formula) :
+theorem ap5O_valid (_hF : LPrFrame F) (φ ψ θ : Formula) :
     Sat F V (.imp (.and (.univ (.and (.imp ψ θ) (.imp θ ψ))) (.ob φ ψ)) (.ob φ θ)) w := by
   intro h
   obtain ⟨hu, ho⟩ := and_sat.mp h
@@ -359,7 +359,7 @@ theorem ap5O_valid (hF : LPrFrame F) (φ ψ θ : Formula) :
   rw [hset]
   exact ho
 
-theorem ap5F_valid (hF : LPrFrame F) (φ ψ θ : Formula) :
+theorem ap5F_valid (_hF : LPrFrame F) (φ ψ θ : Formula) :
     Sat F V (.imp (.and (.univ (.and (.imp ψ θ) (.imp θ ψ))) (.forb φ ψ)) (.forb φ θ)) w := by
   intro h
   obtain ⟨hu, hf⟩ := and_sat.mp h
@@ -484,7 +484,7 @@ the paper's Appendix A and is left open.  The construction, in outline:
     `Nat` and the connectives are finitary) and extend any consistent set to a
     maximally consistent set `w`.
 2.  **Canonical model.** Worlds are the maximally consistent sets; the
-    valuation is `V p = {w | p ∈ w}`; the neighbourhood functions are
+    valuation is `V p = {w | p ∈ w}`; the neighborhood functions are
     `(Y, Z) ∈ N_O(w)` iff `∃ O(φ/ψ) ∈ w` with `‖φ‖ ⊆ Y` and `‖ψ‖ = Z` (and
     dually, with `Y ⊆ ‖φ‖`, for `N_F`).  `U` is canonical for the universal
     (equivalence) relation.

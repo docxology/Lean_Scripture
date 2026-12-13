@@ -9,10 +9,10 @@ sūtra order (8.2.1 *pūrvatrāsiddham*);  `Tripadi` and `Tripadi2` are untouche
 
 | item | status | effect | kind |
 |---|---|---|---|
-| vārttika on 8.4.45 | modelled | before a nasal suffix (input flag) and at a 45 site, `promote45` turns the optional 8.4.45 slot into an obligatory rule **at the same position** | obligatory under the vārttika |
-| 8.2.36 ff. | modelled (family) | palatals (`ś`, *cu*) of roots selected by an input flag move to the retroflex place, between 8.2.30 and 8.2.39 | conditional (input flag) |
-| 8.4.4 ff. | modelled (family) | in a word flagged as lexically exceptional, `n` → `ṇ` without a trigger, after 8.4.1–3 | conditional (input flag) |
-| 8.4.59 | modelled | anusvāra before a segment with a place becomes the homorganic nasal, between 8.4.56 and 8.4.63 | obligatory |
+| vārttika on 8.4.45 | modeled | before a nasal suffix (input flag) and at a 45 site, `promote45` turns the optional 8.4.45 slot into an obligatory rule **at the same position** | obligatory under the vārttika |
+| 8.2.36 ff. | modeled (family) | palatals (`ś`, *cu*) of roots selected by an input flag move to the retroflex place, between 8.2.30 and 8.2.39 | conditional (input flag) |
+| 8.4.4 ff. | modeled (family) | in a word flagged as lexically exceptional, `n` → `ṇ` without a trigger, after 8.4.1–3 | conditional (input flag) |
+| 8.4.59 | modeled | anusvāra before a segment with a place becomes the homorganic nasal, between 8.4.56 and 8.4.63 | obligatory |
 | 8.2.66 ff. | **skipped** | the recorded effect (`s` → *ru* → visarga) requires inserting segments, and its endpoint is already carried by the inputs; the substitution abstraction cannot express it | — |
 | 8.4.62 | **skipped** | only the environment is recorded (`h` after a stop), not the operation itself; inventing an effect would exceed the sanctioned rule content | — |
 
@@ -39,12 +39,12 @@ Main results:
 * `agrees_with_tripadi2` — with all flags off and the vārttika inactive, the extended
   pipeline reproduces Tripadi2's outputs and traces on the whole regression list.
 
-**What is not modelled here.**  Only the items above.  8.4.59 is restricted to
+**What is not modeled here.**  Only the items above.  8.4.59 is restricted to
 following segments that have a place (stops, nasals, sibilants): an anusvāra before
 vowels, `h`, the semivowels, or at stream end is left untouched (nasalization is not
 part of the alphabet).  The two flagged rules model the *structure* of 8.2.36 ff. and
 8.4.4 ff. — conditional retroflexion — not their individual sūtra texts or lexical
-lists.  Also unmodelled, as before: accent placement, saṃjñā-hood as anything but a
+lists.  Also unmodeled, as before: accent placement, saṃjñā-hood as anything but a
 flag, and internal sandhi beyond book 8.
 
 Layer: **L1**.

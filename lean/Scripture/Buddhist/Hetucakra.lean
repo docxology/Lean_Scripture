@@ -35,7 +35,7 @@ computes its cell.  Proved for every finite inference:
   for fire is valid and fire for smoke is inconclusive, matching
   `vyapti_asymmetric`.
 
-Not modelled: the first mark (*pakṣadharmatā*, presence in the subject) is a
+Not modeled: the first mark (*pakṣadharmatā*, presence in the subject) is a
 separate condition, not part of the wheel; Dharmakīrti's later reform
 (*svabhāva*, *kārya*, *anupalabdhi* reasons) and the inductive gap between
 observed loci and pervasion in general.

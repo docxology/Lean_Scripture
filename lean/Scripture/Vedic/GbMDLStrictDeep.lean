@@ -150,7 +150,7 @@ while the two named open inputs refute that inhabitation
 the open dichotomy: strictly-deep row data at `Sref`/`Γref`/`Δref`/`esc → q`, or
 none — with the target's fold obstruction (`Δ₁' = []` forced by `escPrin ∈ Sref`,
 and a `→L` at `a` needing `Γ₁ ⊆ [esc]` while `rank a = 1`) suggesting
-non-inhabitation, though that is not formalised here.
+non-inhabitation, though that is not formalized here.
 
 ## Build order
 

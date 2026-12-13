@@ -200,32 +200,32 @@ at Nisan is a permutation: the liturgical lengths sum to the year length. -/
 theorem liturgicalLengths_sum (j : Nat) : (liturgicalLengths j).sum = yearLength j := by
   rw [liturgicalLengths, monthLengths_eq, nisanCivil]
   obtain h | h | h | h | h | h := yearLength_cases j
-  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 353)]
+  · rw [h, ite_eq_right (by decide : ¬ (383 : Nat) ≤ 353)]
     exact lit_rot_common 353 (Or.inl rfl)
-  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 354)]
+  · rw [h, ite_eq_right (by decide : ¬ (383 : Nat) ≤ 354)]
     exact lit_rot_common 354 (Or.inr (Or.inl rfl))
-  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 355)]
+  · rw [h, ite_eq_right (by decide : ¬ (383 : Nat) ≤ 355)]
     exact lit_rot_common 355 (Or.inr (Or.inr rfl))
-  · rw [h, if_pos (by decide : (383 : Nat) ≤ 383)]; rfl
-  · rw [h, if_pos (by decide : (383 : Nat) ≤ 384)]; rfl
-  · rw [h, if_pos (by decide : (383 : Nat) ≤ 385)]; rfl
+  · rw [h, ite_eq_left (by decide : (383 : Nat) ≤ 383)]; rfl
+  · rw [h, ite_eq_left (by decide : (383 : Nat) ≤ 384)]; rfl
+  · rw [h, ite_eq_left (by decide : (383 : Nat) ≤ 385)]; rfl
 
 /-- **Nisan is always full.** For every one of the six year types the
 liturgical list begins with 30 — Nisan's length never depends on the keviah. -/
 theorem nisan_always_full (j : Nat) : (liturgicalLengths j).head? = some 30 := by
   rw [liturgicalLengths, monthLengths_eq, nisanCivil]
   obtain h | h | h | h | h | h := yearLength_cases j
-  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 353)]
+  · rw [h, ite_eq_right (by decide : ¬ (383 : Nat) ≤ 353)]
     exact rfl
-  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 354)]
+  · rw [h, ite_eq_right (by decide : ¬ (383 : Nat) ≤ 354)]
     exact rfl
-  · rw [h, if_neg (by decide : ¬ (383 : Nat) ≤ 355)]
+  · rw [h, ite_eq_right (by decide : ¬ (383 : Nat) ≤ 355)]
     exact rfl
-  · rw [h, if_pos (by decide : (383 : Nat) ≤ 383)]
+  · rw [h, ite_eq_left (by decide : (383 : Nat) ≤ 383)]
     exact rfl
-  · rw [h, if_pos (by decide : (383 : Nat) ≤ 384)]
+  · rw [h, ite_eq_left (by decide : (383 : Nat) ≤ 384)]
     exact rfl
-  · rw [h, if_pos (by decide : (383 : Nat) ≤ 385)]
+  · rw [h, ite_eq_left (by decide : (383 : Nat) ≤ 385)]
     exact rfl
 
 /-- The first-of-month day-counts of year `j` in civil order: the running sum

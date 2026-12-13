@@ -145,7 +145,7 @@ no known rank-`k` transfer, so it refutes nothing
 3. §3's `targetRankDrop_of_satClSStep`, the residual equivalences, and the
    `InputSatClUniform` composition.
 4. §4's `rank_pos_of_not_foldTargetTransfer_zero`, the universe-meet condition,
-   the counterexample characterisation, and the refuted-segment interface.
+   the counterexample characterization, and the refuted-segment interface.
 
 No `sorry`/`admit`/`axiom`/`native_decide` occurs.  Every declaration's axiom
 set is a subset of `[propext, Classical.choice, Quot.sound]`; `Classical.choice`

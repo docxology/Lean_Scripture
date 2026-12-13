@@ -10,11 +10,11 @@ permutative (G3c-style) route to *syntactic* cut elimination for GbMDL: rule
 rule `4`) while its `4`-premise `⇒ p` is not.  This module evaluates the three
 candidate routes recorded in the roadmap and kernel-checks what each yields.
 
-* **Candidate (a) — restrict rule `4` to principal/initial premisses: dead.**
+* **Candidate (a) — restrict rule `4` to principal/initial premises: dead.**
   Two kernel-checked obstructions.  First, `not_atom_mem_boxes` shows `boxes Γ`
   contains no atoms, so `four_premise_not_initial` shows the `4`-premise
   sequent `Γ^□ ⇒ [a]` is never an initial (`ax`) sequent — the "initial
-  premiss" option of this route is empty.  Second, and more strongly,
+  premise" option of this route is empty.  Second, and more strongly,
   `four_not_invertible_pure` shows that even the *pure* restriction `Δ = []`
   (`Γ^□ ⇒ a / Γ ⇒ □a`) is still not invertible: the context `[⊥]` derives
   `[⊥] ⇒ □p` by `botL`, while `boxes [⊥] ⇒ [p]`, i.e. `⇒ p`, is not derivable
@@ -26,9 +26,9 @@ candidate routes recorded in the roadmap and kernel-checks what each yields.
   permutative route needs every rule height-preserving invertible.
   `impL_invertible`, `impR_invertible`, `t_invertible` establish this for the
   propositional rules and `T`: because weakening is admissible (`Der.mono`),
-  each rule's premisses are recovered from its conclusion.  The documented
+  each rule's premises are recovered from its conclusion.  The documented
   obstruction is confined to rule `4` (the obligation rules `Mon`/`D₁`/`D₂`
-  have premisses in different contexts and are not recovered by weakening).
+  have premises in different contexts and are not recovered by weakening).
   Assembling these invertibility lemmas into the permutation induction over a
   sub-calculus that avoids the non-invertible `4`-permutation is the remaining
   work; that induction is not carried out here.
@@ -36,7 +36,7 @@ candidate routes recorded in the roadmap and kernel-checks what each yields.
 * **Candidate (c) — translate into a calculus where cut eliminates: not
   attempted in detail.**  This is the paper's own route (Thm 1): pass to the
   variant calculus in which principal formulae are not copied into the
-  premisses and invoke the Lellmann–Pattinson (ICLA 2013) criteria.  Building
+  premises and invoke the Lellmann–Pattinson (ICLA 2013) criteria.  Building
   that variant calculus and its translation is beyond a single-file probe.
 
 **Verdict.**  The attempt did not produce a syntactic cut-elimination
@@ -64,7 +64,7 @@ theorem not_atom_mem_boxes (Γ : List Formula) (p : Nat) : Formula.atom p ∉ bo
 
 /-- The `4`-premise sequent `Γ^□ ⇒ [a]` is never an initial (`ax`) sequent: an
 initial sequent would require a shared atom, but `boxes Γ` contains none.  So
-the "initial premiss" option of candidate route (a) is empty. -/
+the "initial premise" option of candidate route (a) is empty. -/
 theorem four_premise_not_initial (Γ : List Formula) (a : Formula) :
     ¬ (∃ p : Nat, Formula.atom p ∈ boxes Γ ∧ Formula.atom p ∈ [a]) := by
   rintro ⟨p, hp, _⟩
@@ -89,10 +89,10 @@ theorem four_not_invertible_pure :
 /-! ## Candidate (b): the invertibility half of the permutative route -/
 
 /-- **Left-implication is invertible** in the cut-free calculus: from a
-derivation of the conclusion `Γ ⇒ Δ` (with `a → b` in `Γ`) the `impL` premisses
+derivation of the conclusion `Γ ⇒ Δ` (with `a → b` in `Γ`) the `impL` premises
 `Γ ⇒ a, Δ` and `b, Γ ⇒ Δ` are recovered by weakening. -/
 theorem impL_invertible {Γ Δ : List Formula} {a b : Formula}
-    (h : GDeriv Γ Δ) (hm : Formula.imp a b ∈ Γ) :
+    (h : GDeriv Γ Δ) (_hm : Formula.imp a b ∈ Γ) :
     GDeriv Γ (a :: Δ) ∧ GDeriv (b :: Γ) Δ :=
   ⟨h.mono (fun _ hx => hx) (fun _ hx => List.mem_cons_of_mem a hx),
    h.mono (fun _ hx => List.mem_cons_of_mem b hx) (fun _ hx => hx)⟩
@@ -100,14 +100,14 @@ theorem impL_invertible {Γ Δ : List Formula} {a b : Formula}
 /-- **Right-implication is invertible** in the cut-free calculus: the `impR`
 premise `a, Γ ⇒ b, Δ` is recovered from `Γ ⇒ Δ` by weakening. -/
 theorem impR_invertible {Γ Δ : List Formula} {a b : Formula}
-    (h : GDeriv Γ Δ) (hm : Formula.imp a b ∈ Δ) :
+    (h : GDeriv Γ Δ) (_hm : Formula.imp a b ∈ Δ) :
     GDeriv (a :: Γ) (b :: Δ) :=
   h.mono (fun _ hx => List.mem_cons_of_mem a hx) (fun _ hx => List.mem_cons_of_mem b hx)
 
 /-- **The `T` rule is invertible** in the cut-free calculus: the `T` premise
 `a, Γ ⇒ Δ` is recovered from `Γ ⇒ Δ` by weakening. -/
 theorem t_invertible {Γ Δ : List Formula} {a : Formula}
-    (h : GDeriv Γ Δ) (hm : Formula.box a ∈ Γ) :
+    (h : GDeriv Γ Δ) (_hm : Formula.box a ∈ Γ) :
     GDeriv (a :: Γ) Δ :=
   h.mono (fun _ hx => List.mem_cons_of_mem a hx) (fun _ hx => hx)
 
