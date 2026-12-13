@@ -255,6 +255,14 @@
    "tag": "v0.2.34",
    "tests": 203,
    "theorems": 3941
+  },
+  {
+   "date": "2026-12-12",
+   "figures": 41,
+   "modules": 175,
+   "tag": "v0.2.35",
+   "tests": 203,
+   "theorems": 4091
   }
  ],
  "schema": 1
