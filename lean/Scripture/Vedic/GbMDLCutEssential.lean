@@ -106,7 +106,7 @@ essential shape is a tail phenomenon, not a rank phenomenon.
    `k` when `c = a` by `cutFold_of_inner_eq`, and otherwise only the first fold
    premise is reached at rank `k`, from the left closure, by
    `mono (congr L)`; the second is not addressed), and *deep* essential uses
-   (`UsesBelow`) are not analysed.  With the
+   (`UsesBelow`) are not analyzed.  With the
    `→L`-root shapes and `c ∈ sub a` the rank-`k` fold is unconditional
    (`cutFold_of_both_sImpL_roots_of_mem_sub` and its mixed forms); the open part
    of the essential shape is therefore the `→L`-root shape with `c ∉ sub a` and

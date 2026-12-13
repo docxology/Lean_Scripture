@@ -21,7 +21,7 @@ checks the structure, not the cosmology:
   involution on fourteen qualities (`contrary_involutive`, `contrary_ne`);
 * the mothers correspond one-to-one to air, water and fire (`mother_element_bijective`).
 
-Not modelled: which double carries which contrary pair (the recensions differ),
+Not modeled: which double carries which contrary pair (the recensions differ),
 the twelve simples' correspondences (months, signs, organs), the ten *sefirot*,
 and the gates' ordering in the book's own permutation tables.
 

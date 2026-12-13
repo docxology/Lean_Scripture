@@ -30,7 +30,7 @@ is a premise, not a fact.
 | 11 | Multi-IsnadSet (2024), PMC11096860 | VERIFIED | Farooqi et al., *Data in Brief* 54:110439. 2,092 nodes and 77,797 edges, as stated. |
 | 12 | "Modal Catuṣkoṭi (2026)" | PARTIAL | C. Chapman, "The Modal Catuṣkoṭi: Formalizing Emptiness in Classical Modal Logic", *Comparative Philosophy* 17(2) (2026). Keeps modus tollens at the modal level. |
 | 13 | Diehl (2025), *Four-Fold Logic with Lean* | VERIFIED | A blog post (6 Mar 2025), not peer-reviewed. |
-| 14 | "Quantum-contextual Syādvāda", arXiv:2505.09333 | PARTIAL | Mislabelled. 2505.09333 is Ghose & Patra, "Context and Complementarity…" (a Bohr paper only *inspired* by Jain logic). The Saptabhaṅgī paper is Ghose, arXiv:2510.01120. |
+| 14 | "Quantum-contextual Syādvāda", arXiv:2505.09333 | PARTIAL | Mislabeled. 2505.09333 is Ghose & Patra, "Context and Complementarity…" (a Bohr paper only *inspired* by Jain logic). The Saptabhaṅgī paper is Ghose, arXiv:2510.01120. |
 | 15 | Schang (2022), SOAS | PARTIAL | Schang (2013), *International Journal of Jaina Studies (Online)* 9(4):1–25. |
 | 16 | Sun & Liu, *Mou* monotonicity | VERIFIED | *Roczniki Filozoficzne* 68(4):257–270 (2020). |
 | 17 | Zhang & Liu (2007) | VERIFIED | LORI proceedings, College Publications, pp. 79–96. |
@@ -58,7 +58,7 @@ is a premise, not a fact.
   different consequence relation, because disjunction introduction fails. So the claim is
   false as a statement about the logic.
 * **Quantum-contextual Syādvāda.** The Jain module cites Ganeri (2002), Priest (2008) and
-  Schang (2013) directly and does not rest on the mislabelled arXiv ID.
+  Schang (2013) directly and does not rest on the mislabeled arXiv ID.
 * **Talmudic loops.** The argumentation module cites the EPiC 2014 paper for odd and even
   loops, and Vol. 5 for normative loops.
 
@@ -78,6 +78,6 @@ A1, whose LaTeX source was read from arXiv.
 | A4 | Benzmüller (2026), Lean 4 ancillary files of `arXiv:2609.26806` | VERIFIED | Vendored from the arXiv source (CC BY 4.0); 30 modules, 294 theorems, 159 axioms; the authors' 399 parse-agreement files pass against the port. |
 | A5 | Panday & Ghosh (2026), `arXiv:2605.12548`, theorem statements | VERIFIED | LaTeX source read in full (CC BY-NC-ND 4.0: statements only, no text or code copied); 15 numbered theorems. |
 | A6 | SBLGNT apparatus citation rule (NIV and NA27 cited only where they differ from NA28) | PARTIAL | Stated in the SBLGNT introduction as reproduced by ebible.org and in Logos's notes on the NA28 update, read through search extracts; the pinned repository does not include the introduction; the data agree. |
-| A7 | Muhaddithat Networks isnād dataset (github.com/muhaddithat/isnad-datasets) | VERIFIED | Pinned by commit and checksum; no licence stated, so only derived ids are committed. |
+| A7 | Muhaddithat Networks isnād dataset (github.com/muhaddithat/isnad-datasets) | VERIFIED | Pinned by commit and checksum; no license stated, so only derived ids are committed. |
 
-The later Mīmāṃsā logics LPr and LKu (van Berkel et al., JLLI 2023) are now formalized in `Scripture.Vedic.LPr` and `Scripture.Vedic.LKu`, each proved sound against its neighbourhood semantics; the completeness half of their main theorem is recorded open rather than assumed.
+The later Mīmāṃsā logics LPr and LKu (van Berkel et al., JLLI 2023) are now formalized in `Scripture.Vedic.LPr` and `Scripture.Vedic.LKu`, each proved sound against its neighborhood semantics; the completeness half of their main theorem is recorded open rather than assumed.

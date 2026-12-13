@@ -24,7 +24,7 @@ Elaborating each verse of a large corpus as a top-level definition exhausts the 
 3. **Lean-side SHA-256.** The library contains a dependency-free FIPS 180-4 SHA-256 (`Scripture.Core.Corpus.SHA256`). Build-time `#guard_msgs` tests check it against the FIPS vectors. The executable `scripture-lookup verify` re-hashes every payload in Lean and compares the result with the index. Two independent implementations (Python's `hashlib` and Lean) therefore agree on all {{corpus.sample_units}} sample units. The sample spans Hebrew, Arabic, IAST Sanskrit, Pāli, classical Chinese and English.
 4. **Determinism.** CI regenerates the blob, manifest and stub and requires byte equality with the committed files (Gate 1).
 
-The committed sample is deliberately small and in the public domain. It holds Genesis, John, Psalms and Malachi in the KJV, the consonantal Leningrad text of Genesis 1:1, a Mishnah incipit, unvocalized Qurʾān 1:1 and al-Bukhārī 1, Ṛgveda 1.1.1, Dhammapada 1, Tattvārthasūtra 1.1, and passages from the Daodejing, Mozi 45 and Yijing hexagram 1. Full corpora go through the same pipeline under their own licences and are not committed.
+The committed sample is deliberately small and in the public domain. It holds Genesis, John, Psalms and Malachi in the KJV, the consonantal Leningrad text of Genesis 1:1, a Mishnah incipit, unvocalized Qurʾān 1:1 and al-Bukhārī 1, Ṛgveda 1.1.1, Dhammapada 1, Tattvārthasūtra 1.1, and passages from the Daodejing, Mozi 45 and Yijing hexagram 1. Full corpora go through the same pipeline under their own licenses and are not committed.
 
 ## Pinned upstream shards, rebuilt byte for byte
 
@@ -34,7 +34,7 @@ The committed sample is deliberately small and in the public domain. It holds Ge
 
 : The pinned-upstream shards, generated from `data/corpus/shards/index.json` and `data/upstream/sources.yaml`. The Hebrew Bible is the Westminster Leningrad Codex with the OSHB morphology [@oshb].
 
-Together the shards hold {{shards.units}} distinct addresses for {{shards.source_units}} source units. A repeated verse is one text and therefore one address, and the locus table still resolves every reference. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of {{shards.by.oshb.nfc_changes}} of the {{shards.by.oshb.source_units}} Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil licence forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered {{shards.by.quran.nfc_changes}} of its verses.
+Together the shards hold {{shards.units}} distinct addresses for {{shards.source_units}} source units. A repeated verse is one text and therefore one address, and the locus table still resolves every reference. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of {{shards.by.oshb.nfc_changes}} of the {{shards.by.oshb.source_units}} Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil license forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered {{shards.by.quran.nfc_changes}} of its verses.
 
 The shards are too large to elaborate, so their invariants are discharged by a checker whose soundness is a kernel theorem.
 
@@ -47,7 +47,7 @@ For every byte array $b$, if `Blob.verify` accepts $b$ then the index uids of $b
 \end{equation}
 :::
 
-CI fetches the pinned upstreams, rebuilds every shard byte for byte and runs the compiled checker of [@thm:verify-sound] over all of them. Each shard keeps its upstream licence, recorded in a notice next to the blobs. The Ṛgveda is CC BY-NC-SA, so that shard is non-commercial; its accent marks are dropped, as in GRETIL's own plain text. GRETIL and CText themselves are unreachable from the build environment, so the Ṛgveda comes from a GitHub mirror of GRETIL's TEI files. The Kanseki Repository's classical Chinese texts were not sharded, because none of their repositories states a licence; the Lunyu stands in for CText.
+CI fetches the pinned upstreams, rebuilds every shard byte for byte and runs the compiled checker of [@thm:verify-sound] over all of them. Each shard keeps its upstream license, recorded in a notice next to the blobs. The Ṛgveda is CC BY-NC-SA, so that shard is non-commercial; its accent marks are dropped, as in GRETIL's own plain text. GRETIL and CText themselves are unreachable from the build environment, so the Ṛgveda comes from a GitHub mirror of GRETIL's TEI files. The Kanseki Repository's classical Chinese texts were not sharded, because none of their repositories states a license; the Lunyu stands in for CText.
 
 `Blob.lookup` shows the `@[implemented_by]` pattern. The kernel sees a linear-scan specification, while compiled code runs a binary search. Because `implemented_by` is a trusted compiler pragma, we do not claim it is verified. The `verify` executable re-checks the sample instead.
 
@@ -95,7 +95,7 @@ The postponements GaTaRaD and BeTUTaKPaT exist precisely to exclude 356 and 382 
 The closed-form conversions between Hijri dates and day counts are mutually inverse for every valid date and every day count (`fromDays_toDays`, `toDays_fromDays`); a year has 355 days exactly when it is a leap year and 354 otherwise (`yearLength`); and every 30 years add 10,631 days (`cycle`).
 :::
 
-The tabular arithmetic generalises to a parameterised `Scheme` (leap-pattern offset and epoch): the cycle and leap-periodicity theorems hold for every offset, and the Thursday-epoch variant is certified by computation alongside the base scheme, whose closed-form inverse the offset-14 schemes inherit.
+The tabular arithmetic generalizes to a parameterised `Scheme` (leap-pattern offset and epoch): the cycle and leap-periodicity theorems hold for every offset, and the Thursday-epoch variant is certified by computation alongside the base scheme, whose closed-form inverse the offset-14 schemes inherit.
 
 The three calendars share one time axis: each maps its dates to Julian Day Numbers through `Scripture.Core.Calendar.JDN`, so cross-calendar statements become equations between integers rather than separate conversion chains. The weekday function `(j + 1) % 7` and its periodicity lemma apply uniformly across all three systems.
 
@@ -175,7 +175,7 @@ Every derivation returns the trace of sūtras that fired. *rāmaḥ ca* passes t
 For every phoneme stream: (i) ṇatva changes nothing but *n* to *ṇ* (`natva_neutral`); (ii) without an *r*, *ṛ* or *ṣ* trigger it is the identity (`natva_untriggered`); (iii) it never rewrites the final phoneme, which is 8.4.37 (`natva_padanta`); and (iv) a pada accented by 6.1.158 and 8.4.66 keeps exactly one udātta (`accent_one_udatta`), as in Ṛgveda 1.1.1 *agním īḷe* (`agnim_ile`).
 :::
 
-In this module the name *rāmāyaṇa* is given as one unit; pracaya and the lexical placement of the accent, which is input, are not modelled. The rules it leaves out are added next. `Scripture.Vedic.Tripadi2` extends the fragment to {{sutras.tripadi_all.n}} sūtras without changing the base pipeline, whose traces the theorems above fix:
+In this module the name *rāmāyaṇa* is given as one unit; pracaya and the lexical placement of the accent, which is input, are not modeled. The rules it leaves out are added next. `Scripture.Vedic.Tripadi2` extends the fragment to {{sutras.tripadi_all.n}} sūtras without changing the base pipeline, whose traces the theorems above fix:
 
 - word-final sandhi: 8.2.30 *coḥ kuḥ*, 8.2.39 *jhalāṃ jaśo 'nte*, 8.3.23 *mo 'nusvāraḥ*, 8.4.55 *khari ca*;
 - the visarga before sibilants, velars and labials (8.3.35–37);
@@ -189,7 +189,7 @@ Optional rules return *sets* of forms: *tat śivaḥ* yields both *tac śivaḥ*
 For every rule list and every input: not applying an optional rule is always one of its outcomes (`mem_optScan_self`), and the form produced by the obligatory rules alone is always among the derived forms (`obligatory_mem_derive`). Outside names, the 8.4.3-aware ṇatva coincides with that of 8.4.1–2 (`natvaC_nonsamjna`).
 :::
 
-The vārttika that makes 8.4.45 obligatory before nasal suffixes (*ṣaṇṇām*) is not modelled. All three modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
+The vārttika that makes 8.4.45 obligatory before nasal suffixes (*ṣaṇṇām*) is not modeled. All three modules are fragments. Porting the roughly 4,000 sūtras [@kiparsky2009architecture] is future work, and they are its template.
 
 ## Piṅgala's prosody: binary counting, the meru and Fibonacci
 
@@ -203,7 +203,7 @@ For every $n$, *naṣṭa* and *uddiṣṭa* are mutually inverse between rows $
 The number of $n$-syllable patterns with $k$ heavy syllables is the $k$-th entry of the $n$-th row of the *meru-prastāra*, which follows Pascal's recurrence (`meru_count`), and each row sums to $2^n$ (`meru_row_sum`). Hemacandra's enumeration of the metres of $m$ morae is sound and complete for every $m$, and their number is the Fibonacci number $F_{m+1}$ (`matra_sound`, `matra_complete`, `matra_count`).
 :::
 
-The kernel lists the three-syllable *prastāra*, the fifth row of the *meru* (1, 5, 10, 10, 5, 1) and the first counts of metres by morae (1, 2, 3, 5, 8, 13, 21, 34) (`prastara_three`, `meru_five`, `matra_counts`). The base cases are also verified by computation: the zero-metre list is exactly `[[]]`, the one-metre list is exactly `[[laghu]]`, and Hemacandra's count at small arguments gives 1, 1, 2, 3, 5 metres for 0–4 morae (`matraWords_zero`, `matraWords_one`, `fib_small`, `matra_count_small`). Rows can also be numbered as in the text: `rowNo_nasta` and `rowNo_uddista` make the 1-based numbering mutually inverse with *naṣṭa*. The *gaṇa* names and the procedures *saṅkhyā* and *adhvan* remain unmodelled pending a critical edition of the relevant *Chandaḥśāstra* passages.
+The kernel lists the three-syllable *prastāra*, the fifth row of the *meru* (1, 5, 10, 10, 5, 1) and the first counts of metres by morae (1, 2, 3, 5, 8, 13, 21, 34) (`prastara_three`, `meru_five`, `matra_counts`). The base cases are also verified by computation: the zero-metre list is exactly `[[]]`, the one-metre list is exactly `[[laghu]]`, and Hemacandra's count at small arguments gives 1, 1, 2, 3, 5 metres for 0–4 morae (`matraWords_zero`, `matraWords_one`, `fib_small`, `matra_count_small`). Rows can also be numbered as in the text: `rowNo_nasta` and `rowNo_uddista` make the 1-based numbering mutually inverse with *naṣṭa*. The *gaṇa* names and the procedures *saṅkhyā* and *adhvan* remain unmodeled pending a critical edition of the relevant *Chandaḥśāstra* passages.
 
 ## Tajwīd: a decidable partition for *nūn sākinah* and *tanwīn*
 
@@ -266,5 +266,5 @@ For every list of $n$ elements, twice the number of its unordered pairs is $n(n-
 Switching a double between its hard and soft articulation is an involution without fixed points, giving 14 articulations (`toggle_involutive`, `articulations_14`); the book's seven contrary pairs, from wisdom and folly to grace and ugliness, form the same structure on 14 qualities (`contrary_involutive`, `contrary_ne`); and the three mothers correspond one-to-one to air, water and fire (`mother_element_bijective`).
 :::
 
-Which double carries which contrary pair differs between recensions and is not modelled.
+Which double carries which contrary pair differs between recensions and is not modeled.
 

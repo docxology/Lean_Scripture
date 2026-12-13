@@ -8,7 +8,7 @@ We describe **Lean_Scripture**, a Lean 4 library [@demoura2021lean4] that formal
 - **L3**: executable deontic, ritual and legal semantics;
 - **L4**: non-classical logics and doctrinal kernels.
 
-The design follows one rule. The kernel certifies derivability ($\Gamma \vdash \varphi$), never the truth of Γ. So no premise may stay hidden. Since v0.2.3 the whole library compiles with no `sorry` and no custom axiom outside one registered Layer-4 premise; a claim no derivation can reach enters as an explicit hypothesis, and the kernel certifies its logical status instead. Every result either carries its premises in its type or depends on a premise registered in a public ledger. A metaprogram runs inside `lake build` and fails the build on any violation. It audited {{lean.declarations}} declarations across {{lean.modules.n}} modules for this paper.
+The design follows one rule. The kernel certifies derivability ($\Gamma \vdash \varphi$), never the truth of Γ. So no premise may stay hidden. The whole library compiles with no `sorry` and no custom axiom outside one registered Layer-4 premise; a claim no derivation can reach enters as an explicit hypothesis, and the kernel certifies its logical status instead. Every result either carries its premises in its type or depends on a premise registered in a public ledger. A metaprogram runs inside `lake build` and fails the build on any violation. It audited {{lean.declarations}} declarations across {{lean.modules.n}} modules for this paper.
 
 The release contains {{lean.lines}} lines of Mathlib-free Lean, with {{lean.theorems}} named theorems and {{lean.examples}} kernel-checked examples. Representative results:
 

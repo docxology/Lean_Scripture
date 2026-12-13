@@ -22,7 +22,7 @@ Examples (by `decide`): אחד (one) and אהבה (love) are both 13; יהוה i
 אליעזר is 318, the number of Abraham's servants in Gen 14:14, as the Talmud
 (Nedarim 32a) observes; Atbash maps ששך to בבל and לבקמי to כשדימ (= כשדים).
 
-Not modelled: niqqud and cantillation (ignored, value 0), the other
+Not modeled: niqqud and cantillation (ignored, value 0), the other
 gematria methods (*mispar katan*, *kolel*, …) and any claim about meaning.
 
 Layer: **L1** (grammars, recitation and combinatorial indices).

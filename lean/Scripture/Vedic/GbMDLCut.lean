@@ -40,7 +40,7 @@ and Applications*, TABLEAUX 2015, LNCS 9323, DOI 10.1007/978-3-319-24312-2_22
   not apply to GbMDL as stated.  The paper's own proof of cut admissibility
   (Thm 1) instead invokes the general criteria of Lellmann–Pattinson (ICLA
   2013) for the variant calculus in which principal formulae are not copied
-  into the premisses; the semantic `GbMDL.cut_admissible` remains the
+  into the premises; the semantic `GbMDL.cut_admissible` remains the
   available cut result.
 
 Layer: **L3**.
@@ -115,7 +115,7 @@ theorem not_deriv_bot : ¬ Deriv Formula.bot :=
 
 /-- Cut-free derivability with bounded rule depth: `DerH d Γ Δ` holds when
 `Γ ⇒ Δ` has a cut-free derivation in which every branch contains at most `d`
-rule applications with premisses (the leaf rules `ax` and `botL` consume no
+rule applications with premises (the leaf rules `ax` and `botL` consume no
 depth). -/
 inductive DerH : Nat → List Formula → List Formula → Prop where
   | ax {Γ Δ : List Formula} {p d : Nat} : Formula.atom p ∈ Γ → Formula.atom p ∈ Δ → DerH d Γ Δ
@@ -189,7 +189,7 @@ theorem derH_mono {d : Nat} {Γ Δ : List Formula} (h : DerH d Γ Δ) :
       (ih2 (sub_cons (boxes_sub hΓ)) fun _ hx => hx)
       (ih3 (sub_cons (boxes_sub hΓ)) fun _ hx => hx)
 
-/-- Whatever `rulesOK` accepts on top of depth-`k` derivable premisses is
+/-- Whatever `rulesOK` accepts on top of depth-`k` derivable premises is
 derivable at depth `k + 1`. -/
 theorem rulesOK_soundH {k : Nat} {D : List Formula → List Formula → Bool}
     (hD : ∀ G E, D G E = true → DerH k G E) {Γ Δ : List Formula}
@@ -275,7 +275,7 @@ theorem fmp_bounded {φ : Formula} (h : ¬ Valid φ) :
 
 /-! ## Why the naive syntactic route to cut elimination fails -/
 
-/-- A one-world m-frame with empty neighbourhoods. -/
+/-- A one-world m-frame with empty neighborhoods. -/
 def oneWorld : Frame 1 where
   R := fun _ _ => true
   eta := fun _ _ _ => false

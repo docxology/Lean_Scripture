@@ -26,7 +26,7 @@ Results (for a chain of any length, over `Nat`-indexed presence predicates):
   the cessation of one condition does not stop it — so the linear (or conjunctive)
   premise in the doctrine is load-bearing, and is now explicit.
 
-Not modelled: the three-lives interpretation, the twenty modes, momentariness.
+Not modeled: the three-lives interpretation, the twenty modes, momentariness.
 
 Layer: **L4** (doctrinal kernel; premises are hypotheses, no custom axioms).
 -/

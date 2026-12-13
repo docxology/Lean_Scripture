@@ -314,7 +314,7 @@ theorem class_reflects (w0 : World) {χ : Formula} (w : ClassWorld w0)
 /-! ## The canonical frame on the class -/
 
 /-- The canonical frame: the `URel`-class of `w0` with theory-generated
-neighbourhoods. -/
+neighborhoods. -/
 def classFrame (w0 : World) : Frame where
   W := {v : World // InClass w0 v}
   no := fun w X Z => ∃ φ θ, w.val.set (.ob φ θ) ∧

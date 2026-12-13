@@ -49,7 +49,7 @@ and every component is free, at every rank).
   a reflexivity implication `atom p → atom p`: `→R` over the initial sequent
   `p ⊢ p` (the frontier instance's own route, made uniform).
 * `leftBranch_of_sT_bot` / `rightBranch_of_sT_bot` — `□⊥` in the branch's left
-  context: `T` over the explosive premiss, empty tail.
+  context: `T` over the explosive premise, empty tail.
 
 ### §3. Every construction through `Q` is exactly the off-`sub a` closure
 
@@ -1316,7 +1316,7 @@ theorem cutFold_of_atom_right_mem {S : List Formula} {k : Nat}
     (rightBranch_of_ax_right hx hp)
 
 /-- **The left branch from a boxed `⊥` in its left context**: `T` at `□⊥` over
-the explosive premiss, with the empty tail. -/
+the explosive premise, with the empty tail. -/
 theorem leftBranch_of_sT_bot {S : List Formula} {k : Nat} {Γ Δ : List Formula}
     {a c x y : Formula} (hb : Formula.box Formula.bot ∈ x :: Γ) :
     LeftBranch S k Γ Δ a c x y := by

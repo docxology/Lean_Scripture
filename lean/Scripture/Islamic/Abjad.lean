@@ -18,7 +18,7 @@ Proved in general:
 Example: the *basmala* (بسم الله الرحمن الرحيم), written without vowel signs,
 has value 786 (`basmala`).
 
-Not modelled: the Maghribi order, vowel signs and hamza seats beyond alif,
+Not modeled: the Maghribi order, vowel signs and hamza seats beyond alif,
 *tāʾ marbūṭa*, and every interpretive use of the numbers.
 
 Layer: **L1** (grammars, recitation and combinatorial indices).

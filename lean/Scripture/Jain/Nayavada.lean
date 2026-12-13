@@ -28,11 +28,11 @@ missing information and says exactly when it is not missing.
   {*asti-avaktavya*, *nāsti-avaktavya*}.  That holds for 35 of the 49 pairs
   (`conj_determined_count`).  `determined_sound` transfers the table to every
   standpoint family of every type; `realize_*` shows every joint pattern is
-  realised by a family, so the table is exact, not merely sufficient.
+  realized by a family, so the table is exact, not merely sufficient.
 * General corollaries: an *asti* conjunct is neutral and a *nāsti* conjunct is
   absorbing (`conj_asti_left`, `conj_nasti_left`), for every family.
 
-Not modelled: the doctrinal ordering of the seven *naya*s (from *naigama* to
+Not modeled: the doctrinal ordering of the seven *naya*s (from *naigama* to
 *evaṃbhūta*, broader to narrower) as a refinement relation on standpoints;
 connectives other than the strong-Kleene ones.
 
@@ -273,7 +273,7 @@ theorem determined_sound (op : V3 → V3 → V3) (S : List σ) (p q : SVal σ) {
   rw [hm, ← bhanga_eq_marg₁ S p q, ← bhanga_eq_marg₂ S p q, h₁, h₂]
   simp
 
-/-- The family realising a joint pattern: one standpoint per occurring pair. -/
+/-- The family realizing a joint pattern: one standpoint per occurring pair. -/
 def realize (m : Nat) : List (V3 × V3) := allPairs.filter fun ab => maskJ m ab.1 ab.2
 
 theorem joint_realize (m : Nat) : joint (realize m) Prod.fst Prod.snd = maskJ m := by
@@ -284,7 +284,7 @@ theorem joint_realize (m : Nat) : joint (realize m) Prod.fst Prod.snd = maskJ m 
   · rintro ⟨⟨a', b'⟩, ⟨_, h⟩, rfl, rfl⟩; exact h
   · intro h; exact ⟨(a, b), ⟨mem_allPairs _, h⟩, rfl, rfl⟩
 
-/-- **Every joint pattern is realised**, so the table is exact: an undetermined
+/-- **Every joint pattern is realized**, so the table is exact: an undetermined
 pair has two families with equal component *bhaṅga*s and unequal compounds. -/
 theorem realize_spec (op : V3 → V3 → V3) (m : Nat) :
     bhanga (realize m) Prod.fst = marg₁ (maskJ m) ∧

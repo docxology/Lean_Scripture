@@ -16,7 +16,7 @@ witnesses, so "what does witness X read here?" always has a typed answer,
 including *lacuna* (the manuscript is physically defective at this place) and
 *relocated* (the passage stands elsewhere).  Dates are conventional
 approximations (year CE) of the kind printed in handbooks; uncertainty is not
-modelled beyond the `circa` field.
+modeled beyond the `circa` field.
 
 Layer: **L2**.
 -/

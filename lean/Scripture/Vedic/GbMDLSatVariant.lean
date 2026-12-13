@@ -17,15 +17,15 @@ instead of permuting cuts through the *cumulative* rules, it defines a
 
 * every conclusion context is a parameter governed by a membership hypothesis
   (so the conclusion is never forced to be a cons);
-* every premiss is stated over an explicit *tail* context related to the
+* every premise is stated over an explicit *tail* context related to the
   conclusion by a subset hypothesis;
 * the `→L`, `→R`, `T` rules are therefore **non-cumulative**: they do not copy
-  their principal formula into the premiss.
+  their principal formula into the premise.
 
-With the principal no longer sitting in the premisses, both obstructions
+With the principal no longer sitting in the premises, both obstructions
 recorded in `GbMDLCutRank` disappear *at the level of the rule statements*:
 `SDer.mono`/`SDer.congr` are structural, and a cut never has to recover a copied
-principal from a premiss.
+principal from a premise.
 
 ## What is proved
 
@@ -42,13 +42,13 @@ principal from a premiss.
 * `SDer.toDer`, `der_to_sder`, `deriv_iff`, `SDer.sound` — the variant is
   **equivalent** to the cumulative calculus at the level of derivability
   (`Der c Γ Δ ↔ Nonempty (SDer c Γ Δ)`) and is sound (`SValid`).  The forward
-  map weakens each premiss along its tail inclusion; the backward map realises
+  map weakens each premise along its tail inclusion; the backward map realizes
   each cumulative rule with the conclusion context as its own tail.  So the
   variant is not a restriction.
 
 * `NoCopy`, `NoCopy_mono`, `NoCopy_congr` — the *saturation* condition: every
   explicit tail avoids the cut formula.  This is the "principal formulae are
-  not copied into the premisses" criterion, stable under weakening and
+  not copied into the premises" criterion, stable under weakening and
   congruence.
 
 * `SDer.merge` (`ssize_merge`, `scrk_merge`) — the **context-merging
@@ -93,7 +93,7 @@ principal from a premiss.
 2. **Iterating the rank step.**  Full elimination additionally needs
    saturation (`NoCopy`) to be *preserved* by the transformation, since the
    transformed derivations must again lie in the fragment where the rank step
-   applies.  The transformed derivations are built from premisses of the input,
+   applies.  The transformed derivations are built from premises of the input,
    but the preservation argument itself is not mechanised here.
 
 3. **Why the route is forced.**  The bridge from arbitrary cumulative
@@ -124,17 +124,17 @@ open Scripture.Vedic.GbMDL
 /-! ## 1. The saturated context-parametric variant -/
 
 /-- Reified derivations of the saturated variant.  Every rule is
-*context-parametric*: its conclusion contexts are parameters, each premiss is
+*context-parametric*: its conclusion contexts are parameters, each premise is
 stated over an explicit tail related to the conclusion by membership, and the
 non-cumulative `sImpL`, `sImpR`, `sT` rules do **not** copy their principal into
-the premiss. -/
+the premise. -/
 inductive SDer (c : Bool) : List Formula → List Formula → Type where
   /-- Atomic initial sequent. -/
   | ax {Γ Δ : List Formula} {p : Nat} :
       Formula.atom p ∈ Γ → Formula.atom p ∈ Δ → SDer c Γ Δ
   /-- `⊥` on the left. -/
   | botL {Γ Δ : List Formula} : Formula.bot ∈ Γ → SDer c Γ Δ
-  /-- Non-cumulative `→L`: premisses over the tail `Γ₁`, which need not contain
+  /-- Non-cumulative `→L`: premises over the tail `Γ₁`, which need not contain
   the principal `x → y`. -/
   | sImpL {Γ Δ Γ₁ : List Formula} {x y : Formula} :
       Formula.imp x y ∈ Γ → (∀ z ∈ Γ₁, z ∈ Γ) →
@@ -143,7 +143,7 @@ inductive SDer (c : Bool) : List Formula → List Formula → Type where
   | sImpR {Γ Δ Δ₁ : List Formula} {x y : Formula} :
       Formula.imp x y ∈ Δ → (∀ z ∈ Δ₁, z ∈ Δ) →
       SDer c (x :: Γ) (y :: Δ₁) → SDer c Γ Δ
-  /-- Rule `4`: the premiss lives over a tail of the boxed conclusion context. -/
+  /-- Rule `4`: the premise lives over a tail of the boxed conclusion context. -/
   | sFour {Γ Δ Γ₁ : List Formula} {b : Formula} :
       Formula.box b ∈ Δ → (∀ z ∈ Γ₁, z ∈ boxes Γ) →
       SDer c Γ₁ [b] → SDer c Γ Δ
@@ -537,8 +537,8 @@ theorem scrk_congr {Γ Δ Γ' Δ' : List Formula} (t : SDer true Γ Δ)
 /-! ## 3. The saturation condition and its stability -/
 
 /-- `NoCopy a t`: every explicit tail of `t` avoids the formula `a`.  This is
-the Lellmann–Pattinson saturation condition specialised to a cut on `a`: the
-principal of a rule is never copied into the premiss contexts. -/
+the Lellmann–Pattinson saturation condition specialized to a cut on `a`: the
+principal of a rule is never copied into the premise contexts. -/
 def NoCopy (a : Formula) : {c : Bool} → {Γ Δ : List Formula} → SDer c Γ Δ → Prop
   | _, _, _, .ax _ _ => True
   | _, _, _, .botL _ => True
@@ -626,7 +626,7 @@ theorem scrk_merge {Γ₁ Δ₁ Γ₂ Δ₂ : List Formula} {a : Formula}
     scrk (SDer.merge s1 s2) = max (max (scrk s1) (scrk s2)) (rank a) := by
   simp only [SDer.merge, scrk_sCut, scrk_mono]
 
-/-- Weakening the third `Mon` premiss to the distributed boxed context. -/
+/-- Weakening the third `Mon` premise to the distributed boxed context. -/
 def smonL3Weaken {Γ₁ Γ₂ : List Formula} {ψ χ : Formula}
     (L3 : SDer true (χ :: boxes Γ₁) [ψ]) :
     SDer true (χ :: boxes Γ₁ ++ boxes Γ₂) [ψ] :=
@@ -642,7 +642,7 @@ theorem scrk_smonL3Weaken {Γ₁ Γ₂ : List Formula} {ψ χ : Formula}
     scrk (smonL3Weaken (Γ₂ := Γ₂) L3) = scrk L3 :=
   scrk_mono L3 _ _
 
-/-- Rule `Mon` at the merged context `Γ₁ ++ Γ₂`, premisses over the distributed
+/-- Rule `Mon` at the merged context `Γ₁ ++ Γ₂`, premises over the distributed
 boxed context `boxes Γ₁ ++ boxes Γ₂`. -/
 def smonMerged {Γ₁ Γ₂ Δ : List Formula} {φ ψ θ χ : Formula}
     (h1 : Formula.ob φ ψ ∈ Γ₁ ++ Γ₂) (h2 : Formula.ob θ χ ∈ Δ)
@@ -695,7 +695,7 @@ theorem scrk_sd2Merged {Γ₁ Γ₂ Δ : List Formula} {φ ψ θ χ : Formula}
 
 /-! ## 5. Subset helpers used by the clashes
 
-The clash construictions below cut one premiss into another and then must
+The clash construictions below cut one premise into another and then must
 present the result over the distributed boxed context.  The list order of the
 merged context is irrelevant (contexts are sets), so these are one-directional
 subset facts, discharged by explicit membership reasoning. -/
@@ -876,8 +876,8 @@ theorem smon_d2_clash_of_eq {k : Nat} {Γ₁ Γ₂ Δ : List Formula}
   omega
 
 /-- The `4`/`T` principal clash in the saturated variant.  The cut is on the
-box `□b`: the left premiss is a `4`-premiss over `boxes Γ₁`, the right premiss
-is a `T`-premiss over `b :: T₂`.  One *retained* cut on the subformula `b`
+box `□b`: the left premise is a `4`-premise over `boxes Γ₁`, the right premise
+is a `T`-premise over `b :: T₂`.  One *retained* cut on the subformula `b`
 (`SDer.merge`), followed by weakening into the merged sequent, eliminates it;
 the cut rank is `max (max (scrk A) (scrk B)) (rank b)`, and `rank b ≤ k` when
 `rank (□b) = k+1`. -/
@@ -899,7 +899,7 @@ theorem sfour_st_clash {Γ₁ Γ₂ Δ₁ Δ₂ T₂ : List Formula} {b : Formul
 /-! ## 7. Soundness and equivalence with the cumulative calculus -/
 
 /-- Every saturated derivation is a `GbMDL` derivation: each rule instance is
-obtained by weakening the premisses along the explicit tail inclusions. -/
+obtained by weakening the premises along the explicit tail inclusions. -/
 theorem SDer.toDer {c : Bool} {Γ Δ : List Formula} (t : SDer c Γ Δ) : Der c Γ Δ := by
   induction t with
   | ax hp hq => exact .ax hp hq

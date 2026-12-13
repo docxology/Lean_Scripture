@@ -49,7 +49,7 @@ not require the open component-carrying rank step.
   `mem_sub_atom`, `mem_sub_imp` — the closure facts the `S = sub b` instances
   consume (`subClosed_sub` records that `sub φ` is closed under `kids`).
 
-### §2. The nested shapes, re-derived in place and characterised exactly
+### §2. The nested shapes, re-derived in place and characterized exactly
 
 The canonical (merge-level) reducts are defined here:
 
@@ -532,7 +532,7 @@ theorem freeAll_sCut_iff {Γ Δ : List Formula} {a : Formula} {S : List Formula}
     exact ⟨(noCopyAll_cut_iff hc u v).mpr ⟨h.1, h.2.1⟩, h.2.2⟩
 
 
-/-! ## 2. The nested shapes: canonical reducts, characterisation, closure -/
+/-! ## 2. The nested shapes: canonical reducts, characterization, closure -/
 
 /-- The canonical left-nested reduct (the merge-level shape of
 `GbMDLCutElim.permuteL_sCut`): the inner cut on `b` is replaced by the two

@@ -4,7 +4,7 @@
 Lean's `Prop` is proof-irrelevant: any two proofs of the same proposition are
 *definitionally* equal.  In particular all proofs of `a = b` coincide (UIP), and
 all witnesses that `a` reaches `b` along a relation coincide once that
-reachability is stated in `Prop`.  This is the right behaviour for mathematics
+reachability is stated in `Prop`.  This is the right behavior for mathematics
 and exactly the wrong one for Navya-Nyāya, where *how* two things are
 related — through which relation, under which delimitor — is part of the
 content (Panday & Ghosh 2026 make this point against extensional
@@ -30,7 +30,7 @@ theorem prop_witnesses_collapse {P : Prop} (h₁ h₂ : P) : h₁ = h₂ := rfl
 /-- In particular, all identity proofs coincide (UIP holds for Lean's `Eq`). -/
 theorem uip {α : Sort _} {a b : α} (h₁ h₂ : a = b) : h₁ = h₂ := rfl
 
-/-- A `Type`-valued path through a labelled relation. -/
+/-- A `Type`-valued path through a labeled relation. -/
 inductive Path {α : Type} (R : α → α → Type) : α → α → Type
   | refl (a : α) : Path R a a
   | step {a b c : α} : R a b → Path R b c → Path R a c

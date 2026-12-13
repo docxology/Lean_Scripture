@@ -38,7 +38,7 @@ private
 dravya≢guna : ¬ dravya ≡ guna
 dravya≢guna p = subst isDravya p tt
 
--- A categorised object: a category tag and a carrier type.
+-- A categorized object: a category tag and a carrier type.
 Padartha : Type₁
 Padartha = Σ Cat (λ _ → Type)
 

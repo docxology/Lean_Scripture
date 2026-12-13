@@ -6,7 +6,7 @@ set_option autoImplicit false
 # Layer 3 — completeness of LPr⁺ (Thm. 2, converse half)
 
 `Scripture.Vedic.LPr` formalizes Prābhākara's deontic logic **LPr⁺**: syntax
-`L_P`, the neighbourhood frames `℘ = (W, N_O, N_F)` with conditions (i)–(v),
+`L_P`, the neighborhood frames `℘ = (W, N_O, N_F)` with conditions (i)–(v),
 the Hilbert system (AP1)–(AP6), and the soundness half of Thm. 2 of van
 Berkel, Ciabattoni, Freschi, Gulisano & Olszewski, *Deontic Paradoxes in
 Mīmāṃsā Logics: There and Back Again*, JLLI 32 (2023).  The completeness half
@@ -20,7 +20,7 @@ The transport has four steps.
 
 1. **Embedding the P-fragment.**  `embed : LPr⁺.Formula → LKu⁺.Formula` is the
    evident inclusion: no `en` constructor is ever produced.  The frame-level
-   companion is `forget`, dropping the elective neighbourhood `N_E`, with
+   companion is `forget`, dropping the elective neighborhood `N_E`, with
    `forget_frame` showing that every LKu⁺-frame forgets to an LPr⁺-frame.
    `sat_embed` proves that satisfaction of `embed φ` in an LKu⁺-frame is
    literally LPr⁺-satisfaction of `φ` in the forgotten frame, so
@@ -67,7 +67,7 @@ def embed : Formula → LKu.Formula
   | .ob a b => .ob (embed a) (embed b)
   | .forb a b => .forb (embed a) (embed b)
 
-/-- Forget the elective neighbourhood, turning an LKu⁺-frame into an
+/-- Forget the elective neighborhood, turning an LKu⁺-frame into an
 LPr⁺-frame. -/
 def forget (F : LKu.Frame) : Frame where
   W := F.W

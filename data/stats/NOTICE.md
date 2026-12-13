@@ -8,8 +8,8 @@ from the Multi-IsnadSet (MIDS) dataset for Sahih Muslim:
 > Mendeley Data, version 2, <https://doi.org/10.17632/gzprcr93zn.2>.
 
 The dataset is distributed under the Creative Commons Attribution 4.0 International
-licence (CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>), as stated on its
-Mendeley Data page. Under that licence, the derived facts committed here — narrator
+license (CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>), as stated on its
+Mendeley Data page. Under that license, the derived facts committed here — narrator
 ids, hadith references, chain counts and Menger certificates — may be redistributed
 with attribution.
 

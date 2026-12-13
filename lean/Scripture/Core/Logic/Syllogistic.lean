@@ -35,7 +35,7 @@ validity over the 256 patterns (`validB_iff`), which the kernel decides:
 * `darapti_needs_import` — Darapti (and the other 8 strengthened or
   import-dependent forms) are valid only under existential import.
 
-Not modelled: modal syllogistic (Aristotle's or Avicenna's), singular and
+Not modeled: modal syllogistic (Aristotle's or Avicenna's), singular and
 indefinite propositions, Avicenna's temporal readings, and the medieval theory
 of supposition.
 

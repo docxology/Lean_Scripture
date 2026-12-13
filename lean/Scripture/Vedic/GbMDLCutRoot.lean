@@ -531,7 +531,7 @@ theorem scrk_eq_zero_of_cutfree :
 /-- **Both fold premises have cut-free derivations.**  The row's data imply the
 validity of `Γ ⊢ c :: Δ` and of `c :: Γ ⊢ Δ`; cut-free completeness of `GbMDL`
 turns validity into a cut-free cumulative derivation, and the saturated variant
-realises it with no cut node.  In particular the two premises of `CutFold` exist
+realizes it with no cut node.  In particular the two premises of `CutFold` exist
 at cut rank `0` **at every instance of the row**: the rank axis of the fold is
 never the obstruction. -/
 theorem foldPremises_cutfree {Γ Δ : List Formula} {a c : Formula}

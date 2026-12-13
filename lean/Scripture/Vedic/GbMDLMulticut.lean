@@ -105,7 +105,7 @@ multicut rule that cuts `k` copies of one formula at once:
 semantically sound (`svalid_multicut`), hence `GMulti` is sound and
 `gmulti_iff_gderiv` shows it derives exactly the cut-free derivable sequents.
 The forward direction of that equivalence uses `GbMDL.completeness` and is
-therefore **semantic**, not a syntactic elimination procedure; it is labelled
+therefore **semantic**, not a syntactic elimination procedure; it is labeled
 accordingly.  `GMulti.append_weaken` is proved syntactically.
 
 Layer: **L3**.

@@ -169,7 +169,7 @@ with `weight der < weight t`, plus the transfers `SatCl t → SatCl der` and
   `RelocStep.promote_mon` — **the context-abstract promotions**: a `D₁`, `D₂`,
   `Mon` or `Four` node is moved from a premise position to the root of its
   parent (the `D₁`-above-`T` pattern of `slackLeftReloc`/`slackRightReloc`,
-  generalised).  Its rule premises are unchanged; only its side conditions at
+  generalized).  Its rule premises are unchanged; only its side conditions at
   the new conclusion (principal membership, boxed tail) are required.
 * `relocStep_terminates` — **termination**: there is no infinite chain of
   relocation steps, because each one strictly decreases `weight`.
@@ -974,7 +974,7 @@ theorem noCopy_sD2_not_of_mem {c : Bool} {Γ Δ Γ₁ : List Formula} {φ ψ θ 
 
 /-! ## 4. The exact gap, kernel-checked -/
 
-/-! ### The slack witness: support minimisation does not reach `SatCl` -/
+/-! ### The slack witness: support minimization does not reach `SatCl` -/
 
 abbrev obP : Formula := Formula.ob Formula.bot (Formula.atom 0)
 
@@ -1012,7 +1012,7 @@ theorem coreCtx_slackWitness : (coreCtx slackWitness).1 = [obP, boxQ, obP] := rf
 
 /-- **The support-level statement of the gap.**  The core's tail at the `T` node
 is `drop (atom 1) [obP]`, which still contains `ob ⊥ p` — a proper subformula of
-the cut formula.  This is the exact point where support minimisation stops
+the cut formula.  This is the exact point where support minimization stops
 short of `NoCopy`. -/
 theorem core_tail_slack : obP ∈ drop (Formula.atom 1) (coreCtx slackInner).1 := by
   simp
@@ -1407,7 +1407,7 @@ termination measure and cannot worsen the carried invariant.  `RelocStep.cutDisc
 replaces a cut with a closed conclusion; `RelocStep.promote*` moves a
 context-abstract rule (`D₁`, `D₂`, `Mon`, `Four`) from a premise position to the
 root of its parent, which is exactly the `D₁`-above-`T` relocation of the slack
-witness, generalised. -/
+witness, generalized. -/
 structure RelocStep {c : Bool} {Γ Δ : List Formula} (t : SDer c Γ Δ) where
   /-- The relocated derivation. -/
   der : SDer c Γ Δ

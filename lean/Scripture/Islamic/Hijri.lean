@@ -10,7 +10,7 @@ uses the most widely used scheme, with leap years 2, 5, 7, 10, 13, 16, 18,
 21, 24, 26 and 29 of each 30-year cycle (equivalently `(14 + 11y) mod 30 < 11`),
 and the civil epoch 1 Muḥarram 1 AH = Friday 16 July 622 (Julian), JDN 1948440.
 Other tabular variants (another leap pattern, the Thursday epoch) differ by
-a parameter; the observed calendar of any community is not modelled.
+a parameter; the observed calendar of any community is not modeled.
 
 Conversions are closed-form integer formulas, stated on 0-based indices
 (`j = year − 1`, `i = month − 1`, `t = day − 1`) so that no truncated
@@ -240,7 +240,7 @@ theorem valid_t_lt_30 {j i t : Nat} (h : Valid j i t) : t < 30 := by
 /--! ## Parameterized tabular schemes
 
 The development above fixes the leap pattern `(14 + 11y) mod 30 < 11` and the
-Friday epoch. The arithmetic generalises: the stride 11 and the cycle length
+Friday epoch. The arithmetic generalizes: the stride 11 and the cycle length
 (30 years, 10631 days) are fixed, so every scheme has the same cycle and the
 same month structure; only the leap-pattern *offset* (which years within the
 cycle are leap) and the *epoch* (where year 1 sits on the day axis) vary.
@@ -349,7 +349,7 @@ bijection for offset 14; the schemes `friday` and `thursday` below share offset
 14 and inherit it (see the conversion equalities after their definitions).
 Schemes whose cycle *length* differs — the Persian 33-year cycle, a 16-year
 cycle — change `fromDays` itself and need a full per-scheme re-derivation from
-sourced parameters; they are not modelled here. -/
+sourced parameters; they are not modeled here. -/
 
 end Scheme
 

@@ -12,6 +12,7 @@ module builds that YAML **only from generated data**:
 * ``data/gate4/summary.json`` and ``data/gate4/llm/summary.json`` — Gate 4 logs;
 * ``data/corpus/shards/index.json`` — the pinned-upstream shards;
 * ``data/toolchain.yaml`` — pinned toolchain versions;
+* ``docs/manuscript/config.yaml`` — the release identifiers (version, repository, Zenodo DOIs);
 * the ``sutras_count`` theorems of the Lean grammar modules (kernel-checked counts).
 
 Every quantity the manuscript states is therefore one regeneration away from the
@@ -91,6 +92,16 @@ def lean_section(ev: dict) -> dict:
             "examples": num(lean["examples"]), "per_layer": per,
             "declarations": num(ev["gates"]["declarations_audited"]),
             "declarations_raw": str(ev["gates"]["declarations_audited"])}
+
+
+def release_section(cfg: dict) -> dict:
+    """The release identifiers the manuscript config declares: version, repository and Zenodo DOIs."""
+    paper, pub = cfg.get("paper") or {}, cfg.get("publication") or {}
+    return {"version": str(paper.get("version") or ""),
+            "repository": str(pub.get("repository_url") or ""),
+            "concept_doi": str(pub.get("doi") or ""),
+            "version_doi": str(pub.get("version_doi") or ""),
+            "version_record": str(pub.get("version_record") or "")}
 
 
 def declarations_section(summary: dict) -> dict:
@@ -381,6 +392,7 @@ def build(root: Path) -> dict:
                    "tripadi_added": counted(tripadi2 - tripadi), "total": counted(sandhi_sutras + tripadi2)},
         "toolchain": {"lean": tool["lean"]["version"], "agda": tool["agda"]["version"],
                       "cubical": tool["cubical"]["tag"]},
+        "release": release_section(_load(root / "docs" / "manuscript" / "config.yaml")),
     }
 
 

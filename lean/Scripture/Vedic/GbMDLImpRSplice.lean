@@ -22,7 +22,7 @@ about it were kernel-checked in the sibling modules:
 This module decides the residual.  **It is false as stated**: there are
 instances at which every hypothesis of `ImpRSplice` holds — indeed every
 hypothesis of `permuteR_sImpR_step_of_splice`, with `Q` using the cut formula
-*live* — and yet no spliced premise exists.  The failure is not an artefact of
+*live* — and yet no spliced premise exists.  The failure is not an artifact of
 missing `→R`-node data: the trimmed premise `x :: (Γ₁ ++ Γ₂) ⊢ y :: Δ₁'` must be
 a *valid* sequent, and the avoidance clause `Δ₁' ∩ S = ∅` can delete exactly the
 formula of `Δ₁` that keeps `L`'s conclusion valid.  A single world falsifying the
@@ -131,7 +131,7 @@ residual is strictly stronger than the row it was meant to name.
 * `spliceCounter_reduct_at_rank` — the rank step's *conclusion* holds at that
   derivation: its conclusion has a reduct at cut rank `≤ 1` carrying `SatClS [⊤]`.
 * `spliceCounter_inside_rank_step` — the three together with
-  `¬ ImpRSplice [⊤] 1`: the refutation is not an artefact of leaving the rank
+  `¬ ImpRSplice [⊤] 1`: the refutation is not an artifact of leaving the rank
   step's hypothesis region, so the literal residual is strictly stronger than the
   `→R` row of `SatClSStep` and cannot be substituted for it.
 
@@ -324,7 +324,7 @@ theorem spliceQ_uses : Uses (Formula.neg Formula.top) spliceQ := by
   exact Or.inl rfl
 
 /-- The one-world frame of the countervaluation: universal accessibility, empty
-obligation neighbourhood. -/
+obligation neighborhood. -/
 def counterFrame : Frame 1 where
   R := fun _ _ => true
   eta := fun _ _ _ => false
@@ -593,7 +593,7 @@ theorem not_impRSplice_uniform : ¬ ∀ k, ImpRSplice [Formula.top] k :=
 
 /-! ## 5. The refuted instance lies inside the rank step
 
-The counterexample is not an artefact of leaving the step's hypothesis region:
+The counterexample is not an artifact of leaving the step's hypothesis region:
 the parent merged cut on `⊤ → ⊥` is `SatCl`, carries the component `[⊤]`, and has
 cut rank `2 = 1 + 1` (the rank step's own rank hypothesis at `k = 1`).  The step's
 conclusion is satisfied at that derivation (§3's reduct at cut rank `0`), while
