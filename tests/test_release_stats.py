@@ -51,7 +51,7 @@ def _git(repo, *args: str) -> str:
 def _commit(repo, name: str) -> None:
     (repo / name).write_text(name, encoding="utf-8")
     _git(repo, "add", name)
-    _git(repo, "-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-q", "-m", name)
+    _git(repo, "commit", "-q", "-m", name)
 
 
 def test_release_tags_skip_head_and_unmerged_tags(tmp_path, monkeypatch) -> None:
@@ -59,6 +59,12 @@ def test_release_tags_skip_head_and_unmerged_tags(tmp_path, monkeypatch) -> None
     from src.release_stats import release_tags
 
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))  # never climb into an enclosing repository
+    # A hermetic identity: CI runners have none, and an annotated tag needs a tagger.
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for role in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{role}_NAME", "t")
+        monkeypatch.setenv(f"GIT_{role}_EMAIL", "t@example.org")
     repo = tmp_path / "repo"
     repo.mkdir()
     _git(repo, "init", "-q", "-b", "main")
