@@ -42,4 +42,12 @@ The design brief's roadmap is worked through, and its two formerly access-blocke
 
 ## Availability
 
-The Lean library, the corpus pipeline, the Python orchestration and this paper's sources are public at <{{release.repository}}> under the Apache License 2.0. Third-party texts and data keep their own licenses, recorded in a notice next to each dataset and indexed in the repository's `NOTICE.md`; four GRETIL-derived corpus shards are CC BY-NC-SA 4.0 and therefore non-commercial. Every release is archived on Zenodo under the concept DOI [{{release.concept_doi}}](https://doi.org/{{release.concept_doi}}); the archive of this version, the paper together with the source at its tag, is [{{release.version_doi}}](https://doi.org/{{release.version_doi}}).
+The Lean library, the corpus pipeline, the Python orchestration and this paper's sources are public under the Apache License 2.0. Third-party texts and data keep their own licenses, recorded in a notice next to each dataset and indexed in the repository's `NOTICE.md`; four GRETIL-derived corpus shards are CC BY-NC-SA 4.0 and therefore non-commercial. Every release is archived on Zenodo; the concept DOI resolves to the latest release.
+
+| Record | Identifier |
+| --- | --- |
+| Source repository | <{{release.repository}}> |
+| Zenodo, every release (concept DOI) | [{{release.concept_doi}}](https://doi.org/{{release.concept_doi}}) |
+| Zenodo, this version: paper and source at its tag | [{{release.version_doi}}](https://doi.org/{{release.version_doi}}) |
+
+: Where to find this release.
