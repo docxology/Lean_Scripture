@@ -11,7 +11,8 @@ depends on is registered here. Each premise has one of three forms:
   Layer 4. It must come with a satisfiability witness, and it shows up in the
   `#print axioms` output of every theorem that uses it.
 - **open-goal**: a statement admitted with `sorry`. The specification allows
-  exactly one. Nothing may depend on it.
+  none (`sorryAllowance` is empty), so no row has this kind; it stays defined so
+  the registry check refuses one.
 
 The machine-readable counterpart is `lean/Scripture/Audit/Layers.lean`
 (`registeredAxioms`, `sorryAllowance`). The build fails if any declaration uses
@@ -30,9 +31,9 @@ fails if this table and the Lean registry disagree on any **axiom** or
 | P-BIB-CREATION | `Scripture.Biblical.Theology.Creation.fiat_creation` | axiom | Some frame satisfies `ExNihilo` (Gen 1:1) | `genesis`, `in_the_beginning`, `creator_uncreated` | `exNihilo_satisfiable`: the axiom's type is inhabited, so admitting it is consistent relative to Lean's foundations |
 | P-BIB-ESCHATON | `Scripture.Biblical.Theology.Eschatology.Promise.witnessed` | hypothesis | ∃ t, Christ returns at t (Rev 22:20), as an explicit premise argument | `come_lord_jesus` | `promise_not_forced` (not derivable) and `promise_consistent` (satisfiable) certify the claim's logical status; no `sorryAx` anywhere |
 | P-TRIN-HOMOOUSIOS | `Scripture.Biblical.Theology.Trinity.Consubstantial` | hypothesis | All three hypostases are of one substance | `each_is_God`, `one_God` | Built-in `Quot.sound` only |
-| P-TRIN-FILIOQUE | `Scripture.Biblical.Theology.Trinity.origin` | hypothesis | The Spirit proceeds from the Father (and the Son), as a Boolean parameter | `opposed_relations_need_filioque` | Both values are modelled |
+| P-TRIN-FILIOQUE | `Scripture.Biblical.Theology.Trinity.origin` | hypothesis | The Spirit proceeds from the Father (and the Son), as a Boolean parameter | `opposed_relations_need_filioque` | Both values are modeled |
 | P-MIM-PREF | `Scripture.Vedic.Mimamsa.M` | hypothesis | Ranking: no desire ≺ efficacious rite ≺ abstention under desire | `syena_consistent`, `no_factual_detachment` | Explicit three-world model |
-| P-FIQH-MADHHAB | `Scripture.Islamic.Fiqh.ptrans` | hypothesis | Whether *ghusl* also lifts minor impurity (madhhab parameter) | `ghusl_alone_depends_on_madhhab` | Both values are modelled |
+| P-FIQH-MADHHAB | `Scripture.Islamic.Fiqh.ptrans` | hypothesis | Whether *ghusl* also lifts minor impurity (madhhab parameter) | `ghusl_alone_depends_on_madhhab` | Both values are modeled |
 | P-FIQH-NABIDH | `Scripture.Islamic.Fiqh.wineCases` | hypothesis | Intoxicating *nabīdh* is prohibited (majority view) | `illa_is_intoxication` | `underdetermined_with_two_cases` shows what the result rests on |
 | P-ISNAD-MINAGE | `Scripture.Islamic.Isnad.linkVerdict` | hypothesis | Minimum hearing age (default 5) | `malik_shafii_ahmad_certified` | A parameter, not a constant |
 | P-ISNAD-TAWATUR | `Scripture.Core.Provenance.Corroboration.grade` | hypothesis | The *tawātur* threshold (scholars propose 4, 5, 10, 12, 40, 70, …) | `intentions_gharib` | A parameter, not a constant |

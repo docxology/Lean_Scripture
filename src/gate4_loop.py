@@ -4,7 +4,7 @@ The blind single-shot run (``data/gate4/llm/``) gives every proposal exactly one
 verdict and no chance to repair it.  A *revision loop* lets the proposer resubmit
 corrected candidates over successive ``round<N>`` directories until the kernel
 accepts them.  ``scripts/gate4_loop.py`` is the CLI that runs such a loop; the
-kernel judgement is delegated to :mod:`gate4_log`, so a loop verdict means exactly
+kernel judgment is delegated to :mod:`gate4_log`, so a loop verdict means exactly
 what a single-shot verdict means.
 
 Everything here is pure or filesystem-only (no Lake), so it is unit-testable

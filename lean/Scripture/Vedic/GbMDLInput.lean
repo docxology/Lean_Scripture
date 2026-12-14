@@ -69,7 +69,7 @@ obligation, and the leaf cases, are closed syntactically (§§3–4).
   input transfer (and single-cut admissibility) is variant cut elimination
   (through `SDer.toDer` and `deriv_iff`).
 * `saturatedCutElim_iff_satStep`, `saturatedCutElimCl_iff_satClStep` — the
-  imported characterisations `satStep_syntactic` and `satClStep_iff_cutfree`
+  imported characterizations `satStep_syntactic` and `satClStep_iff_cutfree`
   restated as definitions.
 * `inputSat_iff_inputSatDer`, `inputSatCl_iff_inputSatClDer` — the `SDer`- and
   `Der`-shaped input closures agree.
@@ -98,7 +98,7 @@ obligation, and the leaf cases, are closed syntactically (§§3–4).
   `inputSatCl_semantic`, `saturatedCutElim_semantic`,
   `saturatedCutElimCl_semantic` — the existing semantic theorems satisfy both
   factors, so the corrected endform is consistent and the decomposition loses
-  nothing.  These instances are labelled semantic; they are *not* the syntactic
+  nothing.  These instances are labeled semantic; they are *not* the syntactic
   proof.
 
 ### The naive full-tail transfer is refuted (§6)
@@ -159,7 +159,7 @@ proved above.
 ## Axiom profile
 
 Every declaration uses only a subset of `[propext, Quot.sound]`; the six
-labelled semantic instances at the end of §5 additionally use
+labeled semantic instances at the end of §5 additionally use
 `Classical.choice` (checked with `#print axioms`).  No `sorry`/`admit`/`axiom`/
 `native_decide` occurs.
 

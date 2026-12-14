@@ -27,7 +27,7 @@ Examples: Gregorian Easter 1818 and 2285 fall on the earliest date (22 March),
 2038 on the latest (25 April); in 2024 the Orthodox Easter (22 April Julian)
 was 5 May Gregorian.
 
-Not modelled: the astronomical new moon, the medieval Dionysian tables, and
+Not modeled: the astronomical new moon, the medieval Dionysian tables, and
 the ecclesiastical rules that select between calendars.  The Gregorian rule
 is stated for every natural-number year; it is historically in force from
 1583.

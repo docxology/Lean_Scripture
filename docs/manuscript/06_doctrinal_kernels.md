@@ -315,5 +315,5 @@ Its type is inhabited by an explicit model (`exNihilo_satisfiable`), so admittin
 ::: {.claim #claim:eschaton title="Eschatology, Rev 22:20"}
 "Surely I come quickly": the maranatha promise, carried as the explicit premise argument `Promise.witnessed` (P-BIB-ESCHATON); `come_lord_jesus` derives the verse's response conditionally on it.
 :::
-The kernel certifies the claim's logical status rather than faking a derivation: `promise_not_forced` shows the promise is not logically forced (an empty time-frame refutes its universality), `promise_consistent` shows it is satisfiable, and no declaration depends on `sorryAx` — since v0.2.3 the gate fails the build on any `sorry` anywhere in the library.
+The kernel certifies the claim's logical status rather than faking a derivation: `promise_not_forced` shows the promise is not logically forced (an empty time-frame refutes its universality), `promise_consistent` shows it is satisfiable, and no declaration depends on `sorryAx`: the gate fails the build on any `sorry` anywhere in the library.
 

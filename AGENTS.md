@@ -10,7 +10,7 @@ Five-layer Lean 4 formalization of scriptural and philosophical-logical traditio
 2. **Axioms.**
    - L0–L3: only `propext`, `Quot.sound` and `Classical.choice`.
    - L4: registered axioms only (`registeredAxioms`).
-   - `sorryAx`: only in `revelation_22_20`.
+   - `sorryAx`: nowhere (`sorryAllowance` is empty). A claim no derivation reaches enters as a hypothesis.
 
    `lake build` fails otherwise, because `Scripture.Audit.Check` runs the gates.
 3. **Premises.** Any new L4 premise needs either a hypothesis in the theorem's type (preferred) or an entry in both of:
@@ -25,14 +25,20 @@ Five-layer Lean 4 formalization of scriptural and philosophical-logical traditio
    | `lean/Scripture/Biblical/Generated/ApparatusJohn.lean`, `data/stats/apparatus.json` | `scripts/apparatus_gen.py` |
    | `data/gate4/log.jsonl`, `data/gate4/summary.json` | `scripts/gate4_log.py` (rerun after any change to `src/candidate_gate.py`) |
    | `data/gate4/llm/log.jsonl`, `data/gate4/llm/summary.json` | `scripts/gate4_log.py --set llm` |
+   | `data/gate4/loop/*` | `scripts/gate4_loop.py` |
    | `lean/Scripture/Biblical/Theology/Notes/*.lean`, `data/stats/notes_port.json` | `scripts/notes_port_check.py --write` (from `data/upstream/benzmuller2026/`) |
    | `lean/Scripture/Islamic/Generated/IsnadCerts.lean`, `data/stats/menger.json` | `scripts/menger_certs.py fetch` then `scripts/menger_certs.py` |
+   | `lean/Scripture/Islamic/Generated/IsnadMIS.lean`, `data/stats/mis.json` | `scripts/mis_certs.py` |
+   | `lean/Scripture/Islamic/Generated/CorpusFlow.lean`, `data/stats/corpus_flow.json` | `scripts/corpus_flow.py` |
    | `docs/AXIOM_LEDGER.md` | `scripts/axiom_ledger.py` |
    | `docs/FORMALIZATION_MAP.md` | `scripts/formalization_map.py` |
    | `data/stats/*` (declaration statistics, domain exports, summary) | `scripts/stats.py` |
    | `output/figures/*` (not committed) | `scripts/figures.py` |
    | `data/evidence.json` | `scripts/evidence.py --with-tests` |
-   | `MANIFEST_SHA256.txt` | `scripts/build_manifest.py` |
+   | `docs/manuscript/manuscript_vars.yaml`, `data/formalism_claim_ledger.yaml` | `scripts/manuscript_vars.py` |
+   | Fact blocks in `README.md`, `docs/FINDINGS.md`, `docs/HANDOFF.md` | `scripts/doc_facts.py` (edit the template in the block's comment) |
+   | `data/stats/releases.json` | `scripts/release_stats.py` |
+   | `MANIFEST_SHA256.txt` | `scripts/build_manifest.py` (run last) |
 
 5. **Manuscript numbers.** Every number in `docs/manuscript/` must be backed by `data/evidence.json` (measured), `data/stats/summary.json` (computed from the Lean reports), another generated summary under `data/` (`data/stats/apparatus.json`, `data/stats/menger.json`, `data/stats/notes_port.json`, `data/gate4/summary.json`, `data/gate4/llm/summary.json`, `data/corpus/shards/index.json`), `data/toolchain.yaml`, or `data/domain_facts.yaml` (a Lean declaration or a citation). Template Stage 04 rejects unsupported numbers.
 6. **Tests.** Tests use no mocks and call the real `lake` when it is available. Coverage of `src/` must stay at or above 90%.

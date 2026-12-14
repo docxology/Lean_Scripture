@@ -17,7 +17,7 @@ Proved in general:
 Example: Ἰησοῦς, written in lower case without diacritics (ιησους), has value
 888 (`iesous`).
 
-Not modelled: accents and breathings (strip them first), upper-case letters,
+Not modeled: accents and breathings (strip them first), upper-case letters,
 and every interpretive use.
 
 Layer: **L1** (grammars, recitation and combinatorial indices).

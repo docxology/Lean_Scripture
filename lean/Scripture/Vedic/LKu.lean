@@ -13,7 +13,7 @@ schemata (Def. 4):
 * (AK8) `E(φ/ψ) → ◊φ`
 * (AP5) extended to `E`: `(U((ψ → θ) ∧ (θ → ψ)) ∧ E(φ/ψ)) → E(φ/θ)`.
 
-Their semantics (Def. 5–6) extends the LPr⁺ neighbourhood frame
+Their semantics (Def. 5–6) extends the LPr⁺ neighborhood frame
 `ℱ = (W, N_O, N_F)` with `N_E : W → P(P(W) × P(W))` satisfying
 
 1. (vi) `(X, Z) ∈ N_E(w)` and `X ⊆ Y` imply `(Y, Z) ∈ N_E(w)`;
@@ -123,9 +123,9 @@ theorem tautB_sound {φ : Formula} (h : tautB φ = true) : Taut φ := by
   rw [← propEval_congr φ hfg]
   exact h f hf
 
-/-! ## Neighbourhood frames and models -/
+/-! ## Neighborhood frames and models -/
 
-/-- An LKu⁺-frame: worlds and neighbourhood functions `N_O`, `N_F`, `N_E`
+/-- An LKu⁺-frame: worlds and neighborhood functions `N_O`, `N_F`, `N_E`
 (Def. 5). -/
 structure Frame where
   W : Type
@@ -163,7 +163,7 @@ def Sat (F : Frame) (V : Val F) : Formula → F.W → Prop
   | .en a b, w => F.ne w (fun v => Sat F V a v) (fun v => Sat F V b v)
 
 def Valid (φ : Formula) : Prop :=
-  ∀ (F : Frame) (hF : LKuFrame F) (V : Val F) (w : F.W), Sat F V φ w
+  ∀ (F : Frame) (_ : LKuFrame F) (V : Val F) (w : F.W), Sat F V φ w
 
 /-! ## Bridging `Sat` and propositional tautologies -/
 
@@ -329,7 +329,7 @@ theorem ap4_valid (hF : LKuFrame F) (φ θ : Formula) :
   obtain ⟨h1, h2⟩ := and_sat.mp h
   exact hF.disj w _ _ h1 h2
 
-theorem ap5O_valid (hF : LKuFrame F) (φ ψ θ : Formula) :
+theorem ap5O_valid (_hF : LKuFrame F) (φ ψ θ : Formula) :
     Sat F V (.imp (.and (.univ (.and (.imp ψ θ) (.imp θ ψ))) (.ob φ ψ)) (.ob φ θ)) w := by
   intro h
   obtain ⟨hu, ho⟩ := and_sat.mp h
@@ -341,7 +341,7 @@ theorem ap5O_valid (hF : LKuFrame F) (φ ψ θ : Formula) :
   rw [hset]
   exact ho
 
-theorem ap5F_valid (hF : LKuFrame F) (φ ψ θ : Formula) :
+theorem ap5F_valid (_hF : LKuFrame F) (φ ψ θ : Formula) :
     Sat F V (.imp (.and (.univ (.and (.imp ψ θ) (.imp θ ψ))) (.forb φ ψ)) (.forb φ θ)) w := by
   intro h
   obtain ⟨hu, hf⟩ := and_sat.mp h
@@ -353,7 +353,7 @@ theorem ap5F_valid (hF : LKuFrame F) (φ ψ θ : Formula) :
   rw [hset]
   exact hf
 
-theorem ap5E_valid (hF : LKuFrame F) (φ ψ θ : Formula) :
+theorem ap5E_valid (_hF : LKuFrame F) (φ ψ θ : Formula) :
     Sat F V (.imp (.and (.univ (.and (.imp ψ θ) (.imp θ ψ))) (.en φ ψ)) (.en φ θ)) w := by
   intro h
   obtain ⟨hu, he⟩ := and_sat.mp h

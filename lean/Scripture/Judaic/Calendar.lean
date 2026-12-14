@@ -34,7 +34,7 @@ Rosh Hashanah 5785 and 5786 are checked against the Gregorian calendar.
 
 The mean-conjunction arithmetic of months inside the year is proved at the end of this
 file (`lunation_parts`, `lunation_carry`: a lunation is 29 days plus 13753 parts, and its
-remainder decides ḥaser from kesidrah/shalem).  Not modelled: the fixed-table special cases
+remainder decides ḥaser from kesidrah/shalem).  Not modeled: the fixed-table special cases
 of individual years, the observational calendar, and its history.
 
 Layer: **L1** (rule systems over a liturgical calendar).
@@ -140,7 +140,7 @@ set_option linter.unusedSimpArgs false
 
 set_option maxHeartbeats 2000000 in
 /-- **Core, common year.** For every molad position (`w < 7`, `r < 25920`) and every
-leap status of the neighbouring years, a common year has 353, 354 or 355 days and
+leap status of the neighboring years, a common year has 353, 354 or 355 days and
 (weekday of Rosh Hashanah, length) is a keviah. -/
 theorem core_common (w r : Nat) (hw : w < 7) (hr : r < 25920) (l0 l2 : Bool) :
     let L := lengthCore w r 12 l0 false l2
@@ -163,7 +163,7 @@ theorem core_common (w r : Nat) (hw : w < 7) (hr : r < 25920) (l0 l2 : Bool) :
       true_and, and_true, eq_self_iff_true, ↓reduceIte] <;> (repeat' split) <;> omega
 
 set_option maxHeartbeats 2000000 in
-/-- **Core, leap year.** A leap year (whose neighbours are common) has 383, 384 or 385
+/-- **Core, leap year.** A leap year (whose neighbors are common) has 383, 384 or 385
 days, and (weekday, length) is a keviah. -/
 theorem core_leap (w r : Nat) (hw : w < 7) (hr : r < 25920) :
     let L := lengthCore w r 13 false true false

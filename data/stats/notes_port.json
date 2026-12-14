@@ -164,7 +164,7 @@
   "source": {
     "arxiv": "2609.26806",
     "files": "Notes/*.lean",
-    "licence": "CC BY 4.0"
+    "license": "CC BY 4.0"
   },
   "statements_only": 45,
   "theorems_original": 294,

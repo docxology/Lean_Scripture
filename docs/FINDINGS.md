@@ -1,76 +1,97 @@
 # Findings
 
-A structured synthesis of what is formally established, by tradition. Point-in-time snapshot; regenerate the
-underlying numbers with `scripts/stats.py` and read claim-by-claim detail in [`FORMALIZATION_MAP.md`](FORMALIZATION_MAP.md).
-Every theorem named here is kernel-checked under the gates in §4 of `HANDOFF.md`; nothing is asserted without a
-proof the elaborator accepts.
+A structured synthesis of what is formally established, by tradition. The numbers in the tables are generated from `data/` by `scripts/doc_facts.py`, and claim-by-claim detail is in [`FORMALIZATION_MAP.md`](FORMALIZATION_MAP.md). Every theorem named here is kernel-checked under the gates `lake build` runs; nothing is asserted without a proof the elaborator accepts.
 
 ## At a glance
 
+<!-- facts
 | Measure | Value |
 | --- | --- |
-| Registered Lean modules | 103 (L0 9 · L1 16 · L2 9 · L3 16 · L4 53) |
-| Declarations audited by the kernel gates | 14,499 |
-| Authored theorems | 1,225 |
+| Registered Lean modules | {{lean.modules.n}} (L0 {{lean.per_layer.l0.modules}} · L1 {{lean.per_layer.l1.modules}} · L2 {{lean.per_layer.l2.modules}} · L3 {{lean.per_layer.l3.modules}} · L4 {{lean.per_layer.l4.modules}}) |
+| Lines of Lean | {{lean.lines}} |
+| Declarations audited by the kernel gates | {{lean.declarations}} |
+| Named theorems | {{lean.theorems}} |
 | Registered axiom | 1 (`Scripture.Biblical.Theology.Creation.fiat_creation`) |
-| Tracked `sorry` | 1 (`revelation_22_20`) |
-| Pinned corpora | 23 shards, 96,267 content addresses |
-| Formalization-map claims | 207 |
-| Publication figures | 26, all computed from the Lean exports and generated summaries |
-| Python test suite | 253 passing, 98.5 % branch coverage of `src/` |
+| `sorry` | {{ledger.sorry}} |
+| Pinned corpora | {{shards.count.n}} shards, {{shards.units}} content-addressed units |
+| Formalization-map claims | {{fmap.claims}} |
+| Bibliography entries | {{bib.entries}} |
+| Python test suite | {{python.tests}} passing, {{python.coverage}} branch coverage of `src/` |
+-->
+| Measure | Value |
+| --- | --- |
+| Registered Lean modules | 175 (L0 9 · L1 22 · L2 9 · L3 82 · L4 53) |
+| Lines of Lean | 90,248 |
+| Declarations audited by the kernel gates | 21,789 |
+| Named theorems | 4,204 |
+| Registered axiom | 1 (`Scripture.Biblical.Theology.Creation.fiat_creation`) |
+| `sorry` | 0 |
+| Pinned corpora | 23 shards, 96,267 content-addressed units |
+| Formalization-map claims | 682 |
+| Bibliography entries | 58 |
+| Python test suite | 266 passing, 96.5% branch coverage of `src/` |
+<!-- /facts -->
 
 ## Findings by tradition
 
-Counts are authored (non-generated) theorems per registered module; flagships are the results a reader should know first.
+Modules are registered modules under `Scripture.<Tradition>`; theorems are authored (not elaborator-generated) theorems in them. The flagship is the result a reader should know first.
 
-| Tradition | Modules | Thms | Flagship certified result |
+<!-- facts
+| Tradition | Modules | Theorems | Flagship certified result |
 | --- | ---: | ---: | --- |
-| **Biblical** | 42 | 387 | The Benzmüller (2026) 30-theory dataset ported with all 159 of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
-| **Vedic** | 10 | 312 | The Mīmāṃsā deontic family — bMDL, the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut, explicit finite-model property and an EXPTIME bound), and LPr⁺/LKu⁺ (Prābhākara/Kumārila) with soundness; plus Pāṇinian sandhi and Piṅgala's prosody. |
-| **Core** | 20 | 144 | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation/CF2/deontic/Horn cores. |
-| **Islamic** | 9 | 99 | Kernel-certified isnād corroboration on two real datasets — Muhaddithat Networks (33 exact Menger certificates) and Multi-IsnadSet (14,155 reconstructed sanad chains over 7,748 Ṣaḥīḥ Muslim hadiths, 400 kernel-checked certificates) — plus a whole-corpus corroboration of 13 by checked flow decomposition; exact farāʾiḍ shares after ʿawl and radd. |
-| **Talmudic** | 3 | 49 | Rabbi Ishmael's thirteen middot as the CF2 relation algebra (a 512-relation census) and the kinyan analysis of Kiddushin 1:3–5. |
-| **Judaic** | 4 | 63 | The Hebrew calendar (Hillel II's lo ADU cycle, fourteen year types), the nineteen-year Metonic cycle, gematria/abjad/isopsephy under one place-value law, and Sefer Yetzirah. |
-| **Chinese** | 3 | 39 | The Daxue (Great Learning), Mohist *móu* reasoning, and nuclear-hexagram dynamics in the Yijing (every hexagram reaching an attractor in two steps). |
-| **Buddhist** | 3 | 34 | Paṭiccasamuppāda (dependent origination), the tetralemma (Catuṣkoṭi), and Dignāga's wheel of reasons (Hetucakra). |
-| **Jain** | 2 | 28 | Sevenfold predication (*syādvāda*) shown non-compositional: the component bhaṅgas fix the compound for exactly 35 of 49 pairs. |
-| **Christian** | 2 | 20 | The Easter computus (always 22 March–25 April, always a Sunday) and Greek isopsephy under the shared letter-numeral law. |
-| **Navya-Nyāya** | 2 | 18 | Padārtha and vyāpti, with a Cubical Agda bridge; the Panday–Ghosh port finds 6 of 15 theorems false as stated and gives corrections. |
-| **Stoic** | 1 | 14 | The five indemonstrable syllogisms (Alexandrian form) with their modes. |
-| **Sikh** | 1 | 13 | The Mūl Mantar. |
-| **Oral** | 1 | 5 | The Ifá oral corpus, encoded from its divination verses. |
+| **Vedic** | {{trad.Vedic.modules}} | {{trad.Vedic.theorems}} | The Mīmāṃsā deontic family: bMDL; the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut admissibility, an explicit finite model property and an EXPTIME bound); and LPr⁺ and LKu⁺, the Prābhākara and Kumārila logics, sound and complete end to end. Also Pāṇinian sandhi, the tripādī and Piṅgala's prosody. |
+| **Biblical** | {{trad.Biblical.modules}} | {{trad.Biblical.theorems}} | The Benzmüller (2026) {{notes.modules}}-theory dataset ported with all {{notes.axioms}} of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
+| **Core** | {{trad.Core.modules}} | {{trad.Core.theorems}} | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation, CF2, deontic and Horn cores. |
+| **Islamic** | {{trad.Islamic.modules}} | {{trad.Islamic.theorems}} | Kernel-certified isnād corroboration on two real datasets: Muhaddithat Networks ({{menger.certificates}} exact Menger certificates, and a whole-corpus corroboration of {{corpus_flow.corroboration}} by a checked flow decomposition) and Multi-IsnadSet ({{mis.chains}} reconstructed sanad chains over {{mis.hadiths}} Ṣaḥīḥ Muslim hadiths, {{mis.kernel_checked}} kernel-checked certificates); exact farāʾiḍ shares after ʿawl and radd. |
+| **Judaic** | {{trad.Judaic.modules}} | {{trad.Judaic.theorems}} | The Hebrew calendar (Hillel II's *lo ADU* rule, {{dom.hebrew_years.year_types.words}} year types), the nineteen-year Metonic cycle, gematria, abjad and isopsephy under one place-value law, and Sefer Yetzirah. |
+| **Talmudic** | {{trad.Talmudic.modules}} | {{trad.Talmudic.theorems}} | Rabbi Ishmael's middot and Talmudic dispute loops under CF2 (a census of all {{dom.af.frameworks}} three-argument frameworks), and the kinyan analysis of Kiddushin 1:3–5. |
+| **Chinese** | {{trad.Chinese.modules}} | {{trad.Chinese.theorems}} | The Daxue (Great Learning), Mohist *móu* inference as monotonicity, and nuclear-hexagram dynamics in the Yijing (all {{dom.yijing.hexagrams}} hexagrams fall into {{dom.yijing.basins.words}} basins). |
+| **Buddhist** | {{trad.Buddhist.modules}} | {{trad.Buddhist.theorems}} | Paṭiccasamuppāda (dependent origination), the tetralemma (catuṣkoṭi), and Dignāga's wheel of reasons (hetucakra). |
+| **Jain** | {{trad.Jain.modules}} | {{trad.Jain.theorems}} | Sevenfold predication (*syādvāda*) shown not truth-functional: over two standpoints, in {{dom.syadvada.non_compositional}} of the {{dom.syadvada.classes}} classes of component bhaṅgas the compound is not determined. |
+| **Christian** | {{trad.Christian.modules}} | {{trad.Christian.theorems}} | The Easter computus (always between 22 March and 25 April, always a Sunday) and Greek isopsephy under the shared letter-numeral law. |
+| **Navya-Nyāya** | {{trad.NavyaNyaya.modules}} | {{trad.NavyaNyaya.theorems}} | Padārtha and vyāpti, with a Cubical Agda bridge; the Panday–Ghosh port finds six of fifteen theorems false as stated and gives corrections. |
+| **Stoic** | {{trad.Stoic.modules}} | {{trad.Stoic.theorems}} | The five indemonstrable syllogisms (Alexandrian form) and Chrysippus's first *thema*. |
+| **Sikh** | {{trad.Sikh.modules}} | {{trad.Sikh.theorems}} | The Mūl Mantar, its oneness a satisfiable but non-logical premise. |
+| **Oral (Ifá)** | {{trad.Oral.modules}} | {{trad.Oral.theorems}} | The Ifá oral corpus as ℤ₂⁸, encoded from its divination verses. |
+| **Gate 4 round** | {{trad.Generated.modules}} | {{trad.Generated.theorems}} | Proposals accepted in an iterated proposer round, revised against the gate's verdicts and logged in `data/gate4/llm2/`. |
+-->
+| Tradition | Modules | Theorems | Flagship certified result |
+| --- | ---: | ---: | --- |
+| **Vedic** | 79 | 3,225 | The Mīmāṃsā deontic family: bMDL; the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut admissibility, an explicit finite model property and an EXPTIME bound); and LPr⁺ and LKu⁺, the Prābhākara and Kumārila logics, sound and complete end to end. Also Pāṇinian sandhi, the tripādī and Piṅgala's prosody. |
+| **Biblical** | 42 | 389 | The Benzmüller (2026) 30-theory dataset ported with all 159 of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
+| **Core** | 21 | 166 | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation, CF2, deontic and Horn cores. |
+| **Islamic** | 10 | 131 | Kernel-certified isnād corroboration on two real datasets: Muhaddithat Networks (33 exact Menger certificates, and a whole-corpus corroboration of 13 by a checked flow decomposition) and Multi-IsnadSet (14,155 reconstructed sanad chains over 7,748 Ṣaḥīḥ Muslim hadiths, 400 kernel-checked certificates); exact farāʾiḍ shares after ʿawl and radd. |
+| **Judaic** | 4 | 63 | The Hebrew calendar (Hillel II's *lo ADU* rule, fourteen year types), the nineteen-year Metonic cycle, gematria, abjad and isopsephy under one place-value law, and Sefer Yetzirah. |
+| **Talmudic** | 3 | 49 | Rabbi Ishmael's middot and Talmudic dispute loops under CF2 (a census of all 512 three-argument frameworks), and the kinyan analysis of Kiddushin 1:3–5. |
+| **Chinese** | 3 | 39 | The Daxue (Great Learning), Mohist *móu* inference as monotonicity, and nuclear-hexagram dynamics in the Yijing (all 64 hexagrams fall into four basins). |
+| **Buddhist** | 3 | 34 | Paṭiccasamuppāda (dependent origination), the tetralemma (catuṣkoṭi), and Dignāga's wheel of reasons (hetucakra). |
+| **Jain** | 2 | 28 | Sevenfold predication (*syādvāda*) shown not truth-functional: over two standpoints, in 7 of the 36 classes of component bhaṅgas the compound is not determined. |
+| **Christian** | 2 | 20 | The Easter computus (always between 22 March and 25 April, always a Sunday) and Greek isopsephy under the shared letter-numeral law. |
+| **Navya-Nyāya** | 2 | 18 | Padārtha and vyāpti, with a Cubical Agda bridge; the Panday–Ghosh port finds six of fifteen theorems false as stated and gives corrections. |
+| **Stoic** | 1 | 14 | The five indemonstrable syllogisms (Alexandrian form) and Chrysippus's first *thema*. |
+| **Sikh** | 1 | 13 | The Mūl Mantar, its oneness a satisfiable but non-logical premise. |
+| **Oral (Ifá)** | 1 | 5 | The Ifá oral corpus as ℤ₂⁸, encoded from its divination verses. |
+| **Gate 4 round** | 1 | 10 | Proposals accepted in an iterated proposer round, revised against the gate's verdicts and logged in `data/gate4/llm2/`. |
+<!-- /facts -->
 
 ## Cross-cutting results
 
 These are the methods that recur across traditions, and the load-bearing facts they certify.
 
-- **Exact corroboration, not counted chains.** Menger's theorem turns "how many independent transmission routes"
-  into a minimum vertex cut, and a node-split max-flow certificate pins each instance to an exact number the kernel
-  checks. Applied to three real isnād graphs, including a whole-corpus value reached by a checked flow decomposition
-  rather than by deciding a reachability closure that exhausts memory at that size.
-- **Proof-theoretic completeness where it holds, and honest gaps where it does not.** GbMDL is sound, complete and
-  decidable with semantic cut admissibility and an explicit exponential bound; syntactic cut elimination is recorded
-  open behind a machine-checked blocker (`four_not_invertible`). LPr⁺/LKu⁺ carry soundness, with their completeness
-  converse documented open rather than assumed.
-- **Calendars as total computable functions.** Easter, the Hebrew year and the tabular Hijri scheme are certified as
-  bijections or bounds over exported ranges, not sampled.
-- **One source of truth for numbers.** Every measured quantity in the manuscript is injected from `data/` through
-  template variables; a CI lint rejects a hard-coded measured literal, so a picture and a theorem cannot drift apart.
+- **Exact corroboration, not counted chains.** Menger's theorem turns "how many independent transmission routes" into a minimum vertex cut, and a node-split max-flow certificate pins each instance to an exact number the kernel checks. It is applied to real isnād graphs, including a whole-corpus value reached by a checked flow decomposition rather than by deciding a reachability closure that exhausts memory at that size.
+- **Completeness where it holds, and exact boundaries where it is open.** GbMDL is sound, complete and decidable with semantic cut admissibility and an explicit exponential bound; LPr⁺ and LKu⁺ are complete end to end. Syntactic cut elimination for GbMDL is reduced to an exactly characterized residual; a uniform reduct at its four census shapes remains open, and the paper records it as open rather than assuming it.
+- **Calendars as total computable functions.** Easter, the Hebrew year and the tabular Hijri scheme are certified as bijections or bounds over exported ranges, not sampled.
+- **One source of truth for numbers.** Every measured quantity in the paper is injected from `data/` through template variables, and a lint rejects a hard-coded measured literal. The README and this file are generated the same way, so a figure, a sentence and a theorem cannot drift apart.
 
 ## Trust profile
 
-The library stands on exactly one registered axiom and one tracked `sorry`, both named and both deliberate:
+The library stands on exactly one registered axiom and contains no `sorry`:
 
-- `Scripture.Biblical.Theology.Creation.fiat_creation` — the single registered axiom, confined to L4 doctrine.
-- `Scripture.Biblical.Theology.Eschatology.revelation_22_20` — the single tracked `sorry`.
+- `Scripture.Biblical.Theology.Creation.fiat_creation` is the single registered axiom, confined to Layer-4 doctrine.
+- The eschatological promise (Revelation 22:20) enters as the explicit hypothesis `Promise.witnessed`. The kernel certifies its logical status instead of faking a proof: `promise_not_forced` shows it is not logically forced, and `promise_consistent` shows it is satisfiable.
 
-Everything else reduces to `propext`, `Quot.sound` and `Classical.choice`. Gates 2–3 re-audit every declaration on
-each build; a new premise enters only as a hypothesis or class binder, never as an axiom — which is how the Benzmüller
-port turned 159 source axioms into explicit hypotheses.
+Everything else reduces to `propext`, `Quot.sound` and `Classical.choice`. Gates 2–3 re-audit every declaration on each build; a new premise enters only as a hypothesis or class binder, never as an axiom. That is how the Benzmüller port turned the dataset's source axioms into explicit hypotheses.
 
 ## Open work
 
-Tracked in [`../TODO.md`](../TODO.md) and the roadmap chapter. The largest remaining items are deliberate, not
-oversights: syntactic cut elimination for GbMDL (blocker formalised), the LKu/LPr completeness converse (documented
-open), Pāṇini's vārttikas and internal sandhi beyond book 8 (text access), Kanseki texts (no licence stated), Gate-4
-iterated proposal loops, and further calendar schemes.
+Tracked in [`../TODO.md`](../TODO.md) and the roadmap section of the paper. The largest remaining items are deliberate, not oversights: a uniform reduct for GbMDL's residual cut family, rules 8.3.60–63 and accent pending a licensed accented pāṭha, the Kanseki Repository texts (no license stated), observed calendars (no pinned observational dataset), and the soundness and faithfulness theorems of the Panday–Ghosh paper, which refer to undefined semantics.

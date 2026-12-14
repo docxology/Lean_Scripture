@@ -40,12 +40,12 @@ Main results:
   sonorant, the extended pipeline gives the earlier outputs;
 * regression derivations with sūtra traces and option sets, checked by `decide`.
 
-**What is not modelled.** Only the sūtras above, restricted to stops where the sūtra's
+**What is not modeled.** Only the sūtras above, restricted to stops where the sūtra's
 class is wider (8.2.30 on `ñ`; 8.2.39, 8.4.55–56 on sibilants and `h`; 8.4.45 on
 semivowels, whose nasalized counterparts the alphabet lacks).  The vārttika *yaro
-'nunāsike pratyaye bhāṣāyāṃ nityam* is not modelled: before a nasal *suffix* it makes
+'nunāsike pratyaye bhāṣāyāṃ nityam* is not modeled: before a nasal *suffix* it makes
 8.4.45 obligatory (classical *ṣaṇṇām*, *vāṅmaya*), so the option set below keeps the
-non-nasal form as well.  Also not modelled: 8.2.36 ff. (`ś`, `j` of particular roots
+non-nasal form as well.  Also not modeled: 8.2.36 ff. (`ś`, `j` of particular roots
 → `ṣ`), 8.2.66 ff. (`s` → *ru* → visarga; inputs carry the visarga), 8.4.4 ff. (the
 lexical cases of ṇatva), 8.4.59 (anusvāra → homorganic nasal), 8.4.62 (`h` after a
 stop), and saṃjñā-hood itself, which is an input flag.
@@ -400,7 +400,7 @@ theorem madhulit_without_8_4_42 :
     stutva (iast "madhuliḍ tarati") = iast "madhuliḍ ṭarati" := by decide
 
 /-- 8.4.42 *anām*: ṣṭutva does reach `nām`; 8.4.45 then offers the nasal: `ṣaṭ-nām`
-yields `ṣaḍṇām` and `ṣaṇṇām` (the unmodelled vārttika keeps only the second). -/
+yields `ṣaḍṇām` and `ṣaṇṇām` (the unmodeled vārttika keeps only the second). -/
 theorem sannam : outputs false "ṣaṭ-nām" = ["ṣaḍṇām", "ṣaṇṇām"] := by decide
 
 /-- 8.4.43 *toḥ ṣi*: a dental before `ṣ` stays dental: `bhavān ṣaṇḍe`, `tat ṣaṣṭham`. -/
@@ -419,7 +419,7 @@ theorem etan_murarih : outputs false "etat murāriḥ" = ["etad murāriḥ", "et
 theorem tac_chivah : outputs false "tat śivaḥ" = ["tac śivaḥ", "tac chivaḥ"] ∧
     fired2 false "tat śivaḥ" = ["8.2.39", "8.4.40", "8.4.55"] := by decide
 
-/-- The sūtras modelled by `Tripadi` and this module together. -/
+/-- The sūtras modeled by `Tripadi` and this module together. -/
 def sutras : List String :=
   ["6.1.158", "8.2.30", "8.2.39", "8.3.23", "8.3.34", "8.3.35", "8.3.36", "8.3.37",
    "8.4.1", "8.4.2", "8.4.3", "8.4.37", "8.4.40", "8.4.41", "8.4.42", "8.4.43", "8.4.44",
@@ -427,7 +427,7 @@ def sutras : List String :=
 
 theorem sutras_count : sutras.length = 22 := rfl
 
-/-- Every sūtra of the base module is still modelled. -/
+/-- Every sūtra of the base module is still modeled. -/
 theorem extends_base : Tripadi.sutras.all (sutras.contains ·) = true := by decide
 
 end Scripture.Vedic.Tripadi2

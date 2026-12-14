@@ -28,7 +28,7 @@ Every proof is computational: one bounded `decide` over the 19 residues
 (`count_residue`) and linear arithmetic (`omega`) elsewhere; nothing is
 proved by enumerating years.
 
-Not modelled: the distribution of year lengths and Rosh Hashanah weekdays
+Not modeled: the distribution of year lengths and Rosh Hashanah weekdays
 over a cycle (they vary with the deḥiyyot), the observational calendar,
 and its history.
 

@@ -28,7 +28,7 @@ language with two-valued semantics and proves:
 * `validB_iff` — validity is decided by checking the valuations of the atoms
   that occur, so the kernel decides concrete arguments.
 
-Not modelled: the Stoic theory of *lekta*, time-indexed propositions, the
+Not modeled: the Stoic theory of *lekta*, time-indexed propositions, the
 conditional's truth conditions under dispute (Philonian, Diodorean, connexive —
 the semantics here is the Philonian material conditional), and the other three
 *themata*.

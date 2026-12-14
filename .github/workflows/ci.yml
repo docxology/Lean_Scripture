@@ -1,7 +1,8 @@
 # Lean_Scripture CI: the kernel build runs Gates 0, 2 and 3 (Scripture.Audit.Check);
 # the Python steps run Gate 1 (deterministic ingestion, pinned-upstream shard rebuild
 # and kernel-proved shard verification), registry/ledger/map drift
-# checks, Gate 4 fixtures and the test suite with its coverage floor.
+# checks, generated-documentation checks, Gate 4 fixtures and the test suite with its
+# coverage floor.
 name: Lean_Scripture CI
 
 on:
@@ -18,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # release statistics read every release tag
       - name: Lake build (compiles L0–L4 and runs the kernel-side gates)
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
@@ -58,6 +61,11 @@ jobs:
           uv run --locked python scripts/formalization_map.py --check
           uv run --locked python scripts/stats.py --check
           uv run --locked --extra dev python scripts/evidence.py --check
+      - name: README and documentation facts, release statistics and the source manifest are current
+        run: |
+          uv run --locked --extra dev python scripts/doc_facts.py --check
+          uv run --locked python scripts/release_stats.py --check
+          uv run --locked python scripts/build_manifest.py --check
       - name: Figures render from the Lean reports
         run: uv run --locked --extra dev python scripts/figures.py
       - name: Tests (Gate 4 fixtures, SHA-256 cross-check, coverage ≥ 90%)

@@ -558,7 +558,7 @@ the component `[atom 0]` every rank-zero derivation of it copies `atom 0` into a
 explicit tail (`GbMDLDeepUseFold.noCopy_atom0_of_atom1_mem`), so no disciplined
 witness over the fold alphabet `sub (atom 1) ++ [atom 0]` exists at rank `0`.
 This is the fold-premise form of `validity_not_sufficient`: the deficit of §4 is
-genuine, not an artefact of the route. -/
+genuine, not an artifact of the route. -/
 theorem no_construct_of_reduct_deficit :
     ¬ ClosedWitness (foldForbidden [Formula.atom 0] (Formula.atom 1)) 0
       [Formula.imp (Formula.atom 0) (Formula.atom 1), Formula.atom 0]
@@ -941,7 +941,7 @@ fold alphabet (`atom 5 ∈ sub rlC`) and a member of the reduct universe (it is 
 member of the shared left context `rlΓ`), so `rl`'s deficit is nonempty and the
 fresh route of §3 does not apply at `rl` — while the fold there is a theorem
 (`rl_cutFold`).  Together with `fr_fresh` this shows the fresh hypothesis is a
-genuine restriction on rows, not an artefact. -/
+genuine restriction on rows, not an artifact. -/
 theorem rl_deficit_nonempty : Formula.atom 5 ∈ foldDeficit [] rlΓ rlΔ rlC := by
   refine mem_foldDeficit.mpr ⟨List.mem_append_left _ (by simp [rlC, sub]), ?_⟩
   simp [univ, rlΓ, rlΔ, rlP, rlU, sub]

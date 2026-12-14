@@ -60,7 +60,7 @@ formulas:
   resp. `A2`, through `erase_right`.
 * `foldLeftPremise_of_mem_y` / `foldRightPremise_of_mem_y` — the weakening
   route: when `y ∈ Γ` the fold premises are weakenings of `B`, resp. `B2`
-  (no atomicity and no passivity; generalises `cutFold_of_atom_mem`).
+  (no atomicity and no passivity; generalizes `cutFold_of_atom_mem`).
 * `cutFold_of_passive_y`, `cutFold_of_passive_x`, `cutFold_of_mem_y`,
   `cutFold_of_passive_mixed` — the composed folds at rank `k`.
 
@@ -771,7 +771,7 @@ theorem foldRightPremise_of_passive_x {S : List Formula} {k : Nat}
 
 /-- **The first fold premise from `B` when the consequent lies in the shared
 left context.**  If `y ∈ Γ` then `y :: Γ₁ ⊆ Γ`, so `B` itself is the premise:
-no erasure and no passivity hypothesis.  This generalises
+no erasure and no passivity hypothesis.  This generalizes
 `GbMDLBranchBuild.cutFold_of_atom_mem` from `y = atom q` to arbitrary `y`. -/
 theorem foldLeftPremise_of_mem_y {S : List Formula} {k : Nat}
     {Γ Δ Δ₁ Γ₁ Γ₂ : List Formula} {x y c : Formula}

@@ -427,7 +427,7 @@ theorem rightBranch_of_y_imp {S : List Formula} {k : Nat} {Γ Δ : List Formula}
   · intro b hb; simp [NoCopy]
   · intro b hb; simp [NoCopy]
 
-/-- **`y = ⊥ → v`.**  `→R` at `y` over the explosive premiss `⊥ ⊢ v`, empty
+/-- **`y = ⊥ → v`.**  `→R` at `y` over the explosive premise `⊥ ⊢ v`, empty
 tail, no side condition. -/
 theorem leftBranch_of_y_impBot {S : List Formula} {k : Nat} {Γ Δ : List Formula}
     {a c x y : Formula} {v : Formula}

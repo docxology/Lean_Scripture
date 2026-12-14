@@ -34,7 +34,7 @@ The remaining pieces, all delivered below:
 3. **The truth lemma** `truth_lemma`: `Sat (classFrame w0) (canonVal w0) φ w`
    iff `φ ∈ w`, for every class world `w`, by induction on `φ`.  The `ob`,
    `forb`, `en` cases use `class_imp_mem + class_reflects` to turn the
-   neighbourhood witnesses' subset/equality conditions (which hold only on
+   neighborhood witnesses' subset/equality conditions (which hold only on
    the class) into the `univ`-premises of AP1/AP2/AK7 and AP5.
 4. **Completeness** `completeness : Valid φ → Deriv φ`, contrapositive:
    `¬Deriv φ` makes `{¬φ}` consistent (`consistent_neg_iff`), Lindenbaum
@@ -83,7 +83,7 @@ theorem classFrame_upE (w0 : World) (w : ClassWorld w0) (X Z Y : ClassWorld w0 �
   exact ⟨φ, θ, hm, fun v hv => hsub v (hX v hv), hZ⟩
 
 /-- (iii) completeness of `N_O`, transferred to the class.  Two canonical
-`N_O`-neighbourhoods give witnesses `φ`, `φ'` whose extensions are disjoint
+`N_O`-neighborhoods give witnesses `φ`, `φ'` whose extensions are disjoint
 on the class; the class-universal `¬(φ' ∧ φ)` reflects to `univ`-membership,
 (K) turns it into `univ (φ' → ¬φ)`, AP5 aligns the second arguments, AP1
 moves the obligation to `¬φ`, and AP3O refutes the world. -/
@@ -220,7 +220,7 @@ theorem classFrame_LKuFrame (w0 : World) : LKuFrame (classFrame w0) where
 /-- **The truth lemma on the canonical model.**  For every world `w` in the
 `URel`-class of `w0`, satisfaction of `φ` under the canonical valuation
 coincides with membership of `φ` in `w`.  The modal case uses class
-universality of `URel` (`URel_class_universal`), the neighbourhood cases use
+universality of `URel` (`URel_class_universal`), the neighborhood cases use
 `class_imp_mem + class_reflects` to build the `univ`-premises of the axioms. -/
 theorem truth_lemma (w0 : World) (φ : Formula) :
     ∀ w : ClassWorld w0, Sat (classFrame w0) (canonVal w0) φ w ↔ w.val.set φ := by

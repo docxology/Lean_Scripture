@@ -101,7 +101,7 @@ The two commutation principles that the permutative `CutElim k` proof
   too (`tder_strengthening_false`).  Hence the permutative reduction of the
   propositional principal cut cannot be closed as stated, independently of
   rule `4`.  This is exactly why the paper's Thm 1 passes to the variant
-  calculus whose principal formulae are not copied into the premisses (the
+  calculus whose principal formulae are not copied into the premises (the
   Lellmann–Pattinson criteria); the same obstruction is documented in
   `GbMDLCutSynth` and `GbMDLCut`.
 
@@ -122,7 +122,7 @@ obligation principal clash is complete, the rank-step assembly and the reified
 discharge `CutElim k` for `k ≥ 1` are each refuted as stated.  The naive
 permutative `CutElim` cannot be closed in this calculus; consistent with the
 paper's Thm 1, the remaining work has to pass to the variant calculus whose
-principal formulae are not copied into the premisses.
+principal formulae are not copied into the premises.
 
 Layer: **L3**.
 -/

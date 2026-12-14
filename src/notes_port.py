@@ -317,7 +317,7 @@ def summary(inv: dict[str, ModuleInventory], parse_checks: int) -> dict:
     tot = lambda k: sum(getattr(v, k) for v in inv.values())  # noqa: E731
     return {
         "schema": "lean-scripture-notes-port-v1",
-        "source": {"arxiv": "2609.26806", "licence": "CC BY 4.0", "files": "Notes/*.lean"},
+        "source": {"arxiv": "2609.26806", "license": "CC BY 4.0", "files": "Notes/*.lean"},
         "modules": len(inv),
         "theorems_original": tot("theorems_original"),
         "theorems_ported": tot("theorems_ported"),

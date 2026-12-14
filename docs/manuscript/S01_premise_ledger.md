@@ -1,6 +1,6 @@
 # Supplement S01 — Premise registry and axiom ledger {#sec:s01}
 
-The premise registry (`docs/PREMISES.md`) lists every premise a Layer-4 result rests on. A premise of kind **hypothesis** is an explicit argument in the theorem's type. A premise of kind **axiom** is a kernel axiom: it needs a satisfiability witness and appears under `#print axioms`. A former kind, **open-goal**, was a `sorry`; since v0.2.3 the specification allows none, and the eschatological claim is carried as a hypothesis whose logical status the kernel certifies.
+The premise registry (`docs/PREMISES.md`) lists every premise a Layer-4 result rests on. A premise of kind **hypothesis** is an explicit argument in the theorem's type. A premise of kind **axiom** is a kernel axiom: it needs a satisfiability witness and appears under `#print axioms`. The specification admits no `sorry`, so there is no open-goal kind: the eschatological claim is carried as a hypothesis whose logical status the kernel certifies.
 
 | ID | Kind | Lean name | Containment |
 |---|---|---|---|
@@ -12,9 +12,9 @@ The premise registry (`docs/PREMISES.md`) lists every premise a Layer-4 result r
 | P-BIB-CREATION | **axiom** | `fiat_creation` | `exNihilo_satisfiable`: the axiom's type is inhabited |
 | P-BIB-ESCHATON | hypothesis | `Promise.witnessed` | `promise_not_forced` (not derivable) · `promise_consistent` (satisfiable) |
 | P-TRIN-HOMOOUSIOS | hypothesis | `Consubstantial` | built-in `Quot.sound` only |
-| P-TRIN-FILIOQUE | hypothesis | `origin` (Boolean parameter) | both values modelled |
+| P-TRIN-FILIOQUE | hypothesis | `origin` (Boolean parameter) | both values modeled |
 | P-MIM-PREF | hypothesis | ranking `M` | explicit three-world model |
-| P-FIQH-MADHHAB | hypothesis | `ptrans` parameter | both values modelled |
+| P-FIQH-MADHHAB | hypothesis | `ptrans` parameter | both values modeled |
 | P-FIQH-NABIDH | hypothesis | `wineCases` | `underdetermined_with_two_cases` |
 | P-ISNAD-MINAGE | hypothesis | `linkVerdict` parameter | parameter |
 | P-ISNAD-TAWATUR | hypothesis | `grade` threshold | parameter |

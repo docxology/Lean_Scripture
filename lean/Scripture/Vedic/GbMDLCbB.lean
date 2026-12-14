@@ -607,7 +607,7 @@ commutation cuts the left premise `L : Γ₁ ⊢ a :: b :: Δ₁` against the `�
 premise, the re-fired `→R` has explicit tail `(b :: Δ₁) ++ S₀`.  Every component
 containing `b` is therefore violated by the reduct, whatever the inner reduct
 `U` is.  This is `GbMDLNestedCut.permuteR_sImpR_nested_leak` with the component
-list made explicit: the leak is not an artefact of the witness `sub b`, it
+list made explicit: the leak is not an artifact of the witness `sub b`, it
 affects *every* component list that the trace certificate forces to contain `b`. -/
 theorem permuteR_sImpR_tail_leak {Γ₁ Δ₁ Γ₂ Δ₂ S₀ : List Formula} {x y b : Formula}
     (hm : Formula.imp x y ∈ Δ₂) (hsubS : ∀ z ∈ S₀, z ∈ Δ₂)

@@ -5,7 +5,7 @@ import Scripture.Vedic.BMDL
 
 Ciabattoni, Freschi, Genco & Lellmann (TABLEAUX 2015; arXiv 1705.03211, Fig. 1)
 give a sequent calculus **GbMDL** for bMDL.  Over the G3 propositional rules
-(principal formulas kept in the premisses, atomic initial sequents, `⊥L`) it adds,
+(principal formulas kept in the premises, atomic initial sequents, `⊥L`) it adds,
 with `Γ^□` the boxed formulas of `Γ`:
 
 * `4`:   from `Γ^□ ⇒ φ` infer `Γ ⇒ □φ, Δ`;
@@ -23,7 +23,7 @@ Sequents are lists read as sets: every rule asks only that its principal formula
 * `completeness` — every sequent valid in all finite m-models is derivable
   **without cut**.  The countermodel is built from the saturated, cut-free
   underivable sequents over the subformula closure (`cFrame`, `truth`); the
-  neighbourhood function records, for each `O(φ/ψ)` on the left, the sets that
+  neighborhood function records, for each `O(φ/ψ)` on the left, the sets that
   agree with `φ` and `ψ` wherever those are decided, and conditions 3–5 of an
   m-frame follow from the non-applicability of `Mon`, `D₁` and `D₂`;
 * `cut_admissible` — hence `Cut` is admissible (semantically, not by a syntactic
@@ -519,7 +519,7 @@ def d2C (D : List Formula → List Formula → Bool) (Γ : List Formula) : Formu
   | .ob φ ψ, .ob θ χ => D (φ :: θ :: boxes Γ) [] && D (ψ :: boxes Γ) [χ] && D (χ :: boxes Γ) [ψ]
   | _, _ => false
 
-/-- Some rule has `Γ ⇒ Δ` as conclusion and all its premisses accepted by `D`. -/
+/-- Some rule has `Γ ⇒ Δ` as conclusion and all its premises accepted by `D`. -/
 def rulesOK (D : List Formula → List Formula → Bool) (Γ Δ : List Formula) : Bool :=
   Γ.any (axC Δ) || decide (Formula.bot ∈ Γ) || Γ.any (impLC D Γ Δ) || Δ.any (impRC D Γ Δ) ||
   Δ.any (fourC D Γ) || Γ.any (tC D Γ Δ) || Γ.any (fun x => Δ.any (monC D Γ x)) ||
@@ -569,7 +569,7 @@ theorem d2C_spec (h : d2C D Γ x y = true) :
 
 end Specs
 
-/-- Whatever `rulesOK` accepts on top of derivable premisses is derivable. -/
+/-- Whatever `rulesOK` accepts on top of derivable premises is derivable. -/
 theorem rulesOK_sound {D : List Formula → List Formula → Bool}
     (hD : ∀ G E, D G E = true → GDeriv G E) {Γ Δ : List Formula} (h : rulesOK D Γ Δ = true) :
     GDeriv Γ Δ := by
@@ -595,7 +595,7 @@ theorem rulesOK_sound {D : List Formula → List Formula → Bool}
     exact .d2 hx hy (hD _ _ h1) (hD _ _ h2) (hD _ _ h3)
 
 /-- One saturation round: keep what `D` accepts and add every conclusion whose
-premisses `D` accepts (premisses are looked up in canonical form). -/
+premises `D` accepts (premises are looked up in canonical form). -/
 def step (U : List Formula) (D : List Formula → List Formula → Bool) (Γ Δ : List Formula) : Bool :=
   D Γ Δ || rulesOK (fun G E => D (canon U G) (canon U E)) Γ Δ
 

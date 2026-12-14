@@ -888,7 +888,7 @@ theorem satClSStep_all_iff_residualCut :
 
 /-! ## 4. The step is a rank normal form, not a commutation -/
 
-/-- **The rank-normal-form characterisation.**  The step for all ranks holds
+/-- **The rank-normal-form characterization.**  The step for all ranks holds
 exactly when every sequent with a `SatClS S` derivation has one of cut rank zero
 carrying the pair.  The forward direction iterates the step down to rank zero;
 the backward direction uses the rank-zero witness at every target.  This shows

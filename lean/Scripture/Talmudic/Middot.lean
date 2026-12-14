@@ -12,7 +12,7 @@ theorem rather than a gloss.
   scales with severity; with *dayyo* it is capped at the source penalty.
   `dayyo_exact`: for any stricter case the capped inference returns *exactly*
   the source penalty; `no_dayyo_exceeds`: the uncapped one can exceed it.  The
-  Miriam case (Num 12:14, as analysed in the Talmud) is the instance: a father's
+  Miriam case (Num 12:14, as analyzed in the Talmud) is the instance: a father's
   rebuke carries seven days' shame, so the uncapped inference from the weightier
   divine rebuke gives fourteen, and *dayyo* restores seven (`miriam_uncapped`,
   `miriam_dayyo`).
@@ -21,7 +21,7 @@ theorem rather than a gloss.
   congruence for it (`transfer_congr`).  Across distinct terms the relation is not
   transitive (`sharesSome_not_transitive`): two links through different words do
   not compose into one.
-* **Binyan av** (a paradigm generalised).  A law stated for a paradigm extends to
+* **Binyan av** (a paradigm generalized).  A law stated for a paradigm extends to
   every case that has the paradigm's relevant features.  The extension is
   conservative (`binyan_extends`), antitone in the set of relevant features
   (`binyan_antitone`), and empty when the paradigm itself lacks the law
@@ -34,7 +34,7 @@ theorem rather than a gloss.
   excludes the wild animal (`lev_1_2`), while Exod 22:9 in Hebrew numbering ("a
   donkey or an ox or a sheep — or any animal") includes it (`exod_22_9`).
 
-Not modelled: the other eight rules (among them *klal she-hu tzarikh li-ferat*,
+Not modeled: the other eight rules (among them *klal she-hu tzarikh li-ferat*,
 *davar ha-lamed me-inyano*, and the rule for two contradicting verses), the
 restriction that a *gezerah shavah* must be received from one's teacher, and the
 Talmudic debates over which severities count as "weightier".
@@ -80,7 +80,7 @@ theorem no_dayyo_exceeds : ∃ lo hi p, kvh false lo hi p > p :=
   ⟨1, 2, 7, by decide⟩
 
 /-- Num 12:14: a father's rebuke would bring seven days' shame; the divine rebuke
-is weightier (modelled as twice the severity), so the uncapped inference gives
+is weightier (modeled as twice the severity), so the uncapped inference gives
 fourteen days. -/
 theorem miriam_uncapped : kvh false 1 2 7 = 14 := by decide
 
