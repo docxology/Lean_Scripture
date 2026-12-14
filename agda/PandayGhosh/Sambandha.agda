@@ -52,7 +52,7 @@ sambandha-forces-type-path : {A B : Type} {W : Witness A B} {a : A} {b : B}
                            → SambandhaPG A B W a b → A ≡ B
 sambandha-forces-type-path = fst
 
--- The same relation between categorised objects.
+-- The same relation between categorized objects.
 SambandhaTagged : (X Y : Padartha) → Witness (snd X) (snd Y) → snd X → snd Y → Type₁
 SambandhaTagged X Y W a b = (X ≡ Y) × Sambandha (snd X) (snd Y) W a b
 
@@ -62,12 +62,12 @@ no-cross-category-sambandha :
 no-cross-category-sambandha (p , _) = dravya≢guna (sym (categorial-soundness p))
 
 -- Without the type-path component, a quality inheres in a substance.
-data Colour : Type where blue : Colour
+data Color : Type where blue : Color
 data Pot : Type where pot : Pot
 
-inheres : Witness Colour Pot
+inheres : Witness Color Pot
 inheres samavaya blue pot = Unit
 inheres _        _    _   = ⊥
 
-inherence-across-categories : Sambandha Colour Pot inheres blue pot
+inherence-across-categories : Sambandha Color Pot inheres blue pot
 inherence-across-categories = samavaya , tt

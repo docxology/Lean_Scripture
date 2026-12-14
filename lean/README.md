@@ -20,4 +20,4 @@ lake env lean Reports/Stats.lean                       # per-declaration statist
 lake env lean Reports/Export.lean                      # domain data computed by the formal definitions
 ```
 
-The only expected warning is `declaration uses 'sorry'` for `revelation_22_20`, the registered open goal.
+`lake build` is expected to finish with no warnings. The gate admits no `sorry` anywhere in the library.

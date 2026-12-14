@@ -20,7 +20,7 @@ translation as distributed in the Sefaria public export
   (*ʿim*, later *agav*) guaranteed property by money, deed or possession, and
   in a joined claim the movables bind (*zoqeqin*) the land for an oath.
 
-**Modelling choices** (each visible in a definition, none hidden):
+**Modeling choices** (each visible in a definition, none hidden):
 
 * The model encodes only what the mishnah *lists*.  Where it is silent a mode is
   not effective.  For the Sages in 1:4 the Hebrew names only *meshikhah*; the

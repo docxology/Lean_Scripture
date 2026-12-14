@@ -30,7 +30,7 @@ observation.
   stride-11 family reproduces a moved pattern (`movedOne_not_stride11`,
   `movedTwo_not_stride11`): the family strictly contains the certified one, and
   the moved variants share its civil epoch (`movedOne_epoch`, `movedTwo_epoch`).
-* Observation is modelled *structurally*: an observation is a decision on the
+* Observation is modeled *structurally*: an observation is a decision on the
   evening following a day number, and the observed month start is the first
   declared sighting in a band of `k` days on either side of the tabular start
   (clamped at the epoch), or the band's last evening if none is declared
@@ -43,7 +43,7 @@ observation.
 
 **What is deliberately structural.**
 
-No astronomy is modelled and no sighting criterion is claimed: the visibility
+No astronomy is modeled and no sighting criterion is claimed: the visibility
 decision is an uninterpreted parameter, and the band is a bounded-offset
 relation, not a predicted sighting.  The moved variants are structural members
 of the 30-year family; historical attestation of a particular moved pattern
@@ -245,7 +245,7 @@ theorem searchFrom_none (lo n : Nat) : searchFrom (fun _ => false) lo n = lo + n
 /-- The observed month start: the first declared sighting in the band
 `[tab - k, tab + k]` (clamped at the epoch), or the band's last evening if the
 band closes with no sighting.  The decision `vis` is a parameter; no criterion
-for it is modelled. -/
+for it is modeled. -/
 def observedStart (vis : Nat → Bool) (tab k : Nat) : Nat :=
   searchFrom vis (tab - k) (tab + k - (tab - k))
 

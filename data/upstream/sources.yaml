@@ -5,11 +5,11 @@
 # environment on 2026-12-01; Tanzil text is taken from a pinned GitHub mirror, and
 # GRETIL from the sanskrit-texts/gretil-corpus GitHub mirror of its TEI files.
 # The Kanseki Repository (kanripo) GitHub texts were considered as a CText substitute
-# but carry no licence statement in any repository, so they are not sharded; the
+# but carry no license statement in any repository, so they are not sharded; the
 # Lunyu comes from chinese-poetry/chinese-poetry (MIT) instead.
 # Considered and not sharded in the third round: the GRETIL Bhagavad Gita (the mirror
 # holds it only interleaved with commentary), and Zoroastrian, Coptic and Ge'ez
-# sources (no GitHub source with a verifiable licence was found).
+# sources (no GitHub source with a verifiable license was found).
 schema: lean-scripture-sources-v1
 shards:
   - name: oshb
@@ -52,7 +52,7 @@ shards:
     repo: sanskrit-texts/gretil-corpus
     commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
     files: "1_sanskr/sa_Rgveda-edAufrecht.xml"
-    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file); provided to GRETIL by Detlef Eichler"
+    license: "CC BY-NC-SA 4.0 (TEI header license of the GRETIL file); provided to GRETIL by Detlef Eichler"
   - name: mishnah_kiddushin
     title: Mishnah Kiddushin (Torat Emet 357, via Sefaria export)
     tradition: talmudic/mishnah
@@ -130,21 +130,21 @@ shards:
     repo: sanskrit-texts/gretil-corpus
     commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
     files: "1_sanskr/sa_nAgArjuna-mUlamadhyamakakArikA.xml"
-    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file)"
+    license: "CC BY-NC-SA 4.0 (TEI header license of the GRETIL file)"
   - name: yogasutra
     title: Patanjali, Yogasutra (GRETIL TEI)
     tradition: darsana/yoga
     repo: sanskrit-texts/gretil-corpus
     commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
     files: "1_sanskr/sa_pataJjali-yogasUtra.xml"
-    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file)"
+    license: "CC BY-NC-SA 4.0 (TEI header license of the GRETIL file)"
   - name: katha_upanishad
     title: Katha Upanisad (GRETIL TEI)
     tradition: vedic/upanisad
     repo: sanskrit-texts/gretil-corpus
     commit: 5c83e6e11523895dc4a4e58dacbbe7d8511bb478
     files: "1_sanskr/sa_kathopaniSad.xml"
-    license: "CC BY-NC-SA 4.0 (TEI header licence of the GRETIL file)"
+    license: "CC BY-NC-SA 4.0 (TEI header license of the GRETIL file)"
   - name: book_of_mormon
     title: The Book of Mormon (bcbooks/scriptures-json, bom-4)
     tradition: restoration/bookOfMormon

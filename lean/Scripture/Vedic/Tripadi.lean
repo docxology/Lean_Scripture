@@ -36,10 +36,10 @@ Main results:
 * `svarita_inert` — without an udātta, 8.4.66 does nothing;
 * the regression derivations below, each with its sūtra trace, checked by `decide`.
 
-**What is not modelled here.** Only the sūtras above.  This pipeline is kept fixed so
+**What is not modeled here.** Only the sūtras above.  This pipeline is kept fixed so
 that its traces stay stable; `Scripture.Vedic.Tripadi2` extends it with 8.2.30, 8.2.39,
 8.3.23, 8.3.35–37, 8.4.3, 8.4.42–43, 8.4.45, 8.4.55–56 and 8.4.63 (optional rules as
-sets of derived forms).  Not modelled in either module: 8.4.4 ff. (the lexical cases
+sets of derived forms).  Not modeled in either module: 8.4.4 ff. (the lexical cases
 of ṇatva), the *pracaya* (ekaśruti) of 1.2.39, and accent placement itself (which
 syllable is udātta is input data, as is the unaccentedness of a main-clause verb, 8.1.28).
 Each contact rule makes one left-to-right pass.  Inputs are IAST strings: a
@@ -233,7 +233,7 @@ def stutva : List Ph → List Ph := contactAux Ph.isStu (fun _ _ => false) murdh
 
 /-! ## Rule-ordered pipeline with trace -/
 
-/-- The modelled tripādī rules in sūtra order. -/
+/-- The modeled tripādī rules in sūtra order. -/
 def rules : List (String × (List Ph → List Ph)) :=
   [("8.3.34", visarga8334), ("8.4.1-2", natva), ("8.4.40", scutva), ("8.4.41", stutva)]
 
@@ -420,7 +420,7 @@ following `ī` of the unaccented verb svarita, `ḷe` anudātta. -/
 theorem agnim_ile : accentSentence [(2, some 1), (2, none)] =
     [.anudatta, .udatta, .svarita, .anudatta] := by decide
 
-/-- The modelled sūtras, in order of application. -/
+/-- The modeled sūtras, in order of application. -/
 def sutras : List String :=
   ["6.1.158", "8.3.34", "8.4.1", "8.4.2", "8.4.37", "8.4.40", "8.4.41", "8.4.44", "8.4.66"]
 

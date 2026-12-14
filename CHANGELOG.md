@@ -4,6 +4,45 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] — 2026-12-13
+
+The first public release, archived on Zenodo with a DOI.
+
+### Added
+
+- Zenodo archiving: the concept DOI 10.5281/zenodo.25168404 covers every release, and
+  this release is 10.5281/zenodo.25168405. `docs/manuscript/config.yaml` carries both
+  (`publication.doi`, `version_doi`, `version_record`), so the paper's cover prints the
+  concept DOI; `CITATION.cff` carries them as identifiers.
+- `src/doc_facts.py` and `scripts/doc_facts.py`: generated fact blocks in `README.md`,
+  `docs/README.md`, `docs/FINDINGS.md` and `docs/HANDOFF.md`, rendered from the
+  manuscript's variables plus per-tradition module and theorem counts, with `--check` in
+  CI and a failing control in the tests.
+- A `release` section in `manuscript_vars.yaml` (version, repository, DOIs), used by the
+  paper's new *Availability* section.
+- `NOTICE.md`: an index of the third-party terms recorded beside each dataset.
+- CI checks the documentation facts, the release statistics (with full tag history) and
+  the source manifest.
+
+### Changed
+
+- `README.md` rewritten for a public audience: badges, citation, BibTeX, mixed-license
+  terms and related links; every count is generated.
+- `docs/FINDINGS.md`, `docs/HANDOFF.md` and `TODO.md` rewritten as present-state documents.
+- `release_stats.py` measures every release tag reachable from `HEAD` except a tag on
+  `HEAD` itself, so it covers minor versions and stays valid once a release is tagged.
+- American spelling throughout the repository's own text, comments and generated data
+  (vendored upstream files are unchanged); the Agda bridge's `Colour` type is now `Color`.
+- The paper states the no-`sorry` rule in the present tense.
+
+### Fixed
+
+- All 28 Lean warnings: deprecated `if_pos`/`if_neg`/`dif_pos`/`dif_neg` replaced by
+  their `ite_eq_*`/`dite_eq_*` successors, unused hypotheses renamed `_`, unused `simp`
+  arguments removed. `lake build` now finishes with no warnings.
+- Stale counts and the retired open goal in `AGENTS.md`, `docs/AGENTS.md`,
+  `docs/README.md`, `docs/PREMISES.md` and `lean/README.md`.
+
 ## [0.2.35] — 2026-12-12
 
 ### Added
@@ -480,7 +519,7 @@ All notable changes to this project are documented here. The format follows
   `GbMDLInnermost`'s endgame into the reduction (`cutDeletion_of_delCut`),
   and the endforms compose on the residual
   (`gderiv_cut_elimination_of_residualCut`); the unconditional endgame is the
-  semantic route, labelled as such (`gderiv_cut_elimination_semantic`).
+  semantic route, labeled as such (`gderiv_cut_elimination_semantic`).
 - `Scripture.Vedic.GbMDLCutStripe` (Layer 3, 19 declarations): the weight-nine
   stripe is empty — every cut of weight at most nine is settled
   (`settled_of_weight_le_nine`), the residual floor moves to ten
@@ -862,8 +901,8 @@ loop, and the counterexample census figure.
 ### Changed
 
 - The roadmap's blocked items resolved to terminal states (the owner
-  delegated the licence and scope calls): Kanseki closed as out of scope
-  (no licence stated anywhere; coverage carried by the licensed Chinese
+  delegated the license and scope calls): Kanseki closed as out of scope
+  (no license stated anywhere; coverage carried by the licensed Chinese
   shards), the observed-calendar visibility model closed as out of scope
   (no certifying observational data; the structural band is mechanized),
   the Pāṇini remainder closed pending licensed accented sources, and the
@@ -1061,7 +1100,7 @@ kernel gates, one registered axiom and one tracked sorry; 23 pinned corpora.
   Completeness is reduced to the single `inter` condition
   (`completeness_of_inter`): its standard proof needs the `dia`-witness
   `∃ u, u(φ∧ψ)`, which the condition's own `∃ v, X v ∧ Y v` hypothesis does not
-  determine for the canonical ∃⊆-neighbourhood definition. The vendored JLLI
+  determine for the canonical ∃⊆-neighborhood definition. The vendored JLLI
   paper (`data/upstream/jlli2023/`, CC BY 4.0) confirms the definitions but does
   not give the `inter` proof, so the gap stays documented open rather than closed
   by assumption.
@@ -1163,5 +1202,5 @@ from the verified `main` state.
 
 ## [0.1.0] — initial packaging (never tagged)
 
-Initial five-layer Lean 4 formalisation: corpus shards, statistics, figures and
+Initial five-layer Lean 4 formalization: corpus shards, statistics, figures and
 the manuscript pipeline. Never tagged or published; superseded by `0.2.0`.

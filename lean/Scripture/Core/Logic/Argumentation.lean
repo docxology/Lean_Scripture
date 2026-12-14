@@ -79,7 +79,7 @@ theorem stableB_complete {att : AF n} {S : Ext n} (h : Stable att S) : stableB a
 def RankCert (att : AF n) (rank : Fin n → Nat) : Prop :=
   ∀ a b, att a b = true → rank a < rank b
 
-/-- Fuelled grounded labelling: IN iff no attacker is IN. -/
+/-- Fuelled grounded labeling: IN iff no attacker is IN. -/
 def labFuel (att : AF n) : Nat → Fin n → Bool
   | 0, _ => true
   | k + 1, b => (List.finRange n).all fun a => !(att a b) || !(labFuel att k a)
@@ -98,7 +98,7 @@ theorem labFuel_eq (att : AF n) (rank : Fin n → Nat) (hr : RankCert att rank) 
     · have := hr a b hab
       rw [labFuel_eq att rank hr k j a (by omega) (by omega)]
 
-/-- The canonical labelling. -/
+/-- The canonical labeling. -/
 def lab (att : AF n) (rank : Fin n → Nat) (b : Fin n) : Bool := labFuel att (rank b + 1) b
 
 theorem lab_spec (att : AF n) (rank : Fin n → Nat) (hr : RankCert att rank) (b : Fin n) :
@@ -122,7 +122,7 @@ theorem lab_spec (att : AF n) (rank : Fin n → Nat) (hr : RankCert att rank) (b
       rw [labFuel_eq att rank hr (rank a + 1) (rank b) a (by omega) (by omega)] at h'
       exact Or.inr h'
 
-/-- **Existence.** The canonical labelling is a stable extension. -/
+/-- **Existence.** The canonical labeling is a stable extension. -/
 theorem lab_stable (att : AF n) (rank : Fin n → Nat) (hr : RankCert att rank) :
     Stable att (lab att rank) := by
   refine ⟨fun a b ha hb => ?_, fun b hb => ?_⟩
@@ -136,7 +136,7 @@ theorem lab_stable (att : AF n) (rank : Fin n → Nat) (hr : RankCert att rank) 
     obtain ⟨a, hab, ha⟩ := this
     exact ⟨a, by simpa using ha, hab⟩
 
-/-- **Uniqueness.** Every stable extension coincides with the canonical labelling. -/
+/-- **Uniqueness.** Every stable extension coincides with the canonical labeling. -/
 theorem stable_unique (att : AF n) (rank : Fin n → Nat) (hr : RankCert att rank)
     (S : Ext n) (hS : Stable att S) : S = lab att rank := by
   funext b

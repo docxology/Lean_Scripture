@@ -1,4 +1,4 @@
-"""Tradition depth check (HANDOFF.md §9): every pinned shard's locus depth
+"""Tradition depth check: every pinned shard's locus depth
 equals ``Tradition.unitDepth`` from ``lean/Scripture/Core/Corpus/Tradition.lean``.
 
 Source of truth
@@ -8,7 +8,7 @@ The expected depth is *parsed* from the Lean definition itself — the
 first-match-wins semantics exactly like Lean's equation compiler.  This is
 the cleanest deterministic source of truth available without a build:
 
-- the value lives only in the Lean source; no committed artefact (stats,
+- the value lives only in the Lean source; no committed artifact (stats,
   lock files) carries it, and ``.olean``/``.ilean`` would require a ``lake``
   build whose internal format is not a stable interface;
 - nothing is hard-coded here, so the test stays tied to the definition: if

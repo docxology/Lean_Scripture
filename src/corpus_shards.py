@@ -4,7 +4,7 @@ Each shard is one upstream text tradition, parsed from files fetched at a pinned
 commit (or, for object storage, pinned by SHA-256), normalized exactly as the
 sample corpus is, and packed into its own ``SCRB`` blob:
 
-| shard | upstream | licence |
+| shard | upstream | license |
 |---|---|---|
 | ``oshb`` | openscriptures/morphhb (WLC + OSHB morphology) | WLC public domain; OSHB CC BY 4.0 |
 | ``sblgnt`` | LogosBible/SBLGNT (text) | CC BY 4.0 |
@@ -15,7 +15,7 @@ sample corpus is, and packed into its own ``SCRB`` blob:
 | ``mishnah_kiddushin`` | Sefaria export bucket (Torat Emet 357) | as published by Sefaria |
 | ``lunyu`` | chinese-poetry/chinese-poetry (论语) | MIT |
 
-The Tanzil licence forbids changing the text, so the Qur'an shard is stored
+The Tanzil license forbids changing the text, so the Qur'an shard is stored
 verbatim; ``build_shard`` records whether NFC normalization would have altered
 any verse (it reports the count, and for verbatim shards never applies it).
 

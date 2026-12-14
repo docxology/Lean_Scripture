@@ -129,7 +129,7 @@ So `SatCl` is a genuine strengthening, and `SatClStep` cannot be derived from
 * `satClStep_of_satStep` — the original link implies the corrected step, so the
   correction loses nothing (`sder_liftTrue_satCl` is the lift's saturation);
   conversely `satClStep_iff_cutfree` is the `SatCl` analogue of the global
-  characterisation, and `satClStep_semantic` shows the corrected step is
+  characterization, and `satClStep_semantic` shows the corrected step is
   consistent (semantically, via `satStep_semantic`'s route), with
   `gderiv_of_satCl` its unconditional corollary.
 * `satStep_syntactic` — `SatStep` for all ranks is *equivalent* to syntactic cut
@@ -160,7 +160,7 @@ So `SatCl` is a genuine strengthening, and `SatClStep` cannot be derived from
 
 Axiom profile: every declaration uses only a subset of
 `[propext, Classical.choice, Quot.sound]`; explicitly, everything except the two
-labelled semantic lemmas `satClStep_semantic` and `gderiv_of_satCl` (which go
+labeled semantic lemmas `satClStep_semantic` and `gderiv_of_satCl` (which go
 through `cut_admissible`) uses only `[propext, Quot.sound]`, so in particular
 `satStep_syntactic`, `satStep_zero_iff`, `gderiv_of_satClStep`,
 `satClStep_of_satStep`, `satClStep_iff_cutfree` and every §5 clash theorem are
@@ -895,7 +895,7 @@ theorem nested_cut_obligation {Γ Δ : List Formula} {b : Formula}
       (∀ c ∈ sub b, NoCopy c U ∧ NoCopy c V) ∧ SatCl U ∧ SatCl V :=
   satCl_cut hc U V
 
-/-! ## 7. The corrected chain and the characterisation of `SatStep` -/
+/-! ## 7. The corrected chain and the characterization of `SatStep` -/
 
 /-- The corrected preservation step: the rank step preserves the
 subformula-closure invariant.  §5 proves every retained-cut and every
@@ -966,7 +966,7 @@ theorem satClStep_of_satStep (H : ∀ k, SatStep k) : ∀ k, SatClStep k := by
   obtain ⟨u⟩ := (sder_false_iff (Γ := Γ) (Δ := Δ)).mp hg
   exact ⟨SDer.liftTrue u, by rw [sder_liftTrue_scrk]; omega, sder_liftTrue_satCl u⟩
 
-/-- **The syntactic `SatStep` link, characterised exactly.**  `SatStep` for all
+/-- **The syntactic `SatStep` link, characterized exactly.**  `SatStep` for all
 ranks is *equivalent* to syntactic cut elimination for saturated `SDer`
 derivations.  The forward direction iterates the step down to rank zero and
 reads off a cut-free variant derivation; the backward direction takes the

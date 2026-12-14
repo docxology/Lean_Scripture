@@ -4,7 +4,7 @@
 # data/domain_facts.yaml. Badges name the certification type.
 - title: "Six of a published treatment's fifteen theorems fail as stated"
   badge: counterexample
-  claim: "The Cubical Agda port of Panday-Ghosh gives each a counterexample and a corrected version - a finding about the statements, not the programme."
+  claim: "The Cubical Agda port of Panday-Ghosh gives each a counterexample and a corrected version - a finding about the statements, not the program."
   pointer: "agda/PandayGhosh"
 - title: "Godel's original ontological axioms are inconsistent"
   badge: kernel-checked

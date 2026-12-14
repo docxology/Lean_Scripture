@@ -24,7 +24,7 @@ Proved for every `n` (not by enumeration):
 * `rowNo_nasta`, `rowNo_uddista` — the traditional 1-based row numbering, as an
   interface over `uddiṣṭa`: mutual inverse with *naṣṭa* under the text's numbering.
 
-Not modelled: the names of the eight *gaṇa*s and the procedures *saṅkhyā* and
+Not modeled: the names of the eight *gaṇa*s and the procedures *saṅkhyā* and
 *adhvan*, which would require the corresponding passages of the *Chandaḥśāstra*
 to be read against a critical edition before being encoded.
 

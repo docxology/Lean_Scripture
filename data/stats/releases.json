@@ -111,6 +111,158 @@
    "tag": "v0.2.16",
    "tests": 203,
    "theorems": 1877
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 39,
+   "modules": 126,
+   "tag": "v0.2.17",
+   "tests": 203,
+   "theorems": 2034
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 39,
+   "modules": 128,
+   "tag": "v0.2.18",
+   "tests": 203,
+   "theorems": 2101
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 39,
+   "modules": 130,
+   "tag": "v0.2.19",
+   "tests": 203,
+   "theorems": 2178
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 40,
+   "modules": 133,
+   "tag": "v0.2.20",
+   "tests": 203,
+   "theorems": 2317
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 135,
+   "tag": "v0.2.21",
+   "tests": 203,
+   "theorems": 2369
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 137,
+   "tag": "v0.2.22",
+   "tests": 203,
+   "theorems": 2417
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 139,
+   "tag": "v0.2.23",
+   "tests": 203,
+   "theorems": 2490
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 142,
+   "tag": "v0.2.24",
+   "tests": 203,
+   "theorems": 2609
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 145,
+   "tag": "v0.2.25",
+   "tests": 203,
+   "theorems": 2685
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 148,
+   "tag": "v0.2.26",
+   "tests": 203,
+   "theorems": 2790
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 151,
+   "tag": "v0.2.27",
+   "tests": 203,
+   "theorems": 2923
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 154,
+   "tag": "v0.2.28",
+   "tests": 203,
+   "theorems": 3027
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 157,
+   "tag": "v0.2.29",
+   "tests": 203,
+   "theorems": 3185
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 160,
+   "tag": "v0.2.30",
+   "tests": 203,
+   "theorems": 3308
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 163,
+   "tag": "v0.2.31",
+   "tests": 203,
+   "theorems": 3451
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 166,
+   "tag": "v0.2.32",
+   "tests": 203,
+   "theorems": 3591
+  },
+  {
+   "date": "2026-12-11",
+   "figures": 41,
+   "modules": 169,
+   "tag": "v0.2.33",
+   "tests": 203,
+   "theorems": 3759
+  },
+  {
+   "date": "2026-12-12",
+   "figures": 41,
+   "modules": 172,
+   "tag": "v0.2.34",
+   "tests": 203,
+   "theorems": 3941
+  },
+  {
+   "date": "2026-12-12",
+   "figures": 41,
+   "modules": 175,
+   "tag": "v0.2.35",
+   "tests": 203,
+   "theorems": 4091
   }
  ],
  "schema": 1

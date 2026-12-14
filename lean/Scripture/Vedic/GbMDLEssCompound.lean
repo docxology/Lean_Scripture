@@ -126,7 +126,7 @@ in the shapes the routes do not reach.
    (`UsesBelow`) or the row's `a` is in neither `c :: Δ` nor an exposed `→L`
    root, `§2b`'s re-firing does not apply (`a` is not a principal of the outer
    commit), and no construction of the fold is available; the deep-use residual
-   of `GbMDLDeepUseFold`/`GbMDLDeepBranch` is the neighbouring open obligation.
+   of `GbMDLDeepUseFold`/`GbMDLDeepBranch` is the neighboring open obligation.
 3. **No uninhabitability.**  The essential compound shape with no fresh
    principal is inhabited in both root shapes with the fold true, so the
    compound stripe cannot be closed by excluding the shape; a closure must go

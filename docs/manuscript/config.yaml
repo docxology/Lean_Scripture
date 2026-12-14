@@ -1,11 +1,11 @@
 # Lean_Scripture manuscript configuration (docxology/template conventions).
-# Sections are ordered 00–08, then supplements S01–S02, then 99_references.md.
+# Sections are ordered 00–09, then supplements S01–S02, then 99_references.md.
 # The Template pipeline resolves this directory through `manuscript_dir`
 # (docs/manuscript/ is supported natively by resolve_source_manuscript_dir).
 paper:
   title: "Lean Scripture"
   subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
-  version: "0.2.35"
+  version: "0.3.0"
   date: ""
   cover:
     image: "output/figures/cover.png"
@@ -23,9 +23,12 @@ authors:
     corresponding: true
 
 publication:
-  release_status: "unreleased"
-  intended_version: "0.2.20"
-  doi: ""
+  release_status: "published"
+  intended_version: "0.3.0"
+  last_published_version: "0.3.0"
+  doi: "10.5281/zenodo.25168404"  # concept DOI: every archived release; the cover prints it
+  version_doi: "10.5281/zenodo.25168405"
+  version_record: "https://zenodo.org/records/25168405"
   github_repository: "docxology/Lean_Scripture"
   repository_url: "https://github.com/docxology/Lean_Scripture"
   repository_label: "docxology/Lean_Scripture"

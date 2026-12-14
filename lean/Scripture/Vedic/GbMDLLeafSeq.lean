@@ -13,7 +13,7 @@ side, leaving open whether a non-minimal tail settles — the member whose left
 explicit tail is the self-exposing `[p, p → q]` was explicitly not decided.
 
 This module supplies the missing leaf theory and closes the split on the
-atom-only fragment.  Its organising object is the **explicit-tail alphabet** of a
+atom-only fragment.  Its organizing object is the **explicit-tail alphabet** of a
 `HardShape` cut node: `NoCopy a (SDer.sCut rfl u v)` holds exactly when `a`
 occurs in no explicit tail of either premise, and a settlement must avoid
 everything the cut node itself avoids.  So a reconstruction may only draw its
@@ -45,7 +45,7 @@ obligations, so:
 
 * **necessary**: `settled_cutfree_avoids` — a settled cut node has a cut-free
   same-conclusion derivation obeying `AvoidsOf` (via the alphabet-general
-  induction `exists_cutfree_avoids_of_settled`, which generalises
+  induction `exists_cutfree_avoids_of_settled`, which generalizes
   `exists_cutfree_avoidAllBut_of_settled`);
 * **sufficient**: `settled_of_cutfree_avoids` — a lighter cut-free such
   derivation settles the node (`settled_of_reduct` in the alphabet idiom).
@@ -363,7 +363,7 @@ cut node, `NoCopy a (sCut u v)` unfolds to "`a` occurs in no explicit tail of
 either premise".  A `RelocStep` transports every `NoCopyAll` obligation of the cut
 node to its target, so a settled cut node has *some* cut-free same-conclusion
 derivation all of whose explicit tails are drawn from the cut node's own tails.
-This section proves the necessary half (generalising
+This section proves the necessary half (generalizing
 `exists_cutfree_avoidAllBut_of_settled` from a single avoided formula to an
 arbitrary alphabet predicate) and repackages the sufficient half
 (`settled_of_reduct`) in the same idiom. -/

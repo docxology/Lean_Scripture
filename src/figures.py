@@ -14,7 +14,7 @@ One visual system runs through every figure:
 * axiom strength is *ordinal* (no axioms → ``Classical.choice``) and uses one blue
   ramp, light to dark; the two non-foundational profiles (a registered premise,
   the tracked ``sorry``) take the orange and red accents;
-* direct labels carry identity wherever a mark is large enough, so colour never
+* direct labels carry identity wherever a mark is large enough, so color never
   carries meaning alone (the light categorical slots sit below 3:1 on white).
 
 Scripts that matplotlib cannot shape (Hebrew, Arabic, Devanagari, CJK) are set
@@ -74,7 +74,7 @@ def _fallback_families() -> list[str]:
     """Families tried per glyph when DejaVu Sans lacks a character (Gurmukhi digits, etc.).
 
     Only families actually installed are listed, so environments without them keep the
-    single-family behaviour instead of emitting findfont warnings.
+    single-family behavior instead of emitting findfont warnings.
     """
     have = {f.name for f in _fm.fontManager.ttflist}
     preferred = ("Gurmukhi MN", "Gurmukhi Sangam MN", "Arial Unicode MS",
@@ -366,7 +366,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     ax.text(0.05, H - 0.29, f"{thm_n:,} theorems · {m['lean']['registered_modules']} modules · "
             f"{m['gates']['declarations_audited']:,} declarations kernel-audited", fontsize=11.2,
             color=INK, fontweight="bold", va="center")
-    ax.text(0.05, H - 0.385, "One square per authored theorem, coloured by the strongest axiom it uses",
+    ax.text(0.05, H - 0.385, "One square per authored theorem, colored by the strongest axiom it uses",
             fontsize=7.0, color=INK2, va="center")
     if version:
         ax.text(W - 0.05, H - 0.385, f"v{version}", fontsize=7.0, color=INK2, ha="right", va="center")
@@ -492,7 +492,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
         t = ax.text(lx + 0.16, ly, f"{LAYER_NAMES[layer]} {n:,}", fontsize=4.7, color=INK2, va="center")
         advance(t, 0.10)
     sh = shards or shard_summary(root)
-    ax.text(0.05, 0.15, "One square per authored theorem, coloured by the strongest axiom it uses; "
+    ax.text(0.05, 0.15, "One square per authored theorem, colored by the strongest axiom it uses; "
             "the bands behind each tradition mark its layer runs.", fontsize=4.8, color=INK2, va="center")
     ax.text(0.05, 0.06, f"{m['gates']['declarations_audited']:,} declarations audited · "
             f"{m['lean']['registered_modules']} modules · {sh['total_units']:,} content addresses · "
@@ -681,7 +681,7 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
                                     facecolor=SERIES[l], edgecolor=SURFACE, linewidth=0.8))
         sx.text(xl - 0.08, (a + b) / 2, f"{LAYER_NAMES[l]}\n{int(round(b - a)):,} theorems", ha="right",
                 va="center", fontsize=6.8, color=INK, linespacing=1.2)
-    # right labels: centred on their node, pushed apart where small nodes crowd together
+    # right labels: centered on their node, pushed apart where small nodes crowd together
     min_sep = 0.06 * total
     ys = [(yr[p][0] + yr[p][1]) / 2 for p in profiles]
     for k in range(len(ys) - 2, -1, -1):
@@ -1198,7 +1198,7 @@ def fig_architecture(lean_root: Path, summary: dict, out: Path) -> Path:
     ax.set_ylim(-0.1, total_h + 0.5)
     ax.axis("off")
     _headline(fig, "The module graph, by tradition and layer",
-              f"{len(layers)} registered modules; marker area ∝ authored theorems; grey arcs are imports, "
+              f"{len(layers)} registered modules; marker area ∝ authored theorems; gray arcs are imports, "
               "which never climb to a lower layer", y=1.0)
     return _save(fig, out)
 
@@ -1302,7 +1302,7 @@ def fig_proof_sizes(decls: list[dict], summary: dict, out: Path) -> Path:
     _grid(ax)
     s = summary["declarations"]
     _headline(fig, "Proof-term sizes per layer",
-              f"{len(thms):,} theorems; box = interquartile range, bar = median (labelled); "
+              f"{len(thms):,} theorems; box = interquartile range, bar = median (labeled); "
               f"Spearman ρ(statement, proof) = {s['spearman_statement_vs_proof']}", y=1.02)
     return _save(fig, out)
 
@@ -1341,7 +1341,7 @@ def fig_logic_profile(domain: dict, out: Path) -> Path:
 
 # ---------------------------------------------------------------- deontic family metatheory
 
-# The Mīmāṃsā calculi formalised as deep embeddings over the shared bMDL core, and the meta-theoretic
+# The Mīmāṃsā calculi formalized as deep embeddings over the shared bMDL core, and the meta-theoretic
 # results proved for each. Cell states: "proved" is a kernel-checked theorem in that calculus's own module;
 # "via" is established through the GbMDL calculus into which bMDL embeds (hilbert_embedding, plus GbMDL's
 # completeness, cut admissibility and decision procedure) rather than re-proved in the bMDL module; "open"
@@ -1354,7 +1354,7 @@ DEONTIC_CALCULI = [
     ("LKu⁺",  "LKu",   {"Soundness": "proved", "Completeness": "proved", "Cut admissibility": "open", "Decidability": "open"}),
 ]
 DEONTIC_PROPS = ["Soundness", "Completeness", "Cut admissibility", "Decidability"]
-# status -> (fill colour, fill alpha, cell label, text colour)
+# status -> (fill color, fill alpha, cell label, text color)
 DEONTIC_STYLE = {
     "proved": (SERIES[2], 1.00, "✓ proved", "#ffffff"),
     "via":    (SERIES[2], 0.28, "◇ via GbMDL", INK),
@@ -1783,7 +1783,7 @@ def fig_sandhi(domain: dict, out: Path) -> Path:
     ax.legend(handles, [f"{SUTRA_NAMES[s]} · {fired[s]}" for s in SUTRA_ORDER], ncol=5, frameon=False, fontsize=7,
               loc="upper center", bbox_to_anchor=(0.5, -0.01), handlelength=1.1, columnspacing=1.0)
     _headline(fig, f"The {len(rows)} vowel junctions of Pāṇinian sandhi",
-              "Cell = output; colour = the sūtra that fires under apavāda priority", y=0.985)
+              "Cell = output; color = the sūtra that fires under apavāda priority", y=0.985)
     return _save(fig, out)
 
 
@@ -2066,7 +2066,7 @@ def fig_novel_findings(findings: list, mis: dict, out: Path) -> Path:
     ax.text(0.05, H - 0.34, "Novel findings, each with its certification", fontsize=10,
             fontweight="bold", color=INK)
     ax.text(0.05, H - 0.55, "Cards state results this project established; the badge names the "
-            "artefact that certifies each", fontsize=7, color=INK2)
+            "artifact that certifies each", fontsize=7, color=INK2)
     badge_colors = {"kernel-checked": "#0f4a96", "counterexample": SERIES[7],
                     "kernel-certified": SERIES[1], "structural": INK2}
     cw, ch, gx, gy = 2.36, 1.78, 0.06, 0.20
@@ -2102,7 +2102,7 @@ FIGURES = [
     ("fig:architecture", "architecture.png", "Module dependency graph of the five layers",
      "Swimlane graph of registered modules by tradition (rows) and layer (columns); arcs are imports, marker area grows with authored theorems, and the thirty ported Benzmüller modules are drawn as one cluster."),
     ("fig:layer-profile", "layer_profile.png", "Modules, authored theorems and lines of Lean per layer",
-     "Three horizontal bar charts, one per measure, comparing layers L0 to L4, each value labelled."),
+     "Three horizontal bar charts, one per measure, comparing layers L0 to L4, each value labeled."),
     ("fig:axiom-profile", "axiom_profile.png", "Axiom profile of authored theorems per layer",
      "Stacked horizontal bars per layer showing the share of theorems by the strongest axiom they use, on an ordinal blue ramp from no axioms to Classical.choice, with the registered premise and the tracked sorry as accents."),
     ("fig:proof-sizes", "proof_sizes.png", "Proof-term sizes per layer",
@@ -2122,15 +2122,15 @@ FIGURES = [
     ("fig:gate4-llm", "gate4_llm.png", "Gate 4 on blind language-model proposals",
      "One row per single-shot model proposal with the gate's verdict, the claimed layer, the tradition and the reason for rejection, or kernel-clean for accepted proposals."),
     ("fig:menger", "menger.png", "Exact corroboration on a real isnād dataset",
-     "Scatter of chains counted against the certified corroboration number for each kernel-checked certificate; the region above the diagonal is impossible; marker size and numbers count coincident bundles; the largest bundle is labelled."),
+     "Scatter of chains counted against the certified corroboration number for each kernel-checked certificate; the region above the diagonal is impossible; marker size and numbers count coincident bundles; the largest bundle is labeled."),
     ("fig:isnad", "isnad.png", "Certifying corroboration across Ṣaḥīḥ Muslim",
-     "Log-scale pipeline of the Multi-IsnadSet certification: transmission edges, reconstructed sanad chains, hadiths, multi-sanad bundles and kernel-checked exact Menger bounds, each labelled with its count."),
+     "Log-scale pipeline of the Multi-IsnadSet certification: transmission edges, reconstructed sanad chains, hadiths, multi-sanad bundles and kernel-checked exact Menger bounds, each labeled with its count."),
     ("fig:notes", "notes.png", "The Benzmüller (2026) dataset with explicit premises",
      "Horizontal bars of theorems ported per module, with a dot whose area grows with the module's premise classes and a note of statements stated but not proved."),
     ("fig:faraid", "faraid.png", "Exact shares in classical farāʾiḍ cases",
-     "Normalised horizontal stacked bars, one per named inheritance case, splitting the estate among the heirs; each segment is labelled with its exact fraction and each bar with the denominator after proportional reduction or return."),
+     "Normalized horizontal stacked bars, one per named inheritance case, splitting the estate among the heirs; each segment is labeled with its exact fraction and each bar with the denominator after proportional reduction or return."),
     ("fig:syllogistic", "syllogistic.png", "All categorical syllogisms by figure and mood",
-     "Four grids, one per syllogistic figure, of premise pairs against conclusion type; dark cells are valid without existential import, light cells valid only with it, grey cells invalid; valid moods carry their traditional names."),
+     "Four grids, one per syllogistic figure, of premise pairs against conclusion type; dark cells are valid without existential import, light cells valid only with it, gray cells invalid; valid moods carry their traditional names."),
     ("fig:calendars", "calendars.png", "Easter and the Hebrew year by the verified calendars",
      "Left: bars of how often each date from 22 March to 25 April is Easter Sunday, Gregorian and Julian, each in its own calendar, over the exported years. Right: horizontal bars of how many years of each Hebrew year type (weekday of Rosh Hashanah and length) occur over the exported Anno Mundi years."),
     ("fig:hetucakra", "hetucakra.png", "Dignāga's wheel of reasons",
@@ -2138,7 +2138,7 @@ FIGURES = [
     ("fig:yijing", "yijing.png", "Nuclear-hexagram dynamics",
      "Eight by eight grid of hexagrams by lower and upper trigram, each tinted by the attractor reached after two nuclear steps."),
     ("fig:sandhi", "sandhi.png", "The 144 vowel junctions of Pāṇinian sandhi",
-     "Twelve by twelve grid of first-word final vowel against second-word initial vowel, coloured by the sūtra that fires and labelled with the output."),
+     "Twelve by twelve grid of first-word final vowel against second-word initial vowel, colored by the sūtra that fires and labeled with the output."),
     ("fig:psalms", "psalms.png", "Masoretic to Septuagint psalm numbering",
      "Strip over the psalms showing where the Greek number equals the Hebrew, is one less, or where the certified alignment refuses a merge or split."),
     ("fig:syadvada", "syadvada.png", "Non-compositionality of sevenfold predication",
@@ -2152,7 +2152,7 @@ FIGURES = [
     ("fig:canonical-model", "canonical_model.png", "The canonical model restricted to a URel-class",
      "Left: all maximal consistent sets with R_U as a subrelation, highlighting the generated class W* on which R*U is universal, with the equivalence-relation axioms T, 5 and 4 giving reflexivity, symmetry and transitivity; right: the two class lemmas (class_reflects from finite support, the deduction theorem, necessitation and K-distribution; transitivity replacing a class-closure lemma); bottom: the completeness chain whose final two steps are dashed because they reduce to the open inter condition."),
     ("fig:calendar-patterns", "calendar_patterns.png", "Month patterns and scheme variants of the fixed calendars",
-     "Top: the six Hebrew month-length patterns (one row per year length, each month a cell labelled 29 or 30, the sum the year length), evaluated from Core.Calendar.HebrewMonths.monthPattern; middle: the three tabular Hijri variants' 30-year leap patterns with their certified epoch; bottom: the structural observed-versus-tabular divergence band of HijriSchemes.divergence_band_two."),
+     "Top: the six Hebrew month-length patterns (one row per year length, each month a cell labeled 29 or 30, the sum the year length), evaluated from Core.Calendar.HebrewMonths.monthPattern; middle: the three tabular Hijri variants' 30-year leap patterns with their certified epoch; bottom: the structural observed-versus-tabular divergence band of HijriSchemes.divergence_band_two."),
     ("fig:novel-findings", "novel_findings.png", "Novel findings, each with its certification",
      "Six finding-cards: a published cubical treatment with six of fifteen theorems false as stated; Godel's original axioms inconsistent in plain K; Anselm reduced to one premise; GbMDL sound, complete and decidable; exact corroboration certificates on real isnad data; and the eschaton carried as an explicit hypothesis with zero sorries."),
     ("fig:loop-trajectory", "loop_trajectory.png", "The revision loop: every candidate's verdicts across rounds",
@@ -2168,9 +2168,9 @@ FIGURES = [
     ("fig:cutranks", "cutranks.png", "The measure landscape of GbMDL cut elimination",
      "Layered strip of cut ranks from rank k down to the highlighted rank-zero strip of atoms and bottom; the inset shows the constant measure on the Prop-valued Der, and build-time counts from GbMDLMulticut annotate the figure."),
     ("fig:cut-obstruction", "cut_obstruction.png", "What the kernel proves, refutes and leaves open in GbMDL cut elimination",
-     "Three panels. Green, left: the proved territory, the rank-zero base on both derivation types, the 4/4 principal clash, the obligation principal clashes and the rank-step assembly conditional on CutElim k. Red, middle: the two closing principles the rank step needs and the kernel refutes, principal copying (with the reified strengthening counterexample) and boxed-context erasure. Dashed, right: the open saturated variant after Lellmann and Pattinson, whose principal formulas are not copied into the premisses. Each chip and every count is gated on the declaration export."),
+     "Three panels. Green, left: the proved territory, the rank-zero base on both derivation types, the 4/4 principal clash, the obligation principal clashes and the rank-step assembly conditional on CutElim k. Red, middle: the two closing principles the rank step needs and the kernel refutes, principal copying (with the reified strengthening counterexample) and boxed-context erasure. Dashed, right: the open saturated variant after Lellmann and Pattinson, whose principal formulas are not copied into the premises. Each chip and every count is gated on the declaration export."),
     ("fig:elim-pipeline", "elim_pipeline.png", "The syntactic cut-elimination pipeline of GbMDL",
-     "Five stages read left to right: the Prop-valued deep embedding Der; its reification as the Type-valued TDer, where size and crk are computable; the saturated SDer, whose premises are not copied, derivability-equivalent to the cumulative calculus and sound; the rank step cutElim_all, which closes the rule-pair case matrix for every k; and the cut-free GDeriv extracted by gderiv_of_saturated and gderiv_of_deriv. The SatStep link between the rank step and the endgame is drawn solid green and the endgame labelled syntactic end to end when satStep_syntactic is in the declaration export, dashed with the note that it is supplied semantically (satStep_semantic) when only that is exported, and neutral otherwise. Every stage state is gated on the export."),
+     "Five stages read left to right: the Prop-valued deep embedding Der; its reification as the Type-valued TDer, where size and crk are computable; the saturated SDer, whose premises are not copied, derivability-equivalent to the cumulative calculus and sound; the rank step cutElim_all, which closes the rule-pair case matrix for every k; and the cut-free GDeriv extracted by gderiv_of_saturated and gderiv_of_deriv. The SatStep link between the rank step and the endgame is drawn solid green and the endgame labeled syntactic end to end when satStep_syntactic is in the declaration export, dashed with the note that it is supplied semantically (satStep_semantic) when only that is exported, and neutral otherwise. Every stage state is gated on the export."),
     ("fig:frontier", "frontier.png", "The GbMDL cut-elimination frontier at the Settled-class round",
     "Three stacked panels, qualitative only. Top: the deep-use case matrix over the rules, one column per rule and one row per regime — delete outright, delete iff passive, kernel-obstructed with a live use — with L and R marking the side holding the cut formula's position and the nested cut noted as component-transparent but still a cut. Middle: the Settled class at a cut node, its Discharge clause and its RelocStep clause at strictly smaller weight, under the open cut's supplied rebuild (openCut_relocStep, the →R over ax at the same sequent ⊢ p → p, with no Discharge) — a reconstruction, kernel-checked a genuine cut-free reduct of the same conclusion. Bottom: the merged-conclusion rank step (SatClSStep, reduced exactly to the residual obligation by satClSStep_all_iff_residualCut) and CutResidual, the complement of the class, floored at ten — the hard shape's split in closed form, decidable (settled_decidable_frag1); the branch exactly its closed form, finitely bounded and decidable (branchClosedA_decidable); the obligation-root pairs closed unconditionally (obligationRootPair_reduct); every failing row closes passive-side (rowReduct_of_passive_side); the residual exactly the fail-rows frontier (satClSStep_all_iff_frontierFailRows). No measured quantity is drawn.", "Statistics and visualizations"),
     ("fig:elimination", "elimination.png", "The three routes to syntactic cut elimination",
@@ -2586,7 +2586,7 @@ CUT_PROVED = [
      ["step_of_cutElim", "gderiv_of_cutElim", "cutElim_all"]),
 ]
 CUT_REFUTED = [
-    ("Principal copying", "Left rules copy their principal into the premisses, so the permutative cut "
+    ("Principal copying", "Left rules copy their principal into the premises, so the permutative cut "
      "needs strengthening — and p ⇒ p does not give ⇒ p.",
      ["principal_copy_blocks", "tder_strengthening_false"],
      "Independent of rule 4: the propositional principal cut cannot close as stated."),
@@ -2781,7 +2781,7 @@ def fig_elim_pipeline(decls: list[dict], out: Path) -> Path:
     ``cutElim_all : ∀ k, CutElim k`` with its principal clashes; and the cut-free ``GDeriv``
     extracted by ``gderiv_of_saturated``/``gderiv_of_deriv``. The SatStep link between the rank
     step and the endgame is read from the declaration export: solid green and the endgame
-    labelled "syntactic end to end" when ``satStep_syntactic`` is present, dashed with the note
+    labeled "syntactic end to end" when ``satStep_syntactic`` is present, dashed with the note
     that the premise is supplied semantically (``satStep_semantic``) when only that is present,
     and neutral otherwise. Every stage state is gated on its declarations and every count is
     measured from ``data/stats/declarations.jsonl``.

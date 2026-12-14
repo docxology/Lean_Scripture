@@ -40,7 +40,7 @@
 | `Scripture/Biblical/Theology/Ontological.lean` | L4 | doctrinal restatements with premises visible |
 | `Scripture/Biblical/Theology/Trinity.lean` | L4 | `naive_identity_collapse`, `one_God`, `opposed_relations_need_filioque` |
 | `Scripture/Biblical/Theology/Creation.lean` | L4 | **axiom** `fiat_creation`, `exNihilo_satisfiable` |
-| `Scripture/Biblical/Theology/Eschatology.lean` | L4 | **open goal** `revelation_22_20` |
+| `Scripture/Biblical/Theology/Eschatology.lean` | L4 | hypothesis `Promise.witnessed`; `promise_not_forced`, `promise_consistent` |
 | `Scripture/Audit/*.lean` | — | registry, gates, check |
 | `Reports/{Ledger,Stats,Export}.lean` | — | report printers run with `lake env lean` (ledger, per-declaration statistics, domain exports) |
 

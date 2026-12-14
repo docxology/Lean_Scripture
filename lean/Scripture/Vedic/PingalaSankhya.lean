@@ -6,7 +6,7 @@ import Scripture.Vedic.Pingala
 `Vedic/Pingala.lean` enumerates the metres of `n` syllables (the *prastāra*),
 counts the patterns with a given number of heavy syllables (the *meru*), and
 counts the metres of a given total length in morae (Hemacandra's Fibonacci
-recurrence).  It leaves two of Piṅgala's procedures unmodelled: *saṅkhyā*, the
+recurrence).  It leaves two of Piṅgala's procedures unmodeled: *saṅkhyā*, the
 counting of the metres, and *adhvan*, the reckoning of recitation time.  This
 module encodes both over the representations already available.
 
@@ -23,7 +23,7 @@ is its mātrā count.  `adhvan` is this reckoning; it is additive over a
 sequence of metres (`adhvan_append`, via `matra_append`), and every metre of
 the `m`-mora enumeration takes exactly `m` mātrās to recite (`adhvan_mora`).
 
-Not modelled: the names of the eight *gaṇa*s; the encoding here follows the
+Not modeled: the names of the eight *gaṇa*s; the encoding here follows the
 counting and recitation-time readings of the two procedures, pending the
 corresponding passages of the *Chandaḥśāstra* read against a critical edition.
 

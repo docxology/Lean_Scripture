@@ -1,20 +1,47 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
-title: "Lean Scripture: A Five-Layer, Axiom-Audited Lean 4 Formalization of Eight Scriptural and Philosophical-Logical Traditions"
-version: 0.2.35
-date-released: 2026-12-11
+message: "If you use this software or its paper, please cite it as below."
+title: "Lean Scripture: A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
+type: software
+version: 0.3.0
+date-released: 2026-12-13
+doi: 10.5281/zenodo.25168405
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25168405
+    description: "Zenodo record of release 0.3.0: the paper and the source at tag v0.3.0"
+  - type: doi
+    value: 10.5281/zenodo.25168404
+    description: "Zenodo concept DOI: every archived release"
 license: Apache-2.0
 repository-code: "https://github.com/docxology/Lean_Scripture"
+url: "https://doi.org/10.5281/zenodo.25168404"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
     affiliation: Active Inference Institute
+abstract: >-
+  A Lean 4 library that formalizes load-bearing structures of scriptural and
+  philosophical-logical traditions (Biblical, Talmudic and Mishnaic, Judaic,
+  Islamic, Vedic, Navya-Nyaya, Buddhist, Jain, Chinese, Christian, Stoic, Sikh
+  and Latter-day Saint scripture, and the Ifa oral corpus) as a strict
+  five-layer dependency graph: canon-parametric corpora, grammars and
+  recitation, transmission and critical-apparatus graphs, executable deontic and
+  legal semantics, and non-classical logics and doctrinal kernels. A metaprogram
+  run inside lake build audits every declaration's axioms, so no premise stays
+  hidden: the library compiles with no sorry and exactly one registered
+  Layer-4 axiom. Pinned corpus shards are rebuilt byte for byte and verified by
+  a kernel-proved checker, and a paper rendered through docxology/template
+  reports every number from generated data. Third-party texts and data keep
+  their own licenses (see NOTICE.md).
 keywords:
   - Lean 4
   - formal verification
   - comparative philosophy of logic
   - textual criticism
+  - hadith authentication
   - deontic logic
   - paraconsistent logic
+  - Navya-Nyaya
   - cognitive security
+  - active inference

@@ -47,7 +47,7 @@ Main results:
 * The *ādeśa*/*pratyaya* condition of 8.3.59 (which `s` belongs to a substitute or an
   affix) is lexical and taken as given: the rule fires at a dental `s` in the sanctioned
   trigger class.  The *apadānta* (non-word-final) condition of 8.3.55/8.3.59 is likewise
-  invisible to a two-segment `apply`; the intermediate sūtras 8.3.60–63 are not modelled.
+  invisible to a two-segment `apply`; the intermediate sūtras 8.3.60–63 are not modeled.
 * Lexical ṇatva (8.4.4 ff.), accent, and the *samāsa* formation that would create the
   junctions are, as in the earlier modules, out of scope: the input is the pre-sandhi
   stream of one word.
@@ -119,7 +119,7 @@ def sandhiMembers (ws : List String) : List Ph := retroflex (derive (ws.flatMap 
 /-- Render the internal sandhi of a word as IAST. -/
 def runInternal (w : String) : String := render (sandhiInternal w)
 
-/-- The modelled sūtras, in order of application. -/
+/-- The modeled sūtras, in order of application. -/
 def sutras : List String :=
   ["6.1.101", "6.1.88", "6.1.87", "6.1.77", "6.1.78", "8.3.57", "8.3.59", "8.4.1"]
 
@@ -137,7 +137,7 @@ theorem retroAux_length : ∀ (prev : Option Ph) (l : List Ph),
 theorem retroflex_length (l : List Ph) : (retroflex l).length = l.length :=
   retroAux_length none l
 
-/-! ## Behaviour of the rule definitions -/
+/-! ## Behavior of the rule definitions -/
 
 /-- The ṣatva rule fires at `i + s`, output `ṣ`. -/
 theorem satva_fires : satva.apply .i (.c 's') = some [.i, .c 'ṣ'] := by decide
@@ -181,7 +181,7 @@ theorem yan_pratyeka : sandhiMembers ["prati", "eka"] = iast "pratyeka" := by de
 /-- Internal vṛddhi 6.1.88 (`a + e → ai`): `eka + ekādaśa → ekaikādaśa`. -/
 theorem vrddhi_ekaikadasa : sandhiMembers ["eka", "ekādaśa"] = iast "ekaikādaśa" := by decide
 
-/-- The eight modelled sūtras. -/
+/-- The eight modeled sūtras. -/
 theorem sutras_count : sutras.length = 8 := rfl
 
 end Scripture.Vedic.SandhiInternal
