@@ -87,17 +87,25 @@ Gates 2–3 ok: 21789 declarations audited; no sorryAx
 Rendering uses a separate checkout of [docxology/template](https://github.com/docxology/template). You need:
 
 - the template's locked Python dependencies (`uv sync --locked`);
-- `pandoc`;
+- `pandoc` and a compatible `pandoc-crossref`;
 - a XeLaTeX distribution that includes `fvextra`;
 - the system fonts DejaVu Sans Mono.
 
-Render the figures before rendering the manuscript. The manuscript references them under `output/figures/`, and they are generated rather than committed:
+Use disposable Git checkouts of Lean Scripture and the recorded Template
+revision. Before running offline, prepare the locked environments. In the
+Lean Scripture checkout, run `uv sync --locked --extra dev`.
+From the Lean Scripture checkout root, run these commands before Stage 03:
 
 ```bash
-uv run --locked --extra dev python scripts/figures.py
+uv run --offline --locked --extra dev python scripts/figures.py
+uv run --offline --locked --extra dev python scripts/manuscript_vars.py --inject
 ```
 
-Write the resolved manuscript copy the HTML build reads (`uv run --locked --extra dev python scripts/manuscript_vars.py --inject`, removed again with `rm -rf output/manuscript` after rendering). Then link this repository into the template checkout as `projects/working/<name>`. Two requirements apply:
+The figure producer uses the checked-in reports and writes the PNGs and
+`figure_registry.json` under `output/figures/`. The second command writes
+resolved text under `output/manuscript/`. Both are inputs to the manuscript
+render. Then link Lean Scripture into the Template checkout as
+`projects/working/<name>`. Two requirements apply:
 
 - The link must be a symlink to a git checkout, so that Stage 04 can bind the rendered output to tracked sources.
 - `<name>` must equal the checkout directory's basename. Stage 03 names the PDF after the link, and Stage 04 names it after the resolved directory, so a mismatch fails Stage 04.
@@ -109,11 +117,11 @@ ln -s "$(realpath ../Lean_Scripture)" projects/working/Lean_Scripture
 ```
 
 ```bash
-uv run --locked python scripts/pipeline/stage_03_render.py --project working/Lean_Scripture
+uv run --offline --locked python scripts/pipeline/stage_03_render.py --project working/Lean_Scripture
 ```
 
 ```bash
-uv run --locked python scripts/pipeline/stage_04_validate.py --project working/Lean_Scripture
+uv run --offline --locked python scripts/pipeline/stage_04_validate.py --project working/Lean_Scripture
 ```
 
 Each release's notes, on GitHub and in the Zenodo record, name the template revision that rendered and validated its paper.
