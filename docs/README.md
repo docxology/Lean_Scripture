@@ -113,6 +113,7 @@ render. Then link Lean Scripture into the Template checkout as
 For a checkout at `../Lean_Scripture`, create the link and run both stages from the template root:
 
 ```bash
+mkdir -p projects/working
 ln -s "$(realpath ../Lean_Scripture)" projects/working/Lean_Scripture
 ```
 
