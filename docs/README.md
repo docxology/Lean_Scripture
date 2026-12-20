@@ -132,8 +132,9 @@ The template resolves `docs/manuscript/` natively (`resolve_source_manuscript_di
 - `output/pdf/Lean_Scripture_combined.pdf`;
 - `output/web/index.html`.
 
-Stage 04 validates the evidence registry and applies its claim checks to the
-rendered text. The project stores the numerical source records in
+Stage 04 checks manuscript Markdown against its evidence registry and reports
+unsupported evidence tokens as warnings or errors. The project stores the
+numerical source records in
 [`data/evidence.json`](../data/evidence.json) and
 [`data/domain_facts.yaml`](../data/domain_facts.yaml).
 
