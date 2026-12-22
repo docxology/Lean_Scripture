@@ -169,7 +169,7 @@ b173e69d40ad9db1670f39897100b54e831c8882e87a1a4f98adfe58ddf7ebe3  ./data/stats/d
 6b2bb109f84c98113db373178923714d2109e63b693f47ff264a9399769f1226  ./data/stats/mis.json
 e4d6f4e9dc4ea26f0bf0ff1e48f29f62b593e07f36564af98ec3d8cdec931d7a  ./data/stats/notes_port.json
 c2563aeeb9006d12629e4c8d9d43155a9e7bbdc86fcb0f27f23320fa9c9aae34  ./data/stats/panday_ghosh.json
-0ef9d0a8d63e3bc4443fe14f193188e32a1288d0e36a9edd6950b943454cac9b  ./data/stats/releases.json
+7b5b99397d3965380fcaffb0a0b573484a76d43e736bd4a5370d95d3c0f76506  ./data/stats/releases.json
 e503d57992ca5c75befeb87d23e42dcf51667775ea4f1cfa941f53005e0557dc  ./data/stats/summary.json
 4b93f7cbd64958df36849a4522f56735eb47bbe30abf9a1744275536b5c37287  ./data/toolchain.yaml
 49da41ea9b8fec8bab8a1453fc3da77bd1c28d876ab5f64c75eec8d63e24d91f  ./data/upstream/benzmuller2026/NOTICE.md
