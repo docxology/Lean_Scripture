@@ -178,6 +178,13 @@ Every release is archived on Zenodo. Cite the concept DOI [10.5281/zenodo.251684
 ```
 <!-- /facts -->
 
+## Contributing and security
+
+Contributions are welcome: start with [`CONTRIBUTING.md`](CONTRIBUTING.md), which
+lists the build, test and regeneration commands and the layer/axiom invariants.
+Report vulnerabilities privately through the channel in [`SECURITY.md`](SECURITY.md);
+please do not open a public issue for a security problem.
+
 ## License
 
 The Lean library, the Python orchestration, the Agda bridge and the paper's sources are licensed under the [Apache License 2.0](LICENSE).

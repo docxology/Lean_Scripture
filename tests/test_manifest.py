@@ -9,6 +9,7 @@ import manifest as mf
 
 
 def _repo(tmp_path: Path) -> Path:
+    tmp_path.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     (tmp_path / "a.txt").write_text("alpha\n", encoding="utf-8")
     (tmp_path / "lean" / ".lake").mkdir(parents=True)
@@ -45,3 +46,19 @@ def test_check_ignores_untracked_files(tmp_path: Path) -> None:
     text = mf.render(root, mf.tracked_files(root))
     (root / "scratch.txt").write_text("not tracked\n", encoding="utf-8")
     assert mf.check(root, text) == []
+
+
+def test_check_without_git_metadata(tmp_path: Path) -> None:
+    repo = _repo(tmp_path / "repo")
+    files = mf.tracked_files(repo)
+    assert files == ["a.txt"]
+    text = mf.render(repo, files)
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    (archive / "a.txt").write_text("alpha\n", encoding="utf-8")
+    assert mf.tracked_files(archive) is None
+    assert mf.check(archive, text) == []
+    (archive / "a.txt").write_text("changed\n", encoding="utf-8")
+    assert mf.check(archive, text) == ["changed ./a.txt"]
+    (archive / "a.txt").unlink()
+    assert mf.check(archive, text) == ["missing ./a.txt"]

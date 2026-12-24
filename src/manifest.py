@@ -10,13 +10,30 @@ EXCLUDED_PREFIXES = ("lean/.lake/", ".venv/", "output/", ".pytest_cache/")
 EXCLUDED_NAMES = ("MANIFEST_SHA256.txt",)
 
 
-def tracked_files(root: Path) -> list[str]:
-    """Files tracked by git (sorted), minus generated and cache paths."""
-    out = subprocess.run(
-        ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True
-    ).stdout.split("\n")
+def tracked_files(root: Path) -> list[str] | None:
+    """Files tracked by git (sorted), minus generated and cache paths.
+
+    Returns ``None`` when ``root`` is not the top level of a Git worktree (for
+    example, an extracted ``git archive``), so callers can fall back to the
+    manifest itself.
+    """
+    resolved = Path(root).resolve()
+    try:
+        top = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=root, capture_output=True, text=True, check=False,
+        )
+        if top.returncode != 0 or Path(top.stdout.strip()).resolve() != resolved:
+            return None
+        proc = subprocess.run(
+            ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=False
+        )
+    except OSError:
+        return None
+    if proc.returncode != 0:
+        return None
     return sorted(
-        f for f in out
+        f for f in proc.stdout.split("\n")
         if f and not f.startswith(EXCLUDED_PREFIXES) and Path(f).name not in EXCLUDED_NAMES
     )
 
@@ -40,6 +57,14 @@ def check(root: Path, manifest_text: str) -> list[str]:
         digest, rel = line.split("  ", 1)
         listed[rel.removeprefix("./")] = digest
     tracked = tracked_files(root)
+    if tracked is None:
+        for rel in sorted(listed):
+            p = root / rel
+            if not p.exists():
+                problems.append(f"missing ./{rel}")
+            elif sha256_file(p) != listed[rel]:
+                problems.append(f"changed ./{rel}")
+        return problems
     for rel in sorted(listed):
         p = root / rel
         if rel not in tracked or not p.exists():

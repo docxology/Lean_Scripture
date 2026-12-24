@@ -31,6 +31,8 @@ AXIOM_LINE_RE = re.compile(r"'([^']+)' depends on axioms: \[(.*?)\]")
 CLEAN_RE = re.compile(r"'([^']+)' does not depend on any axioms")
 # Lean ≤ 4.2x prints ``error:``; Lean 4.35 prints ``error(lean.<code>):``.
 ERROR_RE = re.compile(r"\berror(?:\([^)]*\))?:")
+# Private declarations print as ``_private.<module>.<n>.<name>``.
+_PRIVATE_PREFIX_RE = re.compile(r"^_private\..*?\.\d+\.(.+)$")
 
 
 @dataclass
@@ -40,8 +42,49 @@ class Verdict:
     axioms: dict[str, list[str]] = field(default_factory=dict)
 
 
+def _is_ident_char(ch: str) -> bool:
+    return ch.isalnum() or ch in "_'!?«»"
+
+
+def _char_literal_end(source: str, start: int) -> int | None:
+    """Index just past a Lean character literal at ``start``, else ``None``."""
+    n = len(source)
+    j = start + 1
+    if j >= n or source[j] in "'\n\r":
+        return None
+    if source[j] != "\\":
+        return j + 2 if j + 1 < n and source[j + 1] == "'" else None
+    j += 1
+    if j >= n:
+        return None
+    if source[j] == "u":
+        close = source.find("}", j + 1)
+        if close < 0:
+            return None
+        j = close + 1
+    elif source[j] == "x":
+        j += 3
+    else:
+        j += 1
+    return j + 1 if j < n and source[j] == "'" else None
+
+
+def _raw_string_end(source: str, start: int) -> int | None:
+    """Index just past a Lean raw string (``r"..."`` or ``r#"..."#``), else ``None``."""
+    if start > 0 and _is_ident_char(source[start - 1]):
+        return None
+    j = start + 1
+    while j < len(source) and source[j] == "#":
+        j += 1
+    if j >= len(source) or source[j] != '"':
+        return None
+    terminator = '"' + "#" * (j - start - 1)
+    end = source.find(terminator, j + 1)
+    return None if end < 0 else end + len(terminator)
+
+
 def _code_only(source: str) -> str:
-    """Drop comments and string literals, leaving Lean's tokens (strings become spaces)."""
+    """Drop comments, char literals and strings, leaving Lean's tokens (as spaces)."""
     out: list[str] = []
     i, n = 0, len(source)
     while i < n:
@@ -64,6 +107,29 @@ def _code_only(source: str) -> str:
                 i += 2 if source[i] == "\\" else 1
             i += 1
             out.append(" ")
+        elif source[i] == "'":
+            end = _char_literal_end(source, i)
+            if end is None:
+                out.append(source[i])
+                i += 1
+            else:
+                i = end
+                out.append(" ")
+        elif source[i] == "r":
+            end = _raw_string_end(source, i)
+            if end is None:
+                out.append(source[i])
+                i += 1
+            else:
+                i = end
+                out.append(" ")
+        elif source[i] == "«":
+            j = source.find("»", i + 1)
+            if j < 0:
+                i = n
+            else:
+                out.append(source[i : j + 1])
+                i = j + 1
         else:
             out.append(source[i])
             i += 1
@@ -119,13 +185,19 @@ def with_audit(source: str, theorems: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def public_name(name: str) -> str:
+    """Strip Lean's private-declaration prefix: ``_private.<module>.<n>.<name>``."""
+    match = _PRIVATE_PREFIX_RE.match(name)
+    return match.group(1) if match else name
+
+
 def parse_axioms(output: str) -> dict[str, list[str]]:
-    """Parse ``#print axioms`` messages."""
+    """Parse ``#print axioms`` messages, normalising private declaration names."""
     found: dict[str, list[str]] = {}
     for name, axs in AXIOM_LINE_RE.findall(output):
-        found[name] = [a.strip() for a in axs.split(",") if a.strip()]
+        found[public_name(name)] = [a.strip() for a in axs.split(",") if a.strip()]
     for name in CLEAN_RE.findall(output):
-        found[name] = []
+        found[public_name(name)] = []
     return found
 
 
