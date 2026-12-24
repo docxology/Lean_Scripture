@@ -53,6 +53,7 @@ def main(argv: list[str]) -> int:
             return 1
         if drift(committed, facts, python):
             print("data/evidence.json is stale: run scripts/evidence.py --with-tests")
+            print(f"measured python: {python}")
             return 1
         print("evidence up to date")
         return 0
