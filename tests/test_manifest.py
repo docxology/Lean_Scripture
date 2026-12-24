@@ -29,3 +29,19 @@ def test_render_and_check(tmp_path: Path) -> None:
     assert mf.check(root, text) == ["changed ./a.txt"]
     (root / "a.txt").unlink()
     assert mf.check(root, text) == ["missing ./a.txt"]
+
+
+def test_check_detects_added_file(tmp_path: Path) -> None:
+    root = _repo(tmp_path)
+    text = mf.render(root, mf.tracked_files(root))
+    (root / "b.txt").write_text("beta\n", encoding="utf-8")
+    subprocess.run(["git", "add", "b.txt"], cwd=root, check=True)
+    assert mf.check(root, text) == ["unlisted ./b.txt"]
+    assert mf.check(root, mf.render(root, mf.tracked_files(root))) == []
+
+
+def test_check_ignores_untracked_files(tmp_path: Path) -> None:
+    root = _repo(tmp_path)
+    text = mf.render(root, mf.tracked_files(root))
+    (root / "scratch.txt").write_text("not tracked\n", encoding="utf-8")
+    assert mf.check(root, text) == []

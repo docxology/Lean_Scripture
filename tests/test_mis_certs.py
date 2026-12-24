@@ -300,6 +300,36 @@ def test_skip_reasons_in_stats() -> None:
 
 # ------------------------------------------------------------- main and committed outputs
 
+def test_fetch_workbooks_downloads_and_verifies(tmp_path: Path, monkeypatch) -> None:
+    pinned = tmp_path / "pinned"
+    meta_dir = tmp_path / "meta"
+    meta_dir.mkdir()
+    payloads: dict[str, bytes] = {}
+    for key, name in mis.SHEETS.items():
+        blob = tmp_path / f"source-{key}.xlsx"
+        blob.write_bytes(f"workbook-{key}".encode())
+        payloads[name] = blob.read_bytes()
+        meta = meta_dir / f"{key}.json"
+        meta.write_text(json.dumps({"status": "OK", "url": blob.as_uri()}), encoding="utf-8")
+        monkeypatch.setitem(mis.FILE_API, name, meta.as_uri())
+        monkeypatch.setitem(mis.FILE_SHA256, name, mc.file_sha256(blob))
+    assert mis.fetch_workbooks(pinned) == 0
+    for name, data in payloads.items():
+        assert (pinned / name).read_bytes() == data
+
+
+def test_fetch_workbooks_rejects_bad_checksum(tmp_path: Path, monkeypatch) -> None:
+    pinned = tmp_path / "pinned"
+    blob = tmp_path / "tampered.xlsx"
+    blob.write_bytes(b"tampered")
+    meta = tmp_path / "meta.json"
+    meta.write_text(json.dumps({"status": "OK", "url": blob.as_uri()}), encoding="utf-8")
+    for name in mis.SHEETS.values():
+        monkeypatch.setitem(mis.FILE_API, name, meta.as_uri())
+        monkeypatch.setitem(mis.FILE_SHA256, name, "0" * 64)
+    assert mis.fetch_workbooks(pinned) == 1
+
+
 def test_main_missing_and_mismatch(tmp_path: Path) -> None:
     assert mis.main([], pinned=tmp_path / "none") == 2
     pinned = tmp_path / "pinned"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Per-hadith Menger certificates for the Multi-IsnadSet (MIDS) Sahih Muslim dataset.
 
-    uv run --locked --extra dev python scripts/mis_certs.py fetch     # verify the pinned zip, extract into .cache/
+    uv run --locked --extra dev python scripts/mis_certs.py fetch     # verify the pinned zip, or download the pinned workbooks
     uv run --locked --extra dev python scripts/mis_certs.py           # write Lean module + data/stats/mis.json
     uv run --locked --extra dev python scripts/mis_certs.py --check   # fail on drift
 """
@@ -19,9 +19,7 @@ import mis_certs as mis  # noqa: E402
 
 def fetch() -> int:
     if not mis.ZIP_STAGED.exists():
-        print(f"missing {mis.ZIP_STAGED}: download {mis.PIN['url']} (version {mis.PIN['version']}, "
-              f"sha256 {mis.PIN['sha256']}) and place it there")
-        return 2
+        return mis.fetch_workbooks()
     sha = mis.mc.file_sha256(mis.ZIP_STAGED)
     if sha != mis.PIN["sha256"]:
         print(f"pin mismatch: {mis.ZIP_STAGED} has sha256 {sha}")

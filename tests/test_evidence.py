@@ -59,6 +59,18 @@ def test_render_and_coverage() -> None:
     assert ev.coverage_percent({"totals": {"percent_covered": 99.6123}}) == 99.6
 
 
+def test_drift_detects_stale_python() -> None:
+    facts = {"a": 1}
+    fresh = {"tests_passed": 3, "coverage_percent": 99.0}
+    committed = json.loads(ev.render(facts, fresh))
+    assert ev.drift(committed, facts, fresh) == []
+    stale_tests = dict(committed, python={"tests_passed": 2, "coverage_percent": 99.0})
+    assert ev.drift(stale_tests, facts, fresh) == ["python"]
+    stale_coverage = dict(committed, python={"tests_passed": 3, "coverage_percent": 98.0})
+    assert ev.drift(stale_coverage, facts, fresh) == ["python"]
+    assert ev.drift(json.loads(ev.render(facts)), facts, fresh) == ["python"]
+
+
 def test_collect_static_parts(root: Path) -> None:
     facts = ev.collect(root, BUILD)
     committed = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))["measured"]

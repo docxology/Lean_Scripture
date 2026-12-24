@@ -31,15 +31,21 @@ def render(root: Path, files: list[str]) -> str:
 
 
 def check(root: Path, manifest_text: str) -> list[str]:
-    """Paths whose current hash differs from (or is missing in) the manifest."""
-    problems = []
+    """Problems in the manifest: unlisted, missing or changed tracked files."""
+    problems: list[str] = []
+    listed: dict[str, str] = {}
     for line in manifest_text.splitlines():
         if not line.strip():
             continue
         digest, rel = line.split("  ", 1)
-        p = root / rel.removeprefix("./")
-        if not p.exists():
-            problems.append(f"missing {rel}")
-        elif sha256_file(p) != digest:
-            problems.append(f"changed {rel}")
+        listed[rel.removeprefix("./")] = digest
+    tracked = tracked_files(root)
+    for rel in sorted(listed):
+        p = root / rel
+        if rel not in tracked or not p.exists():
+            problems.append(f"missing ./{rel}")
+        elif sha256_file(p) != listed[rel]:
+            problems.append(f"changed ./{rel}")
+    for rel in sorted(set(tracked) - set(listed)):
+        problems.append(f"unlisted ./{rel}")
     return problems

@@ -22,4 +22,6 @@ repository.
 The upstream workbook is not vendored. `scripts/mis_certs.py fetch` verifies the
 pinned zip (`mis_gzprcr93zn_v2.zip`, SHA-256 `36ad27dd…`, pinned in `src/mis_certs.py`)
 and extracts the three workbooks into the gitignored
-`.cache/upstream/pinned/mis_gzprcr93zn/`.
+`.cache/upstream/pinned/mis_gzprcr93zn/`; when no zip is staged, it downloads the
+three pinned workbooks from Mendeley's public API and verifies each file's SHA-256
+(`FILE_SHA256`).

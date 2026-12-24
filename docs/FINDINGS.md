@@ -29,7 +29,7 @@ A structured synthesis of what is formally established, by tradition. The number
 | Pinned corpora | 23 shards, 96,267 content-addressed units |
 | Formalization-map claims | 682 |
 | Bibliography entries | 58 |
-| Python test suite | 266 passing, 96.5% branch coverage of `src/` |
+| Python test suite | 274 passing, 96.4% branch coverage of `src/` |
 <!-- /facts -->
 
 ## Findings by tradition
