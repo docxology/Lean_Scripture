@@ -8,6 +8,8 @@
 | [`FINDINGS.md`](FINDINGS.md) | Structured synthesis of what is formally established, by tradition, with the flagship certified result for each |
 | [`CITATION_AUDIT.md`](CITATION_AUDIT.md) | Existence and accuracy audit of the citations in the design brief |
 | [`HANDOFF.md`](HANDOFF.md) | Contributor handoff: setup, generated files, invariants, regeneration order, open work |
+| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Setup, checks, invariants and regeneration workflow for contributors |
+| [`../SECURITY.md`](../SECURITY.md) | Supported versions and private vulnerability reporting |
 | [`../data/stats/`](../data/stats/) | Declaration statistics and domain exports printed by Lean (`lean/Reports/`), plus the aggregates in `summary.json` |
 | [`AGENTS.md`](AGENTS.md) | Technical index for agents |
 | [`manuscript/`](manuscript/) | The paper (Template-rendered) |

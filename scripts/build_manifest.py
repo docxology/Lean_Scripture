@@ -19,7 +19,11 @@ def main(argv: list[str]) -> int:
         problems = check(ROOT, TARGET.read_text(encoding="utf-8"))
         print("\n".join(problems) if problems else "manifest ok")
         return 1 if problems else 0
-    TARGET.write_text(render(ROOT, tracked_files(ROOT)), encoding="utf-8")
+    files = tracked_files(ROOT)
+    if files is None:
+        print("cannot write the manifest: root is not a Git worktree", file=sys.stderr)
+        return 1
+    TARGET.write_text(render(ROOT, files), encoding="utf-8")
     print(f"wrote {TARGET.name}")
     return 0
 
