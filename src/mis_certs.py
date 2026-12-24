@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
@@ -66,6 +67,18 @@ FILE_SHA256 = {
     "3_Hadith_SahihMuslim_Isnad=Edges for Graph.xlsx":
         "e98e7de910b4ce8ac106536a752a23f07c2c3e04c28c298ea1f9938102556820",
 }
+# Mendeley's public API resolves each pinned file id to a signed download URL.
+FILE_API = {
+    "1_Hadith_SahihMuslim_HadithContent.xlsx":
+        "https://data.mendeley.com/public-api/datasets/gzprcr93zn/files/"
+        "4a4650f1-b6d5-4cbd-892a-cc469bdea323/file_downloaded",
+    "2_Hadith_SahihMuslim_Narrators=Nodes for Graph.xlsx":
+        "https://data.mendeley.com/public-api/datasets/gzprcr93zn/files/"
+        "8408bd32-e725-44fd-b427-c2cd6ef03ac9/file_downloaded",
+    "3_Hadith_SahihMuslim_Isnad=Edges for Graph.xlsx":
+        "https://data.mendeley.com/public-api/datasets/gzprcr93zn/files/"
+        "fed5b7e8-760c-49a2-9cb4-81e8c8079521/file_downloaded",
+}
 LEAN_OUT = ROOT / "lean" / "Scripture" / "Islamic" / "Generated" / "IsnadMIS.lean"
 STATS_OUT = ROOT / "data" / "stats" / "mis.json"
 
@@ -81,6 +94,30 @@ LEAN_SUBSET: int | None = 400  # kernel-check at most this many bundles (None = 
 
 class MisError(ValueError):
     """Raised for malformed MIDS workbooks or chains that are not simple paths."""
+
+
+def fetch_workbooks(pinned: Path = PINNED) -> int:
+    """Download the pinned workbooks via Mendeley's public API and verify each SHA-256."""
+    pinned.mkdir(parents=True, exist_ok=True)
+    for name in SHEETS.values():
+        target = pinned / name
+        if target.exists() and mc.file_sha256(target) == FILE_SHA256[name]:
+            continue
+        try:
+            req = urllib.request.Request(FILE_API[name], headers={"User-Agent": "lean-scripture/1.0"})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                meta = json.loads(resp.read().decode("utf-8"))
+            with urllib.request.urlopen(meta["url"], timeout=120) as resp:
+                target.write_bytes(resp.read())
+        except Exception as exc:  # network/API failure: report, do not leave partial data
+            print(f"could not download {name}: {exc}")
+            return 1
+        sha = mc.file_sha256(target)
+        if sha != FILE_SHA256[name]:
+            print(f"pin mismatch: downloaded {name} has sha256 {sha}")
+            return 1
+    print(f"fetched {len(SHEETS)} workbooks into {pinned} (per-file sha256 verified)")
+    return 0
 
 
 # ------------------------------------------------------------------ xlsx reading (stdlib only)

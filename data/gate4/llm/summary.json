@@ -42,7 +42,7 @@
     }
   },
   "candidates": 10,
-  "gate_sha256": "294a907c7476ae9fca3299246a766f4857c1e28f232401499fcd457bd2d042ae",
+  "gate_sha256": "5aee831b9d1b51647b7b8ab0dd8f8ab46fa7240cf217d4496fea0255dca07564",
   "kernel_accepted": 9,
   "lean": "4.35.0",
   "matches_expected": 0,

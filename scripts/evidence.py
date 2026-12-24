@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from evidence import collect, coverage_percent, render  # noqa: E402
+from evidence import collect, coverage_percent, drift, render  # noqa: E402
 from lake_orchestrator import run_lake  # noqa: E402
 
 TARGET = ROOT / "data" / "evidence.json"
@@ -48,8 +48,12 @@ def main(argv: list[str]) -> int:
     facts = collect(ROOT, build.output)
     if argv == ["--check"]:
         committed = json.loads(TARGET.read_text(encoding="utf-8"))
-        if committed.get("measured") != json.loads(render(facts))["measured"]:
+        python = python_stats()
+        if python is None:
+            return 1
+        if drift(committed, facts, python):
             print("data/evidence.json is stale: run scripts/evidence.py --with-tests")
+            print(f"measured python: {python}")
             return 1
         print("evidence up to date")
         return 0

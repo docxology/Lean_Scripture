@@ -83,6 +83,31 @@ def test_script_shaping_and_fitting() -> None:
     assert fg.fit_words("short", 6.0, 500) == "short"
 
 
+def test_font_and_shaping_branches(tmp_path: Path, monkeypatch) -> None:
+    font = tmp_path / "font.ttf"
+    font.write_bytes(b"x")
+    monkeypatch.setattr(fg, "_font_candidates", lambda cjk: [font])
+    assert fg._font_path("x") == font
+    monkeypatch.setattr(fg, "_font_candidates", lambda cjk: [tmp_path / "missing.ttf"])
+    assert fg._font_path("x") is not None  # DejaVu fallback
+    import PIL.features
+
+    monkeypatch.setattr(PIL.features, "check", lambda feature: False)
+    assert fg.script_image("בראשית ברא", 6.0) is None
+
+
+def test_cover_skips_unrenderable_openings(root: Path, tmp_path: Path, monkeypatch) -> None:
+    from stats import load_declarations
+
+    summary = json.loads((root / "data" / "stats" / "summary.json").read_text(encoding="utf-8"))
+    decls = load_declarations(root / "data" / "stats" / "declarations.jsonl")
+    evidence = json.loads((root / "data" / "evidence.json").read_text(encoding="utf-8"))
+    monkeypatch.setattr(fg, "corpus_openings", lambda root: [("ref", "שלום")])
+    monkeypatch.setattr(fg, "script_image", lambda *args, **kwargs: None)
+    assert fg.fig_cover(root, summary, decls, evidence, tmp_path / "cover.png",
+                        fg.shard_summary(root)).exists()
+
+
 def test_corpus_openings_read_from_shards(root: Path) -> None:
     openings = fg.corpus_openings(root)
     refs = dict(openings)

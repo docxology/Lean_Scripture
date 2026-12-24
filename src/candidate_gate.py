@@ -17,8 +17,16 @@ from pathlib import Path
 from lake_orchestrator import MISSING_LAKE, check_file
 
 STANDARD = frozenset({"propext", "Quot.sound", "Classical.choice"})
-THEOREM_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+)?theorem\s+([^\s(:{\[]+)", re.M)
-NAMESPACE_RE = re.compile(r"^\s*namespace\s+(\S+)", re.M)
+_IDENT = r"(?:«[^»]*»|[^\W\d][\w']*)"
+_IDENT_RE = re.compile(rf"{_IDENT}(?:\.{_IDENT})*")
+# Command keywords that can follow ``section`` without a section name.
+_NO_SECTION_NAME = frozenset({
+    "theorem", "lemma", "def", "abbrev", "example", "instance", "structure", "class",
+    "inductive", "axiom", "opaque", "namespace", "section", "end", "open", "variable",
+    "universe", "set_option", "attribute", "mutual", "macro", "syntax", "elab",
+    "notation", "infix", "prefix", "postfix", "import", "private", "protected",
+    "noncomputable", "#check", "#eval", "#print",
+})
 AXIOM_LINE_RE = re.compile(r"'([^']+)' depends on axioms: \[(.*?)\]")
 CLEAN_RE = re.compile(r"'([^']+)' does not depend on any axioms")
 # Lean ≤ 4.2x prints ``error:``; Lean 4.35 prints ``error(lean.<code>):``.
@@ -32,11 +40,77 @@ class Verdict:
     axioms: dict[str, list[str]] = field(default_factory=dict)
 
 
+def _code_only(source: str) -> str:
+    """Drop comments and string literals, leaving Lean's tokens (strings become spaces)."""
+    out: list[str] = []
+    i, n = 0, len(source)
+    while i < n:
+        if source.startswith("/-", i):
+            depth, i = 1, i + 2
+            while i < n and depth:
+                if source.startswith("/-", i):
+                    depth, i = depth + 1, i + 2
+                elif source.startswith("-/", i):
+                    depth, i = depth - 1, i + 2
+                else:
+                    i += 1
+            out.append(" ")
+        elif source.startswith("--", i):
+            j = source.find("\n", i)
+            i = n if j < 0 else j
+        elif source[i] == '"':
+            i += 1
+            while i < n and source[i] != '"':
+                i += 2 if source[i] == "\\" else 1
+            i += 1
+            out.append(" ")
+        else:
+            out.append(source[i])
+            i += 1
+    return "".join(out)
+
+
 def declared_theorems(source: str) -> list[str]:
-    """Fully qualified names of ``theorem`` declarations (single top-level namespace)."""
-    ns = NAMESPACE_RE.search(source)
-    prefix = ns.group(1) + "." if ns else ""
-    return [prefix + n for n in THEOREM_RE.findall(source)]
+    """Fully qualified names of every ``theorem`` declaration in ``source``.
+
+    Scans Lean tokens (comments and strings excluded) while tracking ``namespace``,
+    ``section`` and ``end`` blocks.  Every declaration modifier (``private``,
+    ``protected``, ``noncomputable``, …) and attribute — single-line or spanning
+    lines — is ignored, so no theorem can hide from the kernel audit.
+    """
+    tokens = _IDENT_RE.findall(_code_only(source))
+    scopes: list[tuple[str, str]] = []
+    found: list[str] = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        nxt = tokens[i + 1] if i + 1 < len(tokens) else ""
+        if tok == "namespace" and nxt:
+            scopes.append(("namespace", nxt))
+            i += 2
+        elif tok == "section":
+            if nxt and nxt not in _NO_SECTION_NAME:
+                scopes.append(("section", nxt))
+                i += 2
+            else:
+                scopes.append(("section", ""))
+                i += 1
+        elif tok == "end":
+            if nxt and any(name == nxt for _, name in scopes):
+                while scopes and scopes.pop()[1] != nxt:
+                    pass
+                i += 2
+            else:
+                if scopes:
+                    scopes.pop()
+                i += 1
+        elif tok == "theorem" and nxt:
+            prefix = ".".join(name for kind, name in scopes if kind == "namespace")
+            found.append(f"{prefix}.{nxt}" if prefix else nxt)
+            i += 2
+        else:
+            i += 1
+    return found
 
 
 def with_audit(source: str, theorems: list[str]) -> str:

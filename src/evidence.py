@@ -135,6 +135,12 @@ def render(facts: dict, python: dict | None = None) -> str:
     return json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
+def drift(committed: dict, facts: dict, python: dict | None) -> list[str]:
+    """Sections whose committed evidence differs from the freshly measured payload."""
+    expected = json.loads(render(facts, python))
+    return [key for key in ("schema", "measured", "python") if committed.get(key) != expected.get(key)]
+
+
 def coverage_percent(coverage_json: dict) -> float:
     """Total branch-aware coverage from a ``coverage json`` report, two decimals."""
     return round(float(coverage_json["totals"]["percent_covered"]), 1)

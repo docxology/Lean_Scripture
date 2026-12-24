@@ -18,6 +18,25 @@ def test_declared_theorems_namespaced() -> None:
     assert cg.declared_theorems("theorem c : True := trivial") == ["c"]
 
 
+def test_declared_theorems_modifiers_and_attributes() -> None:
+    src = (
+        "@[simp,\n  norm_cast]\n"
+        "protected\n"
+        "theorem a : True := trivial\n"
+        "/- theorem hidden_in_block_comment -/\n"
+        "-- theorem hidden_in_line_comment\n"
+        "namespace Outer\n"
+        "section\n"
+        "protected theorem b : True := trivial\n"
+        "end\n"
+        "namespace Inner\n"
+        "@[simp] protected theorem c : True := trivial\n"
+        "end Inner\n"
+        "end Outer\n"
+    )
+    assert cg.declared_theorems(src) == ["a", "Outer.b", "Outer.Inner.c"]
+
+
 def test_with_audit() -> None:
     assert cg.with_audit("x", ["N.a"]).endswith("#print axioms N.a\n")
 
@@ -58,7 +77,8 @@ def test_judge_allowance() -> None:
 @requires_lake
 @pytest.mark.parametrize(
     "name, accepted",
-    [("GoodCandidate", True), ("SorryCandidate", False), ("AxiomCandidate", False), ("BrokenCandidate", False)],
+    [("GoodCandidate", True), ("SorryCandidate", False), ("AxiomCandidate", False),
+     ("BrokenCandidate", False), ("ProtectedGoodCandidate", True), ("ProtectedSorryCandidate", False)],
 )
 def test_fixtures(built: Path, name: str, accepted: bool) -> None:
     assert cg.check_candidate(FIX / f"{name}.lean", root=built).accepted is accepted
