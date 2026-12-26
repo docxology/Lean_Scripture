@@ -64,3 +64,13 @@ severity_levels:
   - medium
   - minor
   - ambitious
+
+# Repository-specific equivalent version source mapping. Lean_Scripture is a
+# Lean/script orchestration repository: its importable orchestration modules live
+# under src/ and run from the checkout; pyproject.toml carries shared release
+# metadata and src/__init__.py is the package version source.
+versioning_equivalent:
+  source: src/__init__.py
+  package_version_symbol: __version__
+  distribution: non-installable-by-design
+  note: "Python orchestration scripts and tests run from the checkout; Lean theorem content builds with lake."

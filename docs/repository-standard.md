@@ -177,3 +177,12 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 - [ ] tests/ with real tests; .github/workflows CI runs tests and checks
 - [ ] Version consistent in pyproject, package, CITATION.cff, CHANGELOG.md
 - [ ] `python scripts/check_compliance.py --root .` passes all required checks
+
+## Repository-specific equivalent version mapping (Lean_Scripture)
+
+Lean_Scripture is a Lean 4 formalization with Python orchestration scripts and
+tests. Its Python orchestration modules are imported from `src/` in the
+checkout rather than installed as a wheel; `pyproject.toml` carries the shared
+release version `0.3.0`, `src/__init__.py` exposes the matching `__version__`
+source, `CITATION.cff` and `CHANGELOG.md` agree, and `compliance_profile.yaml`
+records the equivalent source mapping.
