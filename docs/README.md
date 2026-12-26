@@ -150,3 +150,11 @@ If you rename a theorem or move a module, update all of the following in the sam
 - `data/domain_facts.yaml`, if a fact points at the theorem.
 
 Then regenerate the map, ledger and evidence files. CI fails on any drift.
+
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete index of documents under `docs/`.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
+- [Verification](verification.md) — exact reproducible verification commands and what they prove.
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v0.3.0](releases/v0.3.0.md)

@@ -72,3 +72,7 @@ llm:
 rendering:
   cover_height_fraction: 0.58
   front_matter_figure_height_fraction: 0.8
+
+# Resolved manuscript copies listed for the public-repository standard.
+# Originals remain the tokenized sources above; regenerate output via `scripts/manuscript_vars.py --inject`.
+files: ["hydrated/00_abstract.md", "hydrated/GA1_library_at_a_glance.md", "hydrated/GA2_text_to_theorem.md", "hydrated/GA3_results_atlas.md", "hydrated/01_introduction.md", "hydrated/02_architecture.md", "hydrated/03_corpus_and_grammars.md", "hydrated/04_transmission.md", "hydrated/05_executable_law.md", "hydrated/06_doctrinal_kernels.md", "hydrated/07_verification_and_cognitive_security.md", "hydrated/08_statistics_and_visualization.md", "hydrated/09_limits_and_future_work.md", "hydrated/S01_premise_ledger.md", "hydrated/S02_citation_audit.md", "hydrated/99_references.md"]
