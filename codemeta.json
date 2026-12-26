@@ -1,0 +1,18 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Lean Scripture",
+  "description": "Python orchestration for Lean Scripture, a five-layer, axiom-audited Lean 4 formalization of scriptural and philosophical-logical traditions",
+  "version": "0.3.0",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/docxology/Lean_Scripture",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26",
+  "dateModified": "2026-12-26"
+}

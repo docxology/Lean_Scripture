@@ -18,3 +18,8 @@ The project stores numerical evidence and domain facts in
 check verifies recorded substitutions. Template Stage 04 validates the
 evidence registry and reports unsupported claims under its warning and
 error rules.
+
+
+## Resolved compliance snapshot
+
+`config.yaml` lists the resolved copies under `hydrated/` so the manuscript can be validated and rendered offline by `scripts/check_manuscript.py` without token placeholders. The tokenized numbered sources in this directory remain canonical for the repository's own pipeline. Run `uv run --locked --extra dev python scripts/manuscript_vars.py --inject` to write resolved sections to `output/manuscript/`, then `python scripts/refresh_hydrated_manuscript.py` to refresh the tracked `docs/manuscript/hydrated/` snapshots listed in `config.yaml`.
