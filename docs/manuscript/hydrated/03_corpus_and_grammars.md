@@ -7,6 +7,7 @@ Every address is a `Locus T` indexed by a `Tradition` value. The index fixes bot
 - `biblical .protestant66` and `biblical .tanakh` are different indices;
 - `talmudic .bavli` addresses `[tractate, daf, amud]`;
 - `vedic .rig` addresses `[maṇḍala, sūkta, ṛc]`.
+- `mesopotamian .hammurabi` addresses `[section]` with the printed number preserved.
 
 ::: {.definition #def:locus title="Locus"}
 For a tradition $T$ with unit depth $d(T)$, a *locus* of $T$ is a path $(p_1,\dots,p_{d(T)})$ of positive naturals together with a 64-bit content id. The smart constructor `Locus.mk?` returns a locus exactly for well-formed paths (`Locus.mk?_wellFormed`), and loci of different traditions have different types even when their paths coincide.
@@ -21,14 +22,14 @@ Elaborating each verse of a large corpus as a top-level definition exhausts the 
    - cardinality (`entries_length`);
    - strictly increasing uids, hence no collisions (`uids_strictly_sorted`, `uids_nodup`);
    - well-formed loci for every row (`all_wellFormed`).
-3. **Lean-side SHA-256.** The library contains a dependency-free FIPS 180-4 SHA-256 (`Scripture.Core.Corpus.SHA256`). Build-time `#guard_msgs` tests check it against the FIPS vectors. The executable `scripture-lookup verify` re-hashes every payload in Lean and compares the result with the index. Two independent implementations (Python's `hashlib` and Lean) therefore agree on all 21 sample units. The sample spans Hebrew, Arabic, IAST Sanskrit, Pāli, classical Chinese and English.
+3. **Lean-side SHA-256.** The library contains a dependency-free FIPS 180-4 SHA-256 (`Scripture.Core.Corpus.SHA256`). Build-time `#guard_msgs` tests check it against the FIPS vectors. The executable `scripture-lookup verify` re-hashes every payload in Lean and compares the result with the index. Two independent implementations (Python's `hashlib` and Lean) therefore agree on all 23 sample units. The sample spans Hebrew, Arabic, IAST Sanskrit, Pāli, classical Chinese and English.
 4. **Determinism.** CI regenerates the blob, manifest and stub and requires byte equality with the committed files (Gate 1).
 
 The committed sample is deliberately small and in the public domain. It holds Genesis, John, Psalms and Malachi in the KJV, the consonantal Leningrad text of Genesis 1:1, a Mishnah incipit, unvocalized Qurʾān 1:1 and al-Bukhārī 1, Ṛgveda 1.1.1, Dhammapada 1, Tattvārthasūtra 1.1, and passages from the Daodejing, Mozi 45 and Yijing hexagram 1. Full corpora go through the same pipeline under their own licenses and are not committed.
 
 ## Pinned upstream shards, rebuilt byte for byte
 
-Twenty-five larger corpora are fetched at pinned commits (or, for object storage, pinned by the SHA-256 of every file in `data/upstream/sources.lock.json`) and packed by `scripts/corpora.py` into one `SCRB` shard each. Each shard comes with a manifest and a locus table that maps every source reference to its content address.
+Twenty-six larger corpora are fetched at pinned commits (or, for object storage, pinned by the SHA-256 of every file in `data/upstream/sources.lock.json`) and packed by `scripts/corpora.py` into one `SCRB` shard each. Each shard comes with a manifest and a locus table that maps every source reference to its content address.
 
 | Shard | Upstream | Tradition | Source units | Content addresses |
 |---|---|---|---:|---:|
@@ -53,15 +54,20 @@ Twenty-five larger corpora are fetched at pinned commits (or, for object storage
 | `mmk` | Nagarjuna, Mulamadhyamakakarika (GRETIL TEI) | `buddhist/sanskrit` | 448 | 448 |
 | `yogasutra` | Patanjali, Yogasutra (GRETIL TEI) | `darsana/yoga` | 195 | 195 |
 | `katha_upanishad` | Katha Upanisad (GRETIL TEI) | `vedic/upanisad` | 119 | 119 |
-| `book_of_mormon` | The Book of Mormon (bcbooks/scriptures-json, bom-4) | `restoration/bookOfMormon` | 6,604 | 6,598 |
+| `book_of_mormon` | The Book of Mormon (bcbooks, bom-4) | `restoration/bookOfMormon` | 6,604 | 6,598 |
 | `japji` | Japji Sahib (Guru Granth Sahib, angs 1-8; Shabad OS database) | `sikh/guruGranthSahib` | 385 | 366 |
-| `vulgate_clementine` | Clementine Vulgate (scrollmapper/bible_databases) | `biblical/catholic73` | 35,809 | 35,573 |
+| `vulgate_clementine` | Clementine Vulgate (Scrollmapper) | `biblical/catholic73` | 35,809 | 35,573 |
+| `hammurabi` | Laws of Hammurabi, numbered sections in C. H. W. Johns (1903) | `mesopotamian/hammurabi` | 248 | 248 |
 | `elements` | Euclid, Elements I (Heiberg 1883), definitions, postulates and common notions | `greek/elements` | 37 | 37 |
-| **Sum of shards** | | | **97,535** | **96,348** |
+| **Sum of shards** | | | **97,783** | **96,596** |
 
 : The pinned-upstream shards, generated from `data/corpus/shards/index.json` and `data/upstream/sources.yaml`. The Hebrew Bible is the Westminster Leningrad Codex with the OSHB morphology [@oshb].
 
-The 97,535 source loci occupy 96,348 stored rows across the shards. The union contains 96,345 distinct addresses. The difference of 3 comes from rows shared between the Itivuttaka and Suttanipāta. The inventory counts a shared address once per shard. Repeated texts within a shard retain every source reference in its locus table. Paths are local to the named shard. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of 23,011 of the 23,213 Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil license forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered 5,657 of its verses.
+The 97,783 source loci occupy 96,596 stored rows across the shards. The union contains 96,593 distinct addresses. The difference of 3 comes from rows shared between the Itivuttaka and Suttanipāta. The inventory counts a shared address once per shard. Repeated texts within a shard retain every source reference in its locus table. Paths are local to the named shard. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of 23,011 of the 23,213 Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil license forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered 5,657 of its verses.
+
+The edition names in the table identify witnesses. For instance, the Sefaria export records the Hebrew version in its metadata [@toratemet357]. The Euclid selection follows the order of the Greek edition [@heiberg1883].
+
+The Laws of Hammurabi add 248 numbered sections from Johns’s English edition [@johns1903]. The ingester joins wrapped lines within a section, retains the gap announced by the editor and preserves the fragmentary opening after it. An absent number receives no text and no address. Resolving by position in the file would silently shift every citation after the gap. In the parallel Sikh example the identifiers give the page, line and segment in the Shabad OS export [@shabadosjapji]. Its editorial pauses are retained.
 
 The shards are too large to elaborate, so their invariants are discharged by a checker whose soundness is a kernel theorem.
 
@@ -266,21 +272,21 @@ The letter at place $i$ (counting from 0) has value $v(i) = 10^{\lfloor i/9 \rfl
 :::
 
 ::: {.theorem #thm:letter-numerals title="One law for three alphabets"}
-All 22 Hebrew values follow $v$ (`value_place`); the 27 Greek numeral letters, with the archaic ϛ (6), ϟ (90) and ϡ (900), follow $v$ (`greek_place`); the first 27 of the 28 *abjad* letters follow $v$ and the last is 1000 (`abjad_place`, `abjad_thousand`). The first 22 *abjad* values and the first 22 Greek values are exactly the Hebrew values (`abjad_hebrew`, `hebrew_prefix`), and each system is additive over concatenation (`hechrachi_append` and its counterparts).
+All 22 Hebrew values follow $v$ (`value_place`); the 27 Greek numeral letters, with the archaic stigma (6), koppa (90) and sampi (900), follow $v$ (`greek_place`); the first 27 of the 28 *abjad* letters follow $v$ and the last is 1000 (`abjad_place`, `abjad_thousand`). The first 22 *abjad* values and the first 22 Greek values are exactly the Hebrew values (`abjad_hebrew`, `hebrew_prefix`), and each system is additive over concatenation (`hechrachi_append` and its counterparts).
 :::
 
 ::: {.proposition #prop:atbash title="Atbash is an involution"}
-Atbash, which exchanges the $i$-th and the $(21-i)$-th letters, is an involution on every character up to final forms, hence on every word (`atbash_atbash`, `atbash_atbash_word`); it maps Jeremiah's ששך to בבל (Jer 25:26, 51:41) and לב קמי to כשדים (Jer 51:1) (`jeremiah_atbash`).
+Atbash, which exchanges the $i$-th and the $(21-i)$-th letters, is an involution on every character up to final forms, hence on every word (`atbash_atbash`, `atbash_atbash_word`); it maps Jeremiah's *ššk* to *bbl* (Jer 25:26, 51:41) and *lb qmy* to *kśdym* (Jer 51:1) (`jeremiah_atbash`).
 :::
 
-The examples are values, not interpretations: אחד = אהבה = 13, יהוה = 26 and אליעזר = 318 (Gen 14:14, as Nedarim 32a reads it) (`gematria_examples`), the *basmala* بسم الله الرحمن الرحيم = 786 (`basmala`), and ιησους = 888 (`iesous`). Vowel points and cantillation count zero.
+In consonantal transliteration the examples give *ʾḥd* = *ʾhbh* = 13, *yhwh* = 26 and *ʾlyʿzr* = 318 (Gen 14:14, as Nedarim 32a reads it) (`gematria_examples`), the *basmala* (*bsm allh alrḥmn alrḥym*) = 786 (`basmala`), and *iēsous* = 888 (`iesous`). Vowel points and cantillation count zero.
 
 ## Sefer Yetzirah: the alphabet's classes and its 231 gates
 
 `Scripture.Judaic.SeferYetzirah` checks the combinatorics of *Sefer Yetzirah*, not its cosmology.
 
 ::: {.proposition #prop:yetzirah-classes title="Mothers, doubles and simples"}
-The 22 letters split into 3 mothers (א מ ש), 7 doubles (ב ג ד כ פ ר ת) and 12 simples, and each letter lies in exactly one class (`partition_counts`, `class_unique`).
+The 22 letters split into 3 mothers (*ʾ m š*), 7 doubles (*b g d k p r t*) and 12 simples, and each letter lies in exactly one class (`partition_counts`, `class_unique`).
 :::
 
 The "231 gates" are the unordered pairs of letters, and their count is an instance of a general theorem.

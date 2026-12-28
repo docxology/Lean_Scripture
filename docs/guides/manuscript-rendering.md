@@ -14,7 +14,7 @@ python scripts/check_manuscript.py --root . --render
 python scripts/check_manuscript.py --root . --check-render
 ```
 
-Rendering writes deterministic Markdown, HTML, and `render_manifest.json` under `output/manuscript/`; that directory is generated and git-ignored. The repository's own manuscript guide is [../manuscript/README.md](../manuscript/README.md).
+Rendering writes `complete.md`, `manuscript.html` and `render_manifest.json` under the ignored `output/manuscript/` directory. Template skips `complete.md` when it finds numbered chapters. This keeps the assembled text from appearing twice in PDF and web renders. A previous `_combined_manuscript.md` moves to a legacy subdirectory only when its recorded digest matches. The check regenerates the expected outputs independently and verifies the entire manifest. The repository's own manuscript guide is [../manuscript/README.md](../manuscript/README.md).
 
 ## Resolved manuscript snapshot
 

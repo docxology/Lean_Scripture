@@ -31,8 +31,11 @@ def run_loop(loop_dir: Path = LOOP, root: Path | None = None) -> list[dict]:
     """Gate every round in order, tagging each record with its round number."""
     root = root if root is not None else ROOT
     records: list[dict] = []
-    for n, d in enumerate(gl.round_dirs(loop_dir), start=1):
-        for rec in g4.run_all(d, root):
+    for n, d in enumerate(gl.checked_rounds(loop_dir), start=1):
+        submissions = g4.run_all(d, root)
+        if not submissions:
+            raise ValueError(f"empty {d.name}")
+        for rec in submissions:
             rec["round"] = n
             records.append(rec)
     return records

@@ -92,6 +92,12 @@ def test_corpus_lookup() -> None:
     assert corpus.lookup("no-such-shard", "x") is None
 
 
+@pytest.mark.parametrize("quote", ["…", " \t", "\u0301", "\u200d", None, 123])
+def test_anchor_requires_nonempty_normalized_text(quote) -> None:
+    anchor = {"shard": "quran", "ref": "Q 2:256", "quote": quote}
+    assert g4.verify_anchor(anchor, g4.Corpus(SHARDS))["verified"] is False
+
+
 def test_verify_anchor() -> None:
     corpus = g4.Corpus(SHARDS)
     good = g4.verify_anchor({"shard": "quran", "ref": "Q 2:256", "quote": "لَا إِكْرَاهَ فِي الدِّينِ"}, corpus)

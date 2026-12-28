@@ -31,7 +31,7 @@ STANDARD = ("propext", "Quot.sound", "Classical.choice")
 PROFILES = (
     "no axioms",
     "propext only",
-    "propext + Quot.sound",
+    "Quot.sound with or without propext",
     "uses Classical.choice",
     "registered premise",
     "tracked sorry",
@@ -75,7 +75,7 @@ def axiom_profile(axioms: list[str]) -> str:
     if "Classical.choice" in s:
         return "uses Classical.choice"
     if "Quot.sound" in s:
-        return "propext + Quot.sound"
+        return "Quot.sound with or without propext"
     if "propext" in s:
         return "propext only"
     return "no axioms"
@@ -291,6 +291,8 @@ def load_domain(path: Path) -> dict:
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.strip():
             row = json.loads(line)
+            if row["section"] in out:
+                raise ValueError(f"duplicate domain section {row['section']}")
             out[row["section"]] = row["data"]
     return out
 

@@ -14,6 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from comparison import comparisons  # noqa: E402
 from corpus_ingest import unpack_blob  # noqa: E402
 from formalization_map import locate  # noqa: E402
 from stats import load_declarations, load_domain  # noqa: E402
@@ -40,15 +41,14 @@ def witness(root: Path, shard: str, path: str, uid: str) -> dict:
         raise ValueError(f"payload mismatch for {shard} {path}")
     item = {"ref": refs[0], "uid": uid, "path": path, "shard": shard,
             "index": "../" + index.relative_to(root).as_posix()}
-    # Only include the public-domain sample and SuttaCentral roots inline.
-    # Give the other editions their index and address, retaining their own terms.
-    if shard in {"sample", "udana", "nidana", "elements"}:
+    # Keep other editions as addresses. Japjī lines carry the Shabad OS MIT notice.
+    if shard in {"sample", "udana", "nidana", "elements", "hammurabi", "japji"}:
         item["text"] = text
         if shard == "sample":
             sample = json.loads((root / "data/upstream/sample_corpus.json").read_text())["units"]
             item["lang"] = next(u["lang"] for u in sample if u["ref"] == item["ref"])
         else:
-            item["lang"] = "grc" if shard == "elements" else "pi"
+            item["lang"] = {"elements": "grc", "hammurabi": "en", "japji": "pa-Guru"}.get(shard, "pi")
     return item
 
 
@@ -92,7 +92,9 @@ def editorial(row: dict, note: dict) -> None:
 
 
 def render(root: Path) -> str:
-    rows = load_domain(root / "data/stats/domain.jsonl")["readings"]
+    domain = load_domain(root / "data/stats/domain.jsonl")
+    paired = comparisons(domain)
+    rows = domain["readings"]
     decls = {d["name"]: d for d in load_declarations(root / "data/stats/declarations.jsonl")}
     notes = yaml.load((root / "data/readings.yaml").read_text(encoding="utf-8"), Loader=UniqueLoader)
     if [r["id"] for r in rows] != list(notes):
@@ -105,11 +107,13 @@ def render(root: Path) -> str:
         row["witnesses"] = [witness(root, *loc) for loc in row.pop("loci", [])]
     theorem_links = {}
     for key, module in (("verdict", "Consequence"), ("separating_model", "Consequence"),
+                        ("empty_iff", "Comparison"), ("validates_iff_all", "Comparison"),
                         ("blocks_iff_hits", "Support"), ("within_iff", "Support")):
         link = proof_link(root, decls, f"Core.Logic.{module}.{key}")
         theorem_links[key] = f"{link['file']}#L{link['line']}"
     payload = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     template = (root / "scripts/readings.template.html").read_text(encoding="utf-8")
+    template = template.replace("{{COMPARISONS}}", json.dumps(paired).replace("<", "\\u003c"))
     return template.replace("{{THEOREMS}}", json.dumps(theorem_links)).replace("{{READINGS}}", payload)
 
 

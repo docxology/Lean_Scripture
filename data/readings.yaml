@@ -174,3 +174,80 @@ shared:
   focus: 1
   loci:
     - [sample, "19.6", "c2ef9d36925b4ec9"]
+matched:
+  title: Japjī 20 · Matched images
+  proof: Sikh.Cleansing.exact_pairs
+  focus: 2
+  source: https://www.srigranth.org/servlet/gurbani.gurbani?Action=Page&Param=4&g=1&h=1&k=1&p=1&r=1&t=1
+  note: >-
+    Read the opening of stanza 20 in pairs. The body, a garment and the
+    understanding each have their own image of cleansing. The goal records
+    the presence of a complete pair. It makes no assertion about a particular
+    person's spiritual condition. Try the report of a stained understanding
+    together with water alone.
+  loci: &japji
+    - [japji, "4.11.2", "b9b2d18df1edb6fd"]
+    - [japji, "4.11.3", "f4da321414bea239"]
+    - [japji, "4.12.1", "4f33ca01411defd2"]
+    - [japji, "4.12.2", "a218f9818b48cafd"]
+    - [japji, "4.12.3", "ad0044b782b52ea4"]
+    - [japji, "4.13.1", "be6f7055bc900c5a"]
+pooled:
+  title: Japjī 20 · Pooled stress test
+  proof: Sikh.Cleansing.no_cross_remedy
+  focus: 3
+  source: https://www.srigranth.org/servlet/gurbani.gurbani?Action=Page&Param=4&g=1&h=1&k=1&p=1&r=1&t=1
+  note: >-
+    A deliberate error for comparison. Treat any treatment as a match for any
+    condition. This admits cross-pairs that the text never supplies. Compare
+    the same inputs with the matched reading.
+  loci: *japji
+indexed:
+  title: Hammurabi §§196–199 · Status retained
+  proof: Mesopotamian.Remedies.table_agrees
+  focus: 0
+  source: https://www.gutenberg.org/ebooks/17150
+  note: >-
+    In Johns’s English edition, the one-mina clause requires a particular
+    description of the injured person. The other clauses prescribe different
+    responses. This historical reconstruction neither endorses the distinctions
+    nor claims that these English labels exhaust the Akkadian terms.
+  loci: &johns
+    - [hammurabi, "196", "385aaa85b4d8f88a"]
+    - [hammurabi, "197", "bb18f2827e0c8b50"]
+    - [hammurabi, "198", "0d63543b0e17c64a"]
+    - [hammurabi, "199", "a5829b831b3c6ec9"]
+unguarded:
+  title: Hammurabi §§196–199 · Status omitted
+  proof: Mesopotamian.Remedies.exact_excess
+  focus: 0
+  source: https://www.gutenberg.org/ebooks/17150
+  note: >-
+    Deliberately drop the status condition from §198. An eye injury alone now
+    suffices. In the preceding reading the same report leaves the remedy
+    undetermined. The supplied set may include reports of both injuries.
+  loci: *johns
+either:
+  title: Tattvārthasūtra 1.1–3 · Either origin
+  proof: Jain.Origins.acquired_suffices
+  focus: 0
+  source: https://www.wisdomlib.org/jainism/book/tattvartha-sutra-with-commentary/d/doc1084586.html
+  note: >-
+    Take “that” in 1.3 to refer to right vision in 1.2. Each origin report
+    suffices for this jewel. Knowledge and conduct are still required for
+    the path. The reports could come from distinct accounts and need not
+    describe simultaneous events. The goal is the path, distinct from liberation.
+  loci: &jain
+    - [sample, "1.1.1", "8ea2285599c64b07"]
+    - [sample, "1.1.2", "a4117f7098ffc798"]
+    - [sample, "1.1.3", "ced761c0496394ee"]
+both:
+  title: Tattvārthasūtra 1.1–3 · Both required
+  proof: Jain.Origins.spontaneous_suffices
+  focus: 0
+  source: https://www.wisdomlib.org/jainism/book/tattvartha-sutra-with-commentary/d/doc1084586.html
+  note: >-
+    Replace the disjunction with a conjunction to test the effect of
+    losing the force of vā. This intentionally stricter rule is a control.
+    Supply knowledge, conduct and a single origin report to see the difference.
+  loci: *jain

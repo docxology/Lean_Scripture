@@ -1,6 +1,6 @@
 # Statistics and visualizations {#sec:statistics}
 
-Every number and figure in this section comes from Lean itself. Two report files run against the built library (they are not part of `lake build`):
+Lean supplies the declaration inventory and the results of the formal computations. The corpus builders and proposal logs supply the other measurements. Two reports run against the built library.
 
 - `Reports/Stats.lean` is a metaprogram. For each of the {{lean.declarations}} audited declarations it records the kind, the axioms (from `Lean.collectAxioms`), and sharing-aware sizes of the statement and the proof term. Sharing-aware size counts each distinct sub-expression once.
 - `Reports/Export.lean` *evaluates the definitions the theorems are about*: the psalm map, the hexagram operators, the sandhi rewrite, Dung's stable semantics and CF2, the bhaṅga function, the FDE evaluator, the Menger certificates and the least models for the comparative readings. It also runs the verified OSHB parser over every morphology code of the committed shard.
@@ -18,8 +18,7 @@ Two further data sets come from Python and are checked against Lean where Lean c
 - {{decl.theorems}} theorems;
 - {{decl.definitions}} definitions, including derived instances;
 - {{decl.inductives}} inductive types, structures and classes, with their {{decl.constructors}} constructors;
-- one axiom (`fiat_creation`);
-- one opaque constant (the eschatological frame).
+- one axiom (`fiat_creation`).
 
 **Axioms.** Each authored theorem is classified by its axiom set:
 
@@ -27,7 +26,7 @@ Two further data sets come from Python and are checked against Lean where Lean c
 |---|---:|---:|
 | no axioms | {{decl.axiom_profile.none.n}} | {{decl.axiom_profile.none.pct}} |
 | `propext` only | {{decl.axiom_profile.propext.n}} | {{decl.axiom_profile.propext.pct}} |
-| `propext` + `Quot.sound` | {{decl.axiom_profile.quot.n}} | {{decl.axiom_profile.quot.pct}} |
+| `Quot.sound` with or without `propext` | {{decl.axiom_profile.quot.n}} | {{decl.axiom_profile.quot.pct}} |
 | uses `Classical.choice` | {{decl.axiom_profile.choice.n}} | {{decl.axiom_profile.choice.pct}} |
 | registered premise (`fiat_creation`) | {{decl.axiom_profile.premise.n}} | {{decl.axiom_profile.premise.pct}} |
 | tracked `sorry` | {{decl.axiom_profile.sorry.n}} | {{decl.axiom_profile.sorry.pct}} |
@@ -42,9 +41,7 @@ The axiom-free share is highest in Layer {{decl.axiom_free_rank.first.layer}}, {
 \newpage
 ```
 
-The largest proofs are case-exhaustive or canonical-model constructions: `parseSeg_toChars` (over 53 stems and every segment type), `mem_vowels`, `rewrite_total`, then the truth lemma (`truth`) and the m-frame property of the canonical frame (`cFrame_mframe`) in the GbMDL completeness proof.
-
-In this library, the size of a proof term measures how many cases had to be enumerated, not how deep the reasoning is. The doctrinal layer does not need larger proofs than the legal layer. What sets it apart is that its premises are explicit.
+The largest proof terms in this build, in descending order, are {{decl.largest}}. The size measure counts distinct subexpressions in the elaborated term. Sharing, case splits and automation affect that count. Proof depth in the finite derivation experiments below is a different measurement.
 
 ![Proof-term sizes per layer (logarithmic scale), with median and interquartile box.](../../output/figures/proof_sizes.png){#fig:proof-sizes width=100%}
 
@@ -74,7 +71,7 @@ The termination weight falls by 1 at {{dom.sandhi.drop1}} junctions and by 2 at 
 
 ![The 144 vowel junctions, colored by the sūtra that fires and labeled with the output.](../../output/figures/sandhi.png){#fig:sandhi width=85%}
 
-**Verbal stems.** The verified OSHB parser, run over all {{dom.oshb.codes}} morphology codes of the committed shard, finds {{dom.oshb.verb_tokens}} verbal forms in {{dom.oshb.stems_attested}} attested stems: {{dom.oshb.hebrew_stems_attested}} of the 27 Hebrew stems and {{dom.oshb.aramaic_stems_attested}} of the 26 Aramaic ones. The qal alone accounts for {{dom.oshb.stems.hebrew_qal}} forms, followed by the hiphil ({{dom.oshb.stems.hebrew_hiphil}}), piel ({{dom.oshb.stems.hebrew_piel}}) and niphal ({{dom.oshb.stems.hebrew_niphal}}). In the Aramaic chapters the peal dominates ({{dom.oshb.stems.aramaic_peal}}), followed by the haphel ({{dom.oshb.stems.aramaic_haphel}}). The counts come from the same parser whose round trip is a theorem, so a code the parser misread would also break `parse_print`.
+**Verbal stems.** The verified OSHB parser, run over all {{dom.oshb.codes}} morphology codes of the committed shard, finds {{dom.oshb.verb_tokens}} verbal forms in {{dom.oshb.stems_attested}} attested stems: {{dom.oshb.hebrew_stems_attested}} of the 27 Hebrew stems and {{dom.oshb.aramaic_stems_attested}} of the 26 Aramaic ones. The qal alone accounts for {{dom.oshb.stems.hebrew_qal}} forms, followed by the hiphil ({{dom.oshb.stems.hebrew_hiphil}}), piel ({{dom.oshb.stems.hebrew_piel}}) and niphal ({{dom.oshb.stems.hebrew_niphal}}). In the Aramaic chapters the peal dominates ({{dom.oshb.stems.aramaic_peal}}), followed by the haphel ({{dom.oshb.stems.aramaic_haphel}}). The counts come from the same parser whose round trip is a theorem, and `parse_print` guarantees recovery of a well-formed value after printing. A consistently mislabelled field could survive a round trip. The census records the parser’s classifications.
 
 ![Verbal stems over the Westminster Leningrad Codex, Hebrew and Aramaic, by the verified parser.](../../output/figures/stems.png){#fig:stems width=95%}
 
@@ -123,6 +120,10 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 
 Across {{trials.readings}} readings, the explorer presents {{trials.closures}} closure trials and {{trials.stages}} intermediate or final round snapshots. The closure trials include {{trials.profiles}} starting subsets and {{trials.pairs}} pairs of omitted rules. Different inputs can produce the same result. The full rule sets have {{trials.supports}} minimal supports and {{trials.cuts}} minimal blocking sets in total.
 
+**Matched comparisons.** On {{trials.matched_inputs}} shared inputs across {{trials.comparisons}} pairs, the two sides disagree on {{trials.disagreements}}. The export isolates {{trials.separators}} inclusion-minimal directional examples. The paired counts reuse the starting subsets above. The displayed examples use [@def:separator]. The independent test for arbitrary inputs uses [@thm:clause-validation]. A row with more available facts has more possible subsets. Equal weight per subset is an enumeration convention and carries no probabilistic interpretation.
+
+![Which rule sets force the same goal on the same inputs? Segment widths give the fraction of each pair’s starting sets. The printed values give counts. The letters identify the two rows at left.](../../output/figures/comparisons.png){#fig:comparisons width=98%}
+
 **Supplying a single fact.** The two reeds yield a square of mutual support. The chain in Romans produces a triangle. The Yoga panel has only its diagonal because neither rule fires from an isolated fact. The Jain panel shows another pattern. Starting with the path supplies each jewel, while a single jewel cannot establish the path.
 
 ![Every row starts with one fact. A column records whether the corresponding atom follows, with different shades for direct and indirect consequences.](../../output/figures/singletons.png){#fig:singletons width=95%}
@@ -143,13 +144,20 @@ Across {{trials.readings}} readings, the explorer presents {{trials.closures}} c
 
 **Gate 4.** The Gate 4 log runs {{gate4.candidates.n}} hand-written candidate formalizations through the gate. {{gate4.accepted.Words}} are accepted, one of them because it uses only the registered premise `fiat_creation` at Layer 4. {{gate4.rejected.Words}} are rejected, each for a different reason: a hidden `sorry`, an unregistered axiom, `native_decide` (which trusts the compiler), a claim that `decide` refutes, an ill-typed statement, no theorem to audit, a Layer-1 claim importing a Layer-4 module, and a miscited verse. The last two pass the kernel and are caught only by the layer and citation checks.
 
-**The revision loop.** The loop closes the proposer's side of the protocol: each round's proposer sees the previous round's verdicts before revising. Over {{loop.rounds}} rounds it holds {{loop.candidates.n}} candidates; {{loop.accepted.n}} are accepted and {{loop.rejected.n}} revised away, and every accepted candidate's anchors are verified against the pinned corpora — the quotes are checked at their loci by the same gate that checks the kernel side.
+The graphical abstract counts Gate 4 evaluations. A proposal submitted in more than one run contributes an evaluation each time. For example, the first Mishnah submission recurs in the blind set and the revision log. Gate 4 includes the citation and import checks, so a kernel-accepted proof can still receive a rejection.
+
+**The revision loop.** The log records {{loop.candidates.n}} submissions from {{loop.distinct}} distinct candidates across {{loop.rounds}} scheduled rounds. The gate accepted {{loop.accepted.n}} submissions and rejected {{loop.rejected.n}}. For {{loop.first}} candidates stable acceptance began on their first submission. Stability means the verdict remained accepted through the candidate’s last observed submission. An empty cell represents an idle round. It provides no additional verification.
 
 ![The revision loop: one lane per candidate, one column per round; a ring marks convergence.](../../output/figures/loop_trajectory.png){#fig:loop-trajectory width=90%}
+
 ![Gate 4 proposal–verification log: verdict, claimed layer, tradition and reason for each candidate.](../../output/figures/gate4.png){#fig:gate4 width=90%}
-![How fast the loop settles: candidates by the round of acceptance.](../../output/figures/loop_convergence.png){#fig:loop-convergence width=90%}
-![Theorems per tradition and layer: the coverage map of the library.](../../output/figures/coverage_matrix.png){#fig:coverage-matrix width=90%}
+
+![Submissions per candidate through the start of stable acceptance. Idle rounds contribute nothing.](../../output/figures/loop_convergence.png){#fig:loop-convergence width=90%}
+
+![Theorems per top-level namespace and layer. Shared infrastructure appears alongside tradition-specific modules.](../../output/figures/coverage_matrix.png){#fig:coverage-matrix width=90%}
+
 ![The release ladder: growth across released versions.](../../output/figures/release_ladder.png){#fig:release-ladder width=90%}
+
 ![The port's census: nine verified as stated, six false as stated.](../../output/figures/panday_ghosh.png){#fig:panday-ghosh width=90%}
 
 **Blind proposals.** The second Gate 4 run, on {{llm.candidates.words}} single-shot language-model proposals, accepted {{llm.accepted.n}} and rejected {{llm.rejected.n}}, one for a type error and one for a misquotation.

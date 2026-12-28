@@ -12,6 +12,13 @@
 # sources (no GitHub source with a verifiable license was found).
 schema: lean-scripture-sources-v1
 shards:
+  - name: hammurabi
+    title: "Laws of Hammurabi, numbered sections in C. H. W. Johns (1903)"
+    tradition: mesopotamian/hammurabi
+    url: https://www.gutenberg.org/files/17150/17150.txt
+    files: "17150.txt"
+    sha256: cfc8ae7e374be2d3e3b7cab8a1ed8e187c106cebc084d9eaeb7e1d285a477bec
+    license: "Public domain in the USA, Project Gutenberg 17150. Transcription by David Price."
   - name: oshb
     title: Westminster Leningrad Codex with OSHB morphology
     tradition: biblical/tanakh
@@ -162,7 +169,7 @@ shards:
     files: "1_sanskr/sa_kathopaniSad.xml"
     license: "CC BY-NC-SA 4.0 (TEI header license of the GRETIL file)"
   - name: book_of_mormon
-    title: The Book of Mormon (bcbooks/scriptures-json, bom-4)
+    title: The Book of Mormon (bcbooks, bom-4)
     tradition: restoration/bookOfMormon
     repo: bcbooks/scriptures-json
     commit: 3bda76e40add4582165340ea6b1198dc6ad26ae1
@@ -177,7 +184,7 @@ shards:
     follow: shabados-bani-lines
     license: "MIT, (c) Shabad OS Organization and Contributors (LICENSE.md)"
   - name: vulgate_clementine
-    title: Clementine Vulgate (scrollmapper/bible_databases)
+    title: Clementine Vulgate (Scrollmapper)
     tradition: biblical/catholic73
     repo: scrollmapper/bible_databases
     commit: 59b18c5af5845728c275d5b7178ad0d024172b1f

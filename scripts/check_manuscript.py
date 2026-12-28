@@ -15,6 +15,7 @@ import html
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 try:
@@ -272,12 +273,30 @@ def render(root: Path, output_dir: Path | None = None) -> dict[str, object]:
         "\n\n".join((base / name).read_text(encoding="utf-8").strip() for name in names)
         + "\n"
     )
-    combined_path = out / "_combined_manuscript.md"
+    combined = combined.replace("](../../../output/figures/", "](../figures/")
+    # Template discovers all top-level Markdown sections except complete.md.
+    # Preserve a previous built-in render without moving unrelated local work.
+    prior = out / "_combined_manuscript.md"
+    if prior.exists():
+        receipt = out / "render_manifest.json"
+        old = json.loads(receipt.read_text(encoding="utf-8")) if receipt.is_file() else {}
+        if (prior.is_symlink() or not prior.is_file() or old.get("schema") != RENDER_SCHEMA
+                or old.get("outputs", {}).get(prior.name) != _sha256(prior)):
+            raise ValueError(f"preserve unrecognized combined manuscript before rendering: {prior}")
+        legacy = out / "legacy"
+        if legacy.is_symlink():
+            raise ValueError("expected a local legacy directory")
+        legacy.mkdir(exist_ok=True)
+        backup = legacy / f"combined-{_sha256(prior)}.md"
+        if backup.exists() or backup.is_symlink():
+            raise ValueError(f"prior render already preserved: {backup}")
+        prior.rename(backup)
+    combined_path = out / "complete.md"
     combined_path.write_text(combined, encoding="utf-8")
     html_path = out / "manuscript.html"
     html_path.write_text(_fallback_html(combined, title), encoding="utf-8")
     outputs = {
-        "_combined_manuscript.md": _sha256(combined_path),
+        combined_path.name: _sha256(combined_path),
         "manuscript.html": _sha256(html_path),
     }
     manifest: dict[str, object] = {
@@ -325,35 +344,21 @@ def check_render(root: Path, output_dir: Path | None = None) -> list[dict[str, s
             )
         )
         return checks
-    base = root / MANUSCRIPT_DIR
-    sources = manifest.get("sources") or {}
-    stale = [
-        name
-        for name, digest in sources.items()
-        if not (base / name).is_file() or _sha256(base / name) != digest
-    ]
-    checks.append(
-        _check(
-            "manuscript.render.sources",
-            "required",
-            not stale,
-            ", ".join(stale) or "sources match manifest",
-        )
-    )
-    outputs = manifest.get("outputs") or {}
-    bad = [
-        name
-        for name, digest in outputs.items()
-        if not (out / name).is_file() or _sha256(out / name) != digest
-    ]
-    checks.append(
-        _check(
-            "manuscript.render.outputs",
-            "required",
-            not bad,
-            ", ".join(bad) or "outputs match manifest",
-        )
-    )
+    if any(c["status"] == "fail" for c in checks):
+        return checks
+    # Generate the expected filenames and digests from the current configuration.
+    # Never trust a stored manifest to select the files that count as evidence.
+    with tempfile.TemporaryDirectory() as tmp:
+        expected = render(root, Path(tmp))
+    checks.append(_check("manuscript.render.sources", "required", manifest == expected,
+                         "render manifest matches current sources" if manifest == expected
+                         else "manifest differs from a fresh render"))
+    bad = [name for name, digest in expected["outputs"].items()
+           if not (out / name).is_file() or _sha256(out / name) != digest]
+    if (out / "_combined_manuscript.md").exists():
+        bad.append("duplicate combined manuscript")
+    checks.append(_check("manuscript.render.outputs", "required", not bad,
+                         ", ".join(bad) or "outputs match fresh render"))
     return checks
 
 

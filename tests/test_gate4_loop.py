@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 import gate4_loop as gl
 
 # Mirrors the record shape src/gate4_log.py produces: a top-level verdict plus a
@@ -63,6 +65,29 @@ def test_convergence_orders_interleaved_ids() -> None:
     assert conv["per_candidate"]["a"]["trajectory"] == ["R1:rejected", "R2:accepted"]
     assert conv["per_candidate"]["b"]["trajectory"] == ["R1:rejected", "R2:accepted"]
     assert conv["all_converged"] is True
+
+
+def test_retraction_and_recovery() -> None:
+    rows = [_rec(1, "x", "accepted"), _rec(2, "x", "rejected")]
+    assert gl.convergence(rows)["per_candidate"]["x"]["accepted_at_round"] is None
+    rows.append(_rec(3, "x", "accepted"))
+    assert gl.convergence(rows)["per_candidate"]["x"]["accepted_at_round"] == 3
+
+
+def test_loop_drift_binds_source_and_round(tmp_path: Path) -> None:
+    rec = _rec(1, "x", "accepted", source_sha256="abc")
+    assert gl.loop_drift([rec], [dict(rec, elapsed_s=0.5)]) == []
+    for change in ({"source_sha256": "def"}, {"checker": {"lean": "other"}}, {"new_field": None}):
+        assert gl.loop_drift([rec], [dict(rec, **change)])
+    assert gl.loop_drift([rec, rec], [rec])
+    assert gl.g4.drift([rec], [rec, rec])
+    with pytest.raises(ValueError, match="duplicate"):
+        gl.convergence([rec, rec])
+    (tmp_path / "round1").mkdir()
+    assert len(gl.checked_rounds(tmp_path)) == 1
+    (tmp_path / "round3").mkdir()
+    with pytest.raises(ValueError, match="round2"):
+        gl.checked_rounds(tmp_path)
 
 
 # --- summary ----------------------------------------------------------------

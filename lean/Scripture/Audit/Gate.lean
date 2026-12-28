@@ -110,14 +110,14 @@ def isGenerated (c : Name) : Bool :=
   let auxInner := ["brecOn", "below", "recOn", "casesOn", "noConfusion", "noConfusionType",
     "rec", "binductionOn", "ibelow"]
   let auxLast := ["inj", "injEq", "sizeOf_spec", "ofNat_ctorIdx", "eq_def", "induct", "ctorIdx",
-    "eq"]
+    "eq", "congr_simp"]
   let inner := c.components.any fun n =>
     match n with
     | .str _ s => auxInner.contains s || s.startsWith "match_" || s.startsWith "proof_" ||
         s.startsWith "_"
     | _ => true
   let last := match c with
-    | .str _ s => auxLast.contains s || s.startsWith "eq_"
+    | .str _ s => auxLast.contains s || (s.startsWith "eq_" && (s.drop 3).toString.toNat?.isSome)
     | _ => true
   inner || last
 

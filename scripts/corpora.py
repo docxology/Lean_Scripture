@@ -94,13 +94,16 @@ def raw_fetch(shard: dict, dest: Path, lock: dict[str, str]) -> list[Path]:
     return list(staged)
 
 
-def fetch(only: str | None = None) -> int:
+def fetch(only: str | None = None, *, local_pin: Path | None = None) -> int:
+    """Allow an offline copy of a single URL source only against a known digest."""
     spec = yaml.safe_load(SOURCES.read_text(encoding="utf-8"))
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
     selected = [s for s in spec["shards"] if only is None or s["name"] == only]
     if not selected:
         print(f"unknown shard: {only}")
         return 1
+    if local_pin is not None and (not only or "url" not in selected[0]):
+        raise ValueError("a local pin requires one URL source")
     new_lock = {k: v for k, v in lock.items() if only and not k.startswith(only + "/")}
     retained = len(new_lock)
     for shard in selected:
@@ -115,8 +118,20 @@ def fetch(only: str | None = None) -> int:
                 files += git_fetch(shard["repo"], shard["commit"], lines, dest)
         else:
             target = dest / Path(shard["url"]).name
-            with urllib.request.urlopen(shard["url"].replace(" ", "%20"), timeout=120) as r:  # noqa: S310
-                target.write_bytes(r.read())
+            key = f"{shard['name']}/{target.name}"
+            expected = lock.get(key, shard.get("sha256"))
+            if local_pin is None:
+                with urllib.request.urlopen(shard["url"].replace(" ", "%20"), timeout=120) as r:  # noqa: S310
+                    payload = r.read()
+            elif expected:
+                payload = local_pin.read_bytes()
+            else:
+                raise ValueError("no digest for offline import")
+            if expected and hashlib.sha256(payload).hexdigest() != expected:
+                raise ValueError(f"pin mismatch before cache replacement: {key}")
+            with tempfile.NamedTemporaryFile(dir=dest, delete=False) as tmp:
+                tmp.write(payload)
+            Path(tmp.name).replace(target)
             files = [target]
         for f in files:
             key = f"{shard['name']}/{f.relative_to(dest)}"
@@ -156,6 +171,7 @@ def build(out: Path) -> dict:
     oshb_units, codes = cs.parse_oshb(p / "oshb" / "wlc")
     apparatus = cs.parse_sblgnt_apparatus(p / "sblgnt" / "data" / "sblgntapp" / "text")
     [elements] = selected_files("elements", p / "elements")
+    [johns] = selected_files("hammurabi", p / "hammurabi")
     results = [
         cs.build_shard("oshb", "biblical/tanakh", oshb_units, out, extra={"morph_codes": len(codes)}),
         cs.build_shard("sblgnt", "biblical/protestant66", cs.parse_sblgnt(p / "sblgnt" / "data" / "sblgnt" / "text"),
@@ -205,6 +221,7 @@ def build(out: Path) -> dict:
         cs.build_shard("vulgate_clementine", "biblical/catholic73",
                        cs.parse_scrollmapper(p / "vulgate_clementine" / "formats" / "json" / "VulgClementine.json", "Vg"),
                        out),
+        cs.build_shard("hammurabi", "mesopotamian/hammurabi", cs.parse_hammurabi(johns), out),
         cs.build_shard("elements", "greek/elements", cs.parse_elements(elements), out),
     ]
     (out / "oshb_morph_codes.tsv").write_text("".join(f"{c}\t{n}\n" for c, n in codes.items()), encoding="utf-8")
@@ -236,6 +253,8 @@ if __name__ == "__main__":
         raise SystemExit(fetch())
     if len(cmd) == 3 and cmd[:2] == ["fetch", "--only"]:
         raise SystemExit(fetch(cmd[2]))
+    if len(cmd) == 5 and cmd[:2] == ["fetch", "--only"] and cmd[3] == "--from-file":
+        raise SystemExit(fetch(cmd[2], local_pin=Path(cmd[4])))
     if cmd == ["check"]:
         raise SystemExit(check())
     if cmd == ["build"]:

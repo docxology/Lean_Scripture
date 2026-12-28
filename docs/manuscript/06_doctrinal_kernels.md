@@ -43,7 +43,7 @@ In every model of higher-order modal logic, on any accessibility relation whatev
 
 So the argument fails already in K. Scott's corrected essence never admits the empty property (`empty_not_scott_essence`), and his axioms have a model ([@thm:scott]); Gödel's original axioms are satisfied only by the model with no worlds.
 
-**The {{notes.modules}}-theory dataset with its premises made explicit.** @benzmuller2026lean renders in Lean 4 the {{notes.modules}} theories of the AFP entry *Notes on Gödel's Ontological Argument*: Gödel's 1970 axioms, Scott's and Anderson's variants, S5, S4 and K bases, possibilist and actualist quantifiers, and the "no evil" corollaries, with {{notes.theorems}} theorems. Every premise there is a Lean `axiom`, {{notes.axioms}} in all, which our Gate 2–3 would reject. `scripts/notes_port_check.py` ports the dataset mechanically into `Scripture.Biblical.Theology.Notes`. A signature constant (worlds, entities, accessibility, positivity) becomes a class held as a section variable. Each of the {{notes.premise_classes}} premises becomes a `Prop` class. A theorem takes a premise class as an instance binder exactly when the original theorem's `#print axioms` lists it. The {{notes.statements_only}} statements the original leaves to a countermodel or open become type-checked statements without proofs. Proofs are copied verbatim, the kernel accepts all {{notes.theorems}} with no axiom beyond Lean's three, and the authors' own {{notes.parse_examples}} parse-agreement checks pass against the port. The gain is that Γ now sits in each theorem's type, where the gate can read it. The inconsistency of Gödel's 1970 axioms carries no frame condition, so it holds in K, which agrees with `GodelOriginal`. Scott's necessary existence and modal collapse name symmetry as their only frame premise. In the S4 variant, ◇∃G → □∃G needs reflexivity and one axiom. CI regenerates the port from the vendored sources and requires byte equality.
+**The {{notes.modules}}-theory dataset with its premises made explicit.** @benzmuller2026lean renders in Lean 4 the {{notes.modules}} theories of the AFP entry *Notes on Gödel's Ontological Argument*: Gödel's 1970 axioms, Scott's and Anderson's variants, S5, S4 and K bases, possibilist and actualist quantifiers, and the "no evil" corollaries, with {{notes.theorems}} theorems. Every premise there is a Lean `axiom`, {{notes.axioms}} in all, which our Gate 2–3 would reject. `scripts/notes_port_check.py` ports the dataset mechanically into `Scripture.Biblical.Theology.Notes`. A signature constant (worlds, entities, accessibility, positivity) becomes a class held as a section variable. Each of the {{notes.premise_classes}} premises becomes a `Prop` class. A theorem takes a premise class as an instance binder exactly when the original theorem's `#print axioms` lists it. The {{notes.statements_only}} statements the original leaves to a countermodel or open become type-checked statements without proofs. Proofs are copied verbatim, the kernel accepts all {{notes.theorems}} with no axiom beyond Lean's three, and the authors' own {{notes.parse_examples}} parse-agreement checks pass against the port. The gain is that Γ now sits in each theorem's type, where the gate can read it. The inconsistency of Gödel's 1970 axioms carries no frame condition, so it holds in K, which agrees with `GodelOriginal`. Scott's necessary existence and modal collapse name symmetry as their only frame premise. In the S4 variant, $\Diamond\exists G \to \Box\exists G$ needs reflexivity and one axiom. CI regenerates the port from the vendored sources and requires byte equality.
 
 ## Anselm, Aquinas and the kalām: what each premise does
 
@@ -288,7 +288,7 @@ Under the weaker premise that differing origin profiles suffice, both models suc
 
 ## The Mūl Mantar: oneness as a premise, timelessness as invariance
 
-`Scripture.Sikh.Mulmantar` formalizes the opening of the Japji Sahib, whose text is the first unit of the committed `japji` shard. The numeral ੧ of ੴ is read as *exactly one* creator. It is a hypothesis of the theorems that use it, never an axiom.
+`Scripture.Sikh.Mulmantar` formalizes the opening of the Japji Sahib, whose text is the first unit of the committed `japji` shard. The initial numeral in *Ik Oankar* is read as *exactly one* creator. It is a hypothesis of the theorems that use it, never an axiom.
 
 ::: {.proposition #prop:ik title="Ik is a substantive premise"}
 The premise that there is exactly one creator has a model (`ik_satisfiable`), and it fails both in a model with no creator and in one with two (`ik_not_valid`); so it is not a logical truth. Under it, every attribute of the creator holds of whatever is the creator (`ik_unique`, `ik_transfer`).
@@ -327,6 +327,40 @@ A removal of starting facts blocks the goal exactly when it meets every inclusio
 The theorem `blocks_iff_hits` follows by pruning any remaining successful sublist to a minimal one (`prune`). Conversely, any untouched support still suffices by monotonicity. The theorem concerns removal of facts with the rules held fixed. A separate result (`within_iff`) bounds proof depth by simultaneous inference rounds.
 
 The comparison in the Yasna addresses a scope ambiguity in Mills’s English rendering. Under local scope the second performance can suffice alone (`separating_performance`). Given mental recall the two readings agree on every consequence (`with_recall`). Euclid supplies a mathematical comparison. Equalities via common standards yield equal sums (`two_standards`), while the converse has a numerical counterexample (`not_invertible`). These comparisons distinguish logical structure from historical claims about the sources.
+
+## When does an interpretation make a difference?
+
+Consider the opening images of the Japjī stanza about cleansing. Dust on the body is paired with washing in water. Soiled cloth is paired with soap. The passage then speaks of a stained understanding and devotion to the Name. Suppose an indexer retains every expression but drops the connection between each condition and its treatment. A search for *water* and *stained understanding* would then report a complete pair. The matched reading rejects that join.
+
+In `Scripture.Sikh.Cleansing`, a starting fact records an image in a report. The goal asks whether the report contains at least one complete pair. Theorem `exact_pairs` characterizes the result on a single condition and a single treatment. The relaxed rule accepts all combinations. The matched rule accepts precisely those with equal indices. Adding dust to the report makes the two readings agree, because water now has a matching condition. Both rule systems are monotone, yet their *disagreement* can disappear as evidence grows. Neither result describes a person's spiritual state.
+
+### Finding the smallest example
+
+::: {.definition #def:separator title="Directional separator"}
+For readings sharing a vocabulary and an ordered list of distinct starting atoms, a separator from $A$ to $B$ is a minimal support for the goal of $A$ on which $B$ fails to force its goal (`Comparison.separators`).
+:::
+
+::: {.theorem #thm:separation title="A complete test for goal preservation"}
+Every starting sublist that separates the verdicts in one direction contains a separator in that direction (`shrink`). Consequently preservation on all starting sublists holds if and only if the list of separators is empty (`empty_iff`).
+:::
+
+Write $A(S)$ and $B(S)$ for the consequences at the designated goal of two readings on the same input $S$. A directional counterexample satisfies $A(S)$ while $B(S)$ fails. Take a minimal support $T$ of $A$ inside $S$. If $B(T)$ held, monotonicity would give $B(S)$. Thus $T$ is itself a counterexample. The Lean proof `Comparison.shrink` justifies searching the supports of the successful reading. Theorem `witness_models` gives a derivation on that side and a Boolean countermodel on the other.
+
+The input restriction in [@thm:separation] matters. A stronger question allows arbitrary inputs and asks about every atom.
+
+::: {.theorem #thm:clause-validation title="Preservation on arbitrary inputs"}
+For finite positive Horn theories on a common vocabulary, the target preserves every consequence of the source on every starting valuation if and only if each source clause head follows in the target from its body (`validates_iff_all`).
+:::
+
+To see this, take each rule in the source, supply just its body to the target and check that the target forces its head. Every target model then satisfies every source rule. Conversely, reverse inclusion of model classes makes each of these tests succeed (`validates_iff_models`). This is equivalent to preservation of all consequences (`validates_iff_all`). The small example `projected_is_weaker` supplies a counterexample to the converse from goal agreement alone.
+
+### Keeping track of what changes
+
+The Laws of Hammurabi offer a historical legal comparison. Johns distinguishes eye and limb injuries and varies the response with the way the injured person is described. The function `Remedies.remedy` retains both inputs. In the matching-retaliation cases one can recover the injury from the response. The monetary responses lose that information (`recovers_injury_iff`). The exact response still determines the status category within this table (`recovers_status`). The explorer asks only whether the one-mina clause applies. Theorem `table_agrees` checks that projection against every row of the table. Dropping the status condition would admit an isolated injury report. The categories follow this English edition and carry no normative endorsement.
+
+In the Tattvārthasūtra [@jain2018tattvartha], the antecedent of *tat* is taken to be the right vision just discussed. The particle *vā* separates spontaneous and acquired origins. With knowledge and conduct held fixed, a report of either origin licenses the path in the disjunctive reading. Requiring both reports removes both routes individually (`spontaneous_suffices`, `acquired_suffices`). If right vision is supplied directly the difference disappears (`vision_without_origin_report`). That last experiment lies outside the chosen starting list and illustrates why the input vocabulary matters.
+
+The Yasna pair compares two possible scopes in a translation. The other pairs deliberately discard an index, a guard or a disjunction. They test the cost of specific transcription or modeling errors. They provide no ranking of traditions and no estimate of how often those errors occur in scholarship.
 
 ## The ledger: one axiom, zero open goals
 

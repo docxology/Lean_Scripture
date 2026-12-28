@@ -83,8 +83,8 @@ Gates 2–3 ok: {{lean.declarations_raw}} declarations audited; no sorryAx
 ```
 -->
 ```
-Gate 0 ok: 189 registered modules, imports respect the layer order
-Gates 2–3 ok: 22102 declarations audited; no sorryAx
+Gate 0 ok: 193 registered modules, imports respect the layer order
+Gates 2–3 ok: 22298 declarations audited; no sorryAx
 ```
 <!-- /facts -->
 

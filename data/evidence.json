@@ -1,6 +1,6 @@
 {
   "measured": {
-    "bibliography_entries": 58,
+    "bibliography_entries": 63,
     "citations": {
       "items": 28,
       "partial_items": 10,
@@ -8,20 +8,20 @@
       "rows": 31,
       "verified_items": 18
     },
-    "corpus_units": 21,
-    "formalization_map_claims": 764,
+    "corpus_units": 23,
+    "formalization_map_claims": 795,
     "gates": {
-      "declarations_audited": 22102,
-      "gate0_registered_modules": 189
+      "declarations_audited": 22298,
+      "gate0_registered_modules": 193
     },
     "lean": {
       "examples": 81,
-      "lean_files": 193,
-      "lean_lines": 91253,
+      "lean_files": 197,
+      "lean_lines": 91559,
       "per_layer": {
         "0": {
           "examples": 5,
-          "lines": 992,
+          "lines": 1001,
           "modules": 9,
           "theorems": 39
         },
@@ -39,28 +39,28 @@
         },
         "3": {
           "examples": 5,
-          "lines": 67218,
-          "modules": 84,
-          "theorems": 3200
+          "lines": 67329,
+          "modules": 85,
+          "theorems": 3211
         },
         "4": {
           "examples": 46,
-          "lines": 7666,
-          "modules": 65,
-          "theorems": 583
+          "lines": 7840,
+          "modules": 68,
+          "theorems": 603
         }
       },
-      "registered_modules": 189,
-      "theorems": 4291
+      "registered_modules": 193,
+      "theorems": 4287
     },
     "ledger": {
       "axiom_usage": {
-        "Classical.choice": 261,
-        "Quot.sound": 334,
+        "Classical.choice": 275,
+        "Quot.sound": 348,
         "Scripture.Biblical.Theology.Creation.fiat_creation": 3,
-        "propext": 380
+        "propext": 397
       },
-      "layer4_theorems": 584
+      "layer4_entries": 604
     },
     "shards": {
       "by_shard": {
@@ -87,6 +87,12 @@
           "nfc_changes": 0,
           "source_units": 37,
           "units": 37
+        },
+        "hammurabi": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 248,
+          "units": 248
         },
         "itivuttaka": {
           "duplicate_texts": 218,
@@ -217,26 +223,30 @@
           "units": 39
         }
       },
-      "distinct_uids": 96345,
-      "total_source_units": 97535,
-      "total_units": 96348
+      "distinct_uids": 96593,
+      "total_source_units": 97783,
+      "total_units": 96596
     },
     "trials": {
-      "closures": 610,
-      "cuts": 29,
-      "omitRule": 75,
-      "omitSeed": 41,
-      "pairs": 208,
-      "profiles": 186,
-      "readings": 16,
-      "singleton": 100,
-      "stages": 116,
-      "supports": 30
+      "closures": 912,
+      "comparisons": 4,
+      "cuts": 49,
+      "disagreements": 23,
+      "matched_inputs": 104,
+      "omitRule": 96,
+      "omitSeed": 67,
+      "pairs": 253,
+      "profiles": 362,
+      "readings": 22,
+      "separators": 12,
+      "singleton": 134,
+      "stages": 156,
+      "supports": 49
     }
   },
   "python": {
-    "coverage_percent": 96.2,
-    "tests_passed": 356
+    "coverage_percent": 96.3,
+    "tests_passed": 407
   },
   "schema": "lean-scripture-evidence-v1"
 }

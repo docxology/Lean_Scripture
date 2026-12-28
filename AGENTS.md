@@ -25,6 +25,7 @@ Five-layer Lean 4 formalization of scriptural and philosophical-logical traditio
    | `lean/Scripture/Biblical/Generated/ApparatusJohn.lean`, `data/stats/apparatus.json` | `scripts/apparatus_gen.py` |
    | `data/gate4/log.jsonl`, `data/gate4/summary.json` | `scripts/gate4_log.py` (rerun after any change to `src/candidate_gate.py`) |
    | `data/gate4/llm/log.jsonl`, `data/gate4/llm/summary.json` | `scripts/gate4_log.py --set llm` |
+   | `data/gate4/llm2/log.jsonl`, `data/gate4/llm2/summary.json` | `scripts/gate4_log.py --set llm2` |
    | `data/gate4/loop/*` | `scripts/gate4_loop.py` |
    | `lean/Scripture/Biblical/Theology/Notes/*.lean`, `data/stats/notes_port.json` | `scripts/notes_port_check.py --write` (from `data/upstream/benzmuller2026/`) |
    | `lean/Scripture/Islamic/Generated/IsnadCerts.lean`, `data/stats/menger.json` | `scripts/menger_certs.py fetch` then `scripts/menger_certs.py` |
@@ -93,6 +94,7 @@ uv run --locked --extra dev python scripts/gate4_log.py --check
 
 ```bash
 uv run --locked --extra dev python scripts/gate4_log.py --set llm --check
+uv run --locked --extra dev python scripts/gate4_log.py --set llm2 --check
 ```
 
 ```bash

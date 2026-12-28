@@ -1,9 +1,8 @@
 # LaTeX preamble
 
 Injected by the Template renderer before Pandoc's PDF pass. DejaVu Sans Mono
-carries the logical glyphs of the Lean listings; FreeSerif covers Hebrew and
-Arabic letters cited in the text; WenQuanYi Zen Hei covers the classical
-Chinese quotations (all are standard Linux fonts). Equations are numbered within
+carries the logical glyphs of the Lean listings. The alphabet examples use
+transliteration so that the PDF does not depend on a particular script font. Equations are numbered within
 sections. Definitions, theorems, propositions, corollaries, examples, axioms
 and claims are written as fenced Divs (`::: {.theorem #thm:x title="…"}`) and
 numbered by the Template's `formalism.lua` filter, identically in every output

@@ -83,6 +83,11 @@ inductive AvestanWork
   | yasna
   deriving DecidableEq, Repr, Inhabited
 
+/-- Mesopotamian texts with numbered paragraphs. -/
+inductive MesopotamianWork
+  | hammurabi
+  deriving DecidableEq, Repr, Inhabited
+
 /-- A tradition together with the canon or edition that fixes its unit system. -/
 inductive Tradition
   | biblical (c : BiblicalCanon)
@@ -99,6 +104,7 @@ inductive Tradition
   | oral     (o : OralCorpus)
   | greek    (g : GreekWork)
   | avestan  (a : AvestanWork)
+  | mesopotamian (m : MesopotamianWork)
   deriving DecidableEq, Repr, Inhabited
 
 /-- Number of components in a fully specified locus for each tradition
@@ -122,6 +128,7 @@ def Tradition.unitDepth : Tradition → Nat
   | .restoration _ => 3 -- book, chapter, verse
   | .greek .elements => 2
   | .avestan .yasna => 2
+  | .mesopotamian .hammurabi => 1  -- numbered section, retaining gaps
   | .oral .ifa => 1    -- odù index
 
 /-- Every tradition has a non-empty unit path. -/

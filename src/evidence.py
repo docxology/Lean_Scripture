@@ -43,22 +43,19 @@ def lean_stats(lean_root: Path) -> dict:
         row["theorems"] += len(THEOREM_RE.findall(code))
         row["examples"] += len(EXAMPLE_RE.findall(code))
         row["lines"] += len(text.splitlines())
+    # Use one measure at both resolutions. Small standalone fixtures have no export.
+    summary = lean_root.parent / "data" / "stats" / "summary.json"
+    if summary.exists():
+        report = json.loads(summary.read_text(encoding="utf-8"))["declarations"]
+        for k, row in per_layer.items():
+            row["theorems"] = report["by_layer"][k]["theorems"]
+        if sum(row["theorems"] for row in per_layer.values()) != report["authored_theorems"]:
+            raise ValueError("inconsistent per-layer theorem counts")
     return {
         "registered_modules": len(layers),
         "lean_files": len(files),
         "lean_lines": sum(len(f.read_text(encoding="utf-8").splitlines()) for f in files),
-        # Top-level theorem count comes from the kernel-side export (Stats.lean,
-        # written by scripts/stats.py, which must run first): the line regex
-        # undercounts declarations whose attribute precedes `theorem` on the
-        # same line, so it is retired for the total. Ad-hoc fixtures without a
-        # summary file fall back to the regex count.
-        "theorems": (
-            json.loads(
-                (lean_root.parent / "data" / "stats" / "summary.json").read_text(encoding="utf-8")
-            )["declarations"]["authored_theorems"]
-            if (lean_root.parent / "data" / "stats" / "summary.json").exists()
-            else sum(r["theorems"] for r in per_layer.values())
-        ),
+        "theorems": sum(r["theorems"] for r in per_layer.values()),
         "examples": sum(r["examples"] for r in per_layer.values()),
         "per_layer": per_layer,
     }
@@ -73,13 +70,13 @@ def gate_stats(build_output: str) -> dict:
 
 
 def ledger_stats(ledger_md: str) -> dict:
-    """Layer-4 theorem count and per-axiom usage from ``docs/AXIOM_LEDGER.md``."""
+    """Layer-4 ledger entry count and per-axiom usage from ``docs/AXIOM_LEDGER.md``."""
     rows = LEDGER_ROW_RE.findall(ledger_md)
     usage: Counter = Counter()
     for cell in rows:
         if cell.strip() != "(none)":
             usage.update(a.strip() for a in cell.split(","))
-    return {"layer4_theorems": len(rows), "axiom_usage": dict(sorted(usage.items()))}
+    return {"layer4_entries": len(rows), "axiom_usage": dict(sorted(usage.items()))}
 
 
 def citation_stats(audit_md: str) -> dict:
@@ -115,10 +112,17 @@ def trial_counts(path: Path) -> dict:
     """Count exported experiments, including repeated outcomes in different modes."""
     from stats import load_domain
 
-    rows = load_domain(path)["readings"]
+    from comparison import comparisons
+    domain = load_domain(path)
+    rows = domain["readings"]
+    paired = comparisons(domain)
     counts = {key: sum(len(r[key]) for r in rows) for key in
               ("profiles", "pairs", "stages", "omitRule", "omitSeed", "singleton", "supports", "cuts")}
     counts["readings"] = len(rows)
+    counts["comparisons"] = len(paired)
+    counts["matched_inputs"] = sum(sum(c["counts"].values()) for c in paired)
+    counts["disagreements"] = sum(c["counts"]["leftOnly"] + c["counts"]["rightOnly"] for c in paired)
+    counts["separators"] = sum(len(c[d]["only"]) for c in paired for d in ("forward", "backward"))
     counts["closures"] = sum(counts[k] for k in ("profiles", "pairs", "omitRule", "omitSeed", "singleton"))
     return counts
 

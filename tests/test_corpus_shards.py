@@ -297,3 +297,33 @@ def test_elements_sections_and_critical_marks(tmp_path: Path) -> None:
         bad.write_text(changed)
         with pytest.raises(ValueError):
             cs.parse_elements(bad)
+
+
+def test_johns_boundaries(tmp_path: Path) -> None:
+    # Structural fixtures. Check the real numbered text separately below.
+    path = tmp_path / "johns.txt"
+    parts = [f"section {n}.  word\nwrap" + ("\nNOTE.--Here five columns..." if n == 65 else "")
+             for n in [*range(1, 66), *range(100, 283)]]
+    text = "intro\n" + "\n".join(parts) + "\n* * * * *\nepilogue"
+    path.write_text(text)
+    units = cs.parse_hammurabi(path)
+    assert len(units) == 248 and all(u.text == "word wrap" for u in units)
+    for token in ("section 1.", "section 194.", "NOTE.--Here five columns", "* * * * *"):
+        path.write_text(text.replace(token, "absent"))
+        with pytest.raises(ValueError):
+            cs.parse_hammurabi(path)
+
+
+def test_johns_real_text_and_lacuna() -> None:
+    rows = (SHARDS / "hammurabi.loci").read_text().splitlines()
+    assert [int(r.split("\t")[0]) for r in rows] == [*range(1, 66), *range(100, 283)]
+    texts = dict(unpack_blob((SHARDS / "hammurabi.bin").read_bytes()))
+
+    def section(n):
+        row, = [line for line in rows if line.endswith(f"Johns §{n}")]
+        return texts[int(row.split("\t")[1], 16)]
+
+    assert "NOTE" not in section(65)
+    assert section(100).startswith(". . .")
+    assert "mina" in section(198) and "half his price" in section(199)
+    assert "judgements of righteousness" not in section(282)

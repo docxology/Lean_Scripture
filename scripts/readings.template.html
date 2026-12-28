@@ -73,6 +73,22 @@ blockquote{margin:8px 0 0;font-size:17px}
 .marks span{font:13px system-ui,sans-serif;width:14px;text-align:center}
 #cuts .marks{color:var(--rust)}
 #model th{overflow-wrap:anywhere}
+.compare{padding:15px 20px 13px;background:#f5f4ec;border-bottom:1px solid var(--hair);font-size:16px}
+.compare h2{font-size:22px;border:0;margin:0;padding:0}
+.mast,.sides,.legend,#witnesses{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mast{justify-content:space-between}
+.sides{margin:10px 0}
+.sides div{min-width:min(220px,100%);flex:1}
+.sides b{display:block;font-size:20px}
+.meter{display:flex;gap:0;height:12px}
+.legend{margin:7px 0 10px;gap:6px 20px;font:14px/1.45 system-ui,sans-serif}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.compare summary{font-weight:bold;color:var(--teal);cursor:pointer}
+.compare p{margin:10px 0}
+#comparisons{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding-bottom:15px;font-size:16px}
+#comparisons a[aria-current]{color:var(--rust);font-weight:bold}
+#switch,#witnesses button{min-height:40px}
+@media(max-width:580px){.compare{padding:12px}.sides b{font-size:17px}.mast h2{font-size:20px}#comparisons{gap:6px 12px}}
 @media(max-width:850px){
   body{padding:16px 18px;font-size:17px}
   .filters,.filters label,footer,.panes{display:block}
@@ -108,6 +124,7 @@ blockquote{margin:8px 0 0;font-size:17px}
 <main>
 <h1>Which premises matter?</h1>
 <noscript>Enable JavaScript for the comparison or open the <a href="READINGS.md">reading guide</a>.</noscript>
+<nav id="comparisons" aria-label="Paired readings"><b>Compare</b></nav>
 <div class="filters" id="mainFilters">
 <label>Passage <select id="passage"></select></label>
 <label>Experiment <select id="mode">
@@ -119,6 +136,16 @@ blockquote{margin:8px 0 0;font-size:17px}
 <option value="singleton">Start with one fact</option>
 </select></label>
 <div id="verdict" role="status" tabindex="-1"></div>
+</div>
+<div class="compare" id="compare" hidden>
+  <div class="mast"><h2>Same facts, different rules</h2><button id="switch" type="button">Switch reading</button></div>
+  <div class="sides" aria-live="polite" id="sideResults"></div>
+  <div class="meter" id="meter" aria-hidden="true"></div>
+  <div class="legend" id="distribution"></div>
+  <details id="why"><summary id="compareSummary"></summary>
+    <p id="strength"></p><div id="witnesses"></div>
+    <p>Each button supplies a minimal set of facts that forces the goal on just one side. Adding facts can make the sides agree again. <a id="cmpProof">Separation proof</a> · <a id="allProof">All-atom proof</a></p>
+  </details>
 </div>
 <div class="panes">
 <section>
@@ -194,7 +221,72 @@ function initial(r, mode) {
   if (mode === "omitRule") return r.focus;
   return 0;
 }
+const matches = {{COMPARISONS}};
+const lookup = id => readings.find(r=>r.id===id);
+for (const m of matches) {
+  const left=lookup(m.left);
+  const xs=m.forward.only[0] || m.backward.only[0] || left.seeds;
+  const a=link(left.title.split(" · ")[0], "#"+[left.id,"profiles",getIndex(left,xs)].join("/"));
+  a.dataset.left=m.left;
+  $("comparisons").append(a);
+}
+function compare(r,mode,i) {
+  const m=matches.find(m=>m.left===r.id || m.right===r.id);
+  for (const a of $("comparisons").querySelectorAll("a")) {
+    if(m && m.left===a.dataset.left) a.setAttribute("aria-current","true");
+    else a.removeAttribute("aria-current");
+  }
+  $("compare").hidden=!m || mode!=="profiles";
+  if($("compare").hidden) return;
+  const l=lookup(m.left), t=lookup(m.right);
+  const xs=r.profiles[i].facts;
+  const peer=r===l?t:l;
+  $("switch").onclick=()=>jump(peer,"profiles",getIndex(peer,xs),false);
+  $("sideResults").replaceChildren();
+  for(const [row,letter] of [[l,"A"],[t,"B"]]){
+    const yes=row.profiles[getIndex(row,xs)].model[row.goal];
+    const pane=el("div",letter+" · "+row.title.split(" · ").at(-1)+(r===row?" (selected)":""));
+    const verdict=el("b",yes?"Forced":"Not forced");
+    verdict.style.color=yes?"var(--teal)":"var(--rust)";
+    pane.append(verdict);
+    $("sideResults").append(pane);
+  }
+  $("meter").replaceChildren();
+  $("distribution").replaceChildren();
+  for (const [key,label,color] of [["both","Both","#00564d"],["leftOnly","A only","#a03715"],
+       ["rightOnly","B only","#6352a1"],["neither","Neither","#a4acaa"]]){
+    const n=m.counts[key];
+    const part=el("span");
+    part.style.background=color;
+    part.style.width=(100*n/l.profiles.length)+"%";
+    $("meter").append(part);
+    const text=el("span",label+" "+n);
+    const mark=el("i");
+    mark.style.background=color;
+    text.prepend(mark);
+    $("distribution").append(text);
+  }
+  const n=m.counts.leftOnly+m.counts.rightOnly;
+  $("compareSummary").textContent="Explore differences in "+n+" of "+l.profiles.length+" starting sets";
+  const yes=[];
+  if(m.forward.all) yes.push("A to B");
+  if(m.backward.all) yes.push("B to A");
+  $("strength").textContent="Across every starting valuation and every atom, consequence carries over in these directions: "+(yes.join(", ")||"neither")+".";
+  $("witnesses").replaceChildren();
+  for (const [side,label] of [[m.forward,"A only"],[m.backward,"B only"]]) {
+    for(const facts of side.only) {
+      const button=el("button",label+" · "+facts.map(x=>r.labels[x]).join(" + "));
+      const k=getIndex(r,facts);
+      button.setAttribute("aria-pressed",String(i===k));
+      button.onclick=()=>{jump(r,"profiles",k,false);$("switch").focus({preventScroll:true});};
+      $("witnesses").append(button);
+    }
+  }
+  $("cmpProof").href=theorems.empty_iff;
+  $("allProof").href=theorems.validates_iff_all;
+}
 function show(r, mode, i) {
+  compare(r,mode,i);
   const trial = r[mode][i];
   const result = trial.model ?? trial;
   const early = mode === "stages";
@@ -358,12 +450,18 @@ function present(r, mode, i) {
       const text = el("blockquote",w.text);
       text.lang = w.lang;
       d.append(el("summary", "Read "+w.ref),text);
+      if(w.shard==="japji") d.append(link("© Shabad OS Organization and Contributors · MIT", "../data/corpus/shards/NOTICE.md"));
       $("texts").append(d);
     }
   }
   show(r,mode,i);
 }
 function load() {
+  if(!location.hash) {
+    const first=lookup("matched");
+    present(first,"profiles",getIndex(first,[1,4]));
+    return;
+  }
   const [id,experiment,idx] = location.hash.slice(1).split("/");
   const r = readings.find(t => t.id === id) || readings[0];
   const mode = modes.includes(experiment) && r[experiment].length ? experiment : "omitRule";

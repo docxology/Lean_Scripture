@@ -50,6 +50,7 @@ TRADITIONS: dict[str, str] = {
     "chinese/daodejing": ".chinese .daodejing",
     "oral/ifa": ".oral .ifa",
     "greek/elements": ".greek .elements",
+    "mesopotamian/hammurabi": ".mesopotamian .hammurabi",
     "avestan/yasna": ".avestan .yasna",
 }
 

@@ -1,8 +1,24 @@
 # Audit of the comparative readings
 
-This review started from `46969654403db92093f0c500285f681ca8de06c2`. It covers the corpus reader, comparative interpretations, Lean export, browser and manuscript. It does not adjudicate the translations, historical relationships or doctrinal truth. The [reading guide](READINGS.md) records the interpretive choices.
+The first review started from `46969654403db92093f0c500285f681ca8de06c2`. The combined audit covers the corpus reader, comparative interpretations, Lean export, browser and manuscript. It does not adjudicate the translations, historical relationships or doctrinal truth. The [reading guide](READINGS.md) records the interpretive choices.
 
-## Findings and regression cases
+## Third review of the manuscript and reproducibility checks
+
+Baseline `1d008fcb67b2f3111d9ff8e4da328286b43b2bb8`. The audit checked the correspondence between what the manuscript asserts, what Lean exports and what the reader can reproduce.
+
+| Finding | Correction | Regression evidence |
+|---|---|---|
+| The authored inventory counted 39 generated `congr_simp` companions and suppressed four hand-written names beginning with `eq_`. | Exclude the companion suffix and only numeric equation indices. The kernel still audits all declarations. The previous total of 4,291 becomes 4,256 on that basis, before the 31 additions. | [Classifier](../lean/Scripture/Audit/Gate.lean) and [inventory tests](../tests/test_evidence.py). |
+| The manuscript listed obsolete large proofs, classified quotient-only uses as also depending on propositional extensionality, and named a nonexistent opaque declaration. | Pull the names from the current inventory. Describe the quotient bin literally. Use the same report for all layer totals. Count the registered axiom separately in the ledger. | [Statistics](../data/stats/summary.json) and [profile tests](../tests/test_stats.py). |
+| A quote made of punctuation normalized to the empty string and matched any indexed text. | Require a nonempty normalized string. Unpinned references remain unverified. A normalized match alone cannot establish textual fidelity or attribution. | [Gate tests](../tests/test_gate4_log.py). |
+| Loop comparisons lost duplicate rows and source-only changes. A later rejection could leave the first acceptance marked as convergence. | Compare all stable fields, require unique submissions and contiguous rounds, and mark the start of the final observed run of acceptances. | [Loop tests](../tests/test_gate4_loop.py). |
+| The trajectory plot clipped the later markers. A scheduled round was treated as an attempt number. | Fit columns to available width. Count only each candidate’s submissions. Add the second blind-run fixture check to CI. | [Figure code](../src/figures.py) and [recorded trajectories](../data/gate4/loop/summary.json). |
+
+A full Template render uncovered a second copy of every figure label. The assembled Markdown was being discovered alongside the individual sections. The lightweight renderer now uses Template’s recognized `complete.md` filename. The [render tests](../tests/test_manuscript_render.py) verify migration of an unchanged generated copy and refusal to move an edited one. The checker also rejects empty or stale manifests.
+
+The new paired experiments require identical atom labels, goal, ordered input list and complete subset coverage. An independent Boolean-model enumeration tests both directions of all-atom preservation. The stronger result covers arbitrary starting valuations, including inputs the displayed subset controls do not offer.
+
+## Findings and regression cases from the preceding review
 
 | Observation | Why it matters | Resolution and evidence |
 |---|---|---|
@@ -28,7 +44,7 @@ From a built checkout with the pinned source cache, run the following commands i
 python scripts/corpora.py check
 python scripts/stats.py --check
 python scripts/readings.py --check
-python -m pytest tests/test_readings.py tests/test_corpus_ingest.py tests/test_corpus_shards.py
+python -m pytest tests/test_comparison.py tests/test_readings.py tests/test_corpus_ingest.py tests/test_corpus_shards.py
 python scripts/evidence.py --check
 ```
 

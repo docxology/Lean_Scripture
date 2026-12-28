@@ -11,6 +11,7 @@ Package version: `0.3.0`
 - `src.apparatus_gen`
 - `src.axiom_ledger`
 - `src.candidate_gate`
+- `src.comparison`
 - `src.corpus_flow`
 - `src.corpus_ingest`
 - `src.corpus_shards`
@@ -110,6 +111,17 @@ No class docstring.
 | `check_candidate` | `check_candidate(path, allowed, root)` | Elaborate a candidate file with an appended axiom audit and judge it. |
 
 
+## `src.comparison`
+
+Validate paired Lean exports before they enter the browser, figures and paper.
+
+### Functions
+
+| Function | Signature | Summary |
+| --- | --- | --- |
+| `comparisons` | `comparisons(domain)` | Pair by shared labels, goal and inputs. Verify both separator lists against full trials. |
+
+
 ## `src.corpus_flow`
 
 Kernel-checked flow decomposition of the whole-corpus Menger value.
@@ -207,6 +219,7 @@ No class docstring.
 | `shabados_bani_lines` | `shabados_bani_lines(bani_toml)` | Line ids of a Shabad OS bani, in order. |
 | `parse_shabados_bani` | `parse_shabados_bani(root, bani, label)` | A Shabad OS bani: one unit per database line (a tuk), its first ``primary`` content |
 | `parse_tanzil` | `parse_tanzil(path)` |  |
+| `parse_hammurabi` | `parse_hammurabi(path)` | Johns (1903). Keep the lacuna between 65 and 100 and the partial section 100. |
 | `parse_elements` | `parse_elements(path)` | Book I opening, Heiberg order. Preserve editorial brackets across lines. |
 | `distinct_addresses` | `distinct_addresses(directory, shards)` | Count the union. A shared UID must denote byte-identical text. |
 | `records` | `records(units, tradition, verbatim)` | Hash and sort; NFC unless ``verbatim`` (then only count would-be changes). |
@@ -246,7 +259,7 @@ Measured evidence for every number the manuscript states.
 | --- | --- | --- |
 | `lean_stats` | `lean_stats(lean_root)` | Module, line, theorem and example counts, overall and per layer. |
 | `gate_stats` | `gate_stats(build_output)` | Numbers reported by the kernel-side gates during ``lake build``. |
-| `ledger_stats` | `ledger_stats(ledger_md)` | Layer-4 theorem count and per-axiom usage from ``docs/AXIOM_LEDGER.md``. |
+| `ledger_stats` | `ledger_stats(ledger_md)` | Layer-4 ledger entry count and per-axiom usage from ``docs/AXIOM_LEDGER.md``. |
 | `citation_stats` | `citation_stats(audit_md)` | Per-item verdicts: an item (e.g. 19a/19b/19c) is PARTIAL if any of its rows is. |
 | `count_lines_matching` | `count_lines_matching(text, pattern)` |  |
 | `shard_stats` | `shard_stats(index_path)` | Per-shard unit counts of the pinned-upstream corpora (``scripts/corpora.py``). |
@@ -288,6 +301,7 @@ Publication figures, cover and graphical abstracts drawn from the Lean exports.
 | `fig_layer_profile` | `fig_layer_profile(summary, evidence, out)` |  |
 | `fig_axiom_profile` | `fig_axiom_profile(summary, out)` |  |
 | `fig_proof_sizes` | `fig_proof_sizes(decls, summary, out)` |  |
+| `fig_comparisons` | `fig_comparisons(domain, out)` | Compare only matched inputs within each pair. The denominator varies by pair. |
 | `fig_supports` | `fig_supports(domain, out)` | One column per minimal route or minimal removal. Each row is a named seed. |
 | `fig_rounds` | `fig_rounds(domain, out)` | Simultaneous inference with every starting fact. Omit the constant tail. |
 | `fig_singletons` | `fig_singletons(domain, out)` | Row i supplies only atom i. Columns record all forced atoms in that trial. |
@@ -314,7 +328,7 @@ Publication figures, cover and graphical abstracts drawn from the Lean exports.
 | `shard_summary` | `shard_summary(root)` | Per-shard counts straight from ``data/corpus/shards/index.json`` (the source of truth). |
 | `build_all` | `build_all(root, out_dir)` | Render the cover, every registered figure, and write ``figure_registry.json``. |
 | `fig_loop_trajectory` | `fig_loop_trajectory(loop, out)` | The revision loop's verdict trajectories: one lane per candidate, one column per round. |
-| `fig_loop_convergence` | `fig_loop_convergence(loop, out)` | How fast the revision loop settles candidates: the round of acceptance per candidate. |
+| `fig_loop_convergence` | `fig_loop_convergence(loop, out)` | Count actual submissions through stable acceptance, excluding idle rounds. |
 | `fig_coverage_matrix` | `fig_coverage_matrix(decls_path, out)` | Authored theorems by top-level namespace and audit layer: the library's coverage map. |
 | `fig_release_ladder` | `fig_release_ladder(releases_path, out)` | The library's growth across released versions: modules, theorems, tests and figures. |
 | `fig_panday_ghosh` | `fig_panday_ghosh(data_path, out)` | The port's census: one row of the numbered theorems, verified as stated or false as stated. |
@@ -403,6 +417,7 @@ Gate 4 revision loops — the reusable logic.
 
 | Function | Signature | Summary |
 | --- | --- | --- |
+| `checked_rounds` | `checked_rounds(loop_dir)` | Reject gaps and aliases before attributing submissions to a round. |
 | `round_dirs` | `round_dirs(loop_dir)` | The ``round<N>`` directories under ``loop_dir``, in numeric order. |
 | `stable_record` | `stable_record(rec)` | A loop record without volatile fields, tagged with the round it was proposed in. |
 | `convergence` | `convergence(records)` | Per-proposal verdict trajectory; converged means accepted and staying accepted. |

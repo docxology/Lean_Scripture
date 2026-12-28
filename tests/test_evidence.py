@@ -20,6 +20,7 @@ def test_lean_stats(root: Path) -> None:
     reg = registry_from_lean((root / "lean/Scripture/Audit/Layers.lean").read_text(encoding="utf-8"))
     assert s["registered_modules"] == len(reg.layers) >= 44
     assert sum(r["modules"] for r in s["per_layer"].values()) == s["registered_modules"]
+    assert s["theorems"] == sum(r["theorems"] for r in s["per_layer"].values())
     assert s["theorems"] > 200 and s["lean_lines"] > 4000
 
 
@@ -34,6 +35,14 @@ def test_comments_are_not_declarations(tmp_path: Path) -> None:
     assert s["theorems"] == 1 and s["examples"] == 1
 
 
+def test_authored_names(root: Path) -> None:
+    path = root / "data/stats/declarations.jsonl"
+    names = {json.loads(line)["name"].split(".")[-1] for line in path.read_text().splitlines()}
+    assert "congr_simp" not in names
+    assert {"eq_nil_of_subset_twoΔ", "eq_distinguished_imp", "eq_of_mem_replicate",
+            "eq_ax_or_botL_of_weight_le_one"} <= names
+
+
 def test_gate_stats() -> None:
     assert ev.gate_stats(BUILD) == {"gate0_registered_modules": 37, "declarations_audited": 4397}
     with pytest.raises(ValueError):
@@ -42,7 +51,7 @@ def test_gate_stats() -> None:
 
 def test_ledger_stats() -> None:
     md = "| `A.t` | `A` | propext, X.ax |\n| `A.u` | `A` | (none) |\n"
-    assert ev.ledger_stats(md) == {"layer4_theorems": 2, "axiom_usage": {"X.ax": 1, "propext": 1}}
+    assert ev.ledger_stats(md) == {"layer4_entries": 2, "axiom_usage": {"X.ax": 1, "propext": 1}}
 
 
 def test_citation_stats() -> None:

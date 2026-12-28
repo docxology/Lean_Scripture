@@ -26,13 +26,13 @@ For anyone, human or agent, who will clone the repository and carry the work on.
 | Repository | <https://github.com/docxology/Lean_Scripture> |
 | Release | 0.3.0 · concept DOI [10.5281/zenodo.25168404](https://doi.org/10.5281/zenodo.25168404) · version DOI [10.5281/zenodo.25168405](https://doi.org/10.5281/zenodo.25168405) |
 | Lean | `leanprover/lean4:v4.35.0`. No Mathlib and no dependencies. |
-| Registered modules | 189 (L0 9 · L1 22 · L2 9 · L3 84 · L4 65) in `lean/Scripture/Audit/Layers.lean` |
-| Gate output | `Gate 0 ok: 189 registered modules` · `Gates 2–3 ok: 22102 declarations audited; no sorryAx` |
-| Lean size | 193 files, 91,253 lines, 4,291 named theorems, 81 examples |
+| Registered modules | 193 (L0 9 · L1 22 · L2 9 · L3 85 · L4 68) in `lean/Scripture/Audit/Layers.lean` |
+| Gate output | `Gate 0 ok: 193 registered modules` · `Gates 2–3 ok: 22298 declarations audited; no sorryAx` |
+| Lean size | 197 files, 91,559 lines, 4,287 named theorems, 81 examples |
 | Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`) and no `sorry`. The eschaton is carried as an explicit hypothesis (`Promise.witnessed`). Nothing else is allowed. |
-| Corpora | 25 pinned shards, 96,348 stored rows, 96,345 distinct addresses (97,535 source units) |
-| Python | 356 tests, 96.2% branch coverage of `src/` (floor 90%) |
-| Formalization map | 764 claims (`docs/FORMALIZATION_MAP.md`) |
+| Corpora | 26 pinned shards, 96,596 stored rows, 96,593 distinct addresses (97,783 source units) |
+| Python | 407 tests, 96.3% branch coverage of `src/` (floor 90%) |
+| Formalization map | 795 claims (`docs/FORMALIZATION_MAP.md`) |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` |
 <!-- /facts -->
 
@@ -135,7 +135,7 @@ agda/                    Cubical Agda: NavyaNyaya/ bridge + PandayGhosh/ port; E
 | `scripts/menger_certs.py fetch` / (none) | `lean/Scripture/Islamic/Generated/IsnadCerts.lean`, `data/stats/menger.json` | `--check` |
 | `scripts/mis_certs.py`, `scripts/corpus_flow.py` | `lean/Scripture/Islamic/Generated/{IsnadMIS,CorpusFlow}.lean`, `data/stats/{mis,corpus_flow}.json` | `--check` |
 | `scripts/notes_port_check.py --write` | `lean/Scripture/Biblical/Theology/Notes/*.lean`, `data/stats/notes_port.json` | `--check`, `--lean` |
-| `scripts/gate4_log.py [--set llm]`, `scripts/gate4_loop.py` | `data/gate4/**/log.jsonl`, `summary.json` | `--check` |
+| `scripts/gate4_log.py [--set llm|llm2]`, `scripts/gate4_loop.py` | `data/gate4/**/log.jsonl`, `summary.json` | `--check` |
 | `scripts/axiom_ledger.py` | `docs/AXIOM_LEDGER.md` | `--check` |
 | `scripts/formalization_map.py` | `docs/FORMALIZATION_MAP.md` (from `CLAIMS` in `src/formalization_map.py`) | `--check` |
 | `scripts/stats.py` | `data/stats/{declarations,domain}.jsonl`, `summary.json` (runs `Reports/Stats.lean` and `Export.lean`) | `--check` |
@@ -210,7 +210,7 @@ uv run --locked --extra dev python scripts/figures.py
 uv run --locked python scripts/build_manifest.py
 ```
 
-Then run the drift checks CI runs (listed in [`README.md`](README.md#lean-and-python)), render and validate (§2). Any change to `src/candidate_gate.py` requires `gate4_log.py` and `gate4_log.py --set llm` to be rerun.
+Then run the drift checks CI runs (listed in [`README.md`](README.md#lean-and-python)), render and validate (§2). Any change to `src/candidate_gate.py` requires `gate4_log.py`, `gate4_log.py --set llm`, `gate4_log.py --set llm2` and `gate4_loop.py` to be rerun.
 
 ---
 

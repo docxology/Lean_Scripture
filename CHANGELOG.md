@@ -5,6 +5,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Compare paired readings on identical inputs. Show minimal counterexamples, prove all-atom preservation by clause validation, and visualize the distribution of disagreements.
+- Add the numbered Laws of Hammurabi in Johns’s edition, Japjī cleansing analogies and Tattvārthasūtra origin readings. Extend the manuscript, citation trails and reproducibility audit.
+- Correct authored theorem counts, quotient classifications, proof rankings, quotation validation, revision-log drift and convergence plots.
+
 ### Added
 
 - Finite Horn proof trees, semantic completeness and countermodels for missing premises. The [offline explorer](docs/readings.html) and [guide](docs/READINGS.md) compare readings across scriptural and philosophical texts.

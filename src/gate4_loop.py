@@ -20,8 +20,16 @@ from pathlib import Path
 import gate4_log as g4
 
 SCHEMA = "lean-scripture-gate4-loop-v1"
-# Fields --check compares; volatile timing/commit are dropped by g4.stable.
-DRIFT_FIELDS = ("verdict", "categories", "reasons", "theorems", "axioms", "anchors")
+
+
+
+def checked_rounds(loop_dir: Path) -> list[Path]:
+    """Reject gaps and aliases before attributing submissions to a round."""
+    dirs = round_dirs(loop_dir)
+    for index, directory in enumerate(dirs, 1):
+        if directory.name != f"round{index}":
+            raise ValueError(f"expected round{index}, got {directory.name}")
+    return dirs
 
 
 def round_dirs(loop_dir: Path) -> list[Path]:
@@ -51,7 +59,13 @@ def convergence(records: list[dict]) -> dict:
     per_candidate = {}
     for cid in sorted(trajectories):
         traj = sorted(trajectories[cid])
-        accepted_at = next((r for r, v in traj if v == "accepted"), None)
+        if len({r for r, _ in traj}) != len(traj):
+            raise ValueError(f"duplicate round for {cid}")
+        accepted_at = None
+        for r, verdict in reversed(traj):
+            if verdict != "accepted":
+                break
+            accepted_at = r
         per_candidate[cid] = {
             "trajectory": [f"R{r}:{v}" for r, v in traj],
             "accepted_at_round": accepted_at,
@@ -77,10 +91,11 @@ def summarize_loop(records: list[dict]) -> dict:
 
 def write_loop(records: list[dict], loop_dir: Path) -> None:
     loop_dir.mkdir(parents=True, exist_ok=True)
+    summary = summarize_loop(records)
     lines = [json.dumps(stable_record(r), ensure_ascii=False, sort_keys=True) for r in records]
     (loop_dir / "log.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (loop_dir / "summary.json").write_text(
-        json.dumps(summarize_loop(records), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8")
 
 
@@ -96,8 +111,10 @@ def loop_drift(stored: list[dict], fresh: list[dict]) -> list[str]:
     def key(r: dict) -> tuple:
         return (r["round"], r["id"])
 
-    s = {key(r): r for r in stored}
-    f = {key(r): r for r in fresh}
+    s = {key(r): stable_record(r) for r in stored}
+    f = {key(r): stable_record(r) for r in fresh}
+    if len(s) != len(stored) or len(f) != len(fresh):
+        return ["duplicate (round, id) in loop log"]
     problems: list[str] = []
     for k in sorted(set(s) | set(f), key=lambda x: (x[0], str(x[1]))):
         if k not in f:
@@ -105,7 +122,7 @@ def loop_drift(stored: list[dict], fresh: list[dict]) -> list[str]:
         elif k not in s:
             problems.append(f"round {k[0]} {k[1]}: new in a fresh run")
         else:
-            for field in DRIFT_FIELDS:
-                if s[k].get(field) != f[k].get(field):
+            for field in sorted(s[k].keys() | f[k].keys()):
+                if field not in s[k] or field not in f[k] or s[k][field] != f[k][field]:
                     problems.append(f"round {k[0]} {k[1]}: {field} drifted")
     return problems

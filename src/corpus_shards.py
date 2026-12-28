@@ -385,6 +385,31 @@ def parse_tanzil(path: Path) -> list[Unit]:
 
 # ------------------------------------------------------------------ shards
 
+def parse_hammurabi(path: Path) -> list[Unit]:
+    """Johns (1903). Keep the lacuna between 65 and 100 and the partial section 100."""
+    text = path.read_text(encoding="ascii")
+    _, start, body = text.partition("\nsection 1. ")
+    body, end, _ = body.partition("\n* * * * *\n")
+    if not start or not end:
+        raise ValueError("missing Hammurabi boundary")
+    body = start.lstrip() + body
+    parts = re.split(r"^section (\d+)\. +", body, flags=re.M)
+    numbers = [int(x) for x in parts[1::2]]
+    if parts[0] or numbers != [*range(1, 66), *range(100, 283)]:
+        raise ValueError("unexpected Hammurabi numbering")
+    units = []
+    for number, paragraph in zip(numbers, parts[2::2], strict=True):
+        if number == 65:
+            paragraph, marker, _ = paragraph.partition("\nNOTE.--Here five columns")
+            if not marker:
+                raise ValueError("missing notice of erasure")
+        line = " ".join(paragraph.split())
+        if not line or "NOTE.--" in line:
+            raise ValueError("empty or contaminated Hammurabi section")
+        units.append(Unit((number,), f"Johns §{number}", line))
+    return units
+
+
 def parse_elements(path: Path) -> list[Unit]:
     """Book I opening, Heiberg order. Preserve editorial brackets across lines."""
     headings = ("## Ὅροι.", "## Αἰτήματα.", "## Κοιναὶ ἔννοιαι.")

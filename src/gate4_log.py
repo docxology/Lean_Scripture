@@ -136,7 +136,8 @@ def verify_anchor(anchor: dict, corpus: Corpus) -> dict:
     if hit is None:
         return {**rec, "uid": None, "verified": False, "note": "locus not in shard"}
     uid, text = hit
-    ok = bool(rec["quote"]) and skeleton(rec["quote"]) in skeleton(text)
+    needle = skeleton(rec["quote"]) if isinstance(rec["quote"], str) else ""
+    ok = bool(needle) and needle in skeleton(text)
     return {**rec, "uid": f"{uid:016x}", "verified": ok}
 
 
@@ -354,10 +355,12 @@ def drift(stored: list[dict], fresh: list[dict]) -> list[str]:
     """Differences between a stored log and a fresh run, ignoring volatile fields."""
     old = {r["id"]: stable(r) for r in stored}
     new = {r["id"]: stable(r) for r in fresh}
+    if len(old) != len(stored) or len(new) != len(fresh):
+        return ["duplicate candidate ID in log"]
     problems = [f"missing from stored log: {i}" for i in sorted(set(new) - set(old))]
     problems += [f"stale in stored log: {i}" for i in sorted(set(old) - set(new))]
     for i in sorted(set(old) & set(new)):
-        keys = sorted(k for k in set(old[i]) | set(new[i]) if old[i].get(k) != new[i].get(k))
+        keys = sorted(k for k in set(old[i]) | set(new[i]) if k not in old[i] or k not in new[i] or old[i][k] != new[i][k])
         if keys:
             problems.append(f"{i}: {', '.join(keys)} differ")
     return problems

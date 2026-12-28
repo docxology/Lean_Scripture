@@ -41,6 +41,7 @@ import Scripture.Islamic.Generated.CorpusFlow
 import Scripture.Core.Logic.Horn
 import Scripture.Core.Logic.Consequence
 import Scripture.Core.Logic.Support
+import Scripture.Core.Logic.Comparison
 import Scripture.Core.Logic.Argumentation
 import Scripture.Core.Logic.CF2
 import Scripture.Core.Logic.Deontic
@@ -145,6 +146,9 @@ import Scripture.Islamic.Oath
 import Scripture.Confucian.Ritual
 import Scripture.Greek.CommonNotions
 import Scripture.Zoroastrian.Recitation
+import Scripture.Sikh.Cleansing
+import Scripture.Mesopotamian.Remedies
+import Scripture.Jain.Origins
 import Scripture.Buddhist.Paticcasamuppada
 import Scripture.Sikh.Mulmantar
 import Scripture.NavyaNyaya.Padartha

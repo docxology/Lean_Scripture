@@ -1,5 +1,5 @@
 {
-  "distinct_uids": 96345,
+  "distinct_uids": 96593,
   "schema": "lean-scripture-shards-v1",
   "shards": [
     {
@@ -221,6 +221,15 @@
       "units": 35573
     },
     {
+      "blob_sha256": "73279bcfc8c9930ab95c2afd38475a9c6262a210e114ba9536814db79b0d6a35",
+      "duplicate_texts": 0,
+      "name": "hammurabi",
+      "nfc_changes": 0,
+      "source_units": 248,
+      "tradition": "mesopotamian/hammurabi",
+      "units": 248
+    },
+    {
       "blob_sha256": "72e6df5b49f4bc503d46169cc4a53170259dee1562fe989de2ddf9e7597d8284",
       "duplicate_texts": 0,
       "name": "elements",
@@ -230,5 +239,5 @@
       "units": 37
     }
   ],
-  "total_units": 96348
+  "total_units": 96596
 }

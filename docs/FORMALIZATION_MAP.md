@@ -6,8 +6,8 @@ and fails on any difference.
 
 | Layer | Tradition | Claim | Declaration | Anchor |
 |---|---|---|---|---|
-| L0 | All | Content uids are strictly ordered, hence collision-free | `uids_nodup` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:54`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L54) |
-| L0 | All | Every generated row is a well-formed locus of its tradition | `all_wellFormed` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:58`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L58) |
+| L0 | All | Content uids are strictly ordered, hence collision-free | `uids_nodup` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:56`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L56) |
+| L0 | All | Every generated row is a well-formed locus of its tradition | `all_wellFormed` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:60`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L60) |
 | L0 | All | An accepted shard is collision-free and every payload re-hashes to its uid | `verify_sound` | [`lean/Scripture/Core/Corpus/Blob.lean:165`](../lean/Scripture/Core/Corpus/Blob.lean#L165) |
 | L0 | All | Partial isomorphisms compose | `trans` | [`lean/Scripture/Core/Corpus/PartialIso.lean:41`](../lean/Scripture/Core/Corpus/PartialIso.lean#L41) |
 | L0 | Biblical | MT↔LXX psalm numbering is a certified partial bijection (144 of 150 psalms align one-to-one) | `psalms_bijective_count` | [`lean/Scripture/Biblical/Versification.lean:77`](../lean/Scripture/Biblical/Versification.lean#L77) |
@@ -768,5 +768,36 @@ and fails on any difference.
 | L4 | Zoroastrian | Recall alone triggers neither version of the promise | `recall_alone` | [`lean/Scripture/Zoroastrian/Recitation.lean:49`](../lean/Scripture/Zoroastrian/Recitation.lean#L49) |
 | L4 | Zoroastrian | For the last two performances, either rule suffices but omitting both blocks the goal | `dual_deletion` | [`lean/Scripture/Zoroastrian/Recitation.lean:51`](../lean/Scripture/Zoroastrian/Recitation.lean#L51) |
 | L3 | Core | Deleting the same rule twice removes it once | `pair_same` | [`lean/Scripture/Core/Logic/Support.lean:148`](../lean/Scripture/Core/Logic/Support.lean#L148) |
+| L3 | Core | Characterize the supports that separate two readings | `mem_separators` | [`lean/Scripture/Core/Logic/Comparison.lean:23`](../lean/Scripture/Core/Logic/Comparison.lean#L23) |
+| L3 | Core | A separating support suffices on one side and fails on the other with no shorter sufficient sublist | `separates_iff` | [`lean/Scripture/Core/Logic/Comparison.lean:26`](../lean/Scripture/Core/Logic/Comparison.lean#L26) |
+| L3 | Core | Every observed disagreement shrinks to a separating support | `shrink` | [`lean/Scripture/Core/Logic/Comparison.lean:33`](../lean/Scripture/Core/Logic/Comparison.lean#L33) |
+| L3 | Core | The absence of separating supports decides preservation on the source inputs | `empty_iff` | [`lean/Scripture/Core/Logic/Comparison.lean:39`](../lean/Scripture/Core/Logic/Comparison.lean#L39) |
+| L3 | Core | Each separator gives a proof tree on one side and a countermodel on the other | `witness_models` | [`lean/Scripture/Core/Logic/Comparison.lean:52`](../lean/Scripture/Core/Logic/Comparison.lean#L52) |
+| L3 | Core | Preservation composes when the input vocabularies agree | `preserves_trans` | [`lean/Scripture/Core/Logic/Comparison.lean:59`](../lean/Scripture/Core/Logic/Comparison.lean#L59) |
+| L3 | Core | Bidirectional absence of separators characterizes goal equivalence | `equivalent_iff` | [`lean/Scripture/Core/Logic/Comparison.lean:63`](../lean/Scripture/Core/Logic/Comparison.lean#L63) |
+| L3 | Core | Validation by clause bodies is exactly reverse inclusion of model classes | `validates_iff_models` | [`lean/Scripture/Core/Logic/Comparison.lean:77`](../lean/Scripture/Core/Logic/Comparison.lean#L77) |
+| L3 | Core | Clause validation is consequence preservation on all valuations and all goals | `validates_iff_all` | [`lean/Scripture/Core/Logic/Comparison.lean:89`](../lean/Scripture/Core/Logic/Comparison.lean#L89) |
+| L3 | Core | All-atom validation implies preservation of a shared goal | `validates_preserves` | [`lean/Scripture/Core/Logic/Comparison.lean:99`](../lean/Scripture/Core/Logic/Comparison.lean#L99) |
+| L3 | Core | Equal projected goals can conceal a difference in other consequences | `projected_is_weaker` | [`lean/Scripture/Core/Logic/Comparison.lean:106`](../lean/Scripture/Core/Logic/Comparison.lean#L106) |
+| L4 | Sikh | Pooling preserves every matched cleansing pair | `matched_preserved` | [`lean/Scripture/Sikh/Cleansing.lean:25`](../lean/Scripture/Sikh/Cleansing.lean#L25) |
+| L4 | Sikh | A water wash and stained understanding separate the rules | `no_cross_remedy` | [`lean/Scripture/Sikh/Cleansing.lean:28`](../lean/Scripture/Sikh/Cleansing.lean#L28) |
+| L4 | Sikh | On one object and one treatment only matching indices instantiate the paired analogy | `exact_pairs` | [`lean/Scripture/Sikh/Cleansing.lean:31`](../lean/Scripture/Sikh/Cleansing.lean#L31) |
+| L4 | Sikh | Exactly six of the nine possible pairings have different indices | `excess_pairs` | [`lean/Scripture/Sikh/Cleansing.lean:37`](../lean/Scripture/Sikh/Cleansing.lean#L37) |
+| L4 | Sikh | Two physical examples do not force the third indexed case | `invalid_transfer` | [`lean/Scripture/Sikh/Cleansing.lean:47`](../lean/Scripture/Sikh/Cleansing.lean#L47) |
+| L4 | Mesopotamian | The one-mina outcome identifies the poor-man case in the table | `mina_iff` | [`lean/Scripture/Mesopotamian/Remedies.lean:30`](../lean/Scripture/Mesopotamian/Remedies.lean#L30) |
+| L4 | Mesopotamian | The exact outcome determines the reported status in the six-case table | `recovers_status` | [`lean/Scripture/Mesopotamian/Remedies.lean:33`](../lean/Scripture/Mesopotamian/Remedies.lean#L33) |
+| L4 | Mesopotamian | Only matching retaliation identifies the injury across both cases | `recovers_injury_iff` | [`lean/Scripture/Mesopotamian/Remedies.lean:37`](../lean/Scripture/Mesopotamian/Remedies.lean#L37) |
+| L4 | Mesopotamian | No injury-only function returns the prescribed outcome | `no_injury_only` | [`lean/Scripture/Mesopotamian/Remedies.lean:48`](../lean/Scripture/Mesopotamian/Remedies.lean#L48) |
+| L4 | Mesopotamian | No status-only function returns the prescribed outcome | `no_status_only` | [`lean/Scripture/Mesopotamian/Remedies.lean:52`](../lean/Scripture/Mesopotamian/Remedies.lean#L52) |
+| L4 | Mesopotamian | Omitting the status condition preserves all guarded cases | `guarded_only` | [`lean/Scripture/Mesopotamian/Remedies.lean:64`](../lean/Scripture/Mesopotamian/Remedies.lean#L64) |
+| L4 | Mesopotamian | An eye injury alone separates the two readings | `status_missing` | [`lean/Scripture/Mesopotamian/Remedies.lean:67`](../lean/Scripture/Mesopotamian/Remedies.lean#L67) |
+| L4 | Mesopotamian | Exactly two singleton reports separate the unguarded rule from the guarded rule | `exact_excess` | [`lean/Scripture/Mesopotamian/Remedies.lean:70`](../lean/Scripture/Mesopotamian/Remedies.lean#L70) |
+| L4 | Mesopotamian | The Horn projection agrees with the one-mina cases in the table | `table_agrees` | [`lean/Scripture/Mesopotamian/Remedies.lean:72`](../lean/Scripture/Mesopotamian/Remedies.lean#L72) |
+| L4 | Jain | The disjunctive reading preserves the conjunctive stress test | `both_preserved` | [`lean/Scripture/Jain/Origins.lean:24`](../lean/Scripture/Jain/Origins.lean#L24) |
+| L4 | Jain | A spontaneous origin with knowledge and conduct distinguishes the two requirements | `spontaneous_suffices` | [`lean/Scripture/Jain/Origins.lean:27`](../lean/Scripture/Jain/Origins.lean#L27) |
+| L4 | Jain | An acquired origin with knowledge and conduct distinguishes the two requirements | `acquired_suffices` | [`lean/Scripture/Jain/Origins.lean:30`](../lean/Scripture/Jain/Origins.lean#L30) |
+| L4 | Jain | Origin reports alone do not entail the path | `origins_alone` | [`lean/Scripture/Jain/Origins.lean:33`](../lean/Scripture/Jain/Origins.lean#L33) |
+| L4 | Jain | Direct evidence of right vision suffices with the other jewels under both readings | `vision_without_origin_report` | [`lean/Scripture/Jain/Origins.lean:36`](../lean/Scripture/Jain/Origins.lean#L36) |
+| L4 | Jain | The path needs knowledge and conduct and can survive loss of a single origin report | `common_obstacles` | [`lean/Scripture/Jain/Origins.lean:39`](../lean/Scripture/Jain/Origins.lean#L39) |
 | L3 | Core | Pair deletion is symmetric in the original positions | `pair_swap` | [`lean/Scripture/Core/Logic/Support.lean:151`](../lean/Scripture/Core/Logic/Support.lean#L151) |
 | L4 | Islamic | Original rule indices distinguish the fast rule under reordered or repeated deletions | `original_indices` | [`lean/Scripture/Islamic/Oath.lean:45`](../lean/Scripture/Islamic/Oath.lean#L45) |

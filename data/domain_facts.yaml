@@ -5,6 +5,9 @@
 # `cite` key exists in docs/manuscript/references.bib.
 schema: lean-scripture-domain-facts-v1
 facts:
+  - {statement: "Torat Emet edition label in the Hebrew Mishnah export", values: [357], cite: toratemet357}
+  - {statement: "Heiberg, first volume of the Elements", values: [1883], cite: heiberg1883}
+  - {statement: "Johns translation of the laws, publication year and four compared clauses", values: [1903, 196, 197, 198, 199], cite: johns1903}
   # --- Versification (Scripture.Biblical.Versification) ---
   - {statement: "MT psalms aligned one-to-one with the LXX", values: [144, 150], lean: Scripture.Biblical.Versification.psalms_bijective_count}
   - {statement: "MT 9-10 merge into LXX 9; MT 114-115 into LXX 113", values: [9, 10, 113, 114, 115], lean: Scripture.Biblical.Versification.psalm9_10_merge_refused}

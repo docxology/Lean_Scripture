@@ -2,6 +2,21 @@
 
 Open [the interactive comparison](readings.html) in a browser from a local checkout. The file contains the trial results and needs no server. GitHub’s code viewer shows HTML as source. The [manuscript figures](manuscript/08_statistics_and_visualization.md) summarize the omissions and the single-fact trials for print.
 
+## Compare two readings on the same reports
+
+Start with **Japjī 20**. The checkboxes supply water and a stained understanding. The pooled control joins them. The matched rule needs water and dust, soap and cloth, or devotion to the Name and a stained understanding. Add dust and the two verdicts agree. **Switch reading** changes the rules while retaining the reports. Expand **Explore differences** to jump to any minimal disagreement.
+
+The four bars count all input subsets for their pair. A subset counts once even if it admits several proofs. “A only” means A forces the goal and B admits a model without it. It says nothing about the truth of that goal outside the exercise. The [comparison library](../lean/Scripture/Core/Logic/Comparison.lean) also checks a stronger relation for each direction, allowing arbitrary inputs and every atom as goal. [Audit and reproduction](READINGS_AUDIT.md).
+
+| Pair | What changes | Source and proof |
+|---|---|---|
+| Japjī, stanza 20 | Match each treatment with its own condition, then intentionally pool the images. The local lines retain editorial pause marks. | [Ang 4](https://www.srigranth.org/servlet/gurbani.gurbani?Action=Page&Param=4&g=1&h=1&k=1&p=1&r=1&t=1) · [Shabad OS loci](../data/corpus/shards/japji.loci) · [Lean](../lean/Scripture/Sikh/Cleansing.lean) |
+| Laws of Hammurabi §§196–199 | Retain or remove the injured person’s status in the one-mina clause. A separate typed table covers both injuries and three historical categories. | [Johns, 1903](https://www.gutenberg.org/ebooks/17150) · [loci](../data/corpus/shards/hammurabi.loci) · [Lean](../lean/Scripture/Mesopotamian/Remedies.lean) |
+| Tattvārthasūtra 1.1–3 | Contrast the alternative origins of right vision with a control that requires both. The sample contains the Sanskrit root texts, without the modern commentary. | [1.2](https://www.wisdomlib.org/jainism/book/tattvartha-sutra-with-commentary/d/doc1084585.html) · [1.3](https://www.wisdomlib.org/jainism/book/tattvartha-sutra-with-commentary/d/doc1084586.html) · [Lean](../lean/Scripture/Jain/Origins.lean) |
+| Yasna 19.6 | Attach recall locally or across all alternatives in the English rendering. | [Mills](https://avesta.org/yasna/) · [Lean](../lean/Scripture/Zoroastrian/Recitation.lean) |
+
+For an existing upstream cache, run `python scripts/corpora.py fetch --only hammurabi`. For an offline copy of [the pinned ASCII edition](https://www.gutenberg.org/files/17150/17150.txt), append `--from-file /path/to/17150.txt`. The digest is checked before the cache is replaced. The numbered clauses are 1–65 and 100–282. The unnumbered editorial notice and epilogue are excluded.
+
 ## From one omission to all combinations
 
 Choose **Deuteronomy 19:15**, then **Choose starting facts**. Clear any one witness. Each of the three pairs still meets the modeled threshold. Clear a second witness and the threshold fails. Repeating one report cannot supply a second identity. A test restricted to one omission at a time would miss the dependency.

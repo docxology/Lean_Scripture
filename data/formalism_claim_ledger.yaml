@@ -442,6 +442,18 @@ claims:
   kind: citation
   value: thm:horn-support
   source: 'docs/manuscript/06_doctrinal_kernels.md: theorem (Minimal supports and cuts)'
+- claim_id: def:separator
+  kind: citation
+  value: def:separator
+  source: 'docs/manuscript/06_doctrinal_kernels.md: definition (Directional separator); Lean: Comparison.separators'
+- claim_id: thm:separation
+  kind: citation
+  value: thm:separation
+  source: 'docs/manuscript/06_doctrinal_kernels.md: theorem (A complete test for goal preservation); Lean: empty_iff, shrink'
+- claim_id: thm:clause-validation
+  kind: citation
+  value: thm:clause-validation
+  source: 'docs/manuscript/06_doctrinal_kernels.md: theorem (Preservation on arbitrary inputs); Lean: validates_iff_all'
 - claim_id: ax:creation
   kind: citation
   value: ax:creation

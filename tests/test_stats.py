@@ -22,7 +22,8 @@ def test_block_and_parsers() -> None:
 
 
 @pytest.mark.parametrize("axioms, profile", [
-    ([], "no axioms"), (["propext"], "propext only"), (["propext", "Quot.sound"], "propext + Quot.sound"),
+    (["Quot.sound"], "Quot.sound with or without propext"),
+    ([], "no axioms"), (["propext"], "propext only"), (["propext", "Quot.sound"], "Quot.sound with or without propext"),
     (["Classical.choice", "propext"], "uses Classical.choice"), (["X.premise", "propext"], "registered premise"),
     (["sorryAx", "X.premise"], "tracked sorry")])
 def test_axiom_profile(axioms: list[str], profile: str) -> None:

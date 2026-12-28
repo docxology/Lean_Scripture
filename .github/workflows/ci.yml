@@ -41,6 +41,8 @@ jobs:
         run: uv run --locked --extra dev python scripts/gate4_log.py --check
       - name: Gate 4 — blind language-model proposals re-run with identical verdicts
         run: uv run --locked --extra dev python scripts/gate4_log.py --set llm --check
+      - name: Gate 4 — check the second set consumed by manuscript figures
+        run: uv run --locked --extra dev python scripts/gate4_log.py --set llm2 --check
       - name: Gate 4 — revision loops converge and re-run with identical verdicts
         run: uv run --locked --extra dev python scripts/gate4_loop.py --check
       - name: Benzmüller (2026) port regenerates from the vendored sources; the authors' parse-agreement files pass

@@ -107,7 +107,7 @@ def release_section(cfg: dict) -> dict:
 def declarations_section(summary: dict) -> dict:
     d = summary["declarations"]
     prof, share = d["axiom_profile"], d["axiom_profile_percent"]
-    keys = {"none": "no axioms", "propext": "propext only", "quot": "propext + Quot.sound",
+    keys = {"none": "no axioms", "propext": "propext only", "quot": "Quot.sound with or without propext",
             "choice": "uses Classical.choice", "premise": "registered premise", "sorry": "tracked sorry"}
     layers = {}
     for k, v in sorted(d["by_layer"].items()):
@@ -125,6 +125,7 @@ def declarations_section(summary: dict) -> dict:
         "inductives": num(d["kinds"]["inductive"]), "constructors": num(d["kinds"]["constructor"]),
         "axiom_profile": {k: {"n": num(prof[v]), "pct": pct(share[v])} for k, v in keys.items()},
         "by_layer": layers,
+        "largest": ", ".join(f"`{row['name'].rsplit('.', 1)[-1]}`" for row in d["largest_proofs"]),
         "axiom_free_rank": {**rank, "rest_min": pct(min(rest)), "rest_max": pct(max(rest)),
                             "rest_layers": ", ".join(k for k, _ in sorted(ranked[2:])[:-1]) + " and "
                             + sorted(ranked[2:])[-1][0]},
@@ -333,7 +334,11 @@ def loop_section(g: dict) -> dict:
     rounds = g.get("rounds", [])
     c = sum(r["candidates"] for r in rounds)
     a = sum(r["accepted"] for r in rounds)
-    return {"rounds": num(len(rounds)), "candidates": counted(c), "accepted": counted(a),
+    per = g["convergence"]["per_candidate"]
+    first = sum(v["converged"] and v["trajectory"][0] == f"R{v['accepted_at_round']}:accepted"
+                for v in per.values())
+    return {"rounds": num(len(rounds)), "candidates": counted(c),
+            "distinct": num(len(per)), "first": num(first), "accepted": counted(a),
             "rejected": counted(c - a)}
 
 
@@ -341,7 +346,7 @@ def ledger_section(ev: dict) -> dict:
     led = ev["ledger"]
     use = led["axiom_usage"]
     fiat = next(v for k, v in use.items() if k.endswith("fiat_creation"))
-    return {"entries": num(led["layer4_theorems"]), "theorems": num(led["layer4_theorems"] - 1),
+    return {"entries": num(led["layer4_entries"]), "theorems": num(led["layer4_entries"] - 1),
             "propext": num(use.get("propext", 0)), "quot": num(use.get("Quot.sound", 0)),
             "choice": num(use.get("Classical.choice", 0)), "fiat": num(fiat),
             "fiat_theorems": counted(fiat - 1), "sorry": num(use.get("sorryAx", 0))}

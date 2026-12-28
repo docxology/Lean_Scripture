@@ -33,7 +33,7 @@ Let $\mathcal{F} = \{$`propext`, `Quot.sound`, `Classical.choice`$\}$, let $\mat
 
 Both gates run on every build ([@def:layer-discipline] and [@def:axiom-gate]); anything else fails it.
 
-On the release described here, the gates report:
+The gates report the following results for the current snapshot.
 
 ```
 Gate 0 ok: {{lean.modules.n}} registered modules, imports respect the layer order

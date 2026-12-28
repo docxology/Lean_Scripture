@@ -54,12 +54,12 @@ LAYER_NAMES = ["L0 corpora", "L1 grammars", "L2 transmission", "L3 law", "L4 doc
 LAYER_SHORT = ["L0", "L1", "L2", "L3", "L4"]
 DPI = 200
 
-PROFILE_ORDER = ["no axioms", "propext only", "propext + Quot.sound", "uses Classical.choice",
+PROFILE_ORDER = ["no axioms", "propext only", "Quot.sound with or without propext", "uses Classical.choice",
                  "registered premise", "tracked sorry"]
 # ordinal ramp for the four foundational profiles (steps 250/350/500/650, validated --ordinal), accents for the two others
-PROFILE_COLORS = {"no axioms": "#84b9f3", "propext only": "#519ced", "propext + Quot.sound": "#2370cd",
+PROFILE_COLORS = {"no axioms": "#84b9f3", "propext only": "#519ced", "Quot.sound with or without propext": "#2370cd",
                   "uses Classical.choice": "#0f4a96", "registered premise": SERIES[1], "tracked sorry": SERIES[7]}
-PROFILE_SHORT = {"no axioms": "no axioms", "propext only": "propext", "propext + Quot.sound": "+ Quot.sound",
+PROFILE_SHORT = {"no axioms": "no axioms", "propext only": "propext", "Quot.sound with or without propext": "Quot.sound",
                  "uses Classical.choice": "+ choice", "registered premise": "premise", "tracked sorry": "sorry"}
 
 TRADITIONS = [("Core", "Core engines"), ("Biblical", "Biblical"), ("Talmudic", "Talmudic"),
@@ -543,8 +543,8 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
     ax.axis("off")
     max_t = max(c["theorems"] for c in cells.values()) or 1
     fig.text(0.0, 0.985, "The library at a glance", fontsize=11, fontweight="bold", color=INK, va="top")
-    fig.text(0.0, 0.953, "Rows are traditions, columns the five layers; each occupied cell gives its authored "
-             "theorems, modules and one certified result. The left bar is each tradition's layer mix.",
+    fig.text(0.0, 0.953, "Rows group modules by namespace. Each occupied cell shows authored "
+             "theorems, modules and one certified result. The left bar shows the layer mix.",
              fontsize=6.8, color=INK2, va="top")
     for j in range(ncol):
         tot_t = sum(c["theorems"] for (t, l), c in cells.items() if l == j)
@@ -628,13 +628,13 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
          f"{m['lean']['lean_lines']:,} lines of Lean"),
         ("Gates 0, 2, 3", f"{m['gates']['declarations_audited']:,}", "declarations audited",
          "in every lake build"),
-        ("Premise ledger", f"{m['ledger']['layer4_theorems']} L4 entries",
+        ("Premise ledger", f"{m['ledger']['layer4_entries']} L4 entries",
          f"{sum(1 for k in m['ledger']['axiom_usage'] if k not in ('propext', 'Quot.sound', 'Classical.choice', 'sorryAx'))} registered premise",
          "no sorryAx"),
-        ("Gate 4", f"{hand['accepted'] + llm['accepted'] + it['accepted'] + loop_a} of "
+        ("Gate 4 evaluations", f"{hand['accepted'] + llm['accepted'] + it['accepted'] + loop_a} of "
          f"{gate4['candidates'] + gate4_llm['candidates'] + (gate4_llm2 or {'candidates': 0})['candidates'] + loop_c} accepted",
          f"hand-written {hand['accepted']}/{gate4['candidates']} · blind {llm['accepted']}/{gate4_llm['candidates']}",
-         f"revision loop {loop_a}/{loop_c}\nthe proposer sees the verdicts"),
+         f"iterated {it['accepted']}/{sum(it.values())} · loop {loop_a}/{loop_c}"),
     ]
     w = 1.84
     for i, (title, big, mid, small) in enumerate(stages):
@@ -1326,8 +1326,51 @@ READING_LABELS = {
     "reeds": "SN · reeds", "dao": "Daodejing", "yoga": "Yoga Sūtras", "jewels": "Three jewels",
     "flour": "Avot · flour", "romans": "Romans",
     "witnesses": "Deuteronomy", "primary": "Qurʾān · primary", "fallback": "Qurʾān · fast",
+    "matched": "Japjī · matched", "pooled": "Japjī · pooled",
+    "indexed": "Johns · indexed", "unguarded": "Johns · relaxed",
+    "either": "Jain · either", "both": "Jain · both",
     "ritual": "Analects", "euclid": "Euclid", "local": "Yasna · local", "shared": "Yasna · shared",
 }
+
+
+def fig_comparisons(domain: dict, out: Path) -> Path:
+    """Compare only matched inputs within each pair. The denominator varies by pair."""
+    from comparison import comparisons
+
+    pairs = comparisons(domain)
+    fig, ax = plt.subplots(figsize=(7.25, 1.25 + len(pairs) * .9))
+    fig.subplots_adjust(left=0, right=.985, bottom=.03, top=.91)
+    ax.set(xlim=(0, 100), ylim=(len(pairs) + .36, -.55))
+    ax.axis("off")
+    ax.text(0, -.39, "Where do the readings disagree?", fontsize=13, weight="bold", color=INK)
+    keys = ("both", "leftOnly", "rightOnly", "neither")
+    colors = ("#00564d", "#a03715", "#6352a1", "#d8dfdd")
+    for i, (label, c) in enumerate(zip(("Both force the goal", "A only", "B only", "Neither"), colors)):
+        x = [0, 32, 49, 65][i]
+        ax.add_patch(Rectangle((x, -.16), 1.9, .14, fc=c))
+        ax.text(x+2.8, -.095, label, fontsize=8, va="center", color=INK)
+    for i, pair in enumerate(pairs):
+        counts = pair["counts"]
+        n = sum(counts.values())
+        diff = counts["leftOnly"] + counts["rightOnly"]
+        y = i + .42
+        ax.text(0, y-.14, "A   " + READING_LABELS[pair["left"]], fontsize=8.1, weight="bold", color=INK)
+        ax.text(0, y+.12, "B   " + READING_LABELS[pair["right"]], fontsize=8.1, color=INK)
+        x = 32
+        for key, color in zip(keys, colors):
+            value = counts[key]
+            width = 52*value/n
+            if value:
+                ax.add_patch(Rectangle((x, y-.28), width, .48, fc=color, ec="white", lw=.8))
+                ax.text(x+width/2, y-.04, str(value), fontsize=8, ha="center", va="center",
+                        color=INK if key == "neither" else "white", weight="bold")
+                x += width
+        ax.text(99.5, y-.08, f"{diff} of {n}", ha="right", fontsize=9, weight="bold", color=INK)
+        ax.text(99.5, y+.12, "differ", ha="right", fontsize=7.4, color=INK2)
+        ax.axhline(y+.43, lw=.6, color="#b7c4c1")
+    ax.text(0, len(pairs)+.23, "Each row covers every subset of its starting facts. Segment labels count subsets.",
+            fontsize=8, color=INK2)
+    return _save(fig, out)
 
 
 def fig_supports(domain: dict, out: Path) -> Path:
@@ -2246,14 +2289,14 @@ def fig_novel_findings(findings: list, mis: dict, out: Path) -> Path:
 
 
 FIGURES = [
-    ("fig:ga-architecture", "ga_architecture.png", "The library at a glance: traditions by layers",
-     "Grid of traditions against the five layers; each occupied cell shows its authored theorems, modules and one certified result taken from the formalization map.", "Graphical abstract"),
+    ("fig:ga-architecture", "ga_architecture.png", "The library at a glance by namespace and layer",
+     "Grid of top-level namespaces against the five layers; each occupied cell shows its authored theorems, modules and one certified result taken from the formalization map.", "Graphical abstract"),
     ("fig:ga-flow", "ga_flow.png", "From pinned text to audited theorem",
      "A five-stage pipeline from pinned corpora through the five layers, the kernel gates and the premise ledger to Gate 4, above a flow diagram carrying each layer's theorems to the strongest axiom they use.", "Graphical abstract"),
     ("fig:ga-atlas", "ga_atlas.png", "Six results at a glance",
      "Six small multiples: argumentation census, Greek New Testament apparatus agreement, exact isnād corroboration, Hebrew verbal stems, Gate 4 verdicts and the ported ontological dataset.", "Graphical abstract"),
     ("fig:architecture", "architecture.png", "Module dependency graph of the five layers",
-     "Swimlane graph of registered modules by tradition (rows) and layer (columns); arcs are imports, marker area grows with authored theorems, and the thirty ported Benzmüller modules are drawn as one cluster."),
+     "Swimlane graph of registered modules by namespace (rows) and layer (columns); arcs are imports, marker area grows with authored theorems, and the thirty ported Benzmüller modules are drawn as one cluster."),
     ("fig:layer-profile", "layer_profile.png", "Modules, authored theorems and lines of Lean per layer",
      "Three horizontal bar charts, one per measure, comparing layers L0 to L4, each value labeled."),
     ("fig:axiom-profile", "axiom_profile.png", "Axiom profile of authored theorems per layer",
@@ -2262,6 +2305,8 @@ FIGURES = [
      "Strip plot on a logarithmic scale of each theorem's proof-term size, with median and interquartile box per layer and the four largest proofs named."),
     ("fig:premise-sets", "premise_sets.png", "Which sets of facts suffice or block the goal?",
      "A column is one inclusion-minimal combination of the named facts. Teal columns retain a proof. Rust columns remove every proof."),
+    ("fig:comparisons", "comparisons.png", "Where do the readings disagree?",
+     "A and B use identical inputs. Each row partitions those inputs by which rule sets force the common goal."),
     ("fig:proof-rounds", "proof_rounds.png", "When does the goal first follow?",
      "A simultaneous inference table counts newly reached facts per round and highlights the first appearance of each goal."),
     ("fig:singletons", "singletons.png", "What can one fact establish?",
@@ -2318,9 +2363,9 @@ FIGURES = [
      "Six finding-cards: a published cubical treatment with six of fifteen theorems false as stated; Godel's original axioms inconsistent in plain K; Anselm reduced to one premise; GbMDL sound, complete and decidable; exact corroboration certificates on real isnad data; and the eschaton carried as an explicit hypothesis with zero sorries."),
     ("fig:loop-trajectory", "loop_trajectory.png", "The revision loop: every candidate's verdicts across rounds",
      "One lane per candidate, one column per round; green discs are accepted verdicts, red crosses rejected, a ring marks the round a candidate converged, and dashed rails carry a converged candidate through later rounds it did not appear in."),
-    ("fig:loop-convergence", "loop_convergence.png", "How fast the revision loop settles candidates",
-     "Candidates by the round of their acceptance across five rounds; every candidate is settled the round its proof is right, and the histogram flattens as the shelf of verified openings empties."),
-    ("fig:coverage-matrix", "coverage_matrix.png", "Theorems per tradition and layer",
+    ("fig:loop-convergence", "loop_convergence.png", "Submissions to stable acceptance",
+     "Count only the submissions of the same candidate, excluding the rounds in which it was absent."),
+    ("fig:coverage-matrix", "coverage_matrix.png", "Theorems per namespace and layer",
      "Every authored theorem counted by its top-level namespace and its audit layer; darker cells carry more theorems; the Core namespace spans the layer scaffolding."),
     ("fig:release-ladder", "release_ladder.png", "The release ladder: growth across released versions",
      "Four small multiples of registered modules, authored theorems, test functions and registered figures across the released versions, each latest value annotated."),
@@ -2397,6 +2442,7 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),
         fig_proof_sizes(decls, summary, out_dir / "proof_sizes.png"),
         fig_supports(domain, out_dir / "premise_sets.png"),
+        fig_comparisons(domain, out_dir / "comparisons.png"),
         fig_rounds(domain, out_dir / "proof_rounds.png"),
         fig_singletons(domain, out_dir / "singletons.png"),
         fig_readings(domain, out_dir / "readings.png"),
@@ -2457,12 +2503,13 @@ def fig_loop_trajectory(loop: dict, out: Path) -> Path:
     ax.axis("off")
     ax.text(0.05, H - 0.32, "The revision loop: every candidate's verdicts across rounds", fontsize=10,
             fontweight="bold", color=INK)
-    sub = ("green = accepted by the kernel gate, red = rejected; a ring marks the round a candidate "
+    sub = ("Green means Gate 4 accepted. Red means rejected. Rings show when a candidate "
            "converged" + ("; all candidates converged" if conv.get("all_converged") else ""))
     ax.text(0.05, H - 0.53, sub, fontsize=7, color=INK2)
-    x0, col_w = 2.55, 1.35
+    x0 = 2.55
+    col_w = (W - x0) / max(1, n_rounds)
     for r in range(n_rounds):
-        ax.text(x0 + r * col_w + 0.5, H - 0.92, f"round {r + 1}", ha="center", va="center",
+        ax.text(x0 + (r + .5) * col_w, H - 0.92, f"R{r + 1}", ha="center", va="center",
                 fontsize=6.8, fontweight="bold", color=INK)
         ax.plot([x0 + r * col_w + 0.08, x0 + (r + 1) * col_w - 0.08], [H - 0.78] * 2, color=GRID, linewidth=0.5)
     for i, name in enumerate(names):
@@ -2473,7 +2520,7 @@ def fig_loop_trajectory(loop: dict, out: Path) -> Path:
         acc_at = per[name].get("accepted_at_round")
         for verdict in traj:
             r = int(verdict.split(":")[0][1:]) - 1
-            cx, cy = x0 + r * col_w + 0.5, y
+            cx, cy = x0 + (r + .5) * col_w, y
             accepted = verdict.endswith("accepted")
             if accepted:
                 ax.plot(cx, cy, "o", color=SERIES[2], markersize=7)
@@ -2484,18 +2531,19 @@ def fig_loop_trajectory(loop: dict, out: Path) -> Path:
                         markeredgewidth=1.1)
                 ax.text(cx, cy - 0.24, "converged", ha="center", va="top", fontsize=4.9, color=SERIES[2])
         if per[name].get("converged") and acc_at and acc_at < n_rounds:
-            ax.plot([x0 + (acc_at - 1) * col_w + 0.5, x0 + (n_rounds - 1) * col_w + 0.5], [y, y],
+            ax.plot([x0 + (acc_at - .5) * col_w, x0 + (n_rounds - .5) * col_w], [y, y],
                     color=BASELINE, linewidth=0.7, linestyle=(0, (2, 2)))
     return _save(fig, out)
 def fig_loop_convergence(loop: dict, out: Path) -> Path:
-    """How fast the revision loop settles candidates: the round of acceptance per candidate."""
+    """Count actual submissions through stable acceptance, excluding idle rounds."""
     per = loop.get("convergence", {}).get("per_candidate", {})
-    rounds = len(loop.get("rounds", []))
-    counts = [sum(1 for v in per.values() if v.get("accepted_at_round") == r + 1)
-              for r in range(rounds)]
+    attempts = [sum(int(x[1:].split(":")[0]) <= v["accepted_at_round"] for x in v["trajectory"])
+                for v in per.values() if v["converged"]]
+    rounds = max(attempts, default=1)
+    counts = [attempts.count(k) for k in range(1, rounds+1)]
     fig = plt.figure(figsize=(7.3, 2.5))
     ax = fig.add_axes([0.11, 0.16, 0.85, 0.66])
-    ax.set_xlabel("round of acceptance", fontsize=8, color=INK)
+    ax.set_xlabel("Submissions per accepted candidate", fontsize=8, color=INK)
     ax.set_ylabel("candidates settled", fontsize=8, color=INK)
     ax.bar(range(1, rounds + 1), counts, width=0.62,
            color=[SERIES[1] if c else GRID for c in counts], edgecolor="white")
@@ -2506,8 +2554,9 @@ def fig_loop_convergence(loop: dict, out: Path) -> Path:
     ax.tick_params(labelsize=8, colors=INK2)
     ax.spines[["top", "right"]].set_visible(False)
     ax.spines[["left", "bottom"]].set_color(GRID)
-    ax.set_yticks(range(0, max(counts, default=0) + 1))
-    ax.set_title("Settled per round: the loop closes each candidate the round its proof is right",
+    ax.set_ylim(0, 1.17 * max(1, *counts))
+    ax.set_yticks(range(0, max(counts) + 1, 1 + max(counts)//6))
+    ax.set_title("How many submissions led to stable acceptance?",
                  fontsize=10, fontweight="bold", color=INK, pad=12)
     return _save(fig, out)
 
@@ -2519,7 +2568,7 @@ def fig_coverage_matrix(decls_path: Path, out: Path) -> Path:
     counts: Counter[tuple[str, int]] = Counter()
     for entry in _jsonl(decls_path):
         module = entry.get("module", "")
-        if entry.get("kind") != "theorem" or not module.startswith("Scripture."):
+        if entry.get("generated") or entry.get("kind") != "theorem" or not module.startswith("Scripture."):
             continue
         parts = module.split(".")
         counts[(parts[1] if len(parts) > 1 else module, int(entry.get("layer", 0)))] += 1
@@ -2546,9 +2595,9 @@ def fig_coverage_matrix(decls_path: Path, out: Path) -> Path:
     ax.tick_params(which="minor", length=0)
     ax.tick_params(which="major", labelsize=7, colors=INK2)
     _bare(ax)
-    _headline(fig, "Theorems per tradition and layer",
-              f"{int(data.sum()):,} authored theorems in {len(traditions)} traditions; "
-              "darker cells carry more", y=head_y)
+    _headline(fig, "Theorems per namespace and layer",
+              f"{int(data.sum()):,} authored theorems in {len(traditions)} namespaces. "
+              "Darker cells carry more", y=head_y)
     return _save(fig, out)
 
 

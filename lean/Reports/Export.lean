@@ -323,11 +323,32 @@ def readings : Json := toJson [
   trialTable "ritual" Confucian.Ritual.cautions,
   trialTable "euclid" Greek.CommonNotions.totals,
   trialTable "local" Zoroastrian.Recitation.localRecall,
-  trialTable "shared" Zoroastrian.Recitation.sharedRecall]
+  trialTable "shared" Zoroastrian.Recitation.sharedRecall,
+  trialTable "matched" Sikh.Cleansing.matched,
+  trialTable "pooled" Sikh.Cleansing.pooled,
+  trialTable "indexed" Mesopotamian.Remedies.indexedRemedy,
+  trialTable "unguarded" Mesopotamian.Remedies.unguarded,
+  trialTable "either" Jain.Origins.eitherOrigin,
+  trialTable "both" Jain.Origins.bothOrigins]
+
+open Scripture.Core.Logic.Comparison Scripture.Core.Logic.Consequence in
+def compareTable {n : Nat} (a b : String) (l r : Reading n) : Json :=
+  let side (x y : Reading n) := Json.mkObj [
+    ("only", toJson ((separators x y).map fun s => s.map Fin.val)),
+    ("all", toJson (validates x.rules y.rules))]
+  Json.mkObj [("left", toJson a), ("right", toJson b),
+    ("forward", side l r), ("backward", side r l)]
+
+open Scripture in
+def comparisons : Json := toJson [
+  compareTable "local" "shared" Zoroastrian.Recitation.localRecall Zoroastrian.Recitation.sharedRecall,
+  compareTable "matched" "pooled" Sikh.Cleansing.matched Sikh.Cleansing.pooled,
+  compareTable "indexed" "unguarded" Mesopotamian.Remedies.indexedRemedy Mesopotamian.Remedies.unguarded,
+  compareTable "either" "both" Jain.Origins.eitherOrigin Jain.Origins.bothOrigins]
 
 def exportAll : Json :=
   Json.mkObj [("schema", toJson "lean-scripture-domain-export-v1"),
-    ("readings", readings), ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
+    ("readings", readings), ("comparisons", comparisons), ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
     ("af_census", afCensus), ("syadvada", syadvadaPairs), ("logic_profile", logicProfile),
     ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains), ("menger", mengerTable),
     ("faraid", faraidTable), ("easter", easterTable), ("hebrew_years", hebrewTable), ("syllogistic", syllogisticTable), ("hetucakra", hetucakraTable),
