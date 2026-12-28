@@ -35,6 +35,12 @@ def test_build_all(root: Path, tmp_path: Path) -> None:
     manuscript = "\n".join(p.read_text(encoding="utf-8") for p in (root / "docs/manuscript").glob("*.md"))
     referenced = set(re.findall(r"\{#(fig:[\w-]+)", manuscript))
     assert referenced == set(registry)
+    declarations = {d["name"] for d in fg._jsonl(root / "data/stats/declarations.jsonl")
+                    if d["kind"] == "theorem" and not d["generated"]}
+    for label, name in (("canonical-frame", "classFrame_LKuFrame"),
+                        ("canonical-model", "LKuCompleteness.completeness")):
+        assert name in registry["fig:" + label]["metadata"]["alt_text"]
+        assert "Scripture.Vedic.LKuCompleteness." + name.split(".")[-1] in declarations
     for label, entry in registry.items():
         assert entry["metadata"]["alt_text"] and entry["label"] == label
     assert (tmp_path / "cover.png").stat().st_size > 50_000
