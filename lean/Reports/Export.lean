@@ -276,14 +276,27 @@ def hijriVariantTable : Json :=
 /-! ## Least models with single-premise omissions and alternative starting points
 
 The browser displays these evaluated rows without running a second inference engine.
-Each trial is a new Reading, so result_eq and separating_model apply unchanged.
+Full closures satisfy result_eq and separating_model. The intermediate
+rounds instead use within_iff and need not be closed.
 -/
 
-open Scripture.Core.Logic.Consequence in
+open Scripture.Core.Logic Scripture.Core.Logic.Consequence in
 def trialTable {n : Nat} (id : String) (r : Reading n) : Json :=
   let row (t : Reading n) :=
     (rounds t.rules n (seed t.seeds)).toList
+  let pairs := (List.range r.rules.length).flatMap fun j =>
+    (List.range j).map fun i => Json.mkObj [
+      ("indices", toJson [i, j]), ("model", toJson (row (Support.omitPair r i j)))]
+  let profiles := (Support.choices r.seeds).map fun s =>
+    Json.mkObj [("facts", toJson (s.map Fin.val)),
+                ("model", toJson (row (Support.scenario r s)))]
+  let stages := (List.range (n + 1)).map fun k =>
+    (rounds r.rules k (seed r.seeds)).toList
   Json.mkObj [
+    ("profiles", toJson profiles), ("pairs", toJson pairs),
+    ("supports", toJson ((Support.supports r).map fun s => s.map Fin.val)),
+    ("cuts", toJson ((Support.cuts r).map fun s => s.map Fin.val)),
+    ("stages", toJson stages),
     ("id", toJson id), ("labels", toJson r.labels.toList),
     ("rules", toJson (r.rules.map fun c =>
       Json.mkObj [("body", toJson (c.body.map Fin.val)), ("head", toJson c.head.val)])),
@@ -303,7 +316,14 @@ def readings : Json := toJson [
   trialTable "yoga" Yoga.Samyama.focus,
   trialTable "jewels" Jain.ThreeJewels.jewels,
   trialTable "flour" Talmudic.Flour.absences,
-  trialTable "romans" Christian.Romans.endurance]
+  trialTable "romans" Christian.Romans.endurance,
+  trialTable "witnesses" Biblical.Witnesses.hearing,
+  trialTable "primary" Islamic.Oath.primary,
+  trialTable "fallback" Islamic.Oath.fallback,
+  trialTable "ritual" Confucian.Ritual.cautions,
+  trialTable "euclid" Greek.CommonNotions.totals,
+  trialTable "local" Zoroastrian.Recitation.localRecall,
+  trialTable "shared" Zoroastrian.Recitation.sharedRecall]
 
 def exportAll : Json :=
   Json.mkObj [("schema", toJson "lean-scripture-domain-export-v1"),

@@ -6,8 +6,8 @@ and fails on any difference.
 
 | Layer | Tradition | Claim | Declaration | Anchor |
 |---|---|---|---|---|
-| L0 | All | Content uids are strictly ordered, hence collision-free | `uids_nodup` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:51`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L51) |
-| L0 | All | Every generated row is a well-formed locus of its tradition | `all_wellFormed` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:55`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L55) |
+| L0 | All | Content uids are strictly ordered, hence collision-free | `uids_nodup` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:54`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L54) |
+| L0 | All | Every generated row is a well-formed locus of its tradition | `all_wellFormed` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:58`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L58) |
 | L0 | All | An accepted shard is collision-free and every payload re-hashes to its uid | `verify_sound` | [`lean/Scripture/Core/Corpus/Blob.lean:165`](../lean/Scripture/Core/Corpus/Blob.lean#L165) |
 | L0 | All | Partial isomorphisms compose | `trans` | [`lean/Scripture/Core/Corpus/PartialIso.lean:41`](../lean/Scripture/Core/Corpus/PartialIso.lean#L41) |
 | L0 | Biblical | MT↔LXX psalm numbering is a certified partial bijection (144 of 150 psalms align one-to-one) | `psalms_bijective_count` | [`lean/Scripture/Biblical/Versification.lean:77`](../lean/Scripture/Biblical/Versification.lean#L77) |
@@ -725,3 +725,48 @@ and fails on any difference.
 | L4 | Christian | The three links of Romans 5 yield a proof tree for hope | `hope_by_steps` | [`lean/Scripture/Christian/Romans.lean:23`](../lean/Scripture/Christian/Romans.lean#L23) |
 | L4 | Christian | Hope alone does not yield affliction in this reading | `no_converse` | [`lean/Scripture/Christian/Romans.lean:26`](../lean/Scripture/Christian/Romans.lean#L26) |
 | L4 | Christian | Removing any link prevents the derivation of hope from affliction | `every_link_needed` | [`lean/Scripture/Christian/Romans.lean:28`](../lean/Scripture/Christian/Romans.lean#L28) |
+| L3 | Core | The enumeration visits exactly the ordered sublists | `mem_choices` | [`lean/Scripture/Core/Logic/Support.lean:26`](../lean/Scripture/Core/Logic/Support.lean#L26) |
+| L3 | Core | A selected success has no shorter successful sublist | `mem_minima` | [`lean/Scripture/Core/Logic/Support.lean:45`](../lean/Scripture/Core/Logic/Support.lean#L45) |
+| L3 | Core | Every successful input contains an inclusion-minimal successful sublist | `prune` | [`lean/Scripture/Core/Logic/Support.lean:61`](../lean/Scripture/Core/Logic/Support.lean#L61) |
+| L3 | Core | The goal test is equivalent to consequence from the selected facts | `wins_iff` | [`lean/Scripture/Core/Logic/Support.lean:83`](../lean/Scripture/Core/Logic/Support.lean#L83) |
+| L3 | Core | Additional starting facts preserve a positive goal test | `wins_mono` | [`lean/Scripture/Core/Logic/Support.lean:86`](../lean/Scripture/Core/Logic/Support.lean#L86) |
+| L3 | Core | Minimal supports characterize inclusion-minimal semantic sufficiency | `supports_iff` | [`lean/Scripture/Core/Logic/Support.lean:93`](../lean/Scripture/Core/Logic/Support.lean#L93) |
+| L3 | Core | A trial succeeds exactly when it retains at least one minimal support | `supported_iff` | [`lean/Scripture/Core/Logic/Support.lean:98`](../lean/Scripture/Core/Logic/Support.lean#L98) |
+| L3 | Core | A removal blocks the goal exactly when it meets every minimal support | `blocks_iff_hits` | [`lean/Scripture/Core/Logic/Support.lean:108`](../lean/Scripture/Core/Logic/Support.lean#L108) |
+| L3 | Core | Minimal blocking removals are the minimal hitting sets of supports | `cuts_iff` | [`lean/Scripture/Core/Logic/Support.lean:129`](../lean/Scripture/Core/Logic/Support.lean#L129) |
+| L3 | Core | Each minimal blocking removal has a separating model | `cut_countermodel` | [`lean/Scripture/Core/Logic/Support.lean:134`](../lean/Scripture/Core/Logic/Support.lean#L134) |
+| L3 | Core | A further lower-index omission preserves failure after a rule omission | `pair_persists` | [`lean/Scripture/Core/Logic/Support.lean:156`](../lean/Scripture/Core/Logic/Support.lean#L156) |
+| L3 | Core | Iteration can advance by applying a final simultaneous step | `next_round` | [`lean/Scripture/Core/Logic/Support.lean:171`](../lean/Scripture/Core/Logic/Support.lean#L171) |
+| L3 | Core | A fact reached by a round has exactly the corresponding bounded proof predicate | `within_iff` | [`lean/Scripture/Core/Logic/Support.lean:177`](../lean/Scripture/Core/Logic/Support.lean#L177) |
+| L3 | Core | The vocabulary size suffices as a uniform depth bound for derivable atoms | `deadline` | [`lean/Scripture/Core/Logic/Support.lean:185`](../lean/Scripture/Core/Logic/Support.lean#L185) |
+| L4 | Biblical | Two of three distinct witness slots suffice in the threshold model | `threshold` | [`lean/Scripture/Biblical/Witnesses.lean:24`](../lean/Scripture/Biblical/Witnesses.lean#L24) |
+| L4 | Biblical | Tripling a single witness slot fails the threshold | `repetition_insufficient` | [`lean/Scripture/Biblical/Witnesses.lean:33`](../lean/Scripture/Biblical/Witnesses.lean#L33) |
+| L4 | Biblical | Removing any one witness leaves a sufficient pair | `every_single_loss_survives` | [`lean/Scripture/Biblical/Witnesses.lean:35`](../lean/Scripture/Biblical/Witnesses.lean#L35) |
+| L4 | Biblical | Removing the first two witnesses blocks the threshold | `two_losses_block` | [`lean/Scripture/Biblical/Witnesses.lean:39`](../lean/Scripture/Biblical/Witnesses.lean#L39) |
+| L4 | Biblical | Four witnesses distinguish a lower bound from exactly two or three | `standards_diverge` | [`lean/Scripture/Biblical/Witnesses.lean:41`](../lean/Scripture/Biblical/Witnesses.lean#L41) |
+| L4 | Biblical | Three reports from the same person cannot supply two identities | `same_person` | [`lean/Scripture/Biblical/Witnesses.lean:46`](../lean/Scripture/Biblical/Witnesses.lean#L46) |
+| L4 | Biblical | A distinct pair witnesses the identity condition with or without a third report | `third_unnecessary` | [`lean/Scripture/Biblical/Witnesses.lean:49`](../lean/Scripture/Biblical/Witnesses.lean#L49) |
+| L4 | Islamic | Each of three primary performance atoms supplies an individual route | `any_primary` | [`lean/Scripture/Islamic/Oath.lean:27`](../lean/Scripture/Islamic/Oath.lean#L27) |
+| L4 | Islamic | Fasting alone supplies neither the inability condition nor the conclusion | `no_closed_world` | [`lean/Scripture/Islamic/Oath.lean:31`](../lean/Scripture/Islamic/Oath.lean#L31) |
+| L4 | Islamic | Both the inability condition and the fast are necessary in the fallback trial | `fallback_exact` | [`lean/Scripture/Islamic/Oath.lean:34`](../lean/Scripture/Islamic/Oath.lean#L34) |
+| L4 | Islamic | A model can satisfy more than one primary condition | `no_exclusivity` | [`lean/Scripture/Islamic/Oath.lean:36`](../lean/Scripture/Islamic/Oath.lean#L36) |
+| L4 | Islamic | Every two distinct primary-rule omissions leave another route | `survives_two_omissions` | [`lean/Scripture/Islamic/Oath.lean:39`](../lean/Scripture/Islamic/Oath.lean#L39) |
+| L4 | Confucian | Courage with the common condition triggers the disorder warning | `courage_warning` | [`lean/Scripture/Confucian/Ritual.lean:26`](../lean/Scripture/Confucian/Ritual.lean#L26) |
+| L4 | Confucian | All four traits without the common condition need not trigger any warning | `common_guard` | [`lean/Scripture/Confucian/Ritual.lean:34`](../lean/Scripture/Confucian/Ritual.lean#L34) |
+| L4 | Confucian | The common condition and courage suffice for a warning | `one_trait_suffices` | [`lean/Scripture/Confucian/Ritual.lean:40`](../lean/Scripture/Confucian/Ritual.lean#L40) |
+| L4 | Confucian | A warning in a model need not imply courage | `no_converse` | [`lean/Scripture/Confucian/Ritual.lean:44`](../lean/Scripture/Confucian/Ritual.lean#L44) |
+| L4 | Greek | Equality to a common standard implies mutual equality | `common_standard` | [`lean/Scripture/Greek/CommonNotions.lean:24`](../lean/Scripture/Greek/CommonNotions.lean#L24) |
+| L4 | Greek | Adding equal natural numbers to equal bases preserves equality | `add_equals` | [`lean/Scripture/Greek/CommonNotions.lean:27`](../lean/Scripture/Greek/CommonNotions.lean#L27) |
+| L4 | Greek | Two shared standards suffice for equality of sums | `two_standards` | [`lean/Scripture/Greek/CommonNotions.lean:30`](../lean/Scripture/Greek/CommonNotions.lean#L30) |
+| L4 | Greek | Equal totals need not imply pairwise equality of summands | `not_invertible` | [`lean/Scripture/Greek/CommonNotions.lean:34`](../lean/Scripture/Greek/CommonNotions.lean#L34) |
+| L4 | Greek | The Horn encoding also leaves the first component undecided from the total | `only_total` | [`lean/Scripture/Greek/CommonNotions.lean:37`](../lean/Scripture/Greek/CommonNotions.lean#L37) |
+| L4 | Greek | Four comparisons imply the total without direct component equations | `mediated` | [`lean/Scripture/Greek/CommonNotions.lean:42`](../lean/Scripture/Greek/CommonNotions.lean#L42) |
+| L4 | Zoroastrian | Every model of local recall satisfies the shared-recall rules | `local_implies_shared_model` | [`lean/Scripture/Zoroastrian/Recitation.lean:29`](../lean/Scripture/Zoroastrian/Recitation.lean#L29) |
+| L4 | Zoroastrian | A consequence of shared recall survives narrowing its scope | `scope_monotone` | [`lean/Scripture/Zoroastrian/Recitation.lean:34`](../lean/Scripture/Zoroastrian/Recitation.lean#L34) |
+| L4 | Zoroastrian | Once recall is given the two readings have the same consequences | `with_recall` | [`lean/Scripture/Zoroastrian/Recitation.lean:38`](../lean/Scripture/Zoroastrian/Recitation.lean#L38) |
+| L4 | Zoroastrian | An ordered performance separates the two readings | `separating_performance` | [`lean/Scripture/Zoroastrian/Recitation.lean:46`](../lean/Scripture/Zoroastrian/Recitation.lean#L46) |
+| L4 | Zoroastrian | Recall alone triggers neither version of the promise | `recall_alone` | [`lean/Scripture/Zoroastrian/Recitation.lean:49`](../lean/Scripture/Zoroastrian/Recitation.lean#L49) |
+| L4 | Zoroastrian | For the last two performances, either rule suffices but omitting both blocks the goal | `dual_deletion` | [`lean/Scripture/Zoroastrian/Recitation.lean:51`](../lean/Scripture/Zoroastrian/Recitation.lean#L51) |
+| L3 | Core | Deleting the same rule twice removes it once | `pair_same` | [`lean/Scripture/Core/Logic/Support.lean:148`](../lean/Scripture/Core/Logic/Support.lean#L148) |
+| L3 | Core | Pair deletion is symmetric in the original positions | `pair_swap` | [`lean/Scripture/Core/Logic/Support.lean:151`](../lean/Scripture/Core/Logic/Support.lean#L151) |
+| L4 | Islamic | Original rule indices distinguish the fast rule under reordered or repeated deletions | `original_indices` | [`lean/Scripture/Islamic/Oath.lean:45`](../lean/Scripture/Islamic/Oath.lean#L45) |

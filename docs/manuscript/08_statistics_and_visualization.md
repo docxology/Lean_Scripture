@@ -78,7 +78,7 @@ The termination weight falls by 1 at {{dom.sandhi.drop1}} junctions and by 2 at 
 
 ![Verbal stems over the Westminster Leningrad Codex, Hebrew and Aramaic, by the verified parser.](../../output/figures/stems.png){#fig:stems width=95%}
 
-**Corpus shards.** The {{shards.count.words}} pinned-upstream shards hold {{shards.units}} content addresses for {{shards.source_units}} source units. The difference is repeated text: identical verses share one address, most visibly in the Hebrew Bible, the Qurʾān and the Ṛgveda, where {{shards.by.rigveda.duplicates}} ṛcs repeat earlier ones.
+**Corpus shards.** The {{shards.count.words}} pinned-upstream shards hold {{shards.units}} stored rows for {{shards.source_units}} source units. The difference is repeated text: identical verses share one address, most visibly in the Hebrew Bible, the Qurʾān and the Ṛgveda, where {{shards.by.rigveda.duplicates}} ṛcs repeat earlier ones.
 
 ![Pinned-upstream corpus shards: distinct content addresses and repeated texts per shard.](../../output/figures/shards.png){#fig:shards width=85%}
 
@@ -119,7 +119,9 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 
 ![Possible bhaṅgas of a conjunction given the bhaṅgas of its conjuncts (two standpoints).](../../output/figures/syadvada.png){#fig:syadvada width=85%}
 
-## The gates as data: hand-written and blind proposals
+## Comparing derivations and their premises
+
+Across {{trials.readings}} readings, the explorer presents {{trials.closures}} closure trials and {{trials.stages}} intermediate or final round snapshots. The closure trials include {{trials.profiles}} starting subsets and {{trials.pairs}} pairs of omitted rules. Different inputs can produce the same result. The full rule sets have {{trials.supports}} minimal supports and {{trials.cuts}} minimal blocking sets in total.
 
 **Supplying a single fact.** The two reeds yield a square of mutual support. The chain in Romans produces a triangle. The Yoga panel has only its diagonal because neither rule fires from an isolated fact. The Jain panel shows another pattern. Starting with the path supplies each jewel, while a single jewel cannot establish the path.
 
@@ -128,6 +130,16 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 **Removing a premise.** Read each row against its own full model. Each experiment starts afresh and removes a single implication or a single supplied fact, in declaration order. In the three-jewel model the rules that unpack the path are dispensable for assembling it. The opposite pattern appears at the lexical bridge in the Gītā. With the bridge removed, the earlier memory term is still reached while the later term remains open. The theorem `separating_model` explains why an unforced goal can be witnessed by the row itself.
 
 ![Each occupied cell counts the atoms forced after an omission. Dark cells retain the goal. The full column gives the count with all premises.](../../output/figures/readings.png){#fig:readings width=96%}
+
+**Minimal combinations.** A supplied claim is sufficient when the rules force the goal from that claim alone. A set is minimally sufficient if it suffices and none of its proper subsets does. In the reading of the Analects, deleting the shared condition blocks every warning. Deleting all the individual traits has the same effect. These removals differ in size and both are minimal.
+
+![Each column marks one set of starting facts. Teal columns keep only the marked facts. Rust columns remove only the marked facts.](../../output/figures/premise_sets.png){#fig:premise-sets width=95%}
+
+**Proof depth.** Consecutive rounds use simultaneous inference. The longest branch bounds the time to a fact even when independent branches advance together. This is a property of the rules as encoded. It has no temporal interpretation for the original passage.
+
+![The count of newly derived facts in each round. Green marks when the goal first appears.](../../output/figures/proof_rounds.png){#fig:proof-rounds width=95%}
+
+## The gates as data
 
 **Gate 4.** The Gate 4 log runs {{gate4.candidates.n}} hand-written candidate formalizations through the gate. {{gate4.accepted.Words}} are accepted, one of them because it uses only the registered premise `fiat_creation` at Layer 4. {{gate4.rejected.Words}} are rejected, each for a different reason: a hidden `sorry`, an unregistered axiom, `native_decide` (which trusts the compiler), a claim that `decide` refutes, an ill-typed statement, no theorem to audit, a Layer-1 claim importing a Layer-4 module, and a miscited verse. The last two pass the kernel and are caught only by the layer and citation checks.
 

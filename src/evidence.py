@@ -106,8 +106,21 @@ def shard_stats(index_path: Path) -> dict:
     """Per-shard unit counts of the pinned-upstream corpora (``scripts/corpora.py``)."""
     index = json.loads(Path(index_path).read_text(encoding="utf-8"))
     keep = ("units", "source_units", "duplicate_texts", "nfc_changes", "morph_codes", "apparatus_units")
-    return {"total_units": index["total_units"], "total_source_units": sum(s["source_units"] for s in index["shards"]),
+    return {"distinct_uids": index["distinct_uids"],
+            "total_units": index["total_units"], "total_source_units": sum(s["source_units"] for s in index["shards"]),
             "by_shard": {s["name"]: {k: s[k] for k in keep if k in s} for s in index["shards"]}}
+
+
+def trial_counts(path: Path) -> dict:
+    """Count exported experiments, including repeated outcomes in different modes."""
+    from stats import load_domain
+
+    rows = load_domain(path)["readings"]
+    counts = {key: sum(len(r[key]) for r in rows) for key in
+              ("profiles", "pairs", "stages", "omitRule", "omitSeed", "singleton", "supports", "cuts")}
+    counts["readings"] = len(rows)
+    counts["closures"] = sum(counts[k] for k in ("profiles", "pairs", "omitRule", "omitSeed", "singleton"))
+    return counts
 
 
 def collect(root: Path, build_output: str) -> dict:
@@ -123,6 +136,7 @@ def collect(root: Path, build_output: str) -> dict:
         "bibliography_entries": count_lines_matching(
             (docs / "manuscript/references.bib").read_text(encoding="utf-8"), r"^@\w+\{"),
         "shards": shard_stats(root / "data/corpus/shards/index.json"),
+        "trials": trial_counts(root / "data/stats/domain.jsonl"),
         "formalization_map_claims": count_lines_matching(
             (docs / "FORMALIZATION_MAP.md").read_text(encoding="utf-8"), r"^\| L[0-4] \|"),
     }

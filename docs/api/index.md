@@ -165,7 +165,7 @@ No class docstring.
 | `load_snapshot` | `load_snapshot(path)` | Load and minimally validate a snapshot file. |
 | `build_records` | `build_records(snapshot)` | Normalize, hash and sort units by uid; reject unknown traditions, |
 | `pack_blob` | `pack_blob(records)` | Serialize records into the ``SCRB`` format (index sorted by uid). |
-| `unpack_blob` | `unpack_blob(blob)` | Inverse of :func:`pack_blob`; validates the header. |
+| `unpack_blob` | `unpack_blob(blob)` | Inverse of :func:`pack_blob`; check extents, order and exact stored bytes, including non-NFC texts. |
 | `render_manifest` | `render_manifest(snapshot_id, records, blob)` | ``MANIFEST.sha256``: blob digest then ``digest uid tradition path ref``. |
 | `render_lean_stub` | `render_lean_stub(snapshot_id, records, blob)` | Generated metadata module with kernel-checked invariants. |
 | `ingest` | `ingest(snapshot_path, out_dir, stub_path)` | Run the full Layer-0 ingestion and write all three outputs. |
@@ -207,6 +207,8 @@ No class docstring.
 | `shabados_bani_lines` | `shabados_bani_lines(bani_toml)` | Line ids of a Shabad OS bani, in order. |
 | `parse_shabados_bani` | `parse_shabados_bani(root, bani, label)` | A Shabad OS bani: one unit per database line (a tuk), its first ``primary`` content |
 | `parse_tanzil` | `parse_tanzil(path)` |  |
+| `parse_elements` | `parse_elements(path)` | Book I opening, Heiberg order. Preserve editorial brackets across lines. |
+| `distinct_addresses` | `distinct_addresses(directory, shards)` | Count the union. A shared UID must denote byte-identical text. |
 | `records` | `records(units, tradition, verbatim)` | Hash and sort; NFC unless ``verbatim`` (then only count would-be changes). |
 | `build_shard` | `build_shard(name, tradition, units, out_dir, verbatim, extra)` |  |
 
@@ -248,6 +250,7 @@ Measured evidence for every number the manuscript states.
 | `citation_stats` | `citation_stats(audit_md)` | Per-item verdicts: an item (e.g. 19a/19b/19c) is PARTIAL if any of its rows is. |
 | `count_lines_matching` | `count_lines_matching(text, pattern)` |  |
 | `shard_stats` | `shard_stats(index_path)` | Per-shard unit counts of the pinned-upstream corpora (``scripts/corpora.py``). |
+| `trial_counts` | `trial_counts(path)` | Count exported experiments, including repeated outcomes in different modes. |
 | `collect` | `collect(root, build_output)` | All measured facts (deterministic for a given tree and build log). |
 | `render` | `render(facts, python)` |  |
 | `drift` | `drift(committed, facts, python)` | Sections whose committed evidence differs from the freshly measured payload. |
@@ -285,6 +288,8 @@ Publication figures, cover and graphical abstracts drawn from the Lean exports.
 | `fig_layer_profile` | `fig_layer_profile(summary, evidence, out)` |  |
 | `fig_axiom_profile` | `fig_axiom_profile(summary, out)` |  |
 | `fig_proof_sizes` | `fig_proof_sizes(decls, summary, out)` |  |
+| `fig_supports` | `fig_supports(domain, out)` | One column per minimal route or minimal removal. Each row is a named seed. |
+| `fig_rounds` | `fig_rounds(domain, out)` | Simultaneous inference with every starting fact. Omit the constant tail. |
 | `fig_singletons` | `fig_singletons(domain, out)` | Row i supplies only atom i. Columns record all forced atoms in that trial. |
 | `fig_readings` | `fig_readings(domain, out)` | Show which omissions change the goal, and how much of the model remains. |
 | `fig_logic_profile` | `fig_logic_profile(domain, out)` |  |

@@ -133,17 +133,21 @@ def fetch(only: str | None = None) -> int:
     return 0
 
 
-def nidana_units(base: Path) -> list[cs.Unit]:
+def selected_files(name: str, base: Path) -> list[Path]:
     """Only the selected, lock-verified witnesses may assign ordinals to this shard."""
     spec = yaml.safe_load(SOURCES.read_text(encoding="utf-8"))
-    shard = next(s for s in spec["shards"] if s["name"] == "nidana")
+    shard = next(s for s in spec["shards"] if s["name"] == name)
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     paths = expand_braces(shard["files"])
     files = [base / path for path in paths]
     for path, f in zip(paths, files):
-        if not f.is_file() or cs.file_sha256(f) != lock.get(f"nidana/{path}"):
-            raise ValueError(f"absent or mismatched nidana pin: {path}")
-    return cs.parse_pali_files(files, "sn", "SN", 6)
+        if not f.is_file() or cs.file_sha256(f) != lock.get(f"{name}/{path}"):
+            raise ValueError(f"absent or mismatched {name} pin: {path}")
+    return files
+
+
+def nidana_units(base: Path) -> list[cs.Unit]:
+    return cs.parse_pali_files(selected_files("nidana", base), "sn", "SN", 6)
 
 
 def build(out: Path) -> dict:
@@ -151,6 +155,7 @@ def build(out: Path) -> dict:
     p = PINNED
     oshb_units, codes = cs.parse_oshb(p / "oshb" / "wlc")
     apparatus = cs.parse_sblgnt_apparatus(p / "sblgnt" / "data" / "sblgntapp" / "text")
+    [elements] = selected_files("elements", p / "elements")
     results = [
         cs.build_shard("oshb", "biblical/tanakh", oshb_units, out, extra={"morph_codes": len(codes)}),
         cs.build_shard("sblgnt", "biblical/protestant66", cs.parse_sblgnt(p / "sblgnt" / "data" / "sblgnt" / "text"),
@@ -200,6 +205,7 @@ def build(out: Path) -> dict:
         cs.build_shard("vulgate_clementine", "biblical/catholic73",
                        cs.parse_scrollmapper(p / "vulgate_clementine" / "formats" / "json" / "VulgClementine.json", "Vg"),
                        out),
+        cs.build_shard("elements", "greek/elements", cs.parse_elements(elements), out),
     ]
     (out / "oshb_morph_codes.tsv").write_text("".join(f"{c}\t{n}\n" for c, n in codes.items()), encoding="utf-8")
     (out / "sblgnt_apparatus.jsonl").write_text(
@@ -207,6 +213,7 @@ def build(out: Path) -> dict:
     index = {"schema": "lean-scripture-shards-v1",
              "shards": [{"name": r.name, "tradition": r.tradition, "units": r.units, "blob_sha256": r.blob_sha256,
                          "nfc_changes": r.nfc_changes, **r.extra} for r in results],
+             "distinct_uids": cs.distinct_addresses(out, results),
              "total_units": sum(r.units for r in results)}
     (out / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return index
@@ -217,6 +224,8 @@ def check() -> int:
         build(Path(tmp))
         drift = [f.name for f in sorted(Path(tmp).iterdir())
                  if not (SHARDS / f.name).exists() or (SHARDS / f.name).read_bytes() != f.read_bytes()]
+        drift += [f.name for f in sorted(SHARDS.iterdir())
+                  if f.suffix in {".loci", ".bin", ".manifest"} and not (Path(tmp) / f.name).exists()]
     print("shards up to date" if not drift else "drift: " + ", ".join(drift))
     return 1 if drift else 0
 

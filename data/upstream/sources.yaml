@@ -33,6 +33,14 @@ shards:
     commit: f6d46478c00fe266557f4520d0ca6cf3af7a9f05
     files: "root/pli/ms/sutta/kn/dhp/*.json"
     license: "SuttaCentral public-domain dedication (bilara-data LICENSE.md; suttacentral.net/licensing)"
+  - name: elements
+    title: "Euclid, Elements I (Heiberg 1883), definitions, postulates and common notions"
+    tradition: greek/elements
+    transport: raw
+    repo: vodhash/one-page-papers
+    commit: 6bad4cef7cacd746f671a24e9ac37aa1b220355c
+    files: papers/mathematics/euclid-elements-i/text.md
+    license: "Public domain Greek text. See the transcription's accompanying meta.yaml."
   - name: nidana
     title: Nidānasaṃyutta selection (SN 12.1, 2, 15, 20, 23 and 67, Mahāsaṅgīti root)
     tradition: buddhist/paliTipitaka

@@ -247,7 +247,7 @@ def shards_table(index: dict, sources: dict) -> str:
     for s in index["shards"]:
         rows.append(f"| `{s['name']}` | {titles.get(s['name'], s['name'])} | `{s['tradition']}` "
                     f"| {num(s['source_units'])} | {num(s['units'])} |")
-    rows.append(f"| **all** | | | **{num(sum(s['source_units'] for s in index['shards']))}** "
+    rows.append(f"| **Sum of shards** | | | **{num(sum(s['source_units'] for s in index['shards']))}** "
                 f"| **{num(index['total_units'])}** |")
     return "\n".join(rows)
 
@@ -258,6 +258,8 @@ def shards_section(index: dict, ev_shards: dict, sources: dict | None = None) ->
            for s in index["shards"]}
     traditions = sorted({s["tradition"].split("/")[0] for s in index["shards"]})
     return {"count": counted(len(index["shards"])), "units": num(index["total_units"]),
+            "distinct": num(index["distinct_uids"]),
+            "shared": num(index["total_units"] - index["distinct_uids"]),
             "source_units": num(sum(s["source_units"] for s in index["shards"])), "by": per,
             "traditions": counted(len(traditions)), "table": shards_table(index, sources or {})}
 
@@ -372,6 +374,7 @@ def build(root: Path) -> dict:
         "ledger": ledger_section(measured),
         "python": {"tests": num(python.get("tests_passed", 0)), "coverage": pct(python.get("coverage_percent", 0.0))},
         "corpus": {"sample_units": num(measured["corpus_units"])},
+        "trials": {key: num(value) for key, value in measured["trials"].items()},
         "bib": {"entries": num(measured["bibliography_entries"])},
         "fmap": {"claims": num(measured["formalization_map_claims"])},
         "citations": {"items": num(cit["items"]), "verified": num(cit["verified_items"]),

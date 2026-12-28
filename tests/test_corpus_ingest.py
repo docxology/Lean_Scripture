@@ -32,7 +32,8 @@ def test_digest_normalizes_first() -> None:
 
 def test_build_records_sorted_and_complete() -> None:
     records = ci.build_records(ci.load_snapshot(SNAPSHOT))
-    assert len(records) == 18
+    assert len(records) == len(ci.load_snapshot(SNAPSHOT)["units"])
+    assert {"greek/elements", "avestan/yasna"} <= {r.tradition for r in records}
     uids = [r.uid for r in records]
     assert uids == sorted(uids) and len(set(uids)) == len(uids)
 
@@ -109,7 +110,8 @@ def test_ingest_is_deterministic(tmp_path: Path) -> None:
     b = ci.ingest(SNAPSHOT, tmp_path / "b", tmp_path / "b" / "Sample.lean")
     for x, y in [(a.blob_path, b.blob_path), (a.manifest_path, b.manifest_path), (a.stub_path, b.stub_path)]:
         assert x.read_bytes() == y.read_bytes()
-    assert a.count == 18 and a.blob_sha256 == b.blob_sha256
+    assert a.count == len(ci.load_snapshot(SNAPSHOT)["units"])
+    assert a.blob_sha256 == b.blob_sha256
 
 
 def test_committed_outputs_match_regeneration(root: Path, tmp_path: Path) -> None:
@@ -119,3 +121,23 @@ def test_committed_outputs_match_regeneration(root: Path, tmp_path: Path) -> Non
     assert res.manifest_path.read_bytes() == (root / "data/corpus/MANIFEST.sha256").read_bytes()
     stub = root / "lean/Scripture/Core/Corpus/Generated/Sample.lean"
     assert res.stub_path.read_bytes() == stub.read_bytes()
+
+def test_blob_layout_and_payload_integrity() -> None:
+    rows = ci.build_records(ci.load_snapshot(SNAPSHOT))
+    blob = ci.pack_blob(rows)
+    pos = ci.HEADER.size
+    a, b = ci.INDEX_ROW.unpack_from(blob, pos), ci.INDEX_ROW.unpack_from(blob, pos + ci.INDEX_ROW.size)
+    for bad in (blob[:pos+1], blob + b"x", blob[:-1], blob[:-1] + bytes([blob[-1] ^ 1])):
+        with pytest.raises(ci.IngestError):
+            ci.unpack_blob(bad)
+    for i, fields in [(0, (a[0], a[1]+1, a[2])), (0, (a[0], a[1], 0)),
+                      (1, (a[0], b[1], b[2]))]:
+        corrupt = bytearray(blob)
+        ci.INDEX_ROW.pack_into(corrupt, pos+i*ci.INDEX_ROW.size, *fields)
+        with pytest.raises(ci.IngestError):
+            ci.unpack_blob(bytes(corrupt))
+    raw = b"\xff"
+    key = int.from_bytes(hashlib.sha256(raw).digest()[:8], "big")
+    bad = ci.HEADER.pack(ci.MAGIC, ci.VERSION, 1) + ci.INDEX_ROW.pack(key, pos+ci.INDEX_ROW.size, 1)
+    with pytest.raises(ci.IngestError, match="UTF-8"):
+        ci.unpack_blob(bad + raw)

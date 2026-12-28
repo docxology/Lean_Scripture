@@ -66,6 +66,7 @@ TRADITIONS = [("Core", "Core engines"), ("Biblical", "Biblical"), ("Talmudic", "
               ("Judaic", "Judaic"), ("Islamic", "Islamic"), ("Vedic", "Vedic"), ("NavyaNyaya", "Navya-Nyāya"),
               ("Buddhist", "Buddhist"), ("Jain", "Jain"), ("Chinese", "Chinese"), ("Christian", "Christian"),
               ("Daoist", "Daoist"), ("Dharmic", "Gītā"), ("Yoga", "Yoga"),
+              ("Confucian", "Confucian"), ("Greek", "Greek"), ("Zoroastrian", "Zoroastrian"),
               ("Stoic", "Stoic"), ("Sikh", "Sikh"), ("Oral", "Ifá (oral)")]
 TRADITION_LABEL = dict(TRADITIONS)
 NOTES_PREFIX = "Scripture.Biblical.Theology.Notes."
@@ -503,7 +504,7 @@ def fig_cover(root: Path, summary: dict, decls: list[dict], evidence: dict, out:
     ax.text(0.05, 0.15, "One square per authored theorem, colored by the strongest axiom it uses; "
             "the bands behind each tradition mark its layer runs.", fontsize=4.8, color=INK2, va="center")
     ax.text(0.05, 0.06, f"{m['gates']['declarations_audited']:,} declarations audited · "
-            f"{m['lean']['registered_modules']} modules · {sh['total_units']:,} content addresses · "
+            f"{m['lean']['registered_modules']} modules · {sh['distinct_uids']:,} distinct addresses · "
             f"{len(sh['by_shard'])} pinned corpora", fontsize=4.8, color=INK2, va="center", ha="left")
     return _save(fig, out, dpi=300)
 
@@ -621,7 +622,7 @@ def fig_ga_flow(summary: dict, evidence: dict, gate4: dict, gate4_llm: dict, out
     loop_a = sum(r["accepted"] for r in (gate4_loop or {}).get("rounds", []))
     loop_c = sum(r["candidates"] for r in (gate4_loop or {}).get("rounds", []))
     stages = [
-        ("Pinned corpora", f"{len(sh['by_shard'])} shards", f"{sh['total_units']:,} content addresses",
+        ("Pinned corpora", f"{len(sh['by_shard'])} shards", f"{sh['distinct_uids']:,} distinct addresses",
          "SHA-256 · verify_sound"),
         ("Five layers", f"{m['lean']['registered_modules']} modules", f"{m['lean']['theorems']:,} theorems",
          f"{m['lean']['lean_lines']:,} lines of Lean"),
@@ -1324,7 +1325,73 @@ READING_LABELS = {
     "gita": "Bhagavad Gītā", "arising": "Udāna · arising", "cessation": "Udāna · cessation",
     "reeds": "SN · reeds", "dao": "Daodejing", "yoga": "Yoga Sūtras", "jewels": "Three jewels",
     "flour": "Avot · flour", "romans": "Romans",
+    "witnesses": "Deuteronomy", "primary": "Qurʾān · primary", "fallback": "Qurʾān · fast",
+    "ritual": "Analects", "euclid": "Euclid", "local": "Yasna · local", "shared": "Yasna · shared",
 }
+
+
+def fig_supports(domain: dict, out: Path) -> Path:
+    """One column per minimal route or minimal removal. Each row is a named seed."""
+    rows = [r for r in domain["readings"] if len(r["seeds"]) > 1]
+    heights = [len(r["seeds"]) + 1.45 for r in rows]
+    total = sum(heights)
+    fig, ax = plt.subplots(figsize=(7.1, 0.18 * total + 0.91))
+    fig.subplots_adjust(left=0, right=.995, bottom=.005, top=.929)
+    ax.set(xlim=(0, 17), ylim=(total, -1.8))
+    ax.axis("off")
+    cols = max(len(r[k]) for r in rows for k in ("supports", "cuts"))
+    groups = (("supports", 8.6, "Keep only", "#006559"), ("cuts", 13.0, "Remove only", "#a13a16"))
+    for key, x, title, color in groups:
+        ax.text(x, -1.17, title, fontsize=8.7, fontweight="bold", color=color)
+    y = 0.
+    for r, height in zip(rows, heights):
+        ax.axhline(y-.68, color="#b9c6c5", lw=.6)
+        ax.text(.02, y, READING_LABELS[r["id"]], fontsize=8.2, va="center", fontweight="bold", color=INK)
+        for i, atom in enumerate(r["seeds"]):
+            ax.text(.3, y + 1+i, r["labels"][atom], fontsize=7, va="center", color=INK)
+        for key, x, _, color in groups:
+            for j, members in enumerate(sorted(r[key], key=lambda s: (len(s), s))):
+                xc = x + .25 + j * 3.6 / cols
+                ax.text(xc, y, str(j+1), ha="center", va="center", fontsize=6.5, color=color)
+                for i, atom in enumerate(r["seeds"]):
+                    active = atom in members
+                    ax.scatter(xc, y+1+i, s=19 if active else 6,
+                               color=color if active else "#d3dddf", edgecolors="none")
+        y += height
+    _headline(fig, "Which sets of facts suffice or block the goal?",
+              "Read each column separately. Colored dots form one minimal set. Only readings with multiple starting facts appear.",
+              y=.987)
+    return _save(fig, out)
+
+
+def fig_rounds(domain: dict, out: Path) -> Path:
+    """Simultaneous inference with every starting fact. Omit the constant tail."""
+    rows = domain["readings"]
+    last = max(next(i for i, s in enumerate(r["stages"]) if s == r["baseline"]) for r in rows)
+    fig, ax = plt.subplots(figsize=(7.1, .33 * len(rows) + .95))
+    fig.subplots_adjust(left=.02, right=.99, top=.925, bottom=.012)
+    ax.set(xlim=(-4.2, last+1.05), ylim=(len(rows), -1.15))
+    ax.axis("off")
+    for i in range(last+1):
+        ax.text(i+.5, -.36, str(i), ha="center", fontsize=7.4, color=INK2)
+    ax.text(-4.13, -.36, "Round", fontsize=7.4, color=INK2)
+    for j, r in enumerate(rows):
+        ax.text(-4.13, j+.5, READING_LABELS[r["id"]], va="center", fontsize=7.6, color=INK)
+        before = 0
+        for i, s in enumerate(r["stages"]):
+            count = sum(s)
+            if i and count == before:
+                break
+            first = s[r["goal"]] and (not i or not r["stages"][i-1][r["goal"]])
+            bg = "#006559" if first else ("#ced9df" if not i else "#e1ebf2")
+            ax.add_patch(Rectangle((i+.036, j+.05), .928, .9, facecolor=bg, lw=0))
+            ax.text(i+.5, j+.5, str(count-before), ha="center", va="center", fontsize=8,
+                    fontweight="bold" if first else "normal", color="white" if first else INK)
+            before = count
+    _headline(fig, "When does the goal first follow?",
+              "Numbers count newly reached facts. Round zero supplies the starting set. Green marks the first round with the goal.",
+              y=1.005)
+    return _save(fig, out)
 
 
 def fig_singletons(domain: dict, out: Path) -> Path:
@@ -1333,8 +1400,9 @@ def fig_singletons(domain: dict, out: Path) -> Path:
     from matplotlib.patches import Patch
 
     readings = domain["readings"]
-    rows = (len(readings) + 2) // 3
-    fig, axes = plt.subplots(rows, 3, figsize=(7.0, rows * 2.25 + 0.85), squeeze=False)
+    cols = 4
+    rows = (len(readings) + cols - 1) // cols
+    fig, axes = plt.subplots(rows, cols, figsize=(7.45, rows * 1.93 + 0.85), squeeze=False)
     fig.subplots_adjust(top=.875, bottom=.035, left=.045, right=.98, wspace=.27, hspace=.36)
     colors = ["#f2f4f5", "#b4bec6", SEQ[5], "#62b4f3"]
     for ax, reading in zip(axes.flat, readings):
@@ -1346,8 +1414,8 @@ def fig_singletons(domain: dict, out: Path) -> Path:
         np.fill_diagonal(cells, 1)
         ax.imshow(cells, cmap=ListedColormap(colors), vmin=0, vmax=3, interpolation="nearest")
         ticks = np.arange(len(cells))
-        ax.set_xticks(ticks, ticks + 1, fontsize=6)
-        ax.set_yticks(ticks, ticks + 1, fontsize=6)
+        ax.set_xticks(ticks, ticks + 1, fontsize=5.3)
+        ax.set_yticks(ticks, ticks + 1, fontsize=5.3)
         ax.tick_params(pad=2)
         for i in ticks[:-1]:
             ax.axhline(i + .5, color="white", lw=.65)
@@ -1617,7 +1685,7 @@ def fig_shards(sh: dict, out: Path) -> Path:
     ax.legend(handles, ["distinct content address", "repeated text (shares an address)"], frameon=False,
               loc="lower right", fontsize=7)
     _headline(fig, f"{len(names)} pinned-upstream corpus shards, grouped by tradition",
-              f"{sh['total_units']:,} content addresses for {sh['total_source_units']:,} source units; "
+              f"{sh['distinct_uids']:,} distinct addresses for {sh['total_source_units']:,} source units; "
               "each shard rebuilt byte for byte in CI", y=head_y)
     return _save(fig, out)
 
@@ -2192,6 +2260,10 @@ FIGURES = [
      "Stacked horizontal bars per layer showing the share of theorems by the strongest axiom they use, on an ordinal blue ramp from no axioms to Classical.choice, with the registered premise and the tracked sorry as accents."),
     ("fig:proof-sizes", "proof_sizes.png", "Proof-term sizes per layer",
      "Strip plot on a logarithmic scale of each theorem's proof-term size, with median and interquartile box per layer and the four largest proofs named."),
+    ("fig:premise-sets", "premise_sets.png", "Which sets of facts suffice or block the goal?",
+     "A column is one inclusion-minimal combination of the named facts. Teal columns retain a proof. Rust columns remove every proof."),
+    ("fig:proof-rounds", "proof_rounds.png", "When does the goal first follow?",
+     "A simultaneous inference table counts newly reached facts per round and highlights the first appearance of each goal."),
     ("fig:singletons", "singletons.png", "What can one fact establish?",
      "Each row supplies one atom and each column is a candidate conclusion. Triangles show directed chains, squares show mutual support, and diagonal-only panels indicate that joint premises are needed."),
     ("fig:readings", "readings.png", "What survives a missing premise?",
@@ -2274,7 +2346,8 @@ def shard_summary(root: Path) -> dict:
           for s in index["shards"]}
     for name, s in zip(by, index["shards"]):
         by[name]["tradition"] = s.get("tradition", "")
-    return {"by_shard": by, "total_units": sum(v["units"] for v in by.values()),
+    return {"by_shard": by, "distinct_uids": index["distinct_uids"],
+            "total_units": sum(v["units"] for v in by.values()),
             "total_source_units": sum(v["source_units"] for v in by.values())}
 
 
@@ -2323,6 +2396,8 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_layer_profile(summary, evidence, out_dir / "layer_profile.png"),
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),
         fig_proof_sizes(decls, summary, out_dir / "proof_sizes.png"),
+        fig_supports(domain, out_dir / "premise_sets.png"),
+        fig_rounds(domain, out_dir / "proof_rounds.png"),
         fig_singletons(domain, out_dir / "singletons.png"),
         fig_readings(domain, out_dir / "readings.png"),
         fig_logic_profile(domain, out_dir / "logic_profile.png"),

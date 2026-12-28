@@ -49,6 +49,8 @@ TRADITIONS: dict[str, str] = {
     "chinese/lunyu": ".chinese .lunyu",
     "chinese/daodejing": ".chinese .daodejing",
     "oral/ifa": ".oral .ifa",
+    "greek/elements": ".greek .elements",
+    "avestan/yasna": ".avestan .yasna",
 }
 
 
@@ -136,16 +138,32 @@ def pack_blob(records: list[Record]) -> bytes:
 
 
 def unpack_blob(blob: bytes) -> list[tuple[int, str]]:
-    """Inverse of :func:`pack_blob`; validates the header."""
+    """Inverse of :func:`pack_blob`; check extents, order and exact stored bytes, including non-NFC texts."""
     if len(blob) < HEADER.size:
         raise IngestError("blob too short")
     magic, version, count = HEADER.unpack_from(blob, 0)
     if magic != MAGIC or version != VERSION:
         raise IngestError("bad blob header")
+    cursor = HEADER.size + count * INDEX_ROW.size
+    if cursor > len(blob):
+        raise IngestError("truncated blob index")
     out: list[tuple[int, str]] = []
     for i in range(count):
         uid, off, length = INDEX_ROW.unpack_from(blob, HEADER.size + INDEX_ROW.size * i)
-        out.append((uid, blob[off : off + length].decode("utf-8")))
+        if off != cursor or length == 0 or length > len(blob) - off:
+            raise IngestError(f"invalid payload extent at row {i}")
+        if out and uid <= out[-1][0]:
+            raise IngestError(f"unordered or duplicate address at row {i}")
+        payload = blob[off : off + length]
+        if int.from_bytes(hashlib.sha256(payload).digest()[:8], "big") != uid:
+            raise IngestError(f"payload address mismatch at row {i}")
+        try:
+            out.append((uid, payload.decode("utf-8")))
+        except UnicodeDecodeError as exc:
+            raise IngestError(f"invalid UTF-8 at row {i}") from exc
+        cursor += length
+    if cursor != len(blob):
+        raise IngestError("trailing blob data")
     return out
 
 

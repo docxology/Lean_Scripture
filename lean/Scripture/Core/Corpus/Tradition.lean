@@ -73,6 +73,16 @@ inductive OralCorpus
   | ifa
   deriving DecidableEq, Repr, Inhabited
 
+/-- Elements I, indexed by section (definitions, postulates, common notions) and item. -/
+inductive GreekWork
+  | elements
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Avestan texts, indexed by chapter and section. -/
+inductive AvestanWork
+  | yasna
+  deriving DecidableEq, Repr, Inhabited
+
 /-- A tradition together with the canon or edition that fixes its unit system. -/
 inductive Tradition
   | biblical (c : BiblicalCanon)
@@ -87,6 +97,8 @@ inductive Tradition
   | sikh     (s : SikhCanon)
   | restoration (r : RestorationCanon)
   | oral     (o : OralCorpus)
+  | greek    (g : GreekWork)
+  | avestan  (a : AvestanWork)
   deriving DecidableEq, Repr, Inhabited
 
 /-- Number of components in a fully specified locus for each tradition
@@ -108,6 +120,8 @@ def Tradition.unitDepth : Tradition → Nat
   | .darsana _ => 2    -- pāda (book), sūtra
   | .sikh _ => 3       -- bani, pauri, tuk
   | .restoration _ => 3 -- book, chapter, verse
+  | .greek .elements => 2
+  | .avestan .yasna => 2
   | .oral .ifa => 1    -- odù index
 
 /-- Every tradition has a non-empty unit path. -/

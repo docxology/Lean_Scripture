@@ -37,6 +37,12 @@
     {"tradition": "chinese/mozi", "path": [45, 2], "lang": "lzh", "ref": "Mozi 45 Xiaoqu (robbers)", "source": "Mozi, chapter 45 (Xiaoqu)", "license": "public-domain",
      "text": "殺盜人非殺人也"},
     {"tradition": "chinese/yijing", "path": [1], "lang": "lzh", "ref": "Yijing hexagram 1 Qian (judgment)", "source": "Zhouyi, hexagram 1", "license": "public-domain",
-     "text": "乾：元亨利貞。"}
+     "text": "乾：元亨利貞。"},
+    {"tradition":"greek/elements","path":[3,1],"lang":"grc","ref":"Euclid, Elements I, Common Notion 1","source":"J. L. Heiberg, Euclidis Elementa I (1883), Κοιναὶ ἔννοιαι α΄. https://github.com/vodhash/one-page-papers/blob/6bad4cef7cacd746f671a24e9ac37aa1b220355c/papers/mathematics/euclid-elements-i/text.md#L63","license":"public-domain",
+     "text":"Τὰ τῷ αὐτῷ ἴσα καὶ ἀλλήλοις ἐστὶν ἴσα."},
+    {"tradition":"greek/elements","path":[3,2],"lang":"grc","ref":"Euclid, Elements I, Common Notion 2","source":"J. L. Heiberg, Euclidis Elementa I (1883), Κοιναὶ ἔννοιαι β΄. https://github.com/vodhash/one-page-papers/blob/6bad4cef7cacd746f671a24e9ac37aa1b220355c/papers/mathematics/euclid-elements-i/text.md#L65","license":"public-domain",
+     "text":"Καὶ ἐὰν ἴσοις ἴσα προστεθῇ, τὰ ὅλα ἐστὶν ἴσα."},
+    {"tradition":"avestan/yasna","path":[19,6],"lang":"en","ref":"Yasna 19.6 (excerpt, Mills)","source":"L. H. Mills, The Zend-Avesta III (1887), SBE 31 p. 261. Alternative performances, excerpt from the English translation. Compare https://avesta.org/yasna/ §19.6.","license":"public-domain",
+     "text":"or beginning to recite it with the undertone, shall then utter it aloud, or chanting it with intoning voice, shall worship thus,"}
   ]
 }

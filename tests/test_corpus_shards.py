@@ -238,7 +238,8 @@ def test_rebuild_matches_committed(tmp_path: Path) -> None:
     index = mod.build(tmp_path)
     for f in sorted(tmp_path.iterdir()):
         assert f.read_bytes() == (SHARDS / f.name).read_bytes(), f.name
-    assert index["shards"][0]["morph_codes"] == len(
+    oshb = next(s for s in index["shards"] if s["name"] == "oshb")
+    assert oshb["morph_codes"] == len(
         (SHARDS / "oshb_morph_codes.tsv").read_text(encoding="utf-8").splitlines())
     assert mod.expand_braces("a/{x,y}.txt") == ["a/x.txt", "a/y.txt"]
 
@@ -260,3 +261,39 @@ def test_selected_roots_are_locked(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="mismatched nidana pin"):
         mod.nidana_units(base)
     assert mod.fetch("unknown-shard") == 1
+
+def test_no_ambiguous_witnesses(tmp_path: Path) -> None:
+    first = cs.Unit((1,), "A", "alpha")
+    for invalid in [cs.Unit((1,), "B", "beta"), cs.Unit((2,), "A", "beta"),
+                    cs.Unit((2,), "B", ""), cs.Unit((False,), "C", "gamma")]:
+        with pytest.raises(ValueError):
+            cs.build_shard("bad", "demo", [first, invalid], tmp_path)
+    a = cs.build_shard("a", "demo", [first], tmp_path)
+    b = cs.build_shard("b", "demo", [first, cs.Unit((2,), "B", "beta")], tmp_path)
+    assert cs.distinct_addresses(tmp_path, [a, b]) == 2
+
+
+def test_distinct_global_addresses() -> None:
+    index = json.loads((SHARDS / "index.json").read_text())
+    uids = []
+    for shard in index["shards"]:
+        keys = {line.split("\t")[1] for line in (SHARDS / (shard["name"] + ".loci")).read_text().splitlines()}
+        assert len(keys) == shard["units"]
+        uids.extend(keys)
+    assert len(set(uids)) == index["distinct_uids"] < index["total_units"]
+
+
+@needs_pinned
+def test_elements_sections_and_critical_marks(tmp_path: Path) -> None:
+    path = PINNED / "elements/papers/mathematics/euclid-elements-i/text.md"
+    units = cs.parse_elements(path)
+    assert [sum(u.path[0] == s for u in units) for s in (1,2,3)] == [23,5,9]
+    assert units[-1].text.endswith("]") and units[-6].text.startswith("[")
+    assert units[-9].text.startswith("Τὰ τῷ")
+    original = path.read_text()
+    for changed in (original.replace("α΄.", "β΄.", 1), original.replace("## Ὅροι.", "## Wrong"),
+                    original.rsplit("[θ΄.", 1)[0]):
+        bad = tmp_path / "bad.md"
+        bad.write_text(changed)
+        with pytest.raises(ValueError):
+            cs.parse_elements(bad)

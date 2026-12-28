@@ -95,3 +95,82 @@ romans:
   loci:
     - [sblgnt, "45.5.3", "df1c98f6626f0d0e"]
     - [sblgnt, "45.5.4", "81aa8a51bf5cdcf4"]
+witnesses:
+  title: Deuteronomy 19:15 · Witnesses
+  proof: Biblical.Witnesses.repetition_insufficient
+  note: >-
+    Three names stand for distinct people testifying to one matter. Any two meet
+    the modeled threshold. Losing a single report never changes the verdict here.
+    A witness count does not establish guilt, credibility or agreement.
+  focus: 0
+  loci:
+    - [oshb, "5.19.15", "3ea22c2a1710a9a1"]
+primary:
+  title: Qurʾān 5:89 · Primary alternatives
+  proof: Islamic.Oath.survives_two_omissions
+  note: >-
+    Assume the oath context described in the verse. Each primary fact represents
+    a complete specified performance, including the household standard for feeding.
+    The three are possible alternatives. Combining their evidence here tests
+    redundancy and makes no claim of legal exclusivity.
+  focus: 0
+  loci:
+    - [quran, "5.89", "61f50c29fac71aaf"]
+fallback:
+  title: Qurʾān 5:89 · Conditional fast
+  proof: Islamic.Oath.no_closed_world
+  note: >-
+    Use the same rules with a different starting set. An explicit inability
+    condition activates the alternative involving a three-day fast. Lack of
+    evidence for feeding, clothing or freeing someone cannot supply that condition.
+    This is a reading of the conditional, not a ruling.
+  focus: 3
+  loci:
+    - [quran, "5.89", "61f50c29fac71aaf"]
+ritual:
+  title: Analects 8.2 · Four warnings
+  proof: Confucian.Ritual.common_guard
+  note: >-
+    Each warning pairs a trait with an explicit lack of ritual propriety.
+    The last four rules collect the different outcomes under one question.
+    Compare losing that common condition with losing all four traits.
+    The English labels are interpretive glosses.
+  focus: 2
+  loci:
+    - [lunyu, "8.2", "201b5b633de9f042"]
+euclid:
+  title: Euclid I · Common notions
+  proof: Greek.CommonNotions.two_standards
+  note: >-
+    The first two common notions combine equality through a shared standard
+    with addition of equals. Each component equality can be given directly or
+    through a pair of comparisons. Natural numbers supply one interpretation.
+    Equal totals alone cannot recover the two component equalities.
+  focus: 2
+  source: https://github.com/vodhash/one-page-papers/blob/6bad4cef7cacd746f671a24e9ac37aa1b220355c/papers/mathematics/euclid-elements-i/text.md#L63-L65
+  loci:
+    - [elements, "3.1", "f33efccca76cd3ec"]
+    - [elements, "3.2", "4b9accf6952b4b0b"]
+local:
+  title: Yasna 19.6 · Local recall
+  proof: Zoroastrian.Recitation.separating_performance
+  source: https://avesta.org/yasna/
+  note: >-
+    In this parsing of Mills, mental recall qualifies the first alternative.
+    An undertone followed by speaking aloud can therefore suffice by itself.
+    Each performance preserves the sequence of actions. The promise concerns
+    passage over the bridge, assuming an intact recitation.
+  focus: 1
+  loci:
+    - [sample, "19.6", "c2ef9d36925b4ec9"]
+shared:
+  title: Yasna 19.6 · Shared recall
+  proof: Zoroastrian.Recitation.with_recall
+  source: https://avesta.org/yasna/
+  note: >-
+    Here mental recall qualifies all three performances. Supply recall to see
+    the readings agree, or withdraw it to see them diverge. These are rival
+    parsings of an English translation. The next section warns about omissions.
+  focus: 1
+  loci:
+    - [sample, "19.6", "c2ef9d36925b4ec9"]

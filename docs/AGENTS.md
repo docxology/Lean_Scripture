@@ -23,7 +23,8 @@
 | `Scripture/Islamic/Isnad.lean` | L2 | `chainVerdict`, `classify`, `intentions_corroboration_le_one` |
 | `Scripture/Core/Logic/Horn.lean` | L3 | `close_closed`, `close_least`, `close_add_comm`, `toDFA` |
 | `Scripture/Core/Logic/Consequence.lean` | L3 | `complete`, `verdict`, `separating_model` and premise omission |
-| [Comparative readings](READINGS.md) | L4 | Gītā, Udāna, SN, Daodejing, Yoga, Jain predication of the path, Avot and Romans |
+| `Scripture/Core/Logic/Support.lean` | L3 | `supported_iff`, `blocks_iff_hits`, `pair_swap`, `within_iff` |
+| [Comparative readings](READINGS.md) | L4 | Gītā, Udāna, SN, Daodejing, Yoga, Jain path, Avot, Romans, Deuteronomy, Qurʾān, Analects, Euclid and Yasna |
 | `Scripture/Core/Logic/Argumentation.lean` | L3 | `acyclic_unique_stable` |
 | `Scripture/Core/Logic/Deontic.lean` | L3 | SDL, `Obl`, `best_exists`, `obl_D` |
 | `Scripture/Islamic/Fiqh.lean` | L3 | prayer chapter, purity automaton, `illa_is_intoxication` |

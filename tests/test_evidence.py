@@ -75,13 +75,14 @@ def test_collect_static_parts(root: Path) -> None:
     facts = ev.collect(root, BUILD)
     committed = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))["measured"]
     for key in ("lean", "ledger", "citations", "corpus_units", "bibliography_entries",
-                "formalization_map_claims", "shards"):
+                "formalization_map_claims", "shards", "trials"):
         assert facts[key] == committed[key], key
     assert facts["citations"]["items"] == 28
 
 
 def test_shard_stats(root: Path) -> None:
     sh = ev.shard_stats(root / "data/corpus/shards/index.json")
+    assert 0 < sh["distinct_uids"] < sh["total_units"]
     assert sh["total_units"] == sum(v["units"] for v in sh["by_shard"].values())
     assert sh["total_source_units"] == sum(v["source_units"] for v in sh["by_shard"].values())
     assert sh["by_shard"]["quran"]["nfc_changes"] > 0   # recorded, never applied (verbatim shard)

@@ -438,6 +438,10 @@ claims:
   kind: citation
   value: thm:horn-consequence
   source: 'docs/manuscript/06_doctrinal_kernels.md: theorem (Finite proofs and countermodels)'
+- claim_id: thm:horn-support
+  kind: citation
+  value: thm:horn-support
+  source: 'docs/manuscript/06_doctrinal_kernels.md: theorem (Minimal supports and cuts)'
 - claim_id: ax:creation
   kind: citation
   value: ax:creation

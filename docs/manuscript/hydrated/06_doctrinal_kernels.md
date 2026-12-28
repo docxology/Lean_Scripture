@@ -316,6 +316,18 @@ A closed valuation satisfies each clause (`models_iff_closed`). Induction on a p
 
 The comparison also distinguishes the kinds of claim under study. In the Daodejing reading, indirect reachability does not insert a direct occurrence of the verb for generation (`mediated`). In the discourse about the reeds, support runs in both directions. The pair alone cannot start a derivation (`cycle_needs_seed`). The Avot reading instead pairs two absences. A general principle turning such a pair into positive equivalence would be as strong as double-negation elimination (`upgrade_iff_dne`). These are conditional results about the selected encodings.
 
+## Multiple routes to the same conclusion
+
+A single deletion can miss a dependency. In the witness model of Deuteronomy, each listed witness can be removed individually, yet removing a pair blocks the threshold (`every_single_loss_survives`, `two_losses_block`). Distinct reports from one person do not supply distinct witnesses (`same_person`). The oath reading separates alternative performances from the condition governing the fast. Unobserved performance alone leaves inability unproved (`no_closed_world`).
+
+::: {.theorem #thm:horn-support title="Minimal supports and cuts"}
+A removal of starting facts blocks the goal exactly when it meets every inclusion-minimal sufficient set of starting facts.
+:::
+
+The theorem `blocks_iff_hits` follows by pruning any remaining successful sublist to a minimal one (`prune`). Conversely, any untouched support still suffices by monotonicity. The theorem concerns removal of facts with the rules held fixed. A separate result (`within_iff`) bounds proof depth by simultaneous inference rounds.
+
+The comparison in the Yasna addresses a scope ambiguity in Mills’s English rendering. Under local scope the second performance can suffice alone (`separating_performance`). Given mental recall the two readings agree on every consequence (`with_recall`). Euclid supplies a mathematical comparison. Equalities via common standards yield equal sums (`two_standards`), while the converse has a numerical counterexample (`not_invertible`). These comparisons distinguish logical structure from historical claims about the sources.
+
 ## The ledger: one axiom, zero open goals
 
 ::: {.axiom #ax:creation title="Creation, Gen 1:1"}

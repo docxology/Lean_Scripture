@@ -16,7 +16,7 @@ For anyone, human or agent, who will clone the repository and carry the work on.
 | Gate output | `Gate 0 ok: {{lean.modules.n}} registered modules` · `Gates 2–3 ok: {{lean.declarations_raw}} declarations audited; no sorryAx` |
 | Lean size | {{lean.files}} files, {{lean.lines}} lines, {{lean.theorems}} named theorems, {{lean.examples}} examples |
 | Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`) and no `sorry`. The eschaton is carried as an explicit hypothesis (`Promise.witnessed`). Nothing else is allowed. |
-| Corpora | {{shards.count.n}} pinned shards, {{shards.units}} content addresses ({{shards.source_units}} source units) |
+| Corpora | {{shards.count.n}} pinned shards, {{shards.units}} stored rows, {{shards.distinct}} distinct addresses ({{shards.source_units}} source units) |
 | Python | {{python.tests}} tests, {{python.coverage}} branch coverage of `src/` (floor 90%) |
 | Formalization map | {{fmap.claims}} claims (`docs/FORMALIZATION_MAP.md`) |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda {{toolchain.agda}}, cubical `{{toolchain.cubical}}` |
@@ -26,13 +26,13 @@ For anyone, human or agent, who will clone the repository and carry the work on.
 | Repository | <https://github.com/docxology/Lean_Scripture> |
 | Release | 0.3.0 · concept DOI [10.5281/zenodo.25168404](https://doi.org/10.5281/zenodo.25168404) · version DOI [10.5281/zenodo.25168405](https://doi.org/10.5281/zenodo.25168405) |
 | Lean | `leanprover/lean4:v4.35.0`. No Mathlib and no dependencies. |
-| Registered modules | 183 (L0 9 · L1 22 · L2 9 · L3 83 · L4 60) in `lean/Scripture/Audit/Layers.lean` |
-| Gate output | `Gate 0 ok: 183 registered modules` · `Gates 2–3 ok: 21924 declarations audited; no sorryAx` |
-| Lean size | 187 files, 90,775 lines, 4,246 named theorems, 81 examples |
+| Registered modules | 189 (L0 9 · L1 22 · L2 9 · L3 84 · L4 65) in `lean/Scripture/Audit/Layers.lean` |
+| Gate output | `Gate 0 ok: 189 registered modules` · `Gates 2–3 ok: 22102 declarations audited; no sorryAx` |
+| Lean size | 193 files, 91,253 lines, 4,291 named theorems, 81 examples |
 | Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`) and no `sorry`. The eschaton is carried as an explicit hypothesis (`Promise.witnessed`). Nothing else is allowed. |
-| Corpora | 24 pinned shards, 96,311 content addresses (97,498 source units) |
-| Python | 309 tests, 96.3% branch coverage of `src/` (floor 90%) |
-| Formalization map | 719 claims (`docs/FORMALIZATION_MAP.md`) |
+| Corpora | 25 pinned shards, 96,348 stored rows, 96,345 distinct addresses (97,535 source units) |
+| Python | 356 tests, 96.2% branch coverage of `src/` (floor 90%) |
+| Formalization map | 764 claims (`docs/FORMALIZATION_MAP.md`) |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` |
 <!-- /facts -->
 
@@ -139,6 +139,7 @@ agda/                    Cubical Agda: NavyaNyaya/ bridge + PandayGhosh/ port; E
 | `scripts/axiom_ledger.py` | `docs/AXIOM_LEDGER.md` | `--check` |
 | `scripts/formalization_map.py` | `docs/FORMALIZATION_MAP.md` (from `CLAIMS` in `src/formalization_map.py`) | `--check` |
 | `scripts/stats.py` | `data/stats/{declarations,domain}.jsonl`, `summary.json` (runs `Reports/Stats.lean` and `Export.lean`) | `--check` |
+| `scripts/readings.py` | `docs/readings.html` from Lean exports and reviewed source notes | `--check` |
 | `scripts/evidence.py [--with-tests]` | `data/evidence.json` (measured; `--with-tests` adds pytest and coverage) | `--check` |
 | `scripts/refresh_hydrated_manuscript.py` | `docs/manuscript/hydrated/` after injection | `--check` regenerates independently in a temporary directory |
 | `scripts/manuscript_vars.py` | `docs/manuscript/manuscript_vars.yaml`, `data/formalism_claim_ledger.yaml`; `--inject` writes `output/manuscript/` | `--check` (also lints literal numbers) |

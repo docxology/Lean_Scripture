@@ -72,3 +72,91 @@ def test_nidana_selection_is_addressable() -> None:
     assert len({line.split("\t")[0] for line in lines}) == len(lines)
     reeds = atlas.witness(ROOT, "nidana", "6.6.7", "4aa415210bff5901")["text"]
     assert "nāmarūpapaccayā viññāṇaṁ" in reeds and "viññāṇapaccayā nāmarūpaṁ" in reeds
+
+@pytest.mark.parametrize("row", READINGS, ids=lambda r: r["id"])
+def test_all_premise_combinations(row: dict) -> None:
+    """Check every seed subset and rule pair independently of the exported algorithms."""
+    n, goal, seeds, rules = len(row["labels"]), row["goal"], row["seeds"], row["rules"]
+    valuations = list(all_models(n, rules))
+    pool = frozenset(seeds)
+    choices = {frozenset(s) for k in range(len(seeds) + 1) for s in itertools.combinations(seeds, k)}
+
+    def least(models, facts):
+        allowed = [v for v in models if all(v[i] for i in facts)]
+        assert allowed
+        return [all(col) for col in zip(*allowed)]
+
+    profiles = {frozenset(p["facts"]): p["model"] for p in row["profiles"]}
+    assert len(profiles) == len(row["profiles"]) == 2 ** len(seeds)
+    assert profiles == {s: least(valuations, s) for s in choices}
+    wins = {s for s in choices if profiles[s][goal]}
+    losing_removals = {pool - s for s in choices - wins}
+    for key, sets in (("supports", wins), ("cuts", losing_removals)):
+        minimal = {s for s in sets if not any(t < s for t in sets)}
+        assert len(minimal) == len(row[key])
+        assert minimal == {frozenset(xs) for xs in row[key]}
+    assert all((s in losing_removals) == all(s.intersection(t) for t in row["supports"])
+               for s in choices)
+    pairs = {tuple(p["indices"]): p["model"] for p in row["pairs"]}
+    assert len(pairs) == len(row["pairs"])
+    assert pairs.keys() == set(itertools.combinations(range(len(rules)), 2))
+    for key, actual in pairs.items():
+        retained = [c for i, c in enumerate(rules) if i not in key]
+        assert actual == least(all_models(n, retained), seeds)
+
+
+@pytest.mark.parametrize("row", READINGS, ids=lambda r: r["id"])
+def test_shortest_proof_depth(row: dict) -> None:
+    # Relax rule heights to a fixed point, allowing several updates per pass.
+    # This is independent of Lean's simultaneous rounds.
+    n = len(row["labels"])
+    depth = [0 if i in row["seeds"] else float("inf") for i in range(n)]
+    while True:
+        old = depth.copy()
+        for rule in reversed(row["rules"]):
+            head = rule["head"]
+            depth[head] = min(depth[head], 1 + max((depth[b] for b in rule["body"]), default=0))
+        if depth == old:
+            break
+    assert row["stages"] == [[d <= k for d in depth] for k in range(n+1)]
+    assert row["stages"][-1] == row["baseline"]
+
+
+def test_reading_differences() -> None:
+    by_id = {r["id"]: r for r in READINGS}
+    for name in ("local", "shared"):
+        row = by_id[name]
+        assert row["singleton"][2][row["goal"]] == (name == "local")
+    assert by_id["local"]["baseline"] == by_id["shared"]["baseline"]
+    assert sorted(map(len, by_id["ritual"]["cuts"])) == [1, 4]
+    assert sorted(map(len, by_id["euclid"]["supports"])) == [2, 3, 3, 4]
+    assert by_id["primary"]["rules"] == by_id["fallback"]["rules"]
+    assert by_id["fallback"]["singleton"][4][-1] is False
+    assert all(len(s) == 2 for s in by_id["witnesses"]["cuts"])
+
+
+def test_editorial_fields_cannot_replace_lean_results() -> None:
+    good = {"title": "Example", "note": "Gloss", "proof": "A.b", "focus": 0,
+            "source": "https://example.org"}
+    atlas.editorial(READINGS[0], good)
+    for bad in ({"rules": []}, {"goal": 0}, {"focus": False}, {"focus": -1},
+                {"source": "file:///example"}, {"note": ""}):
+        with pytest.raises(ValueError):
+            atlas.editorial(READINGS[0], good | bad)
+    with pytest.raises(ValueError, match="duplicate"):
+        atlas.yaml.load("row: A\nrow: B\n", Loader=atlas.UniqueLoader)
+    with pytest.raises(ValueError, match="witness key"):
+        atlas.witness(ROOT, "../other", "1", "0000000000000000")
+
+
+def test_compiled_theorem_identity() -> None:
+    decls = {d["name"]: d for d in atlas.load_declarations(ROOT / "data/stats/declarations.jsonl")}
+    name = "Christian.Romans.hope_by_steps"
+    ref = atlas.proof_link(ROOT, decls, name)
+    assert ref["file"].endswith("Christian/Romans.lean")
+    with pytest.raises(ValueError, match="unresolved theorem"):
+        atlas.proof_link(ROOT, decls, "Christian.Romans.Missing.hope_by_steps")
+    with pytest.raises(ValueError, match="unresolved theorem"):
+        atlas.proof_link(ROOT, decls, "Christian.Romans.endurance")
+    page = (ROOT / "docs/readings.html").read_text()
+    assert 'Related theorem' in page and 'Countermodel theorem' in page

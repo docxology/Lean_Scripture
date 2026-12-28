@@ -106,7 +106,7 @@ def test_syadvada_mixed_and_domain_rows(tmp_path: Path) -> None:
 
 def test_shards_table_and_menger_without_corpus() -> None:
     index = {"shards": [{"name": "x", "tradition": "t/u", "units": 3, "source_units": 4,
-                         "duplicate_texts": 1, "nfc_changes": 0}], "total_units": 3}
+                         "duplicate_texts": 1, "nfc_changes": 0}], "total_units": 3, "distinct_uids": 3}
     table = mv.shards_table(index, {"shards": [{"name": "x", "title": "Title X"}]})
     assert "| `x` | Title X | `t/u` | 4 | 3 |" in table and "**4**" in table
     assert "| `x` | x |" in mv.shards_table(index, {})

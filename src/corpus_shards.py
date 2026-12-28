@@ -35,7 +35,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from corpus_ingest import Record, digest, pack_blob
+from corpus_ingest import Record, digest, pack_blob, unpack_blob
 
 OSIS_OT = ["Gen", "Exod", "Lev", "Num", "Deut", "Josh", "Judg", "Ruth", "1Sam", "2Sam", "1Kgs", "2Kgs",
            "1Chr", "2Chr", "Ezra", "Neh", "Esth", "Job", "Ps", "Prov", "Eccl", "Song", "Isa", "Jer", "Lam",
@@ -385,19 +385,67 @@ def parse_tanzil(path: Path) -> list[Unit]:
 
 # ------------------------------------------------------------------ shards
 
+def parse_elements(path: Path) -> list[Unit]:
+    """Book I opening, Heiberg order. Preserve editorial brackets across lines."""
+    headings = ("## Ὅροι.", "## Αἰτήματα.", "## Κοιναὶ ἔννοιαι.")
+    labels = ("Definition", "Postulate", "Common Notion")
+    numerals = "α β γ δ ε ϛ ζ η θ ι ια ιβ ιγ ιδ ιε ιϛ ιζ ιη ιθ κ κα κβ κγ".split()
+    units, counts = [], []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        if line.startswith("## "):
+            if len(counts) >= len(headings) or line != headings[len(counts)]:
+                raise ValueError("unexpected Elements section")
+            counts.append(0)
+            continue
+        tag, _, body = line.partition(". ")
+        if (not counts or not body or counts[-1] >= len(numerals)
+                or tag.removeprefix("[") != numerals[counts[-1]] + "΄"):
+            raise ValueError("unexpected Elements numeral or text")
+        counts[-1] += 1
+        units.append(Unit((len(counts), counts[-1]),
+                          f"Euclid I, {labels[len(counts)-1]} {counts[-1]}",
+                          ("[" if tag.startswith("[") else "") + body))
+    if counts != [23, 5, 9]:
+        raise ValueError("incomplete Elements opening")
+    return units
+
+
+def distinct_addresses(directory: Path, shards: list[ShardResult]) -> int:
+    """Count the union. A shared UID must denote byte-identical text."""
+    seen = {}
+    for shard in shards:
+        rows = unpack_blob((directory / f"{shard.name}.bin").read_bytes())
+        if len(rows) != shard.units:
+            raise ValueError(f"unit count mismatch in {shard.name}")
+        for key, text in rows:
+            if seen.setdefault(key, text) != text:
+                raise ValueError(f"inconsistent cross-shard address {key:016x}")
+    return len(seen)
+
+
 def records(units: list[Unit], tradition: str, verbatim: bool) -> tuple[list[Record], int]:
     """Hash and sort; NFC unless ``verbatim`` (then only count would-be changes)."""
     out, changes, seen = [], 0, {}
+    paths, refs = set(), set()
     for u in units:
+        if not u.path or u.path in paths or any(type(i) is not int or i < 1 for i in u.path):
+            raise ValueError(f"invalid or repeated shard locus {u.path}")
+        if not u.ref or u.ref in refs or any(c in u.ref for c in "\r\n\t") or not u.text:
+            raise ValueError(f"invalid or repeated reference or empty text at {u.path}")
+        paths.add(u.path)
+        refs.add(u.ref)
         nfc = unicodedata.normalize("NFC", u.text)
         changes += nfc != u.text
         text = u.text if verbatim else nfc
         d = hashlib.sha256(text.encode("utf-8")).hexdigest() if verbatim else digest(text)
         uid = int(d[:16], 16)
         if uid in seen:  # identical texts (repeated verses) share an address: keep the first
-            seen[uid].append(u.ref)
+            if seen[uid] != text:
+                raise ValueError(f"different payloads for address {uid:016x}")
             continue
-        seen[uid] = [u.ref]
+        seen[uid] = text
         out.append(Record(tradition, u.path, u.ref, text, d, uid))
     out.sort(key=lambda r: r.uid)
     return out, changes

@@ -1,4 +1,5 @@
 {
+  "distinct_uids": 96345,
   "schema": "lean-scripture-shards-v1",
   "shards": [
     {
@@ -218,7 +219,16 @@
       "source_units": 35809,
       "tradition": "biblical/catholic73",
       "units": 35573
+    },
+    {
+      "blob_sha256": "72e6df5b49f4bc503d46169cc4a53170259dee1562fe989de2ddf9e7597d8284",
+      "duplicate_texts": 0,
+      "name": "elements",
+      "nfc_changes": 0,
+      "source_units": 37,
+      "tradition": "greek/elements",
+      "units": 37
     }
   ],
-  "total_units": 96311
+  "total_units": 96348
 }

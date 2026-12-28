@@ -7,10 +7,14 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- Finite Horn proof trees, semantic completeness and countermodels for missing premises. The [offline explorer](docs/readings.html) and [guide](docs/READINGS.md) compare nine readings across seven traditions.
+- Finite Horn proof trees, semantic completeness and countermodels for missing premises. The [offline explorer](docs/readings.html) and [guide](docs/READINGS.md) compare readings across scriptural and philosophical texts.
+- Minimal support and blocking set duality, bounded proof depth, and exhaustive starting-fact and two-rule trials. New studies cover Deuteronomy, Qurʾān 5:89, Analects 8.2, Euclid and competing readings of Yasna 19.6.
+- Pinned Greek definitions, postulates and common notions from Euclid I, a Mills excerpt, and two new manuscript figures for combinations and proof depth.
 - A pinned Nidānasaṃyutta selection, the opening sequence of Daodejing 42 in the sample, and two figures comparing premise omissions and single-fact trials.
 
 ### Fixed
+
+- Separate stored rows from globally distinct addresses. Reject ambiguous loci, malformed payload layouts and duplicate editorial keys. Verify theorem identity against the compiled declaration inventory. Pair omission preserves the original indices in either order.
 
 - The kernel gate now rejects missing registered imports, duplicate registrations and invalid layers. The source check also verifies the umbrella imports and source files.
 - CI checks the published manuscript snapshots against the canonical sections. The Lean reader test measures the expected sample size from the source and retrieves the Daodejing passage by its content address.

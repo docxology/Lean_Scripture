@@ -13,23 +13,25 @@ A structured synthesis of what is formally established, by tradition. The number
 | Named theorems | {{lean.theorems}} |
 | Registered axiom | 1 (`Scripture.Biblical.Theology.Creation.fiat_creation`) |
 | `sorry` | {{ledger.sorry}} |
-| Pinned corpora | {{shards.count.n}} shards, {{shards.units}} content-addressed units |
+| Pinned corpora | {{shards.count.n}} shards, {{shards.units}} stored rows, {{shards.distinct}} distinct addresses |
+| [Interactive readings](READINGS.md) | {{trials.readings}} readings, {{trials.closures}} full closure trials and {{trials.stages}} bounded rounds |
 | Formalization-map claims | {{fmap.claims}} |
 | Bibliography entries | {{bib.entries}} |
 | Python test suite | {{python.tests}} passing, {{python.coverage}} branch coverage of `src/` |
 -->
 | Measure | Value |
 | --- | --- |
-| Registered Lean modules | 183 (L0 9 · L1 22 · L2 9 · L3 83 · L4 60) |
-| Lines of Lean | 90,775 |
-| Declarations audited by the kernel gates | 21,924 |
-| Named theorems | 4,246 |
+| Registered Lean modules | 189 (L0 9 · L1 22 · L2 9 · L3 84 · L4 65) |
+| Lines of Lean | 91,253 |
+| Declarations audited by the kernel gates | 22,102 |
+| Named theorems | 4,291 |
 | Registered axiom | 1 (`Scripture.Biblical.Theology.Creation.fiat_creation`) |
 | `sorry` | 0 |
-| Pinned corpora | 24 shards, 96,311 content-addressed units |
-| Formalization-map claims | 719 |
+| Pinned corpora | 25 shards, 96,348 stored rows, 96,345 distinct addresses |
+| [Interactive readings](READINGS.md) | 16 readings, 610 full closure trials and 116 bounded rounds |
+| Formalization-map claims | 764 |
 | Bibliography entries | 58 |
-| Python test suite | 309 passing, 96.3% branch coverage of `src/` |
+| Python test suite | 356 passing, 96.2% branch coverage of `src/` |
 <!-- /facts -->
 
 ## Findings by tradition
@@ -39,6 +41,9 @@ Modules are registered modules under `Scripture.<Tradition>`; theorems are autho
 <!-- facts
 | Tradition | Modules | Theorems | Flagship certified result |
 | --- | ---: | ---: | --- |
+| **Greek** | {{trad.Greek.modules}} | {{trad.Greek.theorems}} | Euclid’s common notions via direct or mediated component equalities. Equal totals do not recover the summands. |
+| **Zoroastrian** | {{trad.Zoroastrian.modules}} | {{trad.Zoroastrian.theorems}} | Two scopes for recall in Yasna 19.6. The readings agree when recall is established. |
+| **Confucian** | {{trad.Confucian.modules}} | {{trad.Confucian.theorems}} | Parallel warnings in Analects 8.2 share a condition. |
 | **Daoist** | {{trad.Daoist.modules}} | {{trad.Daoist.theorems}} | The four steps of Daodejing 42 reach the myriad things without a direct edge. |
 | **Dharmic** | {{trad.Dharmic.modules}} | {{trad.Dharmic.theorems}} | The descent of Bhagavad Gītā 2.62–63 breaks between the two memory terms when the proposed link is removed. |
 | **Yoga** | {{trad.Yoga.modules}} | {{trad.Yoga.theorems}} | In Yoga Sūtras 3.1–4, pairwise overlap among the objects of the practices can fail to give a common object. |
@@ -60,13 +65,16 @@ Modules are registered modules under `Scripture.<Tradition>`; theorems are autho
 -->
 | Tradition | Modules | Theorems | Flagship certified result |
 | --- | ---: | ---: | --- |
+| **Greek** | 1 | 6 | Euclid’s common notions via direct or mediated component equalities. Equal totals do not recover the summands. |
+| **Zoroastrian** | 1 | 6 | Two scopes for recall in Yasna 19.6. The readings agree when recall is established. |
+| **Confucian** | 1 | 4 | Parallel warnings in Analects 8.2 share a condition. |
 | **Daoist** | 1 | 3 | The four steps of Daodejing 42 reach the myriad things without a direct edge. |
 | **Dharmic** | 1 | 4 | The descent of Bhagavad Gītā 2.62–63 breaks between the two memory terms when the proposed link is removed. |
 | **Yoga** | 1 | 3 | In Yoga Sūtras 3.1–4, pairwise overlap among the objects of the practices can fail to give a common object. |
 | **Vedic** | 79 | 3,225 | The Mīmāṃsā deontic family: bMDL; the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut admissibility, an explicit finite model property and an EXPTIME bound); and LPr⁺ and LKu⁺, the Prābhākara and Kumārila logics, sound and complete end to end. Also Pāṇinian sandhi, the tripādī and Piṅgala's prosody. |
-| **Biblical** | 42 | 389 | The Benzmüller (2026) 30-theory dataset ported with all 159 of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
-| **Core** | 22 | 180 | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation, CF2, deontic and Horn cores. |
-| **Islamic** | 10 | 131 | Kernel-certified isnād corroboration on two real datasets: Muhaddithat Networks (33 exact Menger certificates, and a whole-corpus corroboration of 13 by a checked flow decomposition) and Multi-IsnadSet (14,155 reconstructed sanad chains over 7,748 Ṣaḥīḥ Muslim hadiths, 400 kernel-checked certificates); exact farāʾiḍ shares after ʿawl and radd. |
+| **Biblical** | 43 | 396 | The Benzmüller (2026) 30-theory dataset ported with all 159 of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
+| **Core** | 23 | 196 | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation, CF2, deontic and Horn cores. |
+| **Islamic** | 11 | 137 | Kernel-certified isnād corroboration on two real datasets: Muhaddithat Networks (33 exact Menger certificates, and a whole-corpus corroboration of 13 by a checked flow decomposition) and Multi-IsnadSet (14,155 reconstructed sanad chains over 7,748 Ṣaḥīḥ Muslim hadiths, 400 kernel-checked certificates); exact farāʾiḍ shares after ʿawl and radd. |
 | **Judaic** | 4 | 63 | The Hebrew calendar (Hillel II's *lo ADU* rule, fourteen year types), the nineteen-year Metonic cycle, gematria, abjad and isopsephy under one place-value law, and Sefer Yetzirah. |
 | **Talmudic** | 4 | 53 | Rabbi Ishmael's middot and Talmudic dispute loops under CF2 (a census of all 512 three-argument frameworks), and the kinyan analysis of Kiddushin 1:3–5. |
 | **Chinese** | 3 | 39 | The Daxue (Great Learning), Mohist *móu* inference as monotonicity, and nuclear-hexagram dynamics in the Yijing (all 64 hexagrams fall into four basins). |

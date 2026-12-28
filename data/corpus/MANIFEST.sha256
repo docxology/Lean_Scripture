@@ -1,10 +1,11 @@
 # snapshot lean-scripture-sample-v1
-f118183a38d080ece91a63a8fafb96ff59e840ce024c0bffd023136bc1f2e51b  sample.bin
+11f25da3d274d1e0e0cd7799b79272f80e7d0441828770b3ed4f1e455ef517cf  sample.bin
 0820af6092dc0ecdfff85aff598f852dbd00cb41d91899bb90d074d3930a8d46  0820af6092dc0ecd  buddhist/paliTipitaka  2.1.1  Dhammapada 1 (Khuddaka Nikaya)
 09c9620e89cbbf56f96c3edb0ddb8b0824a656bf92e940a83cdb527bd3426765  09c9620e89cbbf56  biblical/protestant66  43.1.1  John 1:1 (KJV)
 0dd58203ac2eecef6d33f1c86ba979f645a9f04aa4aaccbfbbfdab6a107df893  0dd58203ac2eecef  talmudic/mishnah  1.1.1  Mishnah Berakhot 1:1 (incipit)
 3164732a2a2f2fcb68d7dec5be737b18c66c8d743a98d34c8bb8eb866d822d4b  3164732a2a2f2fcb  biblical/protestant66  1.1.2  Genesis 1:2 (KJV)
 4221505b325b11ca88a84d2a210011f9c2bec66edbf359787397239679abb3f0  4221505b325b11ca  quranic/hafs  1.1  Qur'an 1:1 (unvocalized)
+4b9accf6952b4b0bdfa99d47ae81d2c7fe82c68749087a5efee644d3f7ac6bd0  4b9accf6952b4b0b  greek/elements  3.2  Euclid, Elements I, Common Notion 2
 4c96ca5049856481d4ccce300419cea71d6745c6c938cdf9a7ff180854445f72  4c96ca5049856481  chinese/mozi  45.2  Mozi 45 Xiaoqu (robbers)
 56df093177a8d16bdbed615d2eefdd2dca6ce2c3431c704ab3772ddc59c71227  56df093177a8d16b  chinese/daodejing  1.1  Daodejing 1 (opening)
 63bcdb186dcad086ed844c238901aa9a279540b829349e3604b31511c4ea63df  63bcdb186dcad086  biblical/protestant66  39.4.5  Malachi 4:5 (KJV) = Hebrew 3:23
@@ -15,6 +16,8 @@ f118183a38d080ece91a63a8fafb96ff59e840ce024c0bffd023136bc1f2e51b  sample.bin
 a3babb47e52bc14cce84d27a0e4bbb32b2658bcf1471f2516702923b1677119d  a3babb47e52bc14c  chinese/yijing  1  Yijing hexagram 1 Qian (judgment)
 a738247e53c998832d04a26fa96f6de583459f6566bc718d69a12e54aff2cd7b  a738247e53c99883  hadith/bukhari  1.1  Sahih al-Bukhari 1 (matn incipit, unvocalized)
 af9bb75d7e2afb2a8bab006a6fca22ab5e40f2bc03aebe0f14b0da41e29ad06c  af9bb75d7e2afb2a  chinese/daodejing  42.1  Daodejing 42 (opening)
+c2ef9d36925b4ec91144204367dde727af732744905aec48deb2eec1123aa728  c2ef9d36925b4ec9  avestan/yasna  19.6  Yasna 19.6 (excerpt, Mills)
 cb548ddda54d247e18490056cf4de91c26531b9cce58851ca16841ec4c28f3bb  cb548ddda54d247e  biblical/protestant66  1.1.3  Genesis 1:3 (KJV)
 e6eff815ea17a7b0acdefbda37a41b0481ea804b23ea982eab5ed427a5cfe3a2  e6eff815ea17a7b0  biblical/tanakh  1.1.1  Genesis 1:1 (consonantal)
 f1705f7a9f458f3af425d0e9349a63c083a427fe4a8187d5c5edf526ef7f1359  f1705f7a9f458f3a  biblical/protestant66  19.23.1  Psalm 23:1 (KJV)
+f33efccca76cd3ec90e11d11533dc1b996d88644de022b9c94532be9a5d723ab  f33efccca76cd3ec  greek/elements  3.1  Euclid, Elements I, Common Notion 1

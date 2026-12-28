@@ -9,8 +9,8 @@ The library is a single Lake package, `Scripture`, under `lean/`. Lean's core li
 | **L0** | Canon-parametric corpora, loci, alignments, content addressing | no `sorry`, no custom axiom | 9 |
 | **L1** | Grammars, morphology, recitation rules, combinatorial indices | no `sorry`, no custom axiom | 22 |
 | **L2** | Transmission and critical-apparatus graphs | no `sorry`, no custom axiom | 9 |
-| **L3** | Executable deontic, ritual and legal semantics | no `sorry`, no custom axiom | 83 |
-| **L4** | Non-classical logics and doctrinal kernels | premises in types, or registered in the ledger | 60 |
+| **L3** | Executable deontic, ritual and legal semantics | no `sorry`, no custom axiom | 84 |
+| **L4** | Non-classical logics and doctrinal kernels | premises in types, or registered in the ledger | 65 |
 
 : The five layers. Module counts are those of the registry in `Scripture/Audit/Layers.lean`.
 
@@ -36,8 +36,8 @@ Both gates run on every build ([@def:layer-discipline] and [@def:axiom-gate]); a
 On the release described here, the gates report:
 
 ```
-Gate 0 ok: 183 registered modules, imports respect the layer order
-Gates 2–3 ok: 21924 declarations audited; no sorryAx
+Gate 0 ok: 189 registered modules, imports respect the layer order
+Gates 2–3 ok: 22102 declarations audited; no sorryAx
 ```
 
 We tested the gates by adding, to the L1 module `Scripture.Oral.Ifa`, a `sorry`-proved theorem, an unregistered axiom, and a theorem that uses that axiom. The build failed and named all three declarations. Gate 1 (deterministic ingestion) and Gate 4 (candidate acceptance) live in Python because they concern files and external proposals (see *Verification and cognitive security*).
@@ -63,4 +63,4 @@ docs/                  PREMISES, AXIOM_LEDGER, FORMALIZATION_MAP, CITATION_AUDIT
 docs/manuscript/       this paper (rendered by the docxology template)
 ```
 
-The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 309 tests reach 96.3% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.
+The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 356 tests reach 96.2% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.

@@ -45,12 +45,34 @@ summary{color:var(--teal);cursor:pointer;text-decoration:underline;text-underlin
 ol{margin:8px 0}
 footer{border-top:1.5px solid;padding-top:15px}
 footer p{max-width:72ch}
-aside{border-left:1px solid var(--hair);padding-left:20px;flex:1;min-width:230px;overflow-wrap:anywhere}
+aside{border-left:1px solid var(--hair);padding-left:20px;flex:1;min-width:270px;overflow-wrap:anywhere}
 aside div{margin-top:5px}
 a,b{color:var(--teal);text-underline-offset:3px}
 code{font:13px/1.6 ui-monospace,monospace}
 blockquote{margin:8px 0 0;font-size:17px}
 .fine{border-top:1px solid var(--hair);margin-top:18px;padding-top:12px;font:14px/1.5 system-ui,sans-serif;color:#455653}
+[hidden]{display:none!important}
+.filters{flex-wrap:wrap;row-gap:12px}
+.filters label{min-width:0;flex-wrap:wrap}
+#passage{max-width:min(100%,315px)}
+#guarantee{font-size:16px;margin-top:.5rem}
+#factTools,#pairNote{margin:10px 0;font-size:16px}
+#rounds p{font-size:16px;margin-bottom:8px}
+#rounds button{display:grid;grid-template-columns:76px 1fr 24px;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 8px;border:1px solid transparent;border-bottom-color:var(--hair);border-radius:0}
+#rounds button:last-child{margin-bottom:12px}
+#rounds button span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--teal)}
+#rounds [aria-pressed=true],.routeBox button[aria-pressed=true]{background:var(--wash);border:1px solid var(--teal)}
+.deleted{color:var(--rust);text-decoration:line-through}
+.routeBox{font-size:16px;margin:28px 0 22px}
+.routeBox h2{font-size:24px}
+.routeBox h3{font-size:19px;margin:0 0 4px}
+.routeBox .panes{margin:13px 0}
+.routeBox button{display:flex;gap:12px;width:100%;text-align:left;margin:7px 0;align-items:center;min-height:42px;border-color:var(--hair)}
+.marks{display:flex;align-items:center;flex-shrink:0;color:var(--teal)}
+.marks span{font:13px system-ui,sans-serif;width:14px;text-align:center}
+#cuts .marks{color:var(--rust)}
+#model th{overflow-wrap:anywhere}
 @media(max-width:850px){
   body{padding:16px 18px;font-size:17px}
   .filters,.filters label,footer,.panes{display:block}
@@ -58,7 +80,13 @@ blockquote{margin:8px 0 0;font-size:17px}
   #verdict,section+section,aside{border-left:none;padding:0}
   section+section,aside{margin-top:22px}
   .choices label{min-height:44px}
-  .key{gap:15px}
+  .key{gap:15px;font-size:15px}
+  #links{min-width:0}
+  #passage{max-width:100%}
+  .routeBox button{padding:7px;gap:6px}
+  .marks span{width:11px;font-size:11px}
+  .routeBox .panes{display:block}
+  #verdict{margin-top:12px}
   th,td{padding:8px 5px}
   #verdict{font-size:20px}
   table{font-size:16px}
@@ -66,7 +94,7 @@ blockquote{margin:8px 0 0;font-size:17px}
 @media print{
   @page{margin:12mm;size:landscape}
   body{padding:0;font-size:12pt}
-  header button,details:not([open]){display:none}
+  header button,details:not([open]),#factTools button{display:none}
   h1{font-size:24pt;margin:10px 0}
   .dot,thead,.choices label{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .choices label{min-height:0;padding:3px}
@@ -80,31 +108,50 @@ blockquote{margin:8px 0 0;font-size:17px}
 <main>
 <h1>Which premises matter?</h1>
 <noscript>Enable JavaScript for the comparison or open the <a href="READINGS.md">reading guide</a>.</noscript>
-<div class="filters">
+<div class="filters" id="mainFilters">
 <label>Passage <select id="passage"></select></label>
 <label>Experiment <select id="mode">
+<option value="profiles">Choose starting facts</option>
+<option value="stages">Follow the derivation</option>
+<option value="pairs">Omit two rules</option>
 <option value="omitRule">Omit a rule</option>
 <option value="omitSeed">Omit a starting fact</option>
 <option value="singleton">Start with one fact</option>
 </select></label>
-<div id="verdict" role="status"></div>
+<div id="verdict" role="status" tabindex="-1"></div>
 </div>
 <div class="panes">
 <section>
 <h2 id="heading">Rules</h2>
+<div id="factTools" hidden><button type="button" id="allFacts">All</button> <button type="button" id="noneFacts">None</button> <span id="factSummary"></span></div>
+<label id="pairChooser" hidden>Pair <select id="pairSelect"></select></label>
+<div id="rounds" hidden></div>
 <div class="choices" role="radiogroup" aria-labelledby="heading" id="options"></div>
+<p id="pairNote" hidden></p>
 <p id="starts"></p>
 <details id="allRules"><summary>Show the rules</summary><ol id="ruleList"></ol></details>
 </section>
 <section>
-<h2>Least model</h2>
-<table aria-label="Facts forced by the full reading and by this trial">
-<thead><tr><th scope="col">Atom</th><th scope="col">Full reading</th><th scope="col">This trial</th></tr></thead>
+<h2 id="modelTitle">Least model</h2>
+<table aria-label="Facts in the full reading and the selected experiment">
+<thead><tr><th scope="col">Atom</th><th scope="col">Full reading</th><th id="trialName" scope="col">This trial</th></tr></thead>
 <tbody id="model"></tbody>
 </table>
-<div class="key"><span><span class="dot forced"></span> Forced</span><span><span class="dot"></span> Not forced</span></div>
-<p class="explain">A filled circle means the fact holds in every model of the selected premises. An open circle leaves it undecided.</p>
+<div class="key"><span><span class="dot forced"></span> <span id="keyYes">Forced</span></span><span><span class="dot"></span> <span id="keyNo">Not forced</span></span></div>
+<p class="explain" id="explain"></p>
+<div id="guarantee"></div>
 </section>
+</div>
+<div class="routeBox">
+<h2>Which combinations matter?</h2>
+<p>Use the full rule set. Choose a row to run that experiment. Each dot marks a starting fact in source order.</p>
+<div class="panes">
+<section><h3>Minimal sufficient sets</h3>
+<p>Keep just these facts. Removing any one of them loses the goal.</p><div id="supports"></div></section>
+<section><h3>Minimal blocking sets</h3>
+<p>Remove these facts. Restoring any one of them recovers the goal.</p><div id="cuts"></div></section>
+</div>
+<p>A removal blocks the goal exactly when it touches every sufficient set. <a id="routesLink">See the proof</a></p>
 </div>
 <footer>
 <div><p><b>Reading note &nbsp;</b><span id="note"></span></p><div id="texts"></div></div>
@@ -129,20 +176,36 @@ function link(label, target) {
 }
 for (const r of readings) $("passage").add(new Option(r.title, r.id));
 $("print").onclick = () => window.print();
-function mark(tr, yes) {
+function mark(tr, yes, early=false) {
   const td = tr.insertCell();
   const dot = el("span");
   dot.className = yes ? "dot forced" : "dot";
   dot.setAttribute("role", "img");
-  dot.setAttribute("aria-label", yes ? "Forced" : "Not forced");
+  dot.setAttribute("aria-label", early ? (yes ? "Reached" : "Not yet reached") : (yes ? "Forced" : "Not forced"));
   td.append(dot);
 }
+const theorems = {{THEOREMS}};
+const modes = ["omitRule","omitSeed","singleton","profiles","pairs","stages"];
+function getIndex(r, facts) {
+  return r.profiles.findIndex(p => p.facts.length === facts.length && facts.every(a => p.facts.includes(a)));
+}
+function initial(r, mode) {
+  if (mode === "profiles") return getIndex(r,r.seeds);
+  if (mode === "omitRule") return r.focus;
+  return 0;
+}
 function show(r, mode, i) {
-  const result = r[mode][i];
-  $("verdict").textContent = (result[r.goal] ? "Still forced — " : "No longer forced — ") + r.labels[r.goal];
-  const start = mode === "singleton" ? [i] : r.seeds.filter((x,j) => mode !== "omitSeed" || j !== i);
-  $("starts").textContent = "Starting facts in this trial — " + (start.map(x => r.labels[x]).join(", ") || "none");
+  const trial = r[mode][i];
+  const result = trial.model ?? trial;
+  const early = mode === "stages";
+  const outcome = early ? (result[r.goal] ? "Reached" : "Not yet reached") :
+                          (result[r.goal] ? "Still forced" : "No longer forced");
+  $("verdict").textContent = outcome + " — " + r.labels[r.goal];
+  const start = mode === "singleton" ? [i] : mode === "profiles" ? trial.facts :
+    r.seeds.filter((x,j) => mode !== "omitSeed" || j !== i);
+  $("starts").textContent = "Starting facts — " + (start.map(x => r.labels[x]).join(", ") || "none");
   $("model").replaceChildren();
+  $("trialName").textContent = early ? "Round " + i : "This trial";
   r.labels.forEach((name, k) => {
     const tr = $("model").insertRow();
     const th = el("th", name);
@@ -150,35 +213,140 @@ function show(r, mode, i) {
     if (k === r.goal) th.className = "goal";
     tr.append(th);
     mark(tr, r.baseline[k]);
-    mark(tr, result[k]);
+    mark(tr, result[k],early);
   });
+  $("explain").textContent = early ?
+    "Round 0 contains the starting facts. Each new round applies all rules to the previous round. An open circle here can fill later." :
+    "Filled circles show what follows in every model. An open circle means the atom can be false. It may also be true.";
+  $("keyYes").textContent = early ? "Reached" : "Forced";
+  $("keyNo").textContent = early ? "Not yet reached" : "Not forced";
+  $("modelTitle").textContent = early ? "Derivation by round" : "Least model";
+  const key = early ? "within_iff" : result[r.goal] ? "verdict" : "separating_model";
+  $("guarantee").replaceChildren(link(early ? "Bounded proof theorem" :
+    result[r.goal] ? "Consequence theorem" : "Countermodel theorem", theorems[key]));
+  $("pairNote").hidden = mode !== "pairs";
+  $("pairNote").textContent = mode === "pairs" ? "Omitted rules — " +
+    trial.indices.map(k => k+1).join(" and ") : "";
+  if (mode === "pairs") Array.from($("ruleList").children).forEach((li,k) =>
+    li.classList.toggle("deleted",trial.indices.includes(k)));
+  if (mode === "profiles") {
+    $("factSummary").textContent = start.length + " of " + r.seeds.length + " facts supplied";
+  }
+  for (const b of document.querySelectorAll("[data-profile]")) {
+    b.setAttribute("aria-pressed",String(mode === "profiles" && Number(b.dataset.profile) === i));
+  }
+  for (const b of document.querySelectorAll("[data-round]")) {
+    b.setAttribute("aria-pressed",String(mode === "stages" && Number(b.dataset.round) === i));
+  }
 }
 function select(r, mode, i) {
-  history.pushState(null, "", "#" + [r.id,mode,i].join("/"));
+  const hash = "#" + [r.id,mode,i].join("/");
+  if (location.hash !== hash) history.pushState(null, "", hash);
 }
+function jump(r,mode,i,focus) {
+  select(r,mode,i);
+  present(r,mode,i);
+  if (focus) {
+    $("verdict").focus({preventScroll:true});
+    $("mainFilters").scrollIntoView({block:"start"});
+  }
+}
+function routes(r,kind) {
+  const container = $(kind);
+  container.replaceChildren();
+  const keep = kind === "supports";
+  for (const xs of r[kind]) {
+    const facts = keep ? xs : r.seeds.filter(x=>!xs.includes(x));
+    const i = getIndex(r,facts);
+    const b = el("button");
+    b.type = "button";
+    b.dataset.profile = i;
+    const glyphs = el("span");
+    glyphs.className = "marks";
+    glyphs.setAttribute("aria-hidden","true");
+    r.seeds.forEach(x => glyphs.append(el("span",xs.includes(x) ? "●" : "·")));
+    b.append(glyphs, el("span",(keep ? "Keep " : "Remove ") +
+      (xs.map(x=>r.labels[x]).join(" ∧ ") || "none")));
+    b.onclick = () => jump(r,"profiles",i,true);
+    container.append(b);
+  }
+  if (!r[kind].length) container.append(el("p","No such set."));
+}
+let current;
 function present(r, mode, i) {
+  current = r;
   $("passage").value = r.id;
   $("mode").value = mode;
-  const rules = r.rules.map(c => c.body.map(n => r.labels[n]).join(" + ") + " → " + r.labels[c.head]);
+  const pairMode = mode === "pairs";
+  $("mode").querySelector('[value="pairs"]').disabled = !r.pairs.length;
+  const rules = r.rules.map(c => c.body.map(n => r.labels[n]).join(" ∧ ") + " → " + r.labels[c.head]);
   const group = $("options");
   group.replaceChildren();
-  const choices = mode === "omitRule" ? rules : mode === "omitSeed" ? r.seeds.map(x => r.labels[x]) : r.labels;
-  $("heading").textContent = mode === "omitRule" ? "Rules" : mode === "omitSeed" ? "Starting facts" : "Start from";
+  group.setAttribute("role",mode === "profiles" ? "group" : "radiogroup");
+  $("heading").textContent = {omitRule:"Rules", omitSeed:"Starting facts", singleton:"Start from",
+    profiles:"Choose facts",pairs:"Omit a pair", stages:"Proof depth"}[mode];
   $("allRules").hidden = mode === "omitRule";
+  $("allRules").open = pairMode;
   $("ruleList").replaceChildren(...rules.map(s => el("li",s)));
-  choices.forEach((s,j) => {
-    const radio = el("input");
-    radio.type = "radio";
-    radio.name = "trial";
-    radio.checked = i === j;
-    radio.onchange = () => { select(r,mode,j); show(r,mode,j); };
-    const label = el("label");
-    label.append(el("span", (j+1)+"."),radio,el("span",s));
-    label.firstChild.className = "index";
-    group.append(label);
-  });
+  $("factTools").hidden = mode !== "profiles";
+  $("rounds").hidden = mode !== "stages";
+  $("rounds").replaceChildren();
+  $("pairChooser").hidden = !pairMode;
+  $("pairSelect").replaceChildren();
+  $("options").hidden = pairMode || mode === "stages";
+  if (mode === "stages") {
+    const max = r.stages.length - 1;
+    $("rounds").append(el("p","Select a round to inspect the facts reached by then."));
+    r.stages.forEach((model,j) => {
+      const b = el("button");
+      b.type = "button";
+      b.dataset.round = j;
+      const count = model.filter(Boolean).length;
+      const bar = el("span");
+      bar.className = "bar";
+      bar.style.width = (100 * count/max)+"%";
+      b.append(el("span","Round "+j),bar,el("span",String(count)));
+      b.setAttribute("aria-label","Round "+j+", "+count+" facts");
+      b.onclick=()=>{select(r,mode,j); show(r,mode,j);};
+      $("rounds").append(b);
+    });
+  } else if (pairMode) {
+    r.pairs.forEach((pair,j) => $("pairSelect").add(new Option(
+      "Rules " + pair.indices.map(k => k+1).join(" and "),j)));
+    $("pairSelect").value=i;
+    $("pairSelect").onchange=()=>{
+      const k = Number($("pairSelect").value);
+      select(r,mode,k);
+      show(r,mode,k);
+    };
+  } else {
+    const choices = mode === "omitRule" ? rules : mode === "singleton" ? r.labels : r.seeds.map(x=>r.labels[x]);
+    choices.forEach((s,j) => {
+      const input = el("input");
+      const custom = mode === "profiles";
+      input.type = custom ? "checkbox" : "radio";
+      input.name = "trial";
+      input.checked = custom ? r.profiles[i].facts.includes(r.seeds[j]) : i === j;
+      input.onchange = () => {
+        const k = custom ? getIndex(r,r.seeds.filter((x,l)=>group.querySelectorAll("input")[l].checked)) : j;
+        select(r,mode,k);
+        show(r,mode,k);
+      };
+      const label = el("label");
+      label.append(el("span",(j+1)+"."),input,el("span",s));
+      label.firstChild.className = "index";
+      group.append(label);
+    });
+    for (const name of ["allFacts","noneFacts"]) $(name).onclick=()=>{
+      const k=getIndex(r,name==="allFacts"?r.seeds:[]);
+      jump(r,"profiles",k,false);
+    };
+  }
+  routes(r,"supports");
+  routes(r,"cuts");
+  $("routesLink").href=theorems.blocks_iff_hits;
   $("note").textContent = r.note;
-  $("links").replaceChildren(link("Lean proof · line "+r.line, r.file+"#L"+r.line), el("div",r.proof));
+  $("links").replaceChildren(link("Related theorem · line "+r.line, r.file+"#L"+r.line), el("div",r.proof.replaceAll(".",".\u200b")));
   if (r.source) $("links").append(el("div"),link("Source edition ↗", r.source));
   $("texts").replaceChildren();
   for (const w of r.witnesses) {
@@ -188,26 +356,31 @@ function present(r, mode, i) {
     if (w.text) {
       const d = el("details");
       const text = el("blockquote",w.text);
-      text.lang = w.shard === "sample" ? (r.id === "dao" ? "lzh" : "sa-Latn") : "pi";
+      text.lang = w.lang;
       d.append(el("summary", "Read "+w.ref),text);
       $("texts").append(d);
     }
   }
-  show(r, mode, i);
+  show(r,mode,i);
 }
 function load() {
   const [id,experiment,idx] = location.hash.slice(1).split("/");
   const r = readings.find(t => t.id === id) || readings[0];
-  const mode = ["omitRule","omitSeed","singleton"].includes(experiment) ? experiment : "omitRule";
+  const mode = modes.includes(experiment) && r[experiment].length ? experiment : "omitRule";
   const n = Number(idx);
-  present(r,mode,Number.isInteger(n) && n>=0 && n<r[mode].length ? n : mode === "omitRule" ? r.focus : 0);
+  present(r,mode,Number.isInteger(n) && n>=0 && n<r[mode].length ? n : initial(r,mode));
 }
 function change() {
   const r = readings.find(t => t.id === $("passage").value);
-  const mode = $("mode").value;
-  const i = mode === "omitRule" ? r.focus : 0;
-  select(r,mode,i);
-  present(r,mode,i);
+  const mode = r[$("mode").value].length ? $("mode").value : "omitRule";
+  let next = initial(r,mode);
+  if (mode === "profiles" && current && current !== r &&
+      JSON.stringify(current.labels) === JSON.stringify(r.labels) &&
+      JSON.stringify(current.seeds) === JSON.stringify(r.seeds)) {
+    const facts = current.seeds.filter((x,i)=>$("options").querySelectorAll("input")[i].checked);
+    next = getIndex(r,facts);
+  }
+  jump(r,mode,next,false);
 }
 $("passage").onchange = change;
 $("mode").onchange = change;
