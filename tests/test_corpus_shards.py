@@ -16,7 +16,8 @@ from corpus_ingest import unpack_blob
 ROOT = Path(__file__).resolve().parent.parent
 PINNED = ROOT / ".cache" / "upstream" / "pinned"
 SHARDS = ROOT / "data" / "corpus" / "shards"
-needs_pinned = pytest.mark.skipif(not (PINNED / "oshb").exists(),
+LOCK = json.loads((ROOT / "data/upstream/sources.lock.json").read_text())
+needs_pinned = pytest.mark.skipif(not all((PINNED / key).is_file() for key in LOCK),
                                   reason="pinned upstreams not fetched (scripts/corpora.py fetch)")
 
 GEN = """<osis><div><chapter osisID="Gen.1">
@@ -240,3 +241,22 @@ def test_rebuild_matches_committed(tmp_path: Path) -> None:
     assert index["shards"][0]["morph_codes"] == len(
         (SHARDS / "oshb_morph_codes.tsv").read_text(encoding="utf-8").splitlines())
     assert mod.expand_braces("a/{x,y}.txt") == ["a/x.txt", "a/y.txt"]
+
+
+@needs_pinned
+def test_selected_roots_are_locked(tmp_path: Path) -> None:
+    import importlib.util
+    import shutil
+
+    spec = importlib.util.spec_from_file_location("corpora", ROOT / "scripts" / "corpora.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    base = tmp_path / "nidana"
+    shutil.copytree(PINNED / "nidana", base)
+    original = mod.nidana_units(base)
+    (base / "sn12.3_root-pli-ms.json").write_text('{"sn12.3:1.1":"extra"}')
+    assert mod.nidana_units(base) == original
+    next(base.rglob("sn12.67_root-pli-ms.json")).write_bytes(b"{}")
+    with pytest.raises(ValueError, match="mismatched nidana pin"):
+        mod.nidana_units(base)
+    assert mod.fetch("unknown-shard") == 1

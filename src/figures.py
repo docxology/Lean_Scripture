@@ -65,6 +65,7 @@ PROFILE_SHORT = {"no axioms": "no axioms", "propext only": "propext", "propext +
 TRADITIONS = [("Core", "Core engines"), ("Biblical", "Biblical"), ("Talmudic", "Talmudic"),
               ("Judaic", "Judaic"), ("Islamic", "Islamic"), ("Vedic", "Vedic"), ("NavyaNyaya", "Navya-Nyāya"),
               ("Buddhist", "Buddhist"), ("Jain", "Jain"), ("Chinese", "Chinese"), ("Christian", "Christian"),
+              ("Daoist", "Daoist"), ("Dharmic", "Gītā"), ("Yoga", "Yoga"),
               ("Stoic", "Stoic"), ("Sikh", "Sikh"), ("Oral", "Ifá (oral)")]
 TRADITION_LABEL = dict(TRADITIONS)
 NOTES_PREFIX = "Scripture.Biblical.Theology.Notes."
@@ -230,11 +231,18 @@ def _font_candidates(cjk: bool) -> list[Path]:
 
 def _font_path(text: str) -> Path | None:
     """The best installed font for ``text``, or ``None`` when nothing available can draw it."""
-    for cand in _font_candidates(_in(_CJK, text)):
-        if cand.is_file():
-            return cand
+    from matplotlib.ft2font import FT2Font
+
     fallback = Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans.ttf"
-    return fallback if fallback.is_file() else None
+    required = {ord(char) for char in text if not char.isspace()}
+    for cand in [*_font_candidates(_in(_CJK, text)), fallback]:
+        if cand.is_file():
+            try:
+                if required.issubset(FT2Font(str(cand)).get_charmap()):
+                    return cand
+            except (RuntimeError, OSError):
+                continue
+    return None
 
 
 def script_image(text: str, points: float, color: str = INK, scale: float = 6.0):
@@ -525,9 +533,9 @@ def fig_ga_architecture(lean_root: Path, decls: list[dict], out: Path) -> Path:
         c["modules"] += 1
         c["theorems"] += len(thms.get(mod, []))
     trads = tradition_order({t for t, _ in cells})
-    fig = plt.figure(figsize=(7.3, 8.5))
-    ax = fig.add_axes([0.0, 0.0, 1.0, 0.925])
     nrow, ncol = len(trads), 5
+    fig = plt.figure(figsize=(7.3, max(8.5, .55 * nrow + .8)))
+    ax = fig.add_axes([0.0, 0.0, 1.0, 0.925])
     left = 1.35
     ax.set_xlim(0, left + ncol)
     ax.set_ylim(-0.25, nrow + 0.78)
@@ -1310,6 +1318,83 @@ def fig_proof_sizes(decls: list[dict], summary: dict, out: Path) -> Path:
 # ---------------------------------------------------------------- logic profile
 
 LOGICS = [("CL", "CL"), ("K3", "K3"), ("LP", "LP"), ("FDE", "FDE"), ("FDEe", "FDEₑ")]
+
+
+READING_LABELS = {
+    "gita": "Bhagavad Gītā", "arising": "Udāna · arising", "cessation": "Udāna · cessation",
+    "reeds": "SN · reeds", "dao": "Daodejing", "yoga": "Yoga Sūtras", "jewels": "Three jewels",
+    "flour": "Avot · flour", "romans": "Romans",
+}
+
+
+def fig_singletons(domain: dict, out: Path) -> Path:
+    """Row i supplies only atom i. Columns record all forced atoms in that trial."""
+    from matplotlib.colors import ListedColormap
+    from matplotlib.patches import Patch
+
+    readings = domain["readings"]
+    rows = (len(readings) + 2) // 3
+    fig, axes = plt.subplots(rows, 3, figsize=(7.0, rows * 2.25 + 0.85), squeeze=False)
+    fig.subplots_adjust(top=.875, bottom=.035, left=.045, right=.98, wspace=.27, hspace=.36)
+    colors = ["#f2f4f5", "#b4bec6", SEQ[5], "#62b4f3"]
+    for ax, reading in zip(axes.flat, readings):
+        force = np.asarray(reading["singleton"], dtype=bool)
+        cells = np.where(force, 3, 0)
+        for rule in reading["rules"]:
+            if len(rule["body"]) == 1:
+                cells[rule["body"][0], rule["head"]] = 2
+        np.fill_diagonal(cells, 1)
+        ax.imshow(cells, cmap=ListedColormap(colors), vmin=0, vmax=3, interpolation="nearest")
+        ticks = np.arange(len(cells))
+        ax.set_xticks(ticks, ticks + 1, fontsize=6)
+        ax.set_yticks(ticks, ticks + 1, fontsize=6)
+        ax.tick_params(pad=2)
+        for i in ticks[:-1]:
+            ax.axhline(i + .5, color="white", lw=.65)
+            ax.axvline(i + .5, color="white", lw=.65)
+        _bare(ax)
+        ax.set_title(READING_LABELS[reading["id"]], loc="left", pad=5, fontsize=8, fontweight="bold")
+    for ax in list(axes.flat)[len(readings):]:
+        ax.axis("off")
+    _headline(fig, "What can one fact establish?",
+              "Supply one atom (row) and read its consequences across the columns. Indices follow each reading’s atom order.",
+              y=.975)
+    fig.legend(handles=[Patch(facecolor=c, label=s) for c, s in zip(colors,
+               ["Not forced", "Starting fact", "Direct rule", "Indirect consequence"])],
+               ncol=4, loc="upper left", bbox_to_anchor=(0, .942), frameon=False, fontsize=7.5, borderaxespad=0)
+    return _save(fig, out)
+
+
+def fig_readings(domain: dict, out: Path) -> Path:
+    """Show which omissions change the goal, and how much of the model remains."""
+    rows = domain["readings"]
+    fig, ax = plt.subplots(figsize=(7.0, 0.39 * len(rows) + 1.15))
+    fig.subplots_adjust(left=.025, right=.99, bottom=.02, top=.94)
+    nr = max(len(r["rules"]) for r in rows)
+    ns = max(len(r["seeds"]) for r in rows)
+    split = nr + 0.85
+    for y, r in enumerate(rows):
+        for trials, start in [(r["omitRule"], 0), (r["omitSeed"], split)]:
+            for i, model in enumerate(trials):
+                keep = model[r["goal"]]
+                ax.add_patch(Rectangle((start + i + .04, y + .06), .92, .88,
+                                       color=SEQ[5] if keep else NEUTRAL, lw=0))
+                ax.text(start + i + .5, y + .5, str(sum(model)), fontsize=7.5, ha="center",
+                        va="center", color="white" if keep else INK)
+        ax.text(-.35, y + .5, READING_LABELS[r["id"]], ha="right", va="center", fontsize=8, color=INK)
+        ax.text(split + ns + .45, y + .5, str(sum(r["baseline"])), fontsize=8, ha="center",
+                va="center", fontweight="bold", color=INK)
+    for n, start, label in [(nr, 0, "Rule removed"), (ns, split, "Fact removed")]:
+        ax.text(start, -.85, label, fontsize=8, fontweight="bold", color=INK)
+        for i in range(n):
+            ax.text(start + i + .5, -.21, str(i + 1), ha="center", fontsize=7, color=INK2)
+    ax.text(split + ns + .45, -.21, "Full", fontsize=7, ha="center", color=INK2)
+    ax.set(xlim=(-3.85, split + ns + 1), ylim=(len(rows), -1.3))
+    ax.axis("off")
+    _headline(fig, "What survives a missing premise?",
+              "Numbers count forced atoms. Blue retains the goal, grey loses it. Blank positions do not apply.",
+              y=1.02)
+    return _save(fig, out)
 
 
 def fig_logic_profile(domain: dict, out: Path) -> Path:
@@ -2107,6 +2192,10 @@ FIGURES = [
      "Stacked horizontal bars per layer showing the share of theorems by the strongest axiom they use, on an ordinal blue ramp from no axioms to Classical.choice, with the registered premise and the tracked sorry as accents."),
     ("fig:proof-sizes", "proof_sizes.png", "Proof-term sizes per layer",
      "Strip plot on a logarithmic scale of each theorem's proof-term size, with median and interquartile box per layer and the four largest proofs named."),
+    ("fig:singletons", "singletons.png", "What can one fact establish?",
+     "Each row supplies one atom and each column is a candidate conclusion. Triangles show directed chains, squares show mutual support, and diagonal-only panels indicate that joint premises are needed."),
+    ("fig:readings", "readings.png", "What survives a missing premise?",
+     "Rows show conditional readings and columns remove one rule or starting fact. Cell counts give the size of the least model. Shading shows whether the goal still follows."),
     ("fig:logic-profile", "logic_profile.png", "Validity of ten inference forms in five logics",
      "Grid of ten inference forms by five logics (classical, K3, LP, FDE, FDE with Priest's fifth value); each cell says whether the form is valid, with column totals."),
     ("fig:af-census", "af_census.png", "Stable and CF2 extensions of all attack relations on three arguments",
@@ -2234,6 +2323,8 @@ def build_all(root: Path, out_dir: Path) -> list[Path]:
         fig_layer_profile(summary, evidence, out_dir / "layer_profile.png"),
         fig_axiom_profile(summary, out_dir / "axiom_profile.png"),
         fig_proof_sizes(decls, summary, out_dir / "proof_sizes.png"),
+        fig_singletons(domain, out_dir / "singletons.png"),
+        fig_readings(domain, out_dir / "readings.png"),
         fig_logic_profile(domain, out_dir / "logic_profile.png"),
         fig_af_census(summary, out_dir / "af_census.png"),
         fig_stems(domain, out_dir / "stems.png"),

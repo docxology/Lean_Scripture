@@ -18,7 +18,7 @@ open Scripture.Core.Corpus Scripture.Core.Corpus.Blob
 def snapshot : String := "lean-scripture-sample-v1"
 
 /-- SHA-256 of `data/corpus/sample.bin`. -/
-def blobSha256 : String := "5485ed6d285c388ef66dac9565a17d1540a2d3071ca7b09158b6316e7100d951"
+def blobSha256 : String := "f118183a38d080ece91a63a8fafb96ff59e840ce024c0bffd023136bc1f2e51b"
 
 /-- Metadata rows, sorted by uid. -/
 def entries : List Entry := [
@@ -36,12 +36,13 @@ def entries : List Entry := [
   { tradition := .jain .svetambara, path := [1, 1, 1], uid := 0x8ea2285599c64b07, digest := "8ea2285599c64b07f5352c589ba2fb9f04dc099965be08fea1e339ed34cbd5c1", bytes := 51 },
   { tradition := .chinese .yijing, path := [1], uid := 0xa3babb47e52bc14c, digest := "a3babb47e52bc14cce84d27a0e4bbb32b2658bcf1471f2516702923b1677119d", bytes := 21 },
   { tradition := .hadith .bukhari, path := [1, 1], uid := 0xa738247e53c99883, digest := "a738247e53c998832d04a26fa96f6de583459f6566bc718d69a12e54aff2cd7b", bytes := 38 },
+  { tradition := .chinese .daodejing, path := [42, 1], uid := 0xaf9bb75d7e2afb2a, digest := "af9bb75d7e2afb2a8bab006a6fca22ab5e40f2bc03aebe0f14b0da41e29ad06c", bytes := 39 },
   { tradition := .biblical .protestant66, path := [1, 1, 3], uid := 0xcb548ddda54d247e, digest := "cb548ddda54d247e18490056cf4de91c26531b9cce58851ca16841ec4c28f3bb", bytes := 54 },
   { tradition := .biblical .tanakh, path := [1, 1, 1], uid := 0xe6eff815ea17a7b0, digest := "e6eff815ea17a7b0acdefbda37a41b0481ea804b23ea982eab5ed427a5cfe3a2", bytes := 62 },
   { tradition := .biblical .protestant66, path := [19, 23, 1], uid := 0xf1705f7a9f458f3a, digest := "f1705f7a9f458f3af425d0e9349a63c083a427fe4a8187d5c5edf526ef7f1359", bytes := 42 }]
 
 /-- Cardinality is fixed by the kernel. -/
-theorem entries_length : entries.length = 17 := by rfl
+theorem entries_length : entries.length = 18 := by rfl
 
 /-- Content ids are strictly increasing… -/
 theorem uids_strictly_sorted : strictlySorted (entries.map (·.uid)) = true := by rfl

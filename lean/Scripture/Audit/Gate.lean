@@ -32,6 +32,15 @@ def isScriptureModule (m : Name) : Bool :=
 def dagViolations (env : Environment) : Array String := Id.run do
   let mut out := #[]
   let names := env.header.moduleNames
+  let mut seen : NameSet := {}
+  for (m, l) in layers do
+    if seen.contains m then
+      out := out.push s!"duplicate layer entry {m}"
+    seen := seen.insert m
+    if l > 4 then
+      out := out.push s!"invalid layer {l} for {m}"
+    unless names.contains m do
+      out := out.push s!"registered module absent from audit imports: {m}"
   for i in [0:names.size] do
     let m := names[i]!
     if isScriptureModule m then

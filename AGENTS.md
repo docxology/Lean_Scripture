@@ -33,10 +33,12 @@ Five-layer Lean 4 formalization of scriptural and philosophical-logical traditio
    | `docs/AXIOM_LEDGER.md` | `scripts/axiom_ledger.py` |
    | `docs/FORMALIZATION_MAP.md` | `scripts/formalization_map.py` |
    | `data/stats/*` (declaration statistics, domain exports, summary) | `scripts/stats.py` |
+   | `docs/readings.html` | `scripts/readings.py` after stats, from Lean rows, `data/readings.yaml` and the HTML template |
    | `output/figures/*` (not committed) | `scripts/figures.py` |
    | `data/evidence.json` | `scripts/evidence.py --with-tests` |
    | `docs/manuscript/manuscript_vars.yaml`, `data/formalism_claim_ledger.yaml` | `scripts/manuscript_vars.py` |
    | Fact blocks in `README.md`, `docs/FINDINGS.md`, `docs/HANDOFF.md` | `scripts/doc_facts.py` (edit the template in the block's comment) |
+   | `docs/manuscript/hydrated/*.md` | `scripts/manuscript_vars.py --inject` then `scripts/refresh_hydrated_manuscript.py` |
    | `data/stats/releases.json` | `scripts/release_stats.py` |
    | `MANIFEST_SHA256.txt` | `scripts/build_manifest.py` (run last) |
 
@@ -117,4 +119,4 @@ Build only named targets (`lake build Scripture.Audit.Check`) while a module is 
 2. Register it in `Layers.lean` and import it in `Scripture/Audit/Check.lean` and in `Scripture.lean`.
 3. Add its key claims to `CLAIMS` in `src/formalization_map.py`, then run `scripts/formalization_map.py`.
 4. If it is in L4, run `scripts/axiom_ledger.py`.
-5. Run `scripts/evidence.py --with-tests`.
+5. Follow the [regeneration sequence](docs/HANDOFF.md#6-full-regeneration-and-verification-in-this-order). Refresh the static evidence, manuscript variables and fact blocks before measuring tests, then regenerate the documents with the measured counts.

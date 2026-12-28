@@ -11,6 +11,9 @@ def test_no_missing_declarations(root: Path) -> None:
     found, missing = fm.anchors(root / "lean")
     assert missing == []
     assert len(found) == len(fm.CLAIMS)
+    for anchor in found:
+        line = (root / anchor.path).read_text(encoding="utf-8").splitlines()[anchor.line - 1]
+        assert line.strip() and (anchor.name.split(".")[-1] in line or line.lstrip().startswith("@[")), anchor
     assert {a.layer for a in found} == {"L0", "L1", "L2", "L3", "L4"}
 
 

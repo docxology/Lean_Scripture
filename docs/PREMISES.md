@@ -23,6 +23,8 @@ fails if this table and the Lean registry disagree on any **axiom** or
 
 | ID | Lean name | Kind | Statement | Used by | Satisfiability / containment |
 |---|---|---|---|---|---|
+| P-READING-HORN | `Scripture.Core.Logic.Consequence.Forces` | hypothesis | A valuation satisfies the selected implications and starting facts in a [reading](READINGS.md). | `verdict`, `separating_model` | The least closure satisfies the premises. The all-true valuation also satisfies them. |
+| P-READING-AVOT | `Scripture.Talmudic.Flour.stable_equivalence` | hypothesis | The two absence claims are equivalent and the positive propositions are stable under double negation. | `stable_equivalence` | Both propositions can be true. The proof `upgrade_iff_dne` exposes the cost of dropping stability in general. |
 | P-ONT-SCOTT | `Scripture.Core.Logic.Modal.ScottAxioms` | hypothesis | Scott's A1–A5 (positivity, Godlikeness, essence, necessary existence) | `scott_T1`…`scott_modal_collapse`, `Ontological.*` | `scott_consistent` (a one-world model) |
 | P-ONT-ANDERSON | `Scripture.Core.Logic.Modal.AndersonAxioms` | hypothesis | Anderson's emended axioms (1990) | `anderson_T1`…`anderson_T3`, `Ontological.god_necessarily_exists_anderson` | `anderson_avoids_collapse` (a two-world model) |
 | P-FRAME-KB | `Scripture.Core.Logic.Modal.Symmetric` | hypothesis | Accessibility is symmetric | `scott_T3`, `scott_modal_collapse` | Any symmetric frame |

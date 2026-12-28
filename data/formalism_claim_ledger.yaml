@@ -434,6 +434,10 @@ claims:
   kind: citation
   value: prop:lakh
   source: 'docs/manuscript/06_doctrinal_kernels.md: proposition (Pauṛī 1: repetition and invariants); Lean: lakh_var, repetition_never_reaches'
+- claim_id: thm:horn-consequence
+  kind: citation
+  value: thm:horn-consequence
+  source: 'docs/manuscript/06_doctrinal_kernels.md: theorem (Finite proofs and countermodels)'
 - claim_id: ax:creation
   kind: citation
   value: ax:creation

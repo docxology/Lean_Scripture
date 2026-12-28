@@ -6,17 +6,17 @@ and fails on any difference.
 
 | Layer | Tradition | Claim | Declaration | Anchor |
 |---|---|---|---|---|
-| L0 | All | Content uids are strictly ordered, hence collision-free | `uids_nodup` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:50`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L50) |
-| L0 | All | Every generated row is a well-formed locus of its tradition | `all_wellFormed` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:54`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L54) |
+| L0 | All | Content uids are strictly ordered, hence collision-free | `uids_nodup` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:51`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L51) |
+| L0 | All | Every generated row is a well-formed locus of its tradition | `all_wellFormed` | [`lean/Scripture/Core/Corpus/Generated/Sample.lean:55`](../lean/Scripture/Core/Corpus/Generated/Sample.lean#L55) |
 | L0 | All | An accepted shard is collision-free and every payload re-hashes to its uid | `verify_sound` | [`lean/Scripture/Core/Corpus/Blob.lean:165`](../lean/Scripture/Core/Corpus/Blob.lean#L165) |
 | L0 | All | Partial isomorphisms compose | `trans` | [`lean/Scripture/Core/Corpus/PartialIso.lean:41`](../lean/Scripture/Core/Corpus/PartialIso.lean#L41) |
 | L0 | Biblical | MT↔LXX psalm numbering is a certified partial bijection (144 of 150 psalms align one-to-one) | `psalms_bijective_count` | [`lean/Scripture/Biblical/Versification.lean:77`](../lean/Scripture/Biblical/Versification.lean#L77) |
 | L0 | Biblical | English Malachi 4:5 = Hebrew Malachi 3:23 | `elijah_verse` | [`lean/Scripture/Biblical/Versification.lean:119`](../lean/Scripture/Biblical/Versification.lean#L119) |
 | L0 | All | JDN day arithmetic: adding n days adds n; March 32 is 1 April | `gregorian_overflow` | [`lean/Scripture/Core/Calendar/JDN.lean:75`](../lean/Scripture/Core/Calendar/JDN.lean#L75) |
 | L0 | All | The 1582 reform: Julian 4 October + 1 = Gregorian 15 October | `reform_1582` | [`lean/Scripture/Core/Calendar/JDN.lean:86`](../lean/Scripture/Core/Calendar/JDN.lean#L86) |
-| L1 | Biblical | OSHB morphology codes round-trip (parse ∘ print = some) | `parse_print` | [`lean/Scripture/Biblical/Morphology.lean:454`](../lean/Scripture/Biblical/Morphology.lean#L454) |
+| L1 | Biblical | OSHB morphology codes round-trip (parse ∘ print = some) | `parse_print` | [`lean/Scripture/Biblical/Morphology.lean:455`](../lean/Scripture/Biblical/Morphology.lean#L455) |
 | L1 | Biblical | Distinct morphological analyses never share a code | `print_injective` | [`lean/Scripture/Biblical/Morphology.lean:459`](../lean/Scripture/Biblical/Morphology.lean#L459) |
-| L1 | Biblical | Every Hebrew and Aramaic stem letter decodes back to its stem | `ofCode_code` | [`lean/Scripture/Biblical/Morphology.lean:119`](../lean/Scripture/Biblical/Morphology.lean#L119) |
+| L1 | Biblical | Every Hebrew and Aramaic stem letter decodes back to its stem | `ofCode_code` | [`lean/Scripture/Biblical/Morphology.lean:120`](../lean/Scripture/Biblical/Morphology.lean#L120) |
 | L1 | Vedic | Pāṇinian vowel sandhi covers every vowel junction | `rewrite_total` | [`lean/Scripture/Vedic/Panini.lean:127`](../lean/Scripture/Vedic/Panini.lean#L127) |
 | L1 | Vedic | Every sandhi step strictly decreases a well-founded measure | `step_decreases` | [`lean/Scripture/Vedic/Panini.lean:172`](../lean/Scripture/Vedic/Panini.lean#L172) |
 | L1 | Vedic | Every derivation ends in a hiatus-free normal form | `derive_normal` | [`lean/Scripture/Vedic/Panini.lean:217`](../lean/Scripture/Vedic/Panini.lean#L217) |
@@ -48,7 +48,7 @@ and fails on any difference.
 | L1 | Islamic | Every Hijri month is 30 or 29 days; a valid day index stays below 30 | `monthLen_range` | [`lean/Scripture/Islamic/Hijri.lean:227`](../lean/Scripture/Islamic/Hijri.lean#L227) |
 | L1 | Islamic | The Thursday-epoch tabular variant: 1 Muḥarram 1 AH = Thursday 15 July 622 (Julian), JDN 1948439 | `thursday_epoch_julian` | [`lean/Scripture/Islamic/Hijri.lean:376`](../lean/Scripture/Islamic/Hijri.lean#L376) |
 | L1 | Islamic | Rotating the leap-pattern offset keeps eleven leap years per 30-year cycle | `rotated_leap_count` | [`lean/Scripture/Islamic/Hijri.lean:387`](../lean/Scripture/Islamic/Hijri.lean#L387) |
-| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:64`](../lean/Scripture/Vedic/Pingala.lean#L64) |
+| L1 | Vedic | Piṅgala's naṣṭa and uddiṣṭa are inverse: the prastāra is binary counting | `uddista_nasta` | [`lean/Scripture/Vedic/Pingala.lean:65`](../lean/Scripture/Vedic/Pingala.lean#L65) |
 | L1 | Vedic | Each row of the meru-prastāra sums to 2^n | `meru_row_sum` | [`lean/Scripture/Vedic/Pingala.lean:203`](../lean/Scripture/Vedic/Pingala.lean#L203) |
 | L1 | Vedic | The meru entry just beyond the diagonal is zero | `meru_beyond_diagonal` | [`lean/Scripture/Vedic/Pingala.lean:199`](../lean/Scripture/Vedic/Pingala.lean#L199) |
 | L1 | Vedic | Hemacandra: metres of m morae number fib (m + 1) | `matra_count` | [`lean/Scripture/Vedic/Pingala.lean:292`](../lean/Scripture/Vedic/Pingala.lean#L292) |
@@ -61,7 +61,7 @@ and fails on any difference.
 | L1 | Judaic | Sefer Yetzirah: 3 mothers, 7 doubles, 12 simples partition the 22 letters | `partition_counts` | [`lean/Scripture/Judaic/SeferYetzirah.lean:66`](../lean/Scripture/Judaic/SeferYetzirah.lean#L66) |
 | L1 | Judaic | Unordered pairs of any list number n(n−1)/2 | `pairs_length_mul` | [`lean/Scripture/Judaic/SeferYetzirah.lean:99`](../lean/Scripture/Judaic/SeferYetzirah.lean#L99) |
 | L1 | Judaic | The 231 gates, each joining two distinct letters | `gates_231` | [`lean/Scripture/Judaic/SeferYetzirah.lean:120`](../lean/Scripture/Judaic/SeferYetzirah.lean#L120) |
-| L1 | Judaic | The seven contraries form a fixed-point-free involution | `contrary_ne` | [`lean/Scripture/Judaic/SeferYetzirah.lean:168`](../lean/Scripture/Judaic/SeferYetzirah.lean#L168) |
+| L1 | Judaic | The seven contraries form a fixed-point-free involution | `contrary_ne` | [`lean/Scripture/Judaic/SeferYetzirah.lean:169`](../lean/Scripture/Judaic/SeferYetzirah.lean#L169) |
 | L1 | Judaic | The three mothers correspond one-to-one to air, water and fire | `mother_element_bijective` | [`lean/Scripture/Judaic/SeferYetzirah.lean:198`](../lean/Scripture/Judaic/SeferYetzirah.lean#L198) |
 | L1 | Vedic | The obligatory form is always among the derived forms (any rule list) | `obligatory_mem_derive` | [`lean/Scripture/Vedic/Tripadi2.lean:297`](../lean/Scripture/Vedic/Tripadi2.lean#L297) |
 | L1 | Vedic | Outside names, 8.4.3-aware ṇatva coincides with 8.4.1–2 | `natvaC_nonsamjna` | [`lean/Scripture/Vedic/Tripadi2.lean:308`](../lean/Scripture/Vedic/Tripadi2.lean#L308) |
@@ -91,7 +91,7 @@ and fails on any difference.
 | L2 | All | An exact Menger certificate bounds every disjoint chain family | `maximal` | [`lean/Scripture/Core/Provenance/Menger.lean:305`](../lean/Scripture/Core/Provenance/Menger.lean#L305) |
 | L2 | Islamic | 33 exact corroboration certificates on a real isnād dataset, checked by the kernel | `corroboration_numbers` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:592`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L592) |
 | L2 | Islamic | The largest certified bundle (11 chains) has exactly 6 independent routes | `narrator_20001_exact` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:596`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L596) |
-| L2 | Islamic | Two chains of bukhari:427 meet at one companion: corroboration exactly 1 | `hadith_bukhari_427` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:53`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L53) |
+| L2 | Islamic | Two chains of bukhari:427 meet at one companion: corroboration exactly 1 | `hadith_bukhari_427` | [`lean/Scripture/Islamic/Generated/IsnadCerts.lean:55`](../lean/Scripture/Islamic/Generated/IsnadCerts.lean#L55) |
 | L2 | Islamic | The ḥadīth of intentions is gharīb at its narrowest point | `intentions_corroboration_le_one` | [`lean/Scripture/Islamic/Isnad.lean:142`](../lean/Scripture/Islamic/Isnad.lean#L142) |
 | L2 | Islamic | A temporally impossible link refutes the chain (inqiṭāʿ) | `forged_link_refuted` | [`lean/Scripture/Islamic/Isnad.lean:85`](../lean/Scripture/Islamic/Isnad.lean#L85) |
 | L2 | Islamic | 400 exact corroboration certificates on Sahih Muslim hadith bundles, checked by the kernel | `corroboration_numbers` | [`lean/Scripture/Islamic/Generated/IsnadMIS.lean:6841`](../lean/Scripture/Islamic/Generated/IsnadMIS.lean#L6841) |
@@ -106,7 +106,7 @@ and fails on any difference.
 | L3 | Islamic | Farāʾiḍ: the estate is distributed exactly in every configuration (ʿawl, radd, residue) | `sum_eq_den` | [`lean/Scripture/Islamic/Faraid.lean:190`](../lean/Scripture/Islamic/Faraid.lean#L190) |
 | L3 | Islamic | ʿAwl never increases a Qurʾānic share | `awl_never_increases` | [`lean/Scripture/Islamic/Faraid.lean:230`](../lean/Scripture/Islamic/Faraid.lean#L230) |
 | L3 | Islamic | Q 4:11: a son receives exactly twice a daughter | `son_double_daughter` | [`lean/Scripture/Islamic/Faraid.lean:302`](../lean/Scripture/Islamic/Faraid.lean#L302) |
-| L3 | Islamic | Al-minbariyya: ʿawl from 24 to 27, the wife's eighth becomes a ninth | `minbariyya_awl` | [`lean/Scripture/Islamic/Faraid.lean:349`](../lean/Scripture/Islamic/Faraid.lean#L349) |
+| L3 | Islamic | Al-minbariyya: ʿawl from 24 to 27, the wife's eighth becomes a ninth | `minbariyya_awl` | [`lean/Scripture/Islamic/Faraid.lean:350`](../lean/Scripture/Islamic/Faraid.lean#L350) |
 | L3 | Islamic | Majority radd raises eligible heirs proportionally and leaves the spouse unchanged | `radd_never_decreases` | [`lean/Scripture/Islamic/Faraid.lean:255`](../lean/Scripture/Islamic/Faraid.lean#L255) |
 | L3 | Islamic | Al-sabr wa al-taqsīm isolates intoxication as the ʿilla | `illa_is_intoxication` | [`lean/Scripture/Islamic/Fiqh.lean:148`](../lean/Scripture/Islamic/Fiqh.lean#L148) |
 | L3 | Biblical | Nadab and Abihu's strange fire is unrepresentable | `strange_fire_untypable` | [`lean/Scripture/Biblical/Levitical.lean:114`](../lean/Scripture/Biblical/Levitical.lean#L114) |
@@ -137,14 +137,14 @@ and fails on any difference.
 | L3 | Vedic | The general prohibition does not strengthen to the desire condition | `no_strengthening` | [`lean/Scripture/Vedic/BMDL.lean:568`](../lean/Scripture/Vedic/BMDL.lean#L568) |
 | L3 | Vedic | Cut-free GbMDL is sound and complete for finite m-models | `gderiv_iff_svalid` | [`lean/Scripture/Vedic/GbMDL.lean:1272`](../lean/Scripture/Vedic/GbMDL.lean#L1272) |
 | L3 | Vedic | Cut is admissible in GbMDL | `cut_admissible` | [`lean/Scripture/Vedic/GbMDL.lean:1276`](../lean/Scripture/Vedic/GbMDL.lean#L1276) |
-| L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:855`](../lean/Scripture/Vedic/GbMDL.lean#L855) |
+| L3 | Vedic | Cut-free GbMDL derivability is decided by a verified saturation procedure | `dec_iff` | [`lean/Scripture/Vedic/GbMDL.lean:856`](../lean/Scripture/Vedic/GbMDL.lean#L856) |
 | L3 | Vedic | Every bMDL theorem has a cut-free sequent derivation | `hilbert_embedding` | [`lean/Scripture/Vedic/GbMDL.lean:1280`](../lean/Scripture/Vedic/GbMDL.lean#L1280) |
 | L3 | Vedic | bMDL has the finite model property with a 4^n bound | `fmp` | [`lean/Scripture/Vedic/GbMDL.lean:1291`](../lean/Scripture/Vedic/GbMDL.lean#L1291) |
 | L3 | Vedic | LPr⁺ is sound: every theorem is valid in every LPr⁺-model | `soundness` | [`lean/Scripture/Vedic/LPr.lean:396`](../lean/Scripture/Vedic/LPr.lean#L396) |
 | L3 | Vedic | Lemma 1(1): U(φ→¬ψ) refutes the conjunction O(φ/θ) ∧ O(ψ/θ) | `lemma1_1` | [`lean/Scripture/Vedic/LPr.lean:445`](../lean/Scripture/Vedic/LPr.lean#L445) |
 | L3 | Vedic | Lemma 1(3): U(φ→ψ) refutes O(φ/θ) ∧ F(ψ/θ) | `lemma1_3` | [`lean/Scripture/Vedic/LPr.lean:467`](../lean/Scripture/Vedic/LPr.lean#L467) |
 | L3 | Vedic | LKu⁺ is sound: every theorem is valid in every LKu⁺-model | `soundness` | [`lean/Scripture/Vedic/LKu.lean:403`](../lean/Scripture/Vedic/LKu.lean#L403) |
-| L3 | Vedic | AK8: an enjoined elective content is possible (E(φ/ψ) → ◇φ) | `ak8_valid` | [`lean/Scripture/Vedic/LKu.lean:394`](../lean/Scripture/Vedic/LKu.lean#L394) |
+| L3 | Vedic | AK8: an enjoined elective content is possible (E(φ/ψ) → ◇φ) | `ak8_valid` | [`lean/Scripture/Vedic/LKu.lean:395`](../lean/Scripture/Vedic/LKu.lean#L395) |
 | L3 | Vedic | bMDL is consistent: ⊥ is not a theorem (syntactic inner consistency) | `not_deriv_bot` | [`lean/Scripture/Vedic/GbMDLCut.lean:111`](../lean/Scripture/Vedic/GbMDLCut.lean#L111) |
 | L3 | Vedic | Every cut-free derivable sequent has a cut-free derivation of depth ≤ 4^|univ|+1 (EXPTIME bound) | `exptime_bound` | [`lean/Scripture/Vedic/GbMDLCut.lean:246`](../lean/Scripture/Vedic/GbMDLCut.lean#L246) |
 | L3 | Vedic | A non-valid formula fails in an m-model with ≤ 4^|sub φ| worlds (explicit FMP) | `fmp_bounded` | [`lean/Scripture/Vedic/GbMDLCut.lean:267`](../lean/Scripture/Vedic/GbMDLCut.lean#L267) |
@@ -153,7 +153,7 @@ and fails on any difference.
 | L3 | Vedic | The Lindenbaum extension decides every formula: φ or ¬φ lies in it | `lindUnion_complete` | [`lean/Scripture/Vedic/Lindenbaum.lean:519`](../lean/Scripture/Vedic/Lindenbaum.lean#L519) |
 | L3 | Vedic | Every Lindenbaum step preserves consistency of the hypothesis set | `lindSeq_consistent` | [`lean/Scripture/Vedic/Lindenbaum.lean:472`](../lean/Scripture/Vedic/Lindenbaum.lean#L472) |
 | L3 | Vedic | The deduction theorem holds for hypotheses-derivability: Γ,φ ⊢ ψ implies Γ ⊢ φ→ψ | `deduction` | [`lean/Scripture/Vedic/Lindenbaum.lean:370`](../lean/Scripture/Vedic/Lindenbaum.lean#L370) |
-| L3 | Vedic | The formula language is enumerated surjectively by an explicit pairing on Nat | `enumF_surj` | [`lean/Scripture/Vedic/Lindenbaum.lean:310`](../lean/Scripture/Vedic/Lindenbaum.lean#L310) |
+| L3 | Vedic | The formula language is enumerated surjectively by an explicit pairing on Nat | `enumF_surj` | [`lean/Scripture/Vedic/Lindenbaum.lean:311`](../lean/Scripture/Vedic/Lindenbaum.lean#L311) |
 | L3 | Vedic | Canonical-frame foundations for LKu⁺: worlds are maximal consistent sets closed under derivability | `closed` | [`lean/Scripture/Vedic/LKuCanonical.lean:128`](../lean/Scripture/Vedic/LKuCanonical.lean#L128) |
 | L3 | Vedic | Every theorem is a member of every world | `mem_thm` | [`lean/Scripture/Vedic/LKuCanonical.lean:137`](../lean/Scripture/Vedic/LKuCanonical.lean#L137) |
 | L3 | Vedic | Disjoint theory extensions yield φ → ¬φ' as a theorem | `imp_neg_of_disjoint` | [`lean/Scripture/Vedic/LKuCanonical.lean:223`](../lean/Scripture/Vedic/LKuCanonical.lean#L223) |
@@ -169,8 +169,8 @@ and fails on any difference.
 | L3 | Vedic | The canonical N_E is upward closed in its first argument (AK7) | `canonNe_up` | [`lean/Scripture/Vedic/LKuCanonical.lean:353`](../lean/Scripture/Vedic/LKuCanonical.lean#L353) |
 | L3 | Vedic | The first argument of a canonical N_E neighborhood is nonempty (AK8) | `canonNe_nonempty` | [`lean/Scripture/Vedic/LKuCanonical.lean:360`](../lean/Scripture/Vedic/LKuCanonical.lean#L360) |
 | L3 | Vedic | AP6 kernel: obligations of φ∧ψ follow from obligations of φ and ψ plus the dia-witness | `ap6_step` | [`lean/Scripture/Vedic/LKuCanonical.lean:378`](../lean/Scripture/Vedic/LKuCanonical.lean#L378) |
-| L3 | Vedic | The canonical univ-relation is reflexive (T) and transitive (4) | `URel_refl` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:228`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L228) |
-| L3 | Vedic | The canonical univ-relation is symmetric (5) | `URel_symm` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:231`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L231) |
+| L3 | Vedic | The canonical univ-relation is reflexive (T) and transitive (4) | `URel_refl` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:229`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L229) |
+| L3 | Vedic | The canonical univ-relation is symmetric (5) | `URel_symm` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:232`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L232) |
 | L3 | Vedic | The univ-relation is universal on the generated class (axiom 5) | `URel_class_universal` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:256`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L256) |
 | L3 | Vedic | Class-universal membership of χ reflects into univ χ at every class member | `class_reflects` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:285`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L285) |
 | L3 | Vedic | Pointwise implication of theory extensions becomes membership of the implication | `class_imp_mem` | [`lean/Scripture/Vedic/LKuCanonicalModel.lean:269`](../lean/Scripture/Vedic/LKuCanonicalModel.lean#L269) |
@@ -188,7 +188,7 @@ and fails on any difference.
 | L4 | Biblical | That premise forces the description to denote | `P2_implies_denotes` | [`lean/Scripture/Biblical/Theology/Anselm.lean:75`](../lean/Scripture/Biblical/Theology/Anselm.lean#L75) |
 | L4 | Biblical | Without it, the description can denote a non-existent | `P1_P3_without_P2` | [`lean/Scripture/Biblical/Theology/Anselm.lean:101`](../lean/Scripture/Biblical/Theology/Anselm.lean#L101) |
 | L4 | Biblical | Read de re, the premise no longer forces denotation | `P2_de_re_insufficient` | [`lean/Scripture/Biblical/Theology/Anselm.lean:127`](../lean/Scripture/Biblical/Theology/Anselm.lean#L127) |
-| L4 | Biblical | First Way: motion and a well-founded movers' relation give an unmoved mover | `first_mover` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:55`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L55) |
+| L4 | Biblical | First Way: motion and a well-founded movers' relation give an unmoved mover | `first_mover` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:56`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L56) |
 | L4 | Biblical | The no-regress premise is indispensable (ℕ with successor) | `regress_indispensable` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:74`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L74) |
 | L4 | Biblical | The premises do not give a unique first mover | `not_unique` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:104`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L104) |
 | L4 | Biblical | Well-foundedness already implies 'moved by another' | `regress_gives_other` | [`lean/Scripture/Biblical/Theology/FirstWay.lean:63`](../lean/Scripture/Biblical/Theology/FirstWay.lean#L63) |
@@ -201,16 +201,16 @@ and fails on any difference.
 | L4 | Buddhist | A reason is valid iff anvaya and vyatireka hold over the known loci | `valid_iff` | [`lean/Scripture/Buddhist/Hetucakra.lean:136`](../lean/Scripture/Buddhist/Hetucakra.lean#L136) |
 | L4 | Buddhist | A contradictory reason is pervaded by the absence of the sādhya | `contradictory_iff` | [`lean/Scripture/Buddhist/Hetucakra.lean:161`](../lean/Scripture/Buddhist/Hetucakra.lean#L161) |
 | L4 | Buddhist | The wheel agrees with Navya-Nyāya pervasion on smoke and fire | `agrees_with_vyapti` | [`lean/Scripture/Buddhist/Hetucakra.lean:239`](../lean/Scripture/Buddhist/Hetucakra.lean#L239) |
-| L4 | Stoic | Chrysippus's five indemonstrables are schematically valid | `ind4` | [`lean/Scripture/Stoic/Indemonstrables.lean:96`](../lean/Scripture/Stoic/Indemonstrables.lean#L96) |
+| L4 | Stoic | Chrysippus's five indemonstrables are schematically valid | `ind4` | [`lean/Scripture/Stoic/Indemonstrables.lean:97`](../lean/Scripture/Stoic/Indemonstrables.lean#L97) |
 | L4 | Stoic | The fourth indemonstrable needs exclusive disjunction | `fourth_needs_exclusive` | [`lean/Scripture/Stoic/Indemonstrables.lean:115`](../lean/Scripture/Stoic/Indemonstrables.lean#L115) |
 | L4 | Stoic | Chrysippus's first thema, as a general metatheorem | `first_thema` | [`lean/Scripture/Stoic/Indemonstrables.lean:124`](../lean/Scripture/Stoic/Indemonstrables.lean#L124) |
 | L4 | Stoic | Affirming the consequent is invalid | `affirming_consequent_invalid` | [`lean/Scripture/Stoic/Indemonstrables.lean:109`](../lean/Scripture/Stoic/Indemonstrables.lean#L109) |
 | L4 | Biblical | Benzmüller's Gödel 1970 axioms are inconsistent with no frame premise (K) | `Inconsistency` | [`lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean:98`](../lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1.lean#L98) |
-| L4 | Biblical | Scott: necessary existence needs only symmetry among frame conditions | `T3` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:82`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L82) |
-| L4 | Biblical | Scott: modal collapse with A1–A5 and symmetry | `MC` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:89`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L89) |
-| L4 | Biblical | S4 variant: ◇∃G → □∃G from Ax3 and reflexivity alone | `Th3` | [`lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1inS4.lean:85`](../lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1inS4.lean#L85) |
+| L4 | Biblical | Scott: necessary existence needs only symmetry among frame conditions | `T3` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:83`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L83) |
+| L4 | Biblical | Scott: modal collapse with A1–A5 and symmetry | `MC` | [`lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean:90`](../lean/Scripture/Biblical/Theology/Notes/ScottVariantHOML.lean#L90) |
+| L4 | Biblical | S4 variant: ◇∃G → □∃G from Ax3 and reflexivity alone | `Th3` | [`lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1inS4.lean:86`](../lean/Scripture/Biblical/Theology/Notes/GoedelVariantHOML1inS4.lean#L86) |
 | L4 | Biblical | Necessarily no Evil-like being (closed with oops in the AFP source) | `NecNoEvil` | [`lean/Scripture/Biblical/Theology/Notes/ThereIsNoEvil2.lean:34`](../lean/Scripture/Biblical/Theology/Notes/ThereIsNoEvil2.lean#L34) |
-| L4 | Buddhist | FDE: explosion fails | `explosion_fails` | [`lean/Scripture/Core/Logic/FDE.lean:73`](../lean/Scripture/Core/Logic/FDE.lean#L73) |
+| L4 | Buddhist | FDE: explosion fails | `explosion_fails` | [`lean/Scripture/Core/Logic/FDE.lean:74`](../lean/Scripture/Core/Logic/FDE.lean#L74) |
 | L4 | Buddhist | K3 is the non-glut sub-matrix of FDE | `k3_submatrix` | [`lean/Scripture/Core/Logic/FDE.lean:116`](../lean/Scripture/Core/Logic/FDE.lean#L116) |
 | L4 | Buddhist | The fifth value changes the consequence relation | `fifth_value_changes_logic` | [`lean/Scripture/Core/Logic/FDE.lean:170`](../lean/Scripture/Core/Logic/FDE.lean#L170) |
 | L4 | Buddhist | Emptiness of emptiness T(T(p)) is satisfiable | `sunya_sunya_consistent` | [`lean/Scripture/Buddhist/Catuskoti.lean:111`](../lean/Scripture/Buddhist/Catuskoti.lean#L111) |
@@ -218,10 +218,10 @@ and fails on any difference.
 | L4 | Jain | Bhaṅgas are not compositional | `not_compositional` | [`lean/Scripture/Core/Logic/Syadvada.lean:110`](../lean/Scripture/Core/Logic/Syadvada.lean#L110) |
 | L4 | Jain | The pot argument yields the seventh bhaṅga | `pot_all_three` | [`lean/Scripture/Jain/Saptabhangi.lean:35`](../lean/Scripture/Jain/Saptabhangi.lean#L35) |
 | L4 | Jain | The bhaṅga of any compound is a function of the joint standpoint pattern | `compound_of_joint` | [`lean/Scripture/Jain/Nayavada.lean:114`](../lean/Scripture/Jain/Nayavada.lean#L114) |
-| L4 | Jain | Negation is compositional on bhaṅgas (t and f swap) | `neg_compositional` | [`lean/Scripture/Jain/Nayavada.lean:135`](../lean/Scripture/Jain/Nayavada.lean#L135) |
+| L4 | Jain | Negation is compositional on bhaṅgas (t and f swap) | `neg_compositional` | [`lean/Scripture/Jain/Nayavada.lean:136`](../lean/Scripture/Jain/Nayavada.lean#L136) |
 | L4 | Jain | The conjuncts' bhaṅgas determine the conjunction exactly for 35 of 49 pairs (one single-valued conjunct, or {asti-avaktavya, nāsti-avaktavya}) | `conj_determined_iff` | [`lean/Scripture/Jain/Nayavada.lean:232`](../lean/Scripture/Jain/Nayavada.lean#L232) |
 | L4 | Jain | The determination table holds for every standpoint family | `determined_sound` | [`lean/Scripture/Jain/Nayavada.lean:263`](../lean/Scripture/Jain/Nayavada.lean#L263) |
-| L4 | Jain | An asti conjunct is neutral for every standpoint family | `conj_asti_left` | [`lean/Scripture/Jain/Nayavada.lean:299`](../lean/Scripture/Jain/Nayavada.lean#L299) |
+| L4 | Jain | An asti conjunct is neutral for every standpoint family | `conj_asti_left` | [`lean/Scripture/Jain/Nayavada.lean:300`](../lean/Scripture/Jain/Nayavada.lean#L300) |
 | L4 | Chinese | The Daxue's regressive and progressive chains together make the eight steps equivalent | `both_equiv` | [`lean/Scripture/Chinese/Daxue.lean:82`](../lean/Scripture/Chinese/Daxue.lean#L82) |
 | L4 | Chinese | Neither chain alone makes the steps equivalent (countermodel) | `regressive_alone` | [`lean/Scripture/Chinese/Daxue.lean:144`](../lean/Scripture/Chinese/Daxue.lean#L144) |
 | L4 | Chinese | A root in disorder leaves no branch in order (其本亂而末治者否矣) | `root_disorder` | [`lean/Scripture/Chinese/Daxue.lean:77`](../lean/Scripture/Chinese/Daxue.lean#L77) |
@@ -234,7 +234,7 @@ and fails on any difference.
 | L4 | Buddhist | With disjunctive conditions, cessation of one condition need not stop the result | `disjunctive_branch` | [`lean/Scripture/Buddhist/Paticcasamuppada.lean:149`](../lean/Scripture/Buddhist/Paticcasamuppada.lean#L149) |
 | L4 | Sikh | Ik (੧) is a substantive premise: satisfiable, and false with no creator or two | `ik_not_valid` | [`lean/Scripture/Sikh/Mulmantar.lean:95`](../lean/Scripture/Sikh/Mulmantar.lean#L95) |
 | L4 | Sikh | Under Ik, an attribute of the creator holds of whatever is the creator | `ik_transfer` | [`lean/Scripture/Sikh/Mulmantar.lean:78`](../lean/Scripture/Sikh/Mulmantar.lean#L78) |
-| L4 | Sikh | The opening slok: true at the four named times iff true at every time | `slok_iff_always` | [`lean/Scripture/Sikh/Mulmantar.lean:107`](../lean/Scripture/Sikh/Mulmantar.lean#L107) |
+| L4 | Sikh | The opening slok: true at the four named times iff true at every time | `slok_iff_always` | [`lean/Scripture/Sikh/Mulmantar.lean:108`](../lean/Scripture/Sikh/Mulmantar.lean#L108) |
 | L4 | Sikh | Akāl (time-invariance) plus truth now gives truth always | `akal_now_always` | [`lean/Scripture/Sikh/Mulmantar.lean:118`](../lean/Scripture/Sikh/Mulmantar.lean#L118) |
 | L4 | Sikh | Pauṛī 1: repetition of an invariant-preserving method never reaches the goal (ਲਖ ਵਾਰ) | `lakh_var` | [`lean/Scripture/Sikh/Mulmantar.lean:146`](../lean/Scripture/Sikh/Mulmantar.lean#L146) |
 | L4 | Navya-Nyāya | Prop-level witnesses collapse (UIP) | `uip` | [`lean/Scripture/Core/Logic/Intensional.lean:31`](../lean/Scripture/Core/Logic/Intensional.lean#L31) |
@@ -244,11 +244,11 @@ and fails on any difference.
 | L4 | Navya-Nyāya | Double absence holds exactly where its counterpositive does | `double_absence` | [`lean/Scripture/NavyaNyaya/Padartha.lean:99`](../lean/Scripture/NavyaNyaya/Padartha.lean#L99) |
 | L4 | Navya-Nyāya | Pervasion is asymmetric (the red-hot iron ball) | `vyapti_asymmetric` | [`lean/Scripture/NavyaNyaya/Vyapti.lean:61`](../lean/Scripture/NavyaNyaya/Vyapti.lean#L61) |
 | L4 | Navya-Nyāya | Negative concomitance is vacuous for kevalānvayī properties | `kevalanvayi_vyatireka_vacuous` | [`lean/Scripture/NavyaNyaya/Vyapti.lean:104`](../lean/Scripture/NavyaNyaya/Vyapti.lean#L104) |
-| L4 | Chinese | Riding is upward monotone (shì ér rán) | `ride_monotone` | [`lean/Scripture/Chinese/Mohist.lean:68`](../lean/Scripture/Chinese/Mohist.lean#L68) |
+| L4 | Chinese | Riding is upward monotone (shì ér rán) | `ride_monotone` | [`lean/Scripture/Chinese/Mohist.lean:69`](../lean/Scripture/Chinese/Mohist.lean#L69) |
 | L4 | Chinese | Killing robbers is not killing people (shì ér bù rán) | `robber_case` | [`lean/Scripture/Chinese/Mohist.lean:88`](../lean/Scripture/Chinese/Mohist.lean#L88) |
-| L4 | Chinese | Loving people is antitone (zhōu) | `love_antitone` | [`lean/Scripture/Chinese/Mohist.lean:102`](../lean/Scripture/Chinese/Mohist.lean#L102) |
+| L4 | Chinese | Loving people is antitone (zhōu) | `love_antitone` | [`lean/Scripture/Chinese/Mohist.lean:103`](../lean/Scripture/Chinese/Mohist.lean#L103) |
 | L4 | Biblical | Naive Trinitarian identity collapses | `naive_identity_collapse` | [`lean/Scripture/Biblical/Theology/Trinity.lean:36`](../lean/Scripture/Biblical/Theology/Trinity.lean#L36) |
-| L4 | Biblical | One God under the quotient | `one_God` | [`lean/Scripture/Biblical/Theology/Trinity.lean:49`](../lean/Scripture/Biblical/Theology/Trinity.lean#L49) |
+| L4 | Biblical | One God under the quotient | `one_God` | [`lean/Scripture/Biblical/Theology/Trinity.lean:50`](../lean/Scripture/Biblical/Theology/Trinity.lean#L50) |
 | L1 | Judaic | The keviah determines the whole month pattern | `monthLengths_determined` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:115`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L115) |
 | L1 | Judaic | The month lengths sum to the year length for every year type | `monthLengths_sum` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:101`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L101) |
 | L1 | Judaic | The liturgical reordering (the year beginning at Nisan) is a permutation of the civil months | `liturgicalLengths_sum` | [`lean/Scripture/Core/Calendar/HebrewMonths.lean:200`](../lean/Scripture/Core/Calendar/HebrewMonths.lean#L200) |
@@ -262,11 +262,11 @@ and fails on any difference.
 | L3 | Vedic | Rule 4 of GbMDLCut has no initial premises and stays non-invertible even when Δ = [] | `four_not_invertible_pure` | [`lean/Scripture/Vedic/GbMDLCutSynth.lean:78`](../lean/Scripture/Vedic/GbMDLCutSynth.lean#L78) |
 | L3 | Vedic | The propositional rules and T of GbMDLCut are invertible in the cut-free calculus | `impL_invertible` | [`lean/Scripture/Vedic/GbMDLCutSynth.lean:94`](../lean/Scripture/Vedic/GbMDLCutSynth.lean#L94) |
 | L3 | Vedic | Rank-zero syntactic cut elimination for GbMDL: atoms and bottom cut without semantic detours or rule-4 invertibility | `gderiv_rank_zero_cut` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:892`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L892) |
-| L3 | Vedic | An atomic cut is eliminated syntactically; the permutation cases re-point rule 4 to the cut's right context | `gderiv_atom_cut` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:701`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L701) |
-| L3 | Vedic | A bottom cut is eliminated syntactically in GbMDL | `gderiv_bot_cut` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:883`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L883) |
-| L3 | Vedic | Rule 4 is not invertible even in its contextual form; the permutation case this blocks is precisely recorded | `four_context_not_invertible` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:775`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L775) |
+| L3 | Vedic | An atomic cut is eliminated syntactically; the permutation cases re-point rule 4 to the cut's right context | `gderiv_atom_cut` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:702`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L702) |
+| L3 | Vedic | A bottom cut is eliminated syntactically in GbMDL | `gderiv_bot_cut` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:884`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L884) |
+| L3 | Vedic | Rule 4 is not invertible even in its contextual form; the permutation case this blocks is precisely recorded | `four_context_not_invertible` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:776`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L776) |
 | L3 | Vedic | GbMDL derivations cannot carry well-founded rule measures: any postulated measure on a Prop-valued derivation is constant | `derivation_measure_is_constant` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:242`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L242) |
-| L3 | Vedic | The multicut calculus is semantically sound and equivalent to plain GDeriv derivability | `gmulti_iff_gderiv` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:762`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L762) |
+| L3 | Vedic | The multicut calculus is semantically sound and equivalent to plain GDeriv derivability | `gmulti_iff_gderiv` | [`lean/Scripture/Vedic/GbMDLMulticut.lean:763`](../lean/Scripture/Vedic/GbMDLMulticut.lean#L763) |
 | L3 | Vedic | The nonemptiness premise of the canonical inter condition is redundant in any LKu+-frame: obligations at the universal condition have intersecting contents | `inter_hyp_redundant` | [`lean/Scripture/Vedic/LKuInter.lean:66`](../lean/Scripture/Vedic/LKuInter.lean#L66) |
 | L3 | Vedic | AP6's diamond premise is semantically entailed by O(φ/⊤) ∧ O(ψ/⊤); AP6 reduces to intersection closure of N_O(·, W) | `dia_and_of_ob_top` | [`lean/Scripture/Vedic/LKuInter.lean:79`](../lean/Scripture/Vedic/LKuInter.lean#L79) |
 | L3 | Vedic | ◊(φ∧ψ) is derivable from O(φ/⊤) ∧ O(ψ/⊤) by (AP1) and (AP3O): AP6's possibility conjunct is redundant as a premise | `deriv_dia_and_of_ob_top` | [`lean/Scripture/Vedic/LKuInter.lean:148`](../lean/Scripture/Vedic/LKuInter.lean#L148) |
@@ -298,9 +298,9 @@ and fails on any difference.
 | L3 | Vedic | The rank-zero single-cut step CutElim 0 holds for reified GbMDL derivations | `cutElim_zero` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:641`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L641) |
 | L3 | Vedic | From CutElim k, every reified GbMDL derivation of cut rank at most k transforms into one of cut rank at most k-1 | `step_of_cutElim` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:650`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L650) |
 | L3 | Vedic | If every rank is eliminable (forall k, CutElim k), every reified GbMDL derivation has a cut-free derivation | `gderiv_of_cutElim` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:707`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L707) |
-| L3 | Vedic | The reified 4/4 principal cut reduces to a same-rank cut on strictly smaller premises, of size size A + size B + 2 | `size_fourFourReduce` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:757`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L757) |
-| L3 | Vedic | The 4/4 finishing step re-applies rule 4 at the merged conclusion without raising the cut rank | `crk_fourFourFinish` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:774`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L774) |
-| L3 | Vedic | The boxed-context erasure required to commute a box cut past Mon/D1/D2 is false | `box_context_erasure_false` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:817`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L817) |
+| L3 | Vedic | The reified 4/4 principal cut reduces to a same-rank cut on strictly smaller premises, of size size A + size B + 2 | `size_fourFourReduce` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:758`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L758) |
+| L3 | Vedic | The 4/4 finishing step re-applies rule 4 at the merged conclusion without raising the cut rank | `crk_fourFourFinish` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:775`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L775) |
+| L3 | Vedic | The boxed-context erasure required to commute a box cut past Mon/D1/D2 is false | `box_context_erasure_false` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:818`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L818) |
 | L3 | Vedic | The strengthening principle required to drop a copied principal in the imp/imp cut is false, in both GDeriv and reified form | `principal_copy_blocks` | [`lean/Scripture/Vedic/GbMDLCutRank.lean:787`](../lean/Scripture/Vedic/GbMDLCutRank.lean#L787) |
 | L3 | Vedic | GbMDL derivability depends only on the membership of the two contexts | `gderiv_congr` | [`lean/Scripture/Vedic/GbMDLCutVariant.lean:87`](../lean/Scripture/Vedic/GbMDLCutVariant.lean#L87) |
 | L3 | Vedic | The boxed context of GbMDL is idempotent and distributes over append | `boxes_boxes` | [`lean/Scripture/Vedic/GbMDLCutVariant.lean:74`](../lean/Scripture/Vedic/GbMDLCutVariant.lean#L74) |
@@ -366,15 +366,15 @@ and fails on any difference.
 | L3 | Vedic | Every left commutation re-fires a rule whose tail is conjured from the other premise's conclusion context and is component-lossy | `permuteL_sT_tail_leak` | [`lean/Scripture/Vedic/GbMDLCbB.lean:748`](../lean/Scripture/Vedic/GbMDLCbB.lean#L748) |
 | L3 | Vedic | The syntactic fragment endgame under the trace discipline | `gderiv_of_satClStepTrace` | [`lean/Scripture/Vedic/GbMDLCbB.lean:818`](../lean/Scripture/Vedic/GbMDLCbB.lean#L818) |
 | L3 | Vedic | The trimmed-implication-right splice discharges the implication-right commutation shape | `permuteR_sImpR_step_of_splice` | [`lean/Scripture/Vedic/GbMDLCbB.lean:883`](../lean/Scripture/Vedic/GbMDLCbB.lean#L883) |
-| L3 | Vedic | The support closure computes what a derivation genuinely demands by structural recursion, same conclusion | `coreAt` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:803`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L803) |
-| L3 | Vedic | The support closure preserves shape and cut rank | `scrk_coreAt` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:860`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L860) |
+| L3 | Vedic | The support closure computes what a derivation genuinely demands by structural recursion, same conclusion | `coreAt` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:804`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L804) |
+| L3 | Vedic | The support closure preserves shape and cut rank | `scrk_coreAt` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:861`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L861) |
 | L3 | Vedic | The cut law of the carried invariant: the cut carries exactly the component list plus the cut formula's closure into both premises | `satClS_sCut_iff` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:291`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L291) |
-| L3 | Vedic | The support-minimal form is not saturated: the exact gap kernel-checked | `coreSat_false` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1061`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1061) |
-| L3 | Vedic | Rule relocation supplies the correct witness: a SatCl derivation of the same sequent obtained by relocating the demanded rule, not by tails larger or smaller | `slackRelocated` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1045`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1045) |
-| L3 | Vedic | Tails cannot be enlarged: the invariant is antitone in the tail | `noCopy_sT_not_of_mem` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:946`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L946) |
-| L3 | Vedic | The carried input closure for cut-free sources | `inputSatCl_of_cutfree` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1180`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1180) |
-| L3 | Vedic | The carried input closure at rank-zero cuts | `inputSatCl_of_lowCuts` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1185`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1185) |
-| L3 | Vedic | The carried input statement is the input closure exactly when the component list is empty | `inputSatClS_nil_iff` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1084`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1084) |
+| L3 | Vedic | The support-minimal form is not saturated: the exact gap kernel-checked | `coreSat_false` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1062`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1062) |
+| L3 | Vedic | Rule relocation supplies the correct witness: a SatCl derivation of the same sequent obtained by relocating the demanded rule, not by tails larger or smaller | `slackRelocated` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1046`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1046) |
+| L3 | Vedic | Tails cannot be enlarged: the invariant is antitone in the tail | `noCopy_sT_not_of_mem` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:947`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L947) |
+| L3 | Vedic | The carried input closure for cut-free sources | `inputSatCl_of_cutfree` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1181`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1181) |
+| L3 | Vedic | The carried input closure at rank-zero cuts | `inputSatCl_of_lowCuts` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1186`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1186) |
+| L3 | Vedic | The carried input statement is the input closure exactly when the component list is empty | `inputSatClS_nil_iff` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1085`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1085) |
 | L3 | Vedic | The composed endform with the carried component step and the carried input closure | `gderiv_of_satClSStep_and_inputSatClS` | [`lean/Scripture/Vedic/GbMDLInputSat.lean:1121`](../lean/Scripture/Vedic/GbMDLInputSat.lean#L1121) |
 | L3 | Vedic | Same-context narrowing: a context differing from another only by omitting the cut formula | `SameExcept` | [`lean/Scripture/Vedic/GbMDLCbB.lean:1060`](../lean/Scripture/Vedic/GbMDLCbB.lean#L1060) |
 | L3 | Vedic | Essentiality: a formula is used when it is a rule principal, an axiom witness, or a cut formula | `Uses` | [`lean/Scripture/Vedic/GbMDLCbB.lean:1100`](../lean/Scripture/Vedic/GbMDLCbB.lean#L1100) |
@@ -616,9 +616,9 @@ and fails on any difference.
 | L3 | Vedic | The right nested-cut reduct is saturated only under the sibling closure, which is not implied | `rightCut_sibling_necessary` | [`lean/Scripture/Vedic/GbMDLCopyRows.lean:1179`](../lean/Scripture/Vedic/GbMDLCopyRows.lean#L1179) |
 | L3 | Vedic | All five copying rows close unconditionally on the disjoint-universe fragment | `leftImpL_row_of_avoid_univ` | [`lean/Scripture/Vedic/GbMDLCopyRows.lean:537`](../lean/Scripture/Vedic/GbMDLCopyRows.lean#L537) |
 | L3 | Vedic | The commutant's tail avoidance is not implied by the row data | `leftImpL_commutation_obstructed` | [`lean/Scripture/Vedic/GbMDLCopyRows.lean:549`](../lean/Scripture/Vedic/GbMDLCopyRows.lean#L549) |
-| L3 | Vedic | The obligation-monotonicity over obligation-monotonicity pair closes unconditionally, including the tail-meeting case | `cutDeletion_of_principal_mon_mon` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:189`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L189) |
-| L3 | Vedic | The obligation-monotonicity over first-discharging pair closes unconditionally | `cutDeletion_of_principal_mon_d1` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:348`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L348) |
-| L3 | Vedic | The obligation-monotonicity over second-discharging pair closes unconditionally in all principal configurations | `cutDeletion_of_principal_mon_d2` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:451`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L451) |
+| L3 | Vedic | The obligation-monotonicity over obligation-monotonicity pair closes unconditionally, including the tail-meeting case | `cutDeletion_of_principal_mon_mon` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:190`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L190) |
+| L3 | Vedic | The obligation-monotonicity over first-discharging pair closes unconditionally | `cutDeletion_of_principal_mon_d1` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:349`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L349) |
+| L3 | Vedic | The obligation-monotonicity over second-discharging pair closes unconditionally in all principal configurations | `cutDeletion_of_principal_mon_d2` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:452`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L452) |
 | L3 | Vedic | The three obligation-root pairs close uniformly at every rank and component | `obligationRootPair_reduct` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:899`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L899) |
 | L3 | Vedic | The boxed-context tail discipline is not determined by the row data | `tailDiscipline_not_determined` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:1212`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L1212) |
 | L3 | Vedic | The cut-elimination step for all ranks is exactly the frontier with the obligation pairs removed | `satClSStep_all_iff_frontierMinusObligation` | [`lean/Scripture/Vedic/GbMDLObligationPairs.lean:1291`](../lean/Scripture/Vedic/GbMDLObligationPairs.lean#L1291) |
@@ -682,9 +682,46 @@ and fails on any difference.
 | L3 | Vedic | The exact left branch obligation is decidable with no extra hypotheses | `leftBranch_decidable` | [`lean/Scripture/Vedic/GbMDLCandList.lean:888`](../lean/Scripture/Vedic/GbMDLCandList.lean#L888) |
 | L3 | Vedic | The cut-case substitution lemma for the bounded closed form | `branchClosedA_map` | [`lean/Scripture/Vedic/GbMDLCandList.lean:559`](../lean/Scripture/Vedic/GbMDLCandList.lean#L559) |
 | L3 | Vedic | The fresh-atom escape instance is bounded by the uniform list | `branchClosedA_fresh_uniform` | [`lean/Scripture/Vedic/GbMDLCandList.lean:945`](../lean/Scripture/Vedic/GbMDLCandList.lean#L945) |
-| L4 | Biblical | Opposed relations of origin require the filioque | `opposed_relations_need_filioque` | [`lean/Scripture/Biblical/Theology/Trinity.lean:74`](../lean/Scripture/Biblical/Theology/Trinity.lean#L74) |
+| L4 | Biblical | Opposed relations of origin require the filioque | `opposed_relations_need_filioque` | [`lean/Scripture/Biblical/Theology/Trinity.lean:75`](../lean/Scripture/Biblical/Theology/Trinity.lean#L75) |
 | L4 | Biblical | Creation ex nihilo is satisfiable (relative consistency of P-BIB-CREATION) | `exNihilo_satisfiable` | [`lean/Scripture/Biblical/Theology/Creation.lean:46`](../lean/Scripture/Biblical/Theology/Creation.lean#L46) |
 | L4 | Biblical | Gen 1:1 from the registered axiom | `in_the_beginning` | [`lean/Scripture/Biblical/Theology/Creation.lean:59`](../lean/Scripture/Biblical/Theology/Creation.lean#L59) |
 | L4 | Biblical | Rev 22:20 — the maranatha response from the promised return | `come_lord_jesus` | [`lean/Scripture/Biblical/Theology/Eschatology.lean:56`](../lean/Scripture/Biblical/Theology/Eschatology.lean#L56) |
 | L4 | Biblical | The eschaton promise is not logically forced | `promise_not_forced` | [`lean/Scripture/Biblical/Theology/Eschatology.lean:62`](../lean/Scripture/Biblical/Theology/Eschatology.lean#L62) |
 | L4 | Biblical | The eschaton promise is consistent | `promise_consistent` | [`lean/Scripture/Biblical/Theology/Eschatology.lean:71`](../lean/Scripture/Biblical/Theology/Eschatology.lean#L71) |
+| L3 | Core | The valuations satisfying every clause are exactly the fixed points of a round | `models_iff_closed` | [`lean/Scripture/Core/Logic/Consequence.lean:35`](../lean/Scripture/Core/Logic/Consequence.lean#L35) |
+| L3 | Core | A finite Horn proof tree is valid in every model extending the starting facts | `sound` | [`lean/Scripture/Core/Logic/Consequence.lean:53`](../lean/Scripture/Core/Logic/Consequence.lean#L53) |
+| L3 | Core | Semantic Horn consequence is equivalent to existence of a finite proof tree | `complete` | [`lean/Scripture/Core/Logic/Consequence.lean:80`](../lean/Scripture/Core/Logic/Consequence.lean#L80) |
+| L3 | Core | A failed query is equivalent to existence of a separating valuation | `countermodel_iff` | [`lean/Scripture/Core/Logic/Consequence.lean:83`](../lean/Scripture/Core/Logic/Consequence.lean#L83) |
+| L3 | Core | A failed query remains under further removal of rules or starting facts | `failure_persists` | [`lean/Scripture/Core/Logic/Consequence.lean:98`](../lean/Scripture/Core/Logic/Consequence.lean#L98) |
+| L3 | Core | Tabulating each round preserves forward chaining at every depth | `run_eq` | [`lean/Scripture/Core/Logic/Consequence.lean:127`](../lean/Scripture/Core/Logic/Consequence.lean#L127) |
+| L3 | Core | Each positive entry of a reading is exactly a semantic consequence | `verdict` | [`lean/Scripture/Core/Logic/Consequence.lean:147`](../lean/Scripture/Core/Logic/Consequence.lean#L147) |
+| L3 | Core | A negative entry comes with an explicit least countermodel | `separating_model` | [`lean/Scripture/Core/Logic/Consequence.lean:151`](../lean/Scripture/Core/Logic/Consequence.lean#L151) |
+| L3 | Core | A successful deletion census refutes the goal as a consequence after each single rule omission | `rule_essential` | [`lean/Scripture/Core/Logic/Consequence.lean:170`](../lean/Scripture/Core/Logic/Consequence.lean#L170) |
+| L4 | Dharmic | Gītā 2.62–63 reaches ruin with a supplied link between the memory terms | `with_bridge` | [`lean/Scripture/Dharmic/Gita.lean:27`](../lean/Scripture/Dharmic/Gita.lean#L27) |
+| L4 | Dharmic | With the memory bridge omitted, ruin no longer follows | `without_bridge` | [`lean/Scripture/Dharmic/Gita.lean:30`](../lean/Scripture/Dharmic/Gita.lean#L30) |
+| L4 | Dharmic | Disordered memory is still reached before the missing link | `memory_boundary` | [`lean/Scripture/Dharmic/Gita.lean:38`](../lean/Scripture/Dharmic/Gita.lean#L38) |
+| L4 | Dharmic | Every rule of the proposed descent is individually essential | `each_step_matters` | [`lean/Scripture/Dharmic/Gita.lean:41`](../lean/Scripture/Dharmic/Gita.lean#L41) |
+| L4 | Buddhist | Arising and cessation retain the same rule order in separate readings | `parallel_order` | [`lean/Scripture/Buddhist/DependentOrigination.lean:32`](../lean/Scripture/Buddhist/DependentOrigination.lean#L32) |
+| L4 | Buddhist | The arising sequence derives its final stage from ignorance | `conditional_end` | [`lean/Scripture/Buddhist/DependentOrigination.lean:35`](../lean/Scripture/Buddhist/DependentOrigination.lean#L35) |
+| L4 | Buddhist | Dropping the link from feeling to craving breaks the arising derivation | `feeling_gap` | [`lean/Scripture/Buddhist/DependentOrigination.lean:38`](../lean/Scripture/Buddhist/DependentOrigination.lean#L38) |
+| L4 | Buddhist | Rules for arising leave cessation underdetermined | `cessation_needs_laws` | [`lean/Scripture/Buddhist/DependentOrigination.lean:43`](../lean/Scripture/Buddhist/DependentOrigination.lean#L43) |
+| L4 | Buddhist | Sufficiency along the chain allows the first stage to be absent and the last present | `gives_without_requires` | [`lean/Scripture/Buddhist/DependentOrigination.lean:50`](../lean/Scripture/Buddhist/DependentOrigination.lean#L50) |
+| L4 | Buddhist | In the two-reeds model either supplied fact yields the other | `mutual_support` | [`lean/Scripture/Buddhist/DependentOrigination.lean:63`](../lean/Scripture/Buddhist/DependentOrigination.lean#L63) |
+| L4 | Buddhist | The two-reeds cycle has no proof of consciousness from empty input | `cycle_needs_seed` | [`lean/Scripture/Buddhist/DependentOrigination.lean:67`](../lean/Scripture/Buddhist/DependentOrigination.lean#L67) |
+| L4 | Buddhist | Mutual support precludes a strictly increasing rank | `no_strict_rank` | [`lean/Scripture/Buddhist/DependentOrigination.lean:72`](../lean/Scripture/Buddhist/DependentOrigination.lean#L72) |
+| L4 | Daoist | Daodejing 42 reaches the myriad things without a direct Dao-to-myriad rule | `mediated` | [`lean/Scripture/Daoist/Generation.lean:24`](../lean/Scripture/Daoist/Generation.lean#L24) |
+| L4 | Daoist | Each step of the generation reading is essential | `irreducible` | [`lean/Scripture/Daoist/Generation.lean:28`](../lean/Scripture/Daoist/Generation.lean#L28) |
+| L4 | Daoist | The generation sequence cannot be reversed from its last term | `not_reversible` | [`lean/Scripture/Daoist/Generation.lean:30`](../lean/Scripture/Daoist/Generation.lean#L30) |
+| L4 | Yoga | A common object gives individual witnesses for all three practices | `forget_object` | [`lean/Scripture/Yoga/Samyama.lean:19`](../lean/Scripture/Yoga/Samyama.lean#L19) |
+| L4 | Yoga | Pairwise sharing of objects fails to ensure a single common object | `pairwise_insufficient` | [`lean/Scripture/Yoga/Samyama.lean:26`](../lean/Scripture/Yoga/Samyama.lean#L26) |
+| L4 | Yoga | Absorption on a different object cannot complete the first triple | `mixed_objects` | [`lean/Scripture/Yoga/Samyama.lean:43`](../lean/Scripture/Yoga/Samyama.lean#L43) |
+| L4 | Jain | In every model the path is equivalent to the conjunction of the three jewels | `path_iff` | [`lean/Scripture/Jain/ThreeJewels.lean:24`](../lean/Scripture/Jain/ThreeJewels.lean#L24) |
+| L4 | Jain | Omitting any starting jewel defeats the derivation of the path | `every_jewel_needed` | [`lean/Scripture/Jain/ThreeJewels.lean:31`](../lean/Scripture/Jain/ThreeJewels.lean#L31) |
+| L4 | Jain | Projecting the components is dispensable for assembling the path | `projections_optional` | [`lean/Scripture/Jain/ThreeJewels.lean:33`](../lean/Scripture/Jain/ThreeJewels.lean#L33) |
+| L4 | Talmudic | Avot’s paired conditionals force neither absence unconditionally | `no_unconditional_absence` | [`lean/Scripture/Talmudic/Flour.lean:23`](../lean/Scripture/Talmudic/Flour.lean#L23) |
+| L4 | Talmudic | The equivalence of absences implies equivalence under double negation | `double_negations` | [`lean/Scripture/Talmudic/Flour.lean:26`](../lean/Scripture/Talmudic/Flour.lean#L26) |
+| L4 | Talmudic | Stable propositions allow a positive equivalence in Avot | `stable_equivalence` | [`lean/Scripture/Talmudic/Flour.lean:29`](../lean/Scripture/Talmudic/Flour.lean#L29) |
+| L4 | Talmudic | A uniform positive upgrade is equivalent to double-negation elimination | `upgrade_iff_dne` | [`lean/Scripture/Talmudic/Flour.lean:34`](../lean/Scripture/Talmudic/Flour.lean#L34) |
+| L4 | Christian | The three links of Romans 5 yield a proof tree for hope | `hope_by_steps` | [`lean/Scripture/Christian/Romans.lean:23`](../lean/Scripture/Christian/Romans.lean#L23) |
+| L4 | Christian | Hope alone does not yield affliction in this reading | `no_converse` | [`lean/Scripture/Christian/Romans.lean:26`](../lean/Scripture/Christian/Romans.lean#L26) |
+| L4 | Christian | Removing any link prevents the derivation of hope from affliction | `every_link_needed` | [`lean/Scripture/Christian/Romans.lean:28`](../lean/Scripture/Christian/Romans.lean#L28) |

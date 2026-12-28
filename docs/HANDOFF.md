@@ -26,13 +26,13 @@ For anyone, human or agent, who will clone the repository and carry the work on.
 | Repository | <https://github.com/docxology/Lean_Scripture> |
 | Release | 0.3.0 · concept DOI [10.5281/zenodo.25168404](https://doi.org/10.5281/zenodo.25168404) · version DOI [10.5281/zenodo.25168405](https://doi.org/10.5281/zenodo.25168405) |
 | Lean | `leanprover/lean4:v4.35.0`. No Mathlib and no dependencies. |
-| Registered modules | 175 (L0 9 · L1 22 · L2 9 · L3 82 · L4 53) in `lean/Scripture/Audit/Layers.lean` |
-| Gate output | `Gate 0 ok: 175 registered modules` · `Gates 2–3 ok: 21789 declarations audited; no sorryAx` |
-| Lean size | 179 files, 90,248 lines, 4,204 named theorems, 81 examples |
+| Registered modules | 183 (L0 9 · L1 22 · L2 9 · L3 83 · L4 60) in `lean/Scripture/Audit/Layers.lean` |
+| Gate output | `Gate 0 ok: 183 registered modules` · `Gates 2–3 ok: 21924 declarations audited; no sorryAx` |
+| Lean size | 187 files, 90,775 lines, 4,246 named theorems, 81 examples |
 | Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`) and no `sorry`. The eschaton is carried as an explicit hypothesis (`Promise.witnessed`). Nothing else is allowed. |
-| Corpora | 23 pinned shards, 96,267 content addresses (97,454 source units) |
-| Python | 290 tests, 96.2% branch coverage of `src/` (floor 90%) |
-| Formalization map | 682 claims (`docs/FORMALIZATION_MAP.md`) |
+| Corpora | 24 pinned shards, 96,311 content addresses (97,498 source units) |
+| Python | 309 tests, 96.3% branch coverage of `src/` (floor 90%) |
+| Formalization map | 719 claims (`docs/FORMALIZATION_MAP.md`) |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` |
 <!-- /facts -->
 
@@ -140,6 +140,7 @@ agda/                    Cubical Agda: NavyaNyaya/ bridge + PandayGhosh/ port; E
 | `scripts/formalization_map.py` | `docs/FORMALIZATION_MAP.md` (from `CLAIMS` in `src/formalization_map.py`) | `--check` |
 | `scripts/stats.py` | `data/stats/{declarations,domain}.jsonl`, `summary.json` (runs `Reports/Stats.lean` and `Export.lean`) | `--check` |
 | `scripts/evidence.py [--with-tests]` | `data/evidence.json` (measured; `--with-tests` adds pytest and coverage) | `--check` |
+| `scripts/refresh_hydrated_manuscript.py` | `docs/manuscript/hydrated/` after injection | `--check` regenerates independently in a temporary directory |
 | `scripts/manuscript_vars.py` | `docs/manuscript/manuscript_vars.yaml`, `data/formalism_claim_ledger.yaml`; `--inject` writes `output/manuscript/` | `--check` (also lints literal numbers) |
 | `scripts/doc_facts.py` | the generated fact blocks in `README.md`, `docs/FINDINGS.md` and this file | `--check` |
 | `scripts/release_stats.py` | `data/stats/releases.json` (every earlier release tag, read with git plumbing) | `--check` |
@@ -193,12 +194,19 @@ uv run --locked python scripts/axiom_ledger.py
 uv run --locked python scripts/check_layers.py
 uv run --locked python scripts/formalization_map.py
 uv run --locked python scripts/stats.py
-uv run --locked --extra dev python scripts/evidence.py --with-tests
+uv run --locked --extra dev python scripts/readings.py
+# Tests check these generated files before they can supply fresh Python counts.
+uv run --locked --extra dev python scripts/evidence.py
 uv run --locked --extra dev python scripts/manuscript_vars.py
+uv run --locked --extra dev python scripts/doc_facts.py
+uv run --locked --extra dev python scripts/evidence.py --with-tests
+uv run --locked --extra dev python scripts/manuscript_vars.py --inject
+uv run --locked --extra dev python scripts/refresh_hydrated_manuscript.py
 uv run --locked --extra dev python scripts/doc_facts.py
 uv run --locked python scripts/release_stats.py
 uv run --locked --extra dev python scripts/figures.py
-uv run --locked python scripts/build_manifest.py                # last: it hashes everything above
+# Stage any newly added source and data files first. The manifest uses git ls-files.
+uv run --locked python scripts/build_manifest.py
 ```
 
 Then run the drift checks CI runs (listed in [`README.md`](README.md#lean-and-python)), render and validate (§2). Any change to `src/candidate_gate.py` requires `gate4_log.py` and `gate4_log.py --set llm` to be rerun.

@@ -86,8 +86,10 @@ Run the matching `--check` command from `AGENTS.md` after regenerating.
 3. Add its key claims to `CLAIMS` in `src/formalization_map.py`, then run
    `scripts/formalization_map.py`.
 4. If it is in L4, run `scripts/axiom_ledger.py`.
-5. Run `scripts/evidence.py --with-tests`.
-6. Regenerate affected documentation and `MANIFEST_SHA256.txt` last.
+5. Follow the [regeneration order](docs/HANDOFF.md#6-full-regeneration-and-verification-in-this-order).
+   Refresh the static evidence and documentation before measuring tests.
+6. Regenerate the manuscript snapshots and documentation with the measured
+   results. Stage newly added files before regenerating `MANIFEST_SHA256.txt` last.
 
 ## Pull requests
 

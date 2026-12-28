@@ -695,9 +695,46 @@ CLAIMS: list[tuple[str, str, str, str]] = [
     ("L4", "Biblical", "Rev 22:20 — the maranatha response from the promised return", "Scripture.Biblical.Theology.Eschatology.come_lord_jesus"),
     ("L4", "Biblical", "The eschaton promise is not logically forced", "Scripture.Biblical.Theology.Eschatology.promise_not_forced"),
     ("L4", "Biblical", "The eschaton promise is consistent", "Scripture.Biblical.Theology.Eschatology.promise_consistent"),
+    ("L3", "Core", "The valuations satisfying every clause are exactly the fixed points of a round", "Scripture.Core.Logic.Consequence.models_iff_closed"),
+    ("L3", "Core", "A finite Horn proof tree is valid in every model extending the starting facts", "Scripture.Core.Logic.Consequence.sound"),
+    ("L3", "Core", "Semantic Horn consequence is equivalent to existence of a finite proof tree", "Scripture.Core.Logic.Consequence.complete"),
+    ("L3", "Core", "A failed query is equivalent to existence of a separating valuation", "Scripture.Core.Logic.Consequence.countermodel_iff"),
+    ("L3", "Core", "A failed query remains under further removal of rules or starting facts", "Scripture.Core.Logic.Consequence.failure_persists"),
+    ("L3", "Core", "Tabulating each round preserves forward chaining at every depth", "Scripture.Core.Logic.Consequence.run_eq"),
+    ("L3", "Core", "Each positive entry of a reading is exactly a semantic consequence", "Scripture.Core.Logic.Consequence.verdict"),
+    ("L3", "Core", "A negative entry comes with an explicit least countermodel", "Scripture.Core.Logic.Consequence.separating_model"),
+    ("L3", "Core", "A successful deletion census refutes the goal as a consequence after each single rule omission", "Scripture.Core.Logic.Consequence.rule_essential"),
+    ("L4", "Dharmic", "Gītā 2.62–63 reaches ruin with a supplied link between the memory terms", "Scripture.Dharmic.Gita.with_bridge"),
+    ("L4", "Dharmic", "With the memory bridge omitted, ruin no longer follows", "Scripture.Dharmic.Gita.without_bridge"),
+    ("L4", "Dharmic", "Disordered memory is still reached before the missing link", "Scripture.Dharmic.Gita.memory_boundary"),
+    ("L4", "Dharmic", "Every rule of the proposed descent is individually essential", "Scripture.Dharmic.Gita.each_step_matters"),
+    ("L4", "Buddhist", "Arising and cessation retain the same rule order in separate readings", "Scripture.Buddhist.DependentOrigination.parallel_order"),
+    ("L4", "Buddhist", "The arising sequence derives its final stage from ignorance", "Scripture.Buddhist.DependentOrigination.conditional_end"),
+    ("L4", "Buddhist", "Dropping the link from feeling to craving breaks the arising derivation", "Scripture.Buddhist.DependentOrigination.feeling_gap"),
+    ("L4", "Buddhist", "Rules for arising leave cessation underdetermined", "Scripture.Buddhist.DependentOrigination.cessation_needs_laws"),
+    ("L4", "Buddhist", "Sufficiency along the chain allows the first stage to be absent and the last present", "Scripture.Buddhist.DependentOrigination.gives_without_requires"),
+    ("L4", "Buddhist", "In the two-reeds model either supplied fact yields the other", "Scripture.Buddhist.DependentOrigination.mutual_support"),
+    ("L4", "Buddhist", "The two-reeds cycle has no proof of consciousness from empty input", "Scripture.Buddhist.DependentOrigination.cycle_needs_seed"),
+    ("L4", "Buddhist", "Mutual support precludes a strictly increasing rank", "Scripture.Buddhist.DependentOrigination.no_strict_rank"),
+    ("L4", "Daoist", "Daodejing 42 reaches the myriad things without a direct Dao-to-myriad rule", "Scripture.Daoist.Generation.mediated"),
+    ("L4", "Daoist", "Each step of the generation reading is essential", "Scripture.Daoist.Generation.irreducible"),
+    ("L4", "Daoist", "The generation sequence cannot be reversed from its last term", "Scripture.Daoist.Generation.not_reversible"),
+    ("L4", "Yoga", "A common object gives individual witnesses for all three practices", "Scripture.Yoga.Samyama.forget_object"),
+    ("L4", "Yoga", "Pairwise sharing of objects fails to ensure a single common object", "Scripture.Yoga.Samyama.pairwise_insufficient"),
+    ("L4", "Yoga", "Absorption on a different object cannot complete the first triple", "Scripture.Yoga.Samyama.mixed_objects"),
+    ("L4", "Jain", "In every model the path is equivalent to the conjunction of the three jewels", "Scripture.Jain.ThreeJewels.path_iff"),
+    ("L4", "Jain", "Omitting any starting jewel defeats the derivation of the path", "Scripture.Jain.ThreeJewels.every_jewel_needed"),
+    ("L4", "Jain", "Projecting the components is dispensable for assembling the path", "Scripture.Jain.ThreeJewels.projections_optional"),
+    ("L4", "Talmudic", "Avot’s paired conditionals force neither absence unconditionally", "Scripture.Talmudic.Flour.no_unconditional_absence"),
+    ("L4", "Talmudic", "The equivalence of absences implies equivalence under double negation", "Scripture.Talmudic.Flour.double_negations"),
+    ("L4", "Talmudic", "Stable propositions allow a positive equivalence in Avot", "Scripture.Talmudic.Flour.stable_equivalence"),
+    ("L4", "Talmudic", "A uniform positive upgrade is equivalent to double-negation elimination", "Scripture.Talmudic.Flour.upgrade_iff_dne"),
+    ("L4", "Christian", "The three links of Romans 5 yield a proof tree for hope", "Scripture.Christian.Romans.hope_by_steps"),
+    ("L4", "Christian", "Hope alone does not yield affliction in this reading", "Scripture.Christian.Romans.no_converse"),
+    ("L4", "Christian", "Removing any link prevents the derivation of hope from affliction", "Scripture.Christian.Romans.every_link_needed"),
 ]
 
-DECL_RE_TMPL = r"^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:theorem|def|axiom|structure|inductive|abbrev)\s+{name}\b"
+DECL_RE_TMPL = r"^[ \t]*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:theorem|def|axiom|structure|inductive|abbrev)\s+{name}\b"
 
 
 @dataclass(frozen=True)
@@ -712,12 +749,21 @@ class Anchor:
 
 def locate(lean_root: Path, name: str) -> tuple[str, int] | None:
     """Find the file and line declaring ``name`` (last component, within its namespace file)."""
-    parts = name.split(".")
-    short_candidates = [".".join(parts[i:]) for i in range(len(parts) - 1, 0, -1)]
+    return _locate(_sources(lean_root), name)
+
+
+def _sources(lean_root: Path):
     for path in sorted((lean_root / "Scripture").rglob("*.lean")):
         text = path.read_text(encoding="utf-8")
         ns_match = re.search(r"^namespace\s+(\S+)", text, re.M)
-        ns = ns_match.group(1) if ns_match else ""
+        if ns_match:
+            yield str(path.relative_to(lean_root.parent)), ns_match.group(1), text
+
+
+def _locate(sources, name: str) -> tuple[str, int] | None:
+    parts = name.split(".")
+    short_candidates = [".".join(parts[i:]) for i in range(len(parts) - 1, 0, -1)]
+    for path, ns, text in sources:
         if not name.startswith(ns + "."):
             continue
         rel_name = name[len(ns) + 1 :]
@@ -726,14 +772,16 @@ def locate(lean_root: Path, name: str) -> tuple[str, int] | None:
             m = pat.search(text)
             if m:
                 line = text[: m.start()].count("\n") + 1
-                return (str(path.relative_to(lean_root.parent)), line)
+                return (path, line)
     return None
 
 
 def anchors(lean_root: Path) -> tuple[list[Anchor], list[str]]:
+    # One source snapshot per render, with no process-wide cache across edits.
+    sources = list(_sources(lean_root))
     found, missing = [], []
     for layer, trad, claim, name in CLAIMS:
-        loc = locate(lean_root, name)
+        loc = _locate(sources, name)
         if loc is None:
             missing.append(name)
         else:

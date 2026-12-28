@@ -32,7 +32,7 @@ citations:
   rows: '31'
   verified: '18'
 corpus:
-  sample_units: '17'
+  sample_units: '18'
 corpus_flow:
   chains: '97'
   corroboration: '13'
@@ -41,8 +41,8 @@ corpus_flow:
   grade: mashhur
   vertices: '106'
 decl:
-  audited: 21,789
-  authored: 9,853
+  audited: 21,924
+  authored: 9,920
   axiom_free_rank:
     first:
       layer: '0'
@@ -51,28 +51,28 @@ decl:
       theorems: '39'
     rest_layers: 1, 2 and 3
     rest_max: 30.9%
-    rest_min: 6.3%
+    rest_min: 6.4%
     second:
       layer: '4'
-      n: '179'
-      pct: 34.0%
-      theorems: '526'
+      n: '184'
+      pct: 33.2%
+      theorems: '554'
   axiom_profile:
     choice:
-      n: '896'
-      pct: 21.3%
+      n: '929'
+      pct: 21.9%
     none:
-      n: '507'
+      n: '514'
       pct: 12.1%
     premise:
       n: '2'
       pct: 0.0%
     propext:
       n: '983'
-      pct: 23.4%
+      pct: 23.2%
     quot:
-      n: 1,816
-      pct: 43.2%
+      n: 1,818
+      pct: 42.8%
     sorry:
       n: '0'
       pct: 0.0%
@@ -93,26 +93,26 @@ decl:
       proof_median: '52'
       theorems: '68'
     l3:
-      axiom_free: '203'
-      axiom_free_pct: 6.3%
+      axiom_free: '205'
+      axiom_free_pct: 6.4%
       proof_median: '175'
-      theorems: 3,205
+      theorems: 3,219
     l4:
-      axiom_free: '179'
-      axiom_free_pct: 34.0%
-      proof_median: '110.5'
-      theorems: '526'
-  constructors: '932'
-  definitions: 4,377
-  generated: 11,936
-  inductives: '339'
+      axiom_free: '184'
+      axiom_free_pct: 33.2%
+      proof_median: '110'
+      theorems: '554'
+  constructors: '935'
+  definitions: 4,397
+  generated: 12,004
+  inductives: '341'
   proof_size:
     max: 41,219
     median: '148'
     q1: '69'
-    q3: '343'
+    q3: '341'
   spearman: '0.471'
-  theorems: 4,204
+  theorems: 4,246
 dom:
   af:
     acyclic: '25'
@@ -347,7 +347,7 @@ dom:
     hexagrams: '64'
     reversal_symmetric: '8'
 fmap:
-  claims: '682'
+  claims: '719'
 gate4:
   accepted:
     Words: Six
@@ -380,18 +380,18 @@ gate4:
     n: '8'
     words: eight
 lean:
-  declarations: 21,789
-  declarations_raw: '21789'
+  declarations: 21,924
+  declarations_raw: '21924'
   examples: '81'
-  files: '179'
-  lines: 90,248
+  files: '187'
+  lines: 90,775
   modules:
-    Words: '175'
-    n: '175'
-    words: '175'
+    Words: '183'
+    n: '183'
+    words: '183'
   per_layer:
     l0:
-      lines: '974'
+      lines: '975'
       modules: '9'
       theorems: '39'
     l1:
@@ -403,26 +403,26 @@ lean:
       modules: '9'
       theorems: '68'
     l3:
-      lines: 66,847
-      modules: '82'
-      theorems: 3,170
+      lines: 67,028
+      modules: '83'
+      theorems: 3,184
     l4:
-      lines: 7,101
-      modules: '53'
-      theorems: '526'
-  theorems: 4,204
+      lines: 7,413
+      modules: '60'
+      theorems: '554'
+  theorems: 4,246
 ledger:
-  choice: '224'
-  entries: '527'
+  choice: '245'
+  entries: '555'
   fiat: '3'
   fiat_theorems:
     Words: Two
     n: '2'
     words: two
-  propext: '333'
-  quot: '289'
+  propext: '356'
+  quot: '312'
   sorry: '0'
-  theorems: '526'
+  theorems: '554'
 llm:
   accepted:
     Words: Eight
@@ -517,8 +517,8 @@ notes:
   statements_only: '45'
   theorems: '294'
 python:
-  coverage: 96.2%
-  tests: '290'
+  coverage: 96.3%
+  tests: '309'
 release:
   concept_doi: 10.5281/zenodo.25168404
   repository: https://github.com/docxology/Lean_Scripture
@@ -593,6 +593,11 @@ shards:
       nfc_changes: '0'
       source_units: '448'
       units: '448'
+    nidana:
+      duplicates: '0'
+      nfc_changes: '0'
+      source_units: '44'
+      units: '44'
     oshb:
       duplicates: '281'
       nfc_changes: 23,011
@@ -644,10 +649,10 @@ shards:
       source_units: '39'
       units: '39'
   count:
-    Words: Twenty-three
-    n: '23'
-    words: twenty-three
-  source_units: 97,454
+    Words: Twenty-four
+    n: '24'
+    words: twenty-four
+  source_units: 97,498
   table: '| Shard | Upstream | Tradition | Source units | Content addresses |
 
     |---|---|---|---:|---:|
@@ -657,6 +662,8 @@ shards:
     | `sblgnt` | SBL Greek New Testament (text and apparatus) | `biblical/protestant66` | 7,939 | 7,925 |
 
     | `dhp` | Dhammapada (Mahasangiti root text) | `buddhist/paliTipitaka` | 423 | 423 |
+
+    | `nidana` | Nidānasaṃyutta selection (SN 12.1, 2, 15, 20, 23 and 67, Mahāsaṅgīti root) | `buddhist/paliTipitaka` | 44 | 44 |
 
     | `mishnah_berakhot` | Mishnah Berakhot (Torat Emet 357, via Sefaria export) | `talmudic/mishnah` | 57 | 57 |
 
@@ -698,12 +705,12 @@ shards:
 
     | `vulgate_clementine` | Clementine Vulgate (scrollmapper/bible_databases) | `biblical/catholic73` | 35,809 | 35,573 |
 
-    | **all** | | | **97,454** | **96,267** |'
+    | **all** | | | **97,498** | **96,311** |'
   traditions:
     Words: Nine
     n: '9'
     words: nine
-  units: 96,267
+  units: 96,311
 sutras:
   sandhi:
     Words: Five

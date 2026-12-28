@@ -1,6 +1,6 @@
 {
   "snapshot": "lean-scripture-sample-v1",
-  "note": "Pinned, public-domain sample used to exercise the Layer-0 contract end to end. Ancient source texts are given unvocalized/unpointed where a modern edition's diacritics would carry an editorial copyright or a reproduction risk; English is the 1611/1769 King James Version (public domain outside the UK Crown patent). Full corpora (OSHB, Sefaria, SBLGNT, Tanzil, GRETIL, SuttaCentral, CText) are fetched by the same pipeline under their own licences and are not committed.",
+  "note": "Pinned, public-domain sample used to exercise the Layer-0 contract end to end. Ancient source texts are given unvocalized/unpointed where a modern edition's diacritics would carry an editorial copyright or a reproduction risk; English is the 1611/1769 King James Version (public domain outside the UK Crown patent). The separate shard pipeline commits normalized or verbatim bodies and locator tables under the licences in sources.yaml.",
   "units": [
     {"tradition": "biblical/protestant66", "path": [1, 1, 1], "lang": "en", "ref": "Genesis 1:1 (KJV)", "source": "King James Version (1769 Blayney text)", "license": "public-domain",
      "text": "In the beginning God created the heaven and the earth."},
@@ -30,6 +30,8 @@
      "text": "samyagdarśanajñānacāritrāṇi mokṣamārgaḥ"},
     {"tradition": "chinese/daodejing", "path": [1, 1], "lang": "lzh", "ref": "Daodejing 1 (opening)", "source": "Daodejing, received text, chapter 1", "license": "public-domain",
      "text": "道可道，非常道。名可名，非常名。"},
+    {"tradition": "chinese/daodejing", "path": [42, 1], "lang": "lzh", "ref": "Daodejing 42 (opening)", "source": "Received text, Wang Bi recension, chapter 42, opening clauses without punctuation. Compare https://zh.wikisource.org/w/index.php?oldid=14096719", "license": "public-domain",
+     "text": "道生一一生二二生三三生萬物"},
     {"tradition": "chinese/mozi", "path": [45, 1], "lang": "lzh", "ref": "Mozi 45 Xiaoqu (white horse)", "source": "Mozi, chapter 45 (Xiaoqu)", "license": "public-domain",
      "text": "白馬，馬也；乘白馬，乘馬也。"},
     {"tradition": "chinese/mozi", "path": [45, 2], "lang": "lzh", "ref": "Mozi 45 Xiaoqu (robbers)", "source": "Mozi, chapter 45 (Xiaoqu)", "license": "public-domain",

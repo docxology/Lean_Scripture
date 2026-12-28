@@ -1,5 +1,5 @@
 # Pinned upstream snapshots for the sharded corpora (CI Gate 1, full-corpus mode).
-# `scripts/fetch_upstream.py` downloads every listed file at the pinned commit
+# `scripts/corpora.py fetch` downloads every listed file at the pinned commit
 # (GitHub) or URL (object storage) and checks it against data/upstream/sources.lock.json.
 # GRETIL, CText, Tanzil.net and Mendeley Data were unreachable from the build
 # environment on 2026-12-01; Tanzil text is taken from a pinned GitHub mirror, and
@@ -32,6 +32,14 @@ shards:
     repo: suttacentral/bilara-data
     commit: f6d46478c00fe266557f4520d0ca6cf3af7a9f05
     files: "root/pli/ms/sutta/kn/dhp/*.json"
+    license: "SuttaCentral public-domain dedication (bilara-data LICENSE.md; suttacentral.net/licensing)"
+  - name: nidana
+    title: Nidānasaṃyutta selection (SN 12.1, 2, 15, 20, 23 and 67, Mahāsaṅgīti root)
+    tradition: buddhist/paliTipitaka
+    repo: suttacentral/bilara-data
+    commit: f6d46478c00fe266557f4520d0ca6cf3af7a9f05
+    files: "root/pli/ms/sutta/sn/sn12/sn12.{1,2,15,20,23,67}_root-pli-ms.json"
+    transport: raw
     license: "SuttaCentral public-domain dedication (bilara-data LICENSE.md; suttacentral.net/licensing)"
   - name: mishnah_berakhot
     title: Mishnah Berakhot (Torat Emet 357, via Sefaria export)

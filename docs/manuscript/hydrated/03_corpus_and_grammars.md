@@ -21,20 +21,21 @@ Elaborating each verse of a large corpus as a top-level definition exhausts the 
    - cardinality (`entries_length`);
    - strictly increasing uids, hence no collisions (`uids_strictly_sorted`, `uids_nodup`);
    - well-formed loci for every row (`all_wellFormed`).
-3. **Lean-side SHA-256.** The library contains a dependency-free FIPS 180-4 SHA-256 (`Scripture.Core.Corpus.SHA256`). Build-time `#guard_msgs` tests check it against the FIPS vectors. The executable `scripture-lookup verify` re-hashes every payload in Lean and compares the result with the index. Two independent implementations (Python's `hashlib` and Lean) therefore agree on all 17 sample units. The sample spans Hebrew, Arabic, IAST Sanskrit, Pāli, classical Chinese and English.
+3. **Lean-side SHA-256.** The library contains a dependency-free FIPS 180-4 SHA-256 (`Scripture.Core.Corpus.SHA256`). Build-time `#guard_msgs` tests check it against the FIPS vectors. The executable `scripture-lookup verify` re-hashes every payload in Lean and compares the result with the index. Two independent implementations (Python's `hashlib` and Lean) therefore agree on all 18 sample units. The sample spans Hebrew, Arabic, IAST Sanskrit, Pāli, classical Chinese and English.
 4. **Determinism.** CI regenerates the blob, manifest and stub and requires byte equality with the committed files (Gate 1).
 
 The committed sample is deliberately small and in the public domain. It holds Genesis, John, Psalms and Malachi in the KJV, the consonantal Leningrad text of Genesis 1:1, a Mishnah incipit, unvocalized Qurʾān 1:1 and al-Bukhārī 1, Ṛgveda 1.1.1, Dhammapada 1, Tattvārthasūtra 1.1, and passages from the Daodejing, Mozi 45 and Yijing hexagram 1. Full corpora go through the same pipeline under their own licenses and are not committed.
 
 ## Pinned upstream shards, rebuilt byte for byte
 
-Twenty-three larger corpora are fetched at pinned commits (or, for object storage, pinned by the SHA-256 of every file in `data/upstream/sources.lock.json`) and packed by `scripts/corpora.py` into one `SCRB` shard each. Each shard comes with a manifest and a locus table that maps every source reference to its content address.
+Twenty-four larger corpora are fetched at pinned commits (or, for object storage, pinned by the SHA-256 of every file in `data/upstream/sources.lock.json`) and packed by `scripts/corpora.py` into one `SCRB` shard each. Each shard comes with a manifest and a locus table that maps every source reference to its content address.
 
 | Shard | Upstream | Tradition | Source units | Content addresses |
 |---|---|---|---:|---:|
 | `oshb` | Westminster Leningrad Codex with OSHB morphology | `biblical/tanakh` | 23,213 | 22,932 |
 | `sblgnt` | SBL Greek New Testament (text and apparatus) | `biblical/protestant66` | 7,939 | 7,925 |
 | `dhp` | Dhammapada (Mahasangiti root text) | `buddhist/paliTipitaka` | 423 | 423 |
+| `nidana` | Nidānasaṃyutta selection (SN 12.1, 2, 15, 20, 23 and 67, Mahāsaṅgīti root) | `buddhist/paliTipitaka` | 44 | 44 |
 | `mishnah_berakhot` | Mishnah Berakhot (Torat Emet 357, via Sefaria export) | `talmudic/mishnah` | 57 | 57 |
 | `quran` | The Qur'an, Tanzil simple text (Hafs), verbatim | `quranic/hafs` | 6,236 | 6,057 |
 | `rigveda` | Rgveda-Samhita (ed. Aufrecht; data entry van Nooten & Holland; GRETIL TEI) | `vedic/rig` | 10,552 | 10,439 |
@@ -55,11 +56,11 @@ Twenty-three larger corpora are fetched at pinned commits (or, for object storag
 | `book_of_mormon` | The Book of Mormon (bcbooks/scriptures-json, bom-4) | `restoration/bookOfMormon` | 6,604 | 6,598 |
 | `japji` | Japji Sahib (Guru Granth Sahib, angs 1-8; Shabad OS database) | `sikh/guruGranthSahib` | 385 | 366 |
 | `vulgate_clementine` | Clementine Vulgate (scrollmapper/bible_databases) | `biblical/catholic73` | 35,809 | 35,573 |
-| **all** | | | **97,454** | **96,267** |
+| **all** | | | **97,498** | **96,311** |
 
 : The pinned-upstream shards, generated from `data/corpus/shards/index.json` and `data/upstream/sources.yaml`. The Hebrew Bible is the Westminster Leningrad Codex with the OSHB morphology [@oshb].
 
-Together the shards hold 96,267 distinct addresses for 97,454 source units. A repeated verse is one text and therefore one address, and the locus table still resolves every reference. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of 23,011 of the 23,213 Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil license forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered 5,657 of its verses.
+Together the shards hold 96,311 distinct addresses for 97,498 source units. A repeated verse is one text and therefore one address, and the locus table still resolves every reference. Normalization is a recorded decision, not a silent one. NFC changes the byte sequence of 23,011 of the 23,213 Hebrew verses (combining marks are reordered, the text is canonically equivalent), and that normalization is applied. The Tanzil license forbids changing the text, so the Qurʾān shard is verbatim, and the build records that NFC would have altered 5,657 of its verses.
 
 The shards are too large to elaborate, so their invariants are discharged by a checker whose soundness is a kernel theorem.
 

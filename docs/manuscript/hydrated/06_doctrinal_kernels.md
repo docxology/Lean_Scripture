@@ -304,6 +304,18 @@ If a method preserves an invariant that excludes the goal, no number of repetiti
 
 The nine attributes of the Mūl Mantar are recorded in textual order, three of them privative (`mul_mantar_shape`); the traditional outline of the Japji Sahib is recorded but, since the shard addresses lines by page, not checked against it.
 
+## Premises in comparative readings
+
+A chain can hide an interpretive step. The Gītā moves from *smṛtivibhrama* to *smṛtibhraṃśa*. The reading in `Scripture.Dharmic.Gita` makes their connection a separate rule. Removing it preserves the earlier term and leaves ruin underdetermined (`without_bridge`). A different problem occurs with *ekatra* in the Yoga Sūtras. If the practices must share an object, then even pairwise sharing can fail to supply that object (`pairwise_insufficient`).
+
+::: {.theorem #thm:horn-consequence title="Finite proofs and countermodels"}
+For a finite propositional Horn theory and a set of starting facts, an atom holds in every extending model exactly when it has a finite proof tree. When the atom fails this test, the closure of the starting facts is an extending model that omits it.
+:::
+
+A closed valuation satisfies each clause (`models_iff_closed`). Induction on a proof tree establishes soundness. Conversely, each successful round can be unfolded into finite subproofs (`iter_derives`). The least closed extension gives completeness and the separating model (`complete`, `separating_model`). The omission trials below use [@thm:horn-consequence] with a different theory or starting set in each trial.
+
+The comparison also distinguishes the kinds of claim under study. In the Daodejing reading, indirect reachability does not insert a direct occurrence of the verb for generation (`mediated`). In the discourse about the reeds, support runs in both directions. The pair alone cannot start a derivation (`cycle_needs_seed`). The Avot reading instead pairs two absences. A general principle turning such a pair into positive equivalence would be as strong as double-negation elimination (`upgrade_iff_dne`). These are conditional results about the selected encodings.
+
 ## The ledger: one axiom, zero open goals
 
 ::: {.axiom #ax:creation title="Creation, Gen 1:1"}

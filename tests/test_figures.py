@@ -87,7 +87,8 @@ def test_font_and_shaping_branches(tmp_path: Path, monkeypatch) -> None:
     font = tmp_path / "font.ttf"
     font.write_bytes(b"x")
     monkeypatch.setattr(fg, "_font_candidates", lambda cjk: [font])
-    assert fg._font_path("x") == font
+    assert fg._font_path("x") not in (font, None)  # invalid font, valid fallback
+    assert fg._font_path("道") is None  # no missing-glyph boxes from DejaVu
     monkeypatch.setattr(fg, "_font_candidates", lambda cjk: [tmp_path / "missing.ttf"])
     assert fg._font_path("x") is not None  # DejaVu fallback
     import PIL.features

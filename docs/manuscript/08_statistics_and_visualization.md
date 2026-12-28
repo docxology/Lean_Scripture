@@ -3,13 +3,13 @@
 Every number and figure in this section comes from Lean itself. Two report files run against the built library (they are not part of `lake build`):
 
 - `Reports/Stats.lean` is a metaprogram. For each of the {{lean.declarations}} audited declarations it records the kind, the axioms (from `Lean.collectAxioms`), and sharing-aware sizes of the statement and the proof term. Sharing-aware size counts each distinct sub-expression once.
-- `Reports/Export.lean` *evaluates the definitions the theorems are about*: the psalm map, the hexagram operators, the sandhi rewrite, Dung's stable semantics and CF2, the bhaṅga function, the FDE evaluator and the Menger certificates. It also runs the verified OSHB parser over every morphology code of the committed shard.
+- `Reports/Export.lean` *evaluates the definitions the theorems are about*: the psalm map, the hexagram operators, the sandhi rewrite, Dung's stable semantics and CF2, the bhaṅga function, the FDE evaluator, the Menger certificates and the least models for the comparative readings. It also runs the verified OSHB parser over every morphology code of the committed shard.
 
 Two further data sets come from Python and are checked against Lean where Lean can count: the SBLGNT apparatus statistics (`scripts/apparatus_gen.py`, whose counts for John the kernel re-derives in the generated module) and the Gate 4 log (`scripts/gate4_log.py`). `scripts/stats.py` writes the Lean reports to `data/stats/`, and CI regenerates them and fails on any drift. `scripts/figures.py` draws the figures from those files, with a categorical palette checked for color-vision deficiency and direct labels on every figure. The exported values are compiled evaluations. Wherever a theorem covers the same fact, the two agree, and the tests check this. For example, every acyclic framework in the census has exactly one stable extension, as `acyclic_unique_stable` proves.
 
 ## The formalization itself as data: declarations, axioms and proof sizes
 
-![Module dependency graph. {{lean.modules.Words}} registered modules in five layers; every import points to the same or a higher layer, as Gate 0 enforces. Marker area grows with authored theorems.](../../output/figures/architecture.png){#fig:architecture width=100%}
+![Module dependency graph. {{lean.modules.Words}} registered modules in five layers; each module imports only from its own layer or a lower one, as Gate 0 enforces. Marker area grows with authored theorems.](../../output/figures/architecture.png){#fig:architecture width=100%}
 
 ![Modules, authored theorems and lines of Lean per layer.](../../output/figures/layer_profile.png){#fig:layer-profile width=68%}
 
@@ -120,6 +120,14 @@ Uniqueness, then, is not typical of disputes in general. It is what time-stampin
 ![Possible bhaṅgas of a conjunction given the bhaṅgas of its conjuncts (two standpoints).](../../output/figures/syadvada.png){#fig:syadvada width=85%}
 
 ## The gates as data: hand-written and blind proposals
+
+**Supplying a single fact.** The two reeds yield a square of mutual support. The chain in Romans produces a triangle. The Yoga panel has only its diagonal because neither rule fires from an isolated fact. The Jain panel shows another pattern. Starting with the path supplies each jewel, while a single jewel cannot establish the path.
+
+![Every row starts with one fact. A column records whether the corresponding atom follows, with different shades for direct and indirect consequences.](../../output/figures/singletons.png){#fig:singletons width=95%}
+
+**Removing a premise.** Read each row against its own full model. Each experiment starts afresh and removes a single implication or a single supplied fact, in declaration order. In the three-jewel model the rules that unpack the path are dispensable for assembling it. The opposite pattern appears at the lexical bridge in the Gītā. With the bridge removed, the earlier memory term is still reached while the later term remains open. The theorem `separating_model` explains why an unforced goal can be witnessed by the row itself.
+
+![Each occupied cell counts the atoms forced after an omission. Dark cells retain the goal. The full column gives the count with all premises.](../../output/figures/readings.png){#fig:readings width=96%}
 
 **Gate 4.** The Gate 4 log runs {{gate4.candidates.n}} hand-written candidate formalizations through the gate. {{gate4.accepted.Words}} are accepted, one of them because it uses only the registered premise `fiat_creation` at Layer 4. {{gate4.rejected.Words}} are rejected, each for a different reason: a hidden `sorry`, an unregistered axiom, `native_decide` (which trusts the compiler), a claim that `decide` refutes, an ill-typed statement, no theorem to audit, a Layer-1 claim importing a Layer-4 module, and a miscited verse. The last two pass the kernel and are caught only by the layer and citation checks.
 

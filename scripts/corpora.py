@@ -2,6 +2,7 @@
 """Fetch pinned upstream snapshots and build the sharded corpora.
 
     uv run --locked --extra dev python scripts/corpora.py fetch   # network: pinned commits/URLs
+    uv run --locked --extra dev python scripts/corpora.py fetch --only nidana   # one named pin set
     uv run --locked --extra dev python scripts/corpora.py build   # .cache/upstream/pinned -> data/corpus/shards
     uv run --locked --extra dev python scripts/corpora.py check   # rebuild in a temp dir; fail on any byte drift
 
@@ -68,14 +69,46 @@ def git_fetch(repo: str, commit: str, patterns: list[str], dest: Path) -> list[P
     return out
 
 
-def fetch() -> int:
+def raw_fetch(shard: dict, dest: Path, lock: dict[str, str]) -> list[Path]:
+    """Fetch a short list of explicit paths at a full Git commit, without a Git checkout."""
+    paths = expand_braces(shard["files"])
+    if not re.fullmatch("[0-9a-f]{40}", shard["commit"]) or not all(
+        re.fullmatch(r"[\w./-]+", name) and not name.startswith("/") and ".." not in Path(name).parts
+        for name in paths
+    ):
+        raise ValueError("raw sources require a commit and literal relative paths")
+    staged = {}
+    for name in paths:
+        url = f"https://raw.githubusercontent.com/{shard['repo']}/{shard['commit']}/{name}"
+        with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310
+            payload = response.read()
+        key = f"{shard['name']}/{name}"
+        if key in lock and hashlib.sha256(payload).hexdigest() != lock[key]:
+            raise ValueError(f"pin mismatch: {key}")
+        staged[dest / name] = payload
+    for target, payload in staged.items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
+            tmp.write(payload)
+        Path(tmp.name).replace(target)
+    return list(staged)
+
+
+def fetch(only: str | None = None) -> int:
     spec = yaml.safe_load(SOURCES.read_text(encoding="utf-8"))
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
-    new_lock = {}
-    for shard in spec["shards"]:
+    selected = [s for s in spec["shards"] if only is None or s["name"] == only]
+    if not selected:
+        print(f"unknown shard: {only}")
+        return 1
+    new_lock = {k: v for k, v in lock.items() if only and not k.startswith(only + "/")}
+    retained = len(new_lock)
+    for shard in selected:
         dest = PINNED / shard["name"]
         dest.mkdir(parents=True, exist_ok=True)
-        if "repo" in shard:
+        if shard.get("transport") == "raw":
+            files = raw_fetch(shard, dest, lock)
+        elif "repo" in shard:
             files = git_fetch(shard["repo"], shard["commit"], expand_braces(shard["files"]), dest)
             if shard.get("follow") == "shabados-bani-lines":  # the bani lists its line records
                 lines = [cs.shabados_line_path(i) for i in cs.shabados_bani_lines(files[0])]
@@ -95,9 +128,22 @@ def fetch() -> int:
         return 1
     added = sorted(set(new_lock) - set(lock))
     LOCK.write_text(json.dumps(new_lock, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"fetched {len(new_lock)} files; lock {'verified' if lock else 'written'}"
+    print(f"fetched {len(new_lock) - retained} files; selected pins {'verified' if lock else 'written'}"
           + (f"; {len(added)} new file(s) locked" if lock and added else ""))
     return 0
+
+
+def nidana_units(base: Path) -> list[cs.Unit]:
+    """Only the selected, lock-verified witnesses may assign ordinals to this shard."""
+    spec = yaml.safe_load(SOURCES.read_text(encoding="utf-8"))
+    shard = next(s for s in spec["shards"] if s["name"] == "nidana")
+    lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    paths = expand_braces(shard["files"])
+    files = [base / path for path in paths]
+    for path, f in zip(paths, files):
+        if not f.is_file() or cs.file_sha256(f) != lock.get(f"nidana/{path}"):
+            raise ValueError(f"absent or mismatched nidana pin: {path}")
+    return cs.parse_pali_files(files, "sn", "SN", 6)
 
 
 def build(out: Path) -> dict:
@@ -110,6 +156,8 @@ def build(out: Path) -> dict:
         cs.build_shard("sblgnt", "biblical/protestant66", cs.parse_sblgnt(p / "sblgnt" / "data" / "sblgnt" / "text"),
                        out, extra={"apparatus_units": len(apparatus)}),
         cs.build_shard("dhp", "buddhist/paliTipitaka", cs.parse_dhp(p / "dhp" / "root" / "pli" / "ms" / "sutta" / "kn" / "dhp"), out),
+        cs.build_shard("nidana", "buddhist/paliTipitaka",
+                       nidana_units(p / "nidana"), out),
         cs.build_shard("mishnah_berakhot", "talmudic/mishnah",
                        cs.parse_mishnah(p / "mishnah_berakhot" / "merged.json", 1, "Mishnah Berakhot"), out),
         cs.build_shard("quran", "quranic/hafs", cs.parse_tanzil(p / "quran" / "data" / "tanzil" / "simple.json"),
@@ -177,6 +225,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1:] or ["build"]
     if cmd == ["fetch"]:
         raise SystemExit(fetch())
+    if len(cmd) == 3 and cmd[:2] == ["fetch", "--only"]:
+        raise SystemExit(fetch(cmd[2]))
     if cmd == ["check"]:
         raise SystemExit(check())
     if cmd == ["build"]:

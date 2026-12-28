@@ -40,6 +40,7 @@ import Scripture.Islamic.Generated.IsnadCerts
 import Scripture.Islamic.Generated.IsnadMIS
 import Scripture.Islamic.Generated.CorpusFlow
 import Scripture.Core.Logic.Horn
+import Scripture.Core.Logic.Consequence
 import Scripture.Core.Logic.Argumentation
 import Scripture.Core.Logic.CF2
 import Scripture.Core.Logic.Deontic
@@ -132,6 +133,13 @@ import Scripture.Buddhist.Catuskoti
 import Scripture.Jain.Saptabhangi
 import Scripture.Jain.Nayavada
 import Scripture.Chinese.Daxue
+import Scripture.Dharmic.Gita
+import Scripture.Buddhist.DependentOrigination
+import Scripture.Daoist.Generation
+import Scripture.Yoga.Samyama
+import Scripture.Jain.ThreeJewels
+import Scripture.Talmudic.Flour
+import Scripture.Christian.Romans
 import Scripture.Buddhist.Paticcasamuppada
 import Scripture.Sikh.Mulmantar
 import Scripture.NavyaNyaya.Padartha

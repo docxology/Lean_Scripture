@@ -99,13 +99,18 @@ def build_records(snapshot: dict) -> list[Record]:
     """Normalize, hash and sort units by uid; reject unknown traditions,
     empty texts, malformed paths and uid collisions."""
     records: list[Record] = []
+    loci = set()
     for unit in snapshot["units"]:
         tradition = unit["tradition"]
         if tradition not in TRADITIONS:
             raise IngestError(f"unknown tradition {tradition!r}")
-        path = tuple(int(x) for x in unit["path"])
-        if not path or any(x <= 0 for x in path):
+        path = unit.get("path")
+        if not isinstance(path, list) or not path or any(type(x) is not int or x <= 0 for x in path):
             raise IngestError(f"malformed unit path {path!r} for {unit.get('ref')!r}")
+        path = tuple(path)
+        if (tradition, path) in loci:
+            raise IngestError(f"duplicate locus {tradition} {path!r}")
+        loci.add((tradition, path))
         text = normalize(unit["text"])
         if not text:
             raise IngestError(f"empty text for {unit.get('ref')!r}")

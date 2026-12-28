@@ -52,3 +52,16 @@ def test_dag_violations_detected(tmp_path: Path) -> None:
     out = pm.dag_violations(lean, reg)
     assert "unregistered module Scripture.Stray" in out
     assert any("imports higher-layer Scripture.High" in o for o in out)
+
+
+def test_registry_checks_both_entry_points_and_stale_layers(tmp_path: Path) -> None:
+    reg = pm.registry_from_lean("(`Scripture.A, 1), (`Scripture.A, 10), (`Scripture.B, 2)")
+    (tmp_path / "Scripture/Audit").mkdir(parents=True)
+    (tmp_path / "Scripture.lean").write_text("import Scripture.A\n")
+    (tmp_path / "Scripture/Audit/Check.lean").write_text("import Scripture.B\n")
+    (tmp_path / "Scripture/A.lean").write_text("")
+    assert pm.dag_violations(tmp_path, reg) == [
+        "duplicate layer entry Scripture.A", "invalid layer 10 for Scripture.A",
+        "Scripture.lean does not import Scripture.B", "Scripture/Audit/Check.lean does not import Scripture.A",
+        "registered module has no source file: Scripture.B",
+    ]

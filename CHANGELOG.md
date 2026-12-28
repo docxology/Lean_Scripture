@@ -1,10 +1,20 @@
 # Changelog
 
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 ## [Unreleased]
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versioning follows
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+### Added
+
+- Finite Horn proof trees, semantic completeness and countermodels for missing premises. The [offline explorer](docs/readings.html) and [guide](docs/READINGS.md) compare nine readings across seven traditions.
+- A pinned Nidānasaṃyutta selection, the opening sequence of Daodejing 42 in the sample, and two figures comparing premise omissions and single-fact trials.
+
+### Fixed
+
+- The kernel gate now rejects missing registered imports, duplicate registrations and invalid layers. The source check also verifies the umbrella imports and source files.
+- CI checks the published manuscript snapshots against the canonical sections. The Lean reader test measures the expected sample size from the source and retrieves the Daodejing passage by its content address.
+- Proof links skip preceding blank lines. Sample ingestion rejects ambiguous loci and non-integer paths. The cover checks glyph coverage before drawing multilingual openings.
 
 ## [0.3.0] — 2026-12-13
 

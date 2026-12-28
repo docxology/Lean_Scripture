@@ -20,16 +20,16 @@ A structured synthesis of what is formally established, by tradition. The number
 -->
 | Measure | Value |
 | --- | --- |
-| Registered Lean modules | 175 (L0 9 · L1 22 · L2 9 · L3 82 · L4 53) |
-| Lines of Lean | 90,248 |
-| Declarations audited by the kernel gates | 21,789 |
-| Named theorems | 4,204 |
+| Registered Lean modules | 183 (L0 9 · L1 22 · L2 9 · L3 83 · L4 60) |
+| Lines of Lean | 90,775 |
+| Declarations audited by the kernel gates | 21,924 |
+| Named theorems | 4,246 |
 | Registered axiom | 1 (`Scripture.Biblical.Theology.Creation.fiat_creation`) |
 | `sorry` | 0 |
-| Pinned corpora | 23 shards, 96,267 content-addressed units |
-| Formalization-map claims | 682 |
+| Pinned corpora | 24 shards, 96,311 content-addressed units |
+| Formalization-map claims | 719 |
 | Bibliography entries | 58 |
-| Python test suite | 290 passing, 96.2% branch coverage of `src/` |
+| Python test suite | 309 passing, 96.3% branch coverage of `src/` |
 <!-- /facts -->
 
 ## Findings by tradition
@@ -39,6 +39,9 @@ Modules are registered modules under `Scripture.<Tradition>`; theorems are autho
 <!-- facts
 | Tradition | Modules | Theorems | Flagship certified result |
 | --- | ---: | ---: | --- |
+| **Daoist** | {{trad.Daoist.modules}} | {{trad.Daoist.theorems}} | The four steps of Daodejing 42 reach the myriad things without a direct edge. |
+| **Dharmic** | {{trad.Dharmic.modules}} | {{trad.Dharmic.theorems}} | The descent of Bhagavad Gītā 2.62–63 breaks between the two memory terms when the proposed link is removed. |
+| **Yoga** | {{trad.Yoga.modules}} | {{trad.Yoga.theorems}} | In Yoga Sūtras 3.1–4, pairwise overlap among the objects of the practices can fail to give a common object. |
 | **Vedic** | {{trad.Vedic.modules}} | {{trad.Vedic.theorems}} | The Mīmāṃsā deontic family: bMDL; the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut admissibility, an explicit finite model property and an EXPTIME bound); and LPr⁺ and LKu⁺, the Prābhākara and Kumārila logics, sound and complete end to end. Also Pāṇinian sandhi, the tripādī and Piṅgala's prosody. |
 | **Biblical** | {{trad.Biblical.modules}} | {{trad.Biblical.theorems}} | The Benzmüller (2026) {{notes.modules}}-theory dataset ported with all {{notes.axioms}} of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
 | **Core** | {{trad.Core.modules}} | {{trad.Core.theorems}} | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation, CF2, deontic and Horn cores. |
@@ -57,16 +60,19 @@ Modules are registered modules under `Scripture.<Tradition>`; theorems are autho
 -->
 | Tradition | Modules | Theorems | Flagship certified result |
 | --- | ---: | ---: | --- |
+| **Daoist** | 1 | 3 | The four steps of Daodejing 42 reach the myriad things without a direct edge. |
+| **Dharmic** | 1 | 4 | The descent of Bhagavad Gītā 2.62–63 breaks between the two memory terms when the proposed link is removed. |
+| **Yoga** | 1 | 3 | In Yoga Sūtras 3.1–4, pairwise overlap among the objects of the practices can fail to give a common object. |
 | **Vedic** | 79 | 3,225 | The Mīmāṃsā deontic family: bMDL; the cut-free sequent calculus GbMDL (sound, complete, decidable, semantic cut admissibility, an explicit finite model property and an EXPTIME bound); and LPr⁺ and LKu⁺, the Prābhākara and Kumārila logics, sound and complete end to end. Also Pāṇinian sandhi, the tripādī and Piṅgala's prosody. |
 | **Biblical** | 42 | 389 | The Benzmüller (2026) 30-theory dataset ported with all 159 of its axioms made explicit hypotheses; Gödel's *original* inconsistency proved axiom-free; the SBLGNT apparatus of John with its edition-agreement rule sourced. |
-| **Core** | 21 | 166 | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation, CF2, deontic and Horn cores. |
+| **Core** | 22 | 180 | The shared engines: corpus provenance (`Blob.verify_sound`, SHA-256-locked), the exact Menger corroboration checker (`ExactCert.maximal`), the Julian-day-number and calendar bases, and the argumentation, CF2, deontic and Horn cores. |
 | **Islamic** | 10 | 131 | Kernel-certified isnād corroboration on two real datasets: Muhaddithat Networks (33 exact Menger certificates, and a whole-corpus corroboration of 13 by a checked flow decomposition) and Multi-IsnadSet (14,155 reconstructed sanad chains over 7,748 Ṣaḥīḥ Muslim hadiths, 400 kernel-checked certificates); exact farāʾiḍ shares after ʿawl and radd. |
 | **Judaic** | 4 | 63 | The Hebrew calendar (Hillel II's *lo ADU* rule, fourteen year types), the nineteen-year Metonic cycle, gematria, abjad and isopsephy under one place-value law, and Sefer Yetzirah. |
-| **Talmudic** | 3 | 49 | Rabbi Ishmael's middot and Talmudic dispute loops under CF2 (a census of all 512 three-argument frameworks), and the kinyan analysis of Kiddushin 1:3–5. |
+| **Talmudic** | 4 | 53 | Rabbi Ishmael's middot and Talmudic dispute loops under CF2 (a census of all 512 three-argument frameworks), and the kinyan analysis of Kiddushin 1:3–5. |
 | **Chinese** | 3 | 39 | The Daxue (Great Learning), Mohist *móu* inference as monotonicity, and nuclear-hexagram dynamics in the Yijing (all 64 hexagrams fall into four basins). |
-| **Buddhist** | 3 | 34 | Paṭiccasamuppāda (dependent origination), the tetralemma (catuṣkoṭi), and Dignāga's wheel of reasons (hetucakra). |
-| **Jain** | 2 | 28 | Sevenfold predication (*syādvāda*) shown not truth-functional: over two standpoints, in 7 of the 36 classes of component bhaṅgas the compound is not determined. |
-| **Christian** | 2 | 20 | The Easter computus (always between 22 March and 25 April, always a Sunday) and Greek isopsephy under the shared letter-numeral law. |
+| **Buddhist** | 4 | 42 | Paṭiccasamuppāda (dependent origination), the tetralemma (catuṣkoṭi), and Dignāga's wheel of reasons (hetucakra). |
+| **Jain** | 3 | 31 | Sevenfold predication (*syādvāda*) shown not truth-functional: over two standpoints, in 7 of the 36 classes of component bhaṅgas the compound is not determined. |
+| **Christian** | 3 | 23 | The Easter computus (always between 22 March and 25 April, always a Sunday) and Greek isopsephy under the shared letter-numeral law. |
 | **Navya-Nyāya** | 2 | 18 | Padārtha and vyāpti, with a Cubical Agda bridge; the Panday–Ghosh port finds six of fifteen theorems false as stated and gives corrections. |
 | **Stoic** | 1 | 14 | The five indemonstrable syllogisms (Alexandrian form) and Chrysippus's first *thema*. |
 | **Sikh** | 1 | 13 | The Mūl Mantar, its oneness a satisfiable but non-logical premise. |

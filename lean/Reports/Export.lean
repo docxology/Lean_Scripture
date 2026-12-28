@@ -8,10 +8,11 @@ Every figure in the manuscript's statistics section is drawn from this
 export, which *evaluates the same Lean definitions the theorems are about*
 (compiled evaluation via `#eval`; the theorems themselves are kernel-checked).
 `scripts/stats.py` captures the block between `EXPORT-BEGIN` and `EXPORT-END`
-into `data/stats/domain.json`.
+into `data/stats/domain.jsonl`.
 
 Contents:
 
+* `readings` — full and perturbed least models for the comparative readings,
 * `psalms` — `psalmMTtoLXX n` for MT psalms 1–150;
 * `yijing` — every hexagram with its trigrams, complement, reversal and the
   first two nuclear iterates;
@@ -272,9 +273,41 @@ def hijriVariantTable : Json :=
     Json.mkObj [("name", toJson p.1), ("residues", toJson p.2.residues),
       ("leapYears", toJson (leapYears p.2)), ("epochJDN", toJson p.2.epochJDN)]
 
+/-! ## Least models with single-premise omissions and alternative starting points
+
+The browser displays these evaluated rows without running a second inference engine.
+Each trial is a new Reading, so result_eq and separating_model apply unchanged.
+-/
+
+open Scripture.Core.Logic.Consequence in
+def trialTable {n : Nat} (id : String) (r : Reading n) : Json :=
+  let row (t : Reading n) :=
+    (rounds t.rules n (seed t.seeds)).toList
+  Json.mkObj [
+    ("id", toJson id), ("labels", toJson r.labels.toList),
+    ("rules", toJson (r.rules.map fun c =>
+      Json.mkObj [("body", toJson (c.body.map Fin.val)), ("head", toJson c.head.val)])),
+    ("seeds", toJson (r.seeds.map Fin.val)), ("goal", toJson r.goal.val),
+    ("baseline", toJson (row r)),
+    ("omitRule", toJson ((List.range r.rules.length).map fun i => row (r.omitRule i))),
+    ("omitSeed", toJson ((List.range r.seeds.length).map fun i => row (r.omitSeed i))),
+    ("singleton", toJson ((List.finRange n).map fun x => row {r with seeds := [x]}))]
+
+open Scripture in
+def readings : Json := toJson [
+  trialTable "gita" Dharmic.Gita.descent,
+  trialTable "arising" Buddhist.DependentOrigination.arising,
+  trialTable "cessation" Buddhist.DependentOrigination.cessation,
+  trialTable "reeds" Buddhist.DependentOrigination.reeds,
+  trialTable "dao" Daoist.Generation.generation,
+  trialTable "yoga" Yoga.Samyama.focus,
+  trialTable "jewels" Jain.ThreeJewels.jewels,
+  trialTable "flour" Talmudic.Flour.absences,
+  trialTable "romans" Christian.Romans.endurance]
+
 def exportAll : Json :=
   Json.mkObj [("schema", toJson "lean-scripture-domain-export-v1"),
-    ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
+    ("readings", readings), ("psalms", psalmTable), ("yijing", yijingTable), ("sandhi", sandhiTable),
     ("af_census", afCensus), ("syadvada", syadvadaPairs), ("logic_profile", logicProfile),
     ("isnad", toJson Scripture.Islamic.Isnad.intentionsChains), ("menger", mengerTable),
     ("faraid", faraidTable), ("easter", easterTable), ("hebrew_years", hebrewTable), ("syllogistic", syllogisticTable), ("hetucakra", hetucakraTable),

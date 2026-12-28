@@ -32,7 +32,7 @@ def test_digest_normalizes_first() -> None:
 
 def test_build_records_sorted_and_complete() -> None:
     records = ci.build_records(ci.load_snapshot(SNAPSHOT))
-    assert len(records) == 17
+    assert len(records) == 18
     uids = [r.uid for r in records]
     assert uids == sorted(uids) and len(set(uids)) == len(uids)
 
@@ -53,12 +53,20 @@ def _unit(**kw: object) -> dict:
         (_unit(tradition="martian/canon"), "unknown tradition"),
         (_unit(path=[]), "malformed unit path"),
         (_unit(path=[0]), "malformed unit path"),
+        (_unit(path=[1.1]), "malformed unit path"),
+        (_unit(path=[True]), "malformed unit path"),
+        (_unit(path="123"), "malformed unit path"),
         (_unit(text=""), "empty text"),
     ],
 )
 def test_build_records_rejects(unit: dict, message: str) -> None:
     with pytest.raises(ci.IngestError, match=message):
         ci.build_records(_snap([unit]))
+
+
+def test_conflicting_locus_rejected() -> None:
+    with pytest.raises(ci.IngestError, match="duplicate locus"):
+        ci.build_records(_snap([_unit(), _unit(text="坤")]))
 
 
 def test_uid_collision_rejected() -> None:
@@ -101,7 +109,7 @@ def test_ingest_is_deterministic(tmp_path: Path) -> None:
     b = ci.ingest(SNAPSHOT, tmp_path / "b", tmp_path / "b" / "Sample.lean")
     for x, y in [(a.blob_path, b.blob_path), (a.manifest_path, b.manifest_path), (a.stub_path, b.stub_path)]:
         assert x.read_bytes() == y.read_bytes()
-    assert a.count == 17 and a.blob_sha256 == b.blob_sha256
+    assert a.count == 18 and a.blob_sha256 == b.blob_sha256
 
 
 def test_committed_outputs_match_regeneration(root: Path, tmp_path: Path) -> None:

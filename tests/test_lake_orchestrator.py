@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib
+import json
 import os
 import subprocess
 import sys
@@ -56,12 +58,16 @@ def test_real_build_runs_gates(built: Path) -> None:
 def test_lookup_exe_cross_validates_sha256(built: Path) -> None:
     """The pure-Lean SHA-256 re-derives every uid written by the Python ingester."""
     r = lo.run_lake(["exe", "scripture-lookup", "verify", str(built / "data/corpus/sample.bin")], built)
-    assert r.ok and "17 units verified" in r.output
+    sample = json.loads((built / "data/upstream/sample_corpus.json").read_text(encoding="utf-8"))
+    assert r.ok, r.output
+    assert any(line.startswith(f"ok {len(sample['units'])} units verified ") for line in r.output.splitlines())
 
 
 @requires_lake
 def test_lookup_get_returns_text(built: Path) -> None:
-    line = (built / "data/corpus/MANIFEST.sha256").read_text(encoding="utf-8").splitlines()[2]
-    uid = line.split()[1]
+    sample = json.loads((built / "data/upstream/sample_corpus.json").read_text(encoding="utf-8"))
+    expected = next(unit["text"] for unit in sample["units"]
+                    if unit["tradition"] == "chinese/daodejing" and unit["path"] == [42, 1])
+    uid = hashlib.sha256(expected.encode("utf-8")).hexdigest()[:16]
     r = lo.run_lake(["exe", "scripture-lookup", "get", str(built / "data/corpus/sample.bin"), "0x" + uid], built)
-    assert r.ok and r.output.strip()
+    assert r.ok and expected in r.output.splitlines()

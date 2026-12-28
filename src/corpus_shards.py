@@ -8,6 +8,7 @@ sample corpus is, and packed into its own ``SCRB`` blob:
 |---|---|---|
 | ``oshb`` | openscriptures/morphhb (WLC + OSHB morphology) | WLC public domain; OSHB CC BY 4.0 |
 | ``sblgnt`` | LogosBible/SBLGNT (text) | CC BY 4.0 |
+| ``nidana`` | suttacentral/bilara-data (SN 12 selection) | public-domain dedication (SuttaCentral) |
 | ``dhp`` | suttacentral/bilara-data (Mahāsaṅgīti root, Dhammapada) | public-domain dedication (SuttaCentral) |
 | ``mishnah_berakhot`` | Sefaria export bucket (Torat Emet 357) | as published by Sefaria |
 | ``quran`` | risan/quran-json mirror of Tanzil *simple* | CC BY 3.0, verbatim only |
@@ -277,12 +278,17 @@ def _num_key(num: str) -> tuple[int, ...]:
 
 
 def parse_pali_book(book_dir: Path, prefix: str, label: str, code: int) -> list[Unit]:
-    """A Khuddaka book from bilara-data (Mahāsaṅgīti root): segments
+    """A book or selection from bilara-data (Mahāsaṅgīti root): segments
     ``<prefix><sutta>:<section>.<line>``; one unit per (sutta, section >= 1), its lines
     joined; the ``:0.x`` headers are dropped.  Path: (book code, sutta ordinal, section)."""
+    return parse_pali_files(sorted(Path(book_dir).rglob(f"{prefix}*_root-pli-ms.json")), prefix, label, code)
+
+
+def parse_pali_files(files: list[Path], prefix: str, label: str, code: int) -> list[Unit]:
+    """Parse a specified set of Bilara roots using the shared section convention."""
     seg_re = re.compile(rf"^{re.escape(prefix)}([\d.]+):(\d+)\.(\d+)$")
     sections: dict[tuple[str, int], list[tuple[int, str]]] = {}
-    for f in sorted(Path(book_dir).rglob(f"{prefix}*_root-pli-ms.json")):
+    for f in files:
         for key, txt in json.loads(f.read_text(encoding="utf-8")).items():
             m = seg_re.match(key)
             if m and int(m.group(2)) >= 1 and txt.strip():

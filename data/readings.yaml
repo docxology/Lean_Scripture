@@ -1,0 +1,97 @@
+gita:
+  title: Bhagavad Gītā 2.62–63
+  proof: Dharmic.Gita.without_bridge
+  source: https://sa.wikisource.org/w/index.php?oldid=408369
+  note: >-
+    The two expressions for memory, smṛtivibhrama and smṛtibhraṃśa, occupy different
+    places in the verse. Rule 6 supplies a link between them. Try omitting that
+    link, then starting with a lapse of memory alone. Dwelling on an object here
+    means sustained attention. This reading says nothing about mere perception.
+  focus: 5
+arising:
+  title: Udāna 1.3 · Arising
+  proof: Buddhist.DependentOrigination.feeling_gap
+  note: >-
+    Read each named condition as sufficient within this exercise. The final
+    label abbreviates aging, death and the accompanying afflictions. Try
+    withholding the transition from feeling to craving.
+  focus: 6
+  loci:
+    - [udana, "3.3.2", "6505c04971b57467"]
+    - [nidana, "6.1.2", "4dc51419b7716dfd"]
+cessation:
+  title: Udāna 1.3 · Cessation
+  proof: Buddhist.DependentOrigination.cessation_needs_laws
+  note: >-
+    Each atom now names a cessation. The sequence starts with the complete
+    cessation of ignorance and follows the same order as arising. It takes a
+    separate family of conditionals to license these inferences.
+  focus: 6
+  loci:
+    - [udana, "3.3.3", "2f5cb2c529bf352f"]
+    - [nidana, "6.1.3", "91d5138b3ec6ddec"]
+reeds:
+  title: Saṃyutta Nikāya 12.67 · Reeds
+  proof: Buddhist.DependentOrigination.cycle_needs_seed
+  note: >-
+    Two sheaves of reeds stand by leaning on one another. Each condition
+    supports the other. Remove the starting fact to test whether the circular
+    rules can start the derivation by themselves.
+  focus: 1
+  loci:
+    - [nidana, "6.6.7", "4aa415210bff5901"]
+dao:
+  title: Daodejing 42
+  proof: Daoist.Generation.mediated
+  source: https://zh.wikisource.org/w/index.php?oldid=14096719#四十二章
+  note: >-
+    The four occurrences of 生 mark successive generations. In this reading a
+    mark means a term is reached in the sequence. The passage has no direct
+    link from Dao to the myriad things.
+  focus: 2
+  loci:
+    - [sample, "42.1", "af9bb75d7e2afb2a"]
+yoga:
+  title: Yoga Sūtras 3.1–4
+  proof: Yoga.Samyama.pairwise_insufficient
+  note: >-
+    Read ekatra as requiring a common object. A and B name different objects.
+    Omit absorption on A while keeping absorption on B. In the general proof
+    even pairwise sharing can fail to yield one common object.
+  focus: 0
+  loci:
+    - [yogasutra, "3.1", "c65dd25399405f53"]
+    - [yogasutra, "3.2", "4eea6828eb59f789"]
+    - [yogasutra, "3.3", "62af177244b2f33a"]
+    - [yogasutra, "3.4", "3473c65913bb0ec0"]
+jewels:
+  title: Tattvārthasūtra 1.1
+  proof: Jain.ThreeJewels.path_iff
+  note: >-
+    The first rule combines right vision, knowledge and conduct into the path.
+    The others unpack that definition. Compare omitting a projection with
+    omitting a jewel. The goal is the path to liberation, distinct from liberation.
+  focus: 1
+  loci:
+    - [sample, "1.1.1", "8ea2285599c64b07"]
+flour:
+  title: Mishnah Avot 3.17
+  proof: Talmudic.Flour.upgrade_iff_dne
+  note: >-
+    The two atoms both name absences. Neither is forced without an initial
+    assumption. The separate constructive proof asks what it would take to
+    infer a positive equivalence for arbitrary propositions.
+  focus: 1
+  loci:
+    - [mishnah_avot, "39.3.17", "e03e75df491abf15"]
+romans:
+  title: Romans 5.3–4
+  proof: Christian.Romans.hope_by_steps
+  note: >-
+    The reading carries the verb for producing into the elliptical clauses of
+    verse 4. Start with hope alone to test the converse. The model concerns
+    the argument here and makes no prediction about individual suffering.
+  focus: 1
+  loci:
+    - [sblgnt, "45.5.3", "df1c98f6626f0d0e"]
+    - [sblgnt, "45.5.4", "81aa8a51bf5cdcf4"]

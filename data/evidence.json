@@ -8,20 +8,20 @@
       "rows": 31,
       "verified_items": 18
     },
-    "corpus_units": 17,
-    "formalization_map_claims": 682,
+    "corpus_units": 18,
+    "formalization_map_claims": 719,
     "gates": {
-      "declarations_audited": 21789,
-      "gate0_registered_modules": 175
+      "declarations_audited": 21924,
+      "gate0_registered_modules": 183
     },
     "lean": {
       "examples": 81,
-      "lean_files": 179,
-      "lean_lines": 90248,
+      "lean_files": 187,
+      "lean_lines": 90775,
       "per_layer": {
         "0": {
           "examples": 5,
-          "lines": 974,
+          "lines": 975,
           "modules": 9,
           "theorems": 39
         },
@@ -39,28 +39,28 @@
         },
         "3": {
           "examples": 5,
-          "lines": 66847,
-          "modules": 82,
-          "theorems": 3170
+          "lines": 67028,
+          "modules": 83,
+          "theorems": 3184
         },
         "4": {
           "examples": 46,
-          "lines": 7101,
-          "modules": 53,
-          "theorems": 526
+          "lines": 7413,
+          "modules": 60,
+          "theorems": 554
         }
       },
-      "registered_modules": 175,
-      "theorems": 4204
+      "registered_modules": 183,
+      "theorems": 4246
     },
     "ledger": {
       "axiom_usage": {
-        "Classical.choice": 224,
-        "Quot.sound": 289,
+        "Classical.choice": 245,
+        "Quot.sound": 312,
         "Scripture.Biblical.Theology.Creation.fiat_creation": 3,
-        "propext": 333
+        "propext": 356
       },
-      "layer4_theorems": 527
+      "layer4_theorems": 555
     },
     "shards": {
       "by_shard": {
@@ -142,6 +142,12 @@
           "source_units": 448,
           "units": 448
         },
+        "nidana": {
+          "duplicate_texts": 0,
+          "nfc_changes": 0,
+          "source_units": 44,
+          "units": 44
+        },
         "oshb": {
           "duplicate_texts": 281,
           "morph_codes": 3464,
@@ -205,13 +211,13 @@
           "units": 39
         }
       },
-      "total_source_units": 97454,
-      "total_units": 96267
+      "total_source_units": 97498,
+      "total_units": 96311
     }
   },
   "python": {
-    "coverage_percent": 96.2,
-    "tests_passed": 290
+    "coverage_percent": 96.3,
+    "tests_passed": 309
   },
   "schema": "lean-scripture-evidence-v1"
 }

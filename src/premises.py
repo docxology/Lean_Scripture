@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-LAYER_RE = re.compile(r"\(`(Scripture(?:\.\w+)+),\s*(\d)\)")
+LAYER_RE = re.compile(r"\(`(Scripture(?:\.\w+)+),\s*(\d+)\)")
 AXIOMS_RE = re.compile(r"def registeredAxioms\s*:\s*List Name\s*:=\s*\[(.*?)\]", re.S)
 SORRY_RE = re.compile(r"def sorryAllowance\s*:\s*List Name\s*:=\s*\[(.*?)\]", re.S)
 NAME_RE = re.compile(r"`([\w.]+)")
@@ -26,12 +26,15 @@ class Registry:
     layers: dict[str, int] = field(default_factory=dict)
     axioms: list[str] = field(default_factory=list)
     sorry: list[str] = field(default_factory=list)
+    duplicates: list[str] = field(default_factory=list)
 
 
 def registry_from_lean(text: str) -> Registry:
     """Parse ``Layers.lean``."""
     reg = Registry()
     for mod, layer in LAYER_RE.findall(text):
+        if mod in reg.layers:
+            reg.duplicates.append(mod)
         reg.layers[mod] = int(layer)
     m = AXIOMS_RE.search(text)
     reg.axioms = NAME_RE.findall(m.group(1)) if m else []
@@ -78,12 +81,22 @@ def module_of(path: Path, lean_root: Path) -> str:
 
 
 def dag_violations(lean_root: Path, reg: Registry) -> list[str]:
-    """Unregistered modules and imports that climb to a higher layer."""
-    out = []
+    """Check registry, source ownership, direct entry-point imports and layer order."""
+    out = [f"duplicate layer entry {m}" for m in reg.duplicates]
+    for name, layer in reg.layers.items():
+        if not 0 <= layer <= 4:
+            out.append(f"invalid layer {layer} for {name}")
+    for entry in ("Scripture.lean", "Scripture/Audit/Check.lean"):
+        path = lean_root / entry
+        imports = set(IMPORT_RE.findall(path.read_text(encoding="utf-8"))) if path.is_file() else set()
+        for missing in sorted(reg.layers.keys() - imports):
+            out.append(f"{entry} does not import {missing}")
+    modules = set()
     for path in sorted((lean_root / "Scripture").rglob("*.lean")):
         mod = module_of(path, lean_root)
-        if mod.startswith("Scripture.Audit"):
+        if mod.startswith("Scripture.Audit."):
             continue
+        modules.add(mod)
         layer = reg.layers.get(mod)
         if layer is None:
             out.append(f"unregistered module {mod}")
@@ -92,4 +105,6 @@ def dag_violations(lean_root: Path, reg: Registry) -> list[str]:
             il = reg.layers.get(imp)
             if il is not None and il > layer:
                 out.append(f"{mod} (L{layer}) imports higher-layer {imp} (L{il})")
+    for missing in sorted(reg.layers.keys() - modules):
+        out.append(f"registered module has no source file: {missing}")
     return out

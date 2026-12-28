@@ -198,7 +198,8 @@ No class docstring.
 | `parse_gretil_rv` | `parse_gretil_rv(path)` | Ṛgveda from GRETIL TEI: one unit per ṛc (``<lg xml:id="RV_m.sss.rr">``), its |
 | `parse_chinese_poetry` | `parse_chinese_poetry(path, title)` | A ``chinese-poetry`` classic: a list of chapters with ``paragraphs`` (or a single |
 | `parse_shijing` | `parse_shijing(path)` | The Shijing (``chinese-poetry``): 305 poems, one unit per stanza, addressed |
-| `parse_pali_book` | `parse_pali_book(book_dir, prefix, label, code)` | A Khuddaka book from bilara-data (Mahāsaṅgīti root): segments |
+| `parse_pali_book` | `parse_pali_book(book_dir, prefix, label, code)` | A book or selection from bilara-data (Mahāsaṅgīti root): segments |
+| `parse_pali_files` | `parse_pali_files(files, prefix, label, code)` | Parse a specified set of Bilara roots using the shared section convention. |
 | `parse_gretil_marked` | `parse_gretil_marked(path, siglum, label)` | A GRETIL TEI text whose verses (or sūtras) close with an inline marker such as |
 | `parse_lds` | `parse_lds(path)` | A ``bcbooks/scriptures-json`` volume (books → chapters → verses carrying their own |
 | `parse_scrollmapper` | `parse_scrollmapper(path, label)` | A ``scrollmapper/bible_databases`` JSON translation: one unit per verse, addressed |
@@ -284,6 +285,8 @@ Publication figures, cover and graphical abstracts drawn from the Lean exports.
 | `fig_layer_profile` | `fig_layer_profile(summary, evidence, out)` |  |
 | `fig_axiom_profile` | `fig_axiom_profile(summary, out)` |  |
 | `fig_proof_sizes` | `fig_proof_sizes(decls, summary, out)` |  |
+| `fig_singletons` | `fig_singletons(domain, out)` | Row i supplies only atom i. Columns record all forced atoms in that trial. |
+| `fig_readings` | `fig_readings(domain, out)` | Show which omissions change the goal, and how much of the model remains. |
 | `fig_logic_profile` | `fig_logic_profile(domain, out)` |  |
 | `fig_deontic` | `fig_deontic(decls, out)` | The meta-theory per Mīmāṃsā calculus, with the syntactic 4/4 cut case read from the export. |
 | `fig_af_census` | `fig_af_census(summary, out)` |  |
@@ -630,7 +633,7 @@ No class docstring.
 | `registry_from_markdown` | `registry_from_markdown(text)` | Rows ``| P-… | `Lean.Name` | kind |`` of ``docs/PREMISES.md``. |
 | `sync_problems` | `sync_problems(reg, rows)` | Kernel axioms and ``sorry`` allowances must each have a PREMISES.md row. |
 | `module_of` | `module_of(path, lean_root)` | ``lean/Scripture/A/B.lean`` → ``Scripture.A.B``. |
-| `dag_violations` | `dag_violations(lean_root, reg)` | Unregistered modules and imports that climb to a higher layer. |
+| `dag_violations` | `dag_violations(lean_root, reg)` | Check registry, source ownership, direct entry-point imports and layer order. |
 
 
 ## `src.release_stats`
