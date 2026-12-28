@@ -84,8 +84,18 @@ def test_script_shaping_and_fitting() -> None:
     assert arr is None or (arr.ndim == 3 and arr.shape[2] == 4 and arr[..., 3].max() > 0)
     latin = fg.fit_words("one two three four five six seven", 6.0, 40)
     assert latin.endswith("…") and latin.startswith("one")
-    cjk = fg.fit_words("道可道非常道名可名非常名", 6.0, 20)
-    assert cjk.endswith("…") and len(cjk) < 14
+    # Exercise character fitting even on hosts without a CJK font. An
+    # unrenderable opening is passed through so the cover can omit it.
+    for text in ("abcdefghijklmnop", "道可道非常道名可名非常名"):
+        fitted = fg.fit_words(text, 6.0, 20)
+        if fg._font_path(text) is None:
+            assert text.startswith("道") and fitted == text
+            assert fg.script_image(fitted, 6.0) is None
+            continue
+        assert fitted.endswith(" …") and 2 < len(fitted) < len(text)
+        assert text.startswith(fitted[:-2])
+        image = fg.script_image(fitted, 6.0)
+        assert image is not None and image.shape[1] / 6.0 <= 20
     assert fg.fit_words("short", 6.0, 500) == "short"
 
 
@@ -95,6 +105,9 @@ def test_font_and_shaping_branches(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(fg, "_font_candidates", lambda cjk: [font])
     assert fg._font_path("x") not in (font, None)  # invalid font, valid fallback
     assert fg._font_path("道") is None  # no missing-glyph boxes from DejaVu
+    opening = "道可道非常道名可名非常名"
+    assert fg.fit_words(opening, 6.0, 20) == opening
+    assert fg.script_image(opening, 6.0) is None
     monkeypatch.setattr(fg, "_font_candidates", lambda cjk: [tmp_path / "missing.ttf"])
     assert fg._font_path("x") is not None  # DejaVu fallback
     import PIL.features
