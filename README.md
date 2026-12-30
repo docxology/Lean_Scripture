@@ -157,7 +157,7 @@ The paper's sources are in [`docs/manuscript/`](docs/manuscript/), and the [docx
 ## Citation
 
 <!-- facts
-Every release is archived on Zenodo. Cite the concept DOI [{{release.concept_doi}}](https://doi.org/{{release.concept_doi}}) for the project as a whole, or the version DOI [{{release.version_doi}}](https://doi.org/{{release.version_doi}}) for release {{release.version}}. [`CITATION.cff`](CITATION.cff) carries the same metadata, and GitHub's "Cite this repository" button reads it.
+Every release is archived on Zenodo. Cite the concept DOI [{{release.concept_doi}}](https://doi.org/{{release.concept_doi}}) for the project as a whole, or the version DOI [{{release.version_doi}}](https://doi.org/{{release.version_doi}}) for release {{release.version}}. See the [archived citation](docs/releases/v0.3.0/CITATION.cff) for that release. For the [unreleased code](CITATION.cff), include the commit you used.
 
 ```bibtex
 @software{friedman_lean_scripture,
@@ -170,7 +170,7 @@ Every release is archived on Zenodo. Cite the concept DOI [{{release.concept_doi
 }
 ```
 -->
-Every release is archived on Zenodo. Cite the concept DOI [10.5281/zenodo.25168404](https://doi.org/10.5281/zenodo.25168404) for the project as a whole, or the version DOI [10.5281/zenodo.25168405](https://doi.org/10.5281/zenodo.25168405) for release 0.3.0. [`CITATION.cff`](CITATION.cff) carries the same metadata, and GitHub's "Cite this repository" button reads it.
+Every release is archived on Zenodo. Cite the concept DOI [10.5281/zenodo.25168404](https://doi.org/10.5281/zenodo.25168404) for the project as a whole, or the version DOI [10.5281/zenodo.25168405](https://doi.org/10.5281/zenodo.25168405) for release 0.3.0. See the [archived citation](docs/releases/v0.3.0/CITATION.cff) for that release. For the [unreleased code](CITATION.cff), include the commit you used.
 
 ```bibtex
 @software{friedman_lean_scripture,

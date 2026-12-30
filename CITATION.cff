@@ -1,20 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software or its paper, please cite it as below."
+message: "For this development version, cite the software and the commit you used. The archived paper and source have a separate citation in docs/releases/v0.3.0/CITATION.cff."
 title: "Lean Scripture: A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
 type: software
-version: 0.3.0
-date-released: 2026-12-13
-doi: 10.5281/zenodo.25168405
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25168405
-    description: "Zenodo record of release 0.3.0: the paper and the source at tag v0.3.0"
-  - type: doi
-    value: 10.5281/zenodo.25168404
-    description: "Zenodo concept DOI: every archived release"
+version: 2026.12.30
 license: Apache-2.0
 repository-code: "https://github.com/docxology/Lean_Scripture"
-url: "https://doi.org/10.5281/zenodo.25168404"
+url: "https://github.com/docxology/Lean_Scripture"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari

@@ -29,7 +29,7 @@ Requirement words: **MUST** = required (checker failure if absent),
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
 | `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
-| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
+| `CHANGELOG.md` | MUST | Keep a Changelog format; first numbered heading matches the package version; keeps `Unreleased` (SHOULD) |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
@@ -107,14 +107,13 @@ Additional rules:
 
 ## 7. Versioning and releases
 
-- The project MUST declare a version in `pyproject.toml` matching either
-  Semantic Versioning (`MAJOR.MINOR.PATCH`, optional pre-release/build suffix)
-  or calendar versioning (`YYYY.MM.DD` with optional `.N`).
+- New development MUST use a valid calendar date (`YYYY.MM.DD`) in
+  `pyproject.toml`. Keep published versions and identifiers unchanged.
 - The version MUST be consistent across:
   1. `pyproject.toml` → `[project].version`
   2. package `__version__` (`src/<package>/__init__.py`)
   3. `CITATION.cff` → `version`
-  4. newest released `CHANGELOG.md` heading
+  4. first numbered `CHANGELOG.md` heading, marked `(planned)` for a draft
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
   section.
 - Releases SHOULD add `docs/releases/v<version>.md` and record validation
@@ -183,6 +182,6 @@ Discovery issues across the fleet use five severity labels in the title prefix:
 Lean_Scripture is a Lean 4 formalization with Python orchestration scripts and
 tests. Its Python orchestration modules are imported from `src/` in the
 checkout rather than installed as a wheel; `pyproject.toml` carries the shared
-release version `0.3.0`, `src/__init__.py` exposes the matching `__version__`
+development version `2026.12.30`, `src/__init__.py` exposes the matching `__version__`
 source, `CITATION.cff` and `CHANGELOG.md` agree, and `compliance_profile.yaml`
 records the equivalent source mapping.

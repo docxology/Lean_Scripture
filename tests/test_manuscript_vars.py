@@ -32,6 +32,9 @@ def test_committed_yaml_is_current(tree: dict) -> None:
 
 
 def test_every_placeholder_resolves(flat: dict[str, str]) -> None:
+    assert mv.placeholders is mv.manuscript_variable_keys
+    text = "{{ lean.files }} / {{lean.modules.n}} / {{lean.files}}"
+    assert mv.manuscript_variable_keys(text) == ["lean.files", "lean.modules.n", "lean.files"]
     files = mv.manuscript_files(ROOT)
     assert {p.name for p in files} >= {"00_abstract.md", "08_statistics_and_visualization.md", "S02_citation_audit.md"}
     used = set()

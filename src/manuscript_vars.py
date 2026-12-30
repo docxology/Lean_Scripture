@@ -96,12 +96,14 @@ def lean_section(ev: dict) -> dict:
 
 def release_section(cfg: dict) -> dict:
     """The release identifiers the manuscript config declares: version, repository and Zenodo DOIs."""
-    paper, pub = cfg.get("paper") or {}, cfg.get("publication") or {}
-    return {"version": str(paper.get("version") or ""),
+    pub = cfg.get("publication") or {}
+    # The release table and BibTeX entry always cite the archived edition.
+    published = pub.get("last_published", pub)
+    return {"version": str(pub.get("last_published_version") or ""),
             "repository": str(pub.get("repository_url") or ""),
-            "concept_doi": str(pub.get("doi") or ""),
-            "version_doi": str(pub.get("version_doi") or ""),
-            "version_record": str(pub.get("version_record") or "")}
+            "concept_doi": str(published.get("doi") or ""),
+            "version_doi": str(published.get("version_doi") or ""),
+            "version_record": str(published.get("version_record") or "")}
 
 
 def declarations_section(summary: dict) -> dict:
@@ -423,8 +425,13 @@ def flatten(tree: Any, prefix: str = "") -> dict[str, str]:
     return flat
 
 
-def placeholders(text: str) -> list[str]:
+def manuscript_variable_keys(text: str) -> list[str]:
+    """Read trimmed variable keys between double braces, in source order including repeats."""
     return [m.strip() for m in PLACEHOLDER_RE.findall(text)]
+
+
+# Existing scripts and downstream callers use the original public name.
+placeholders = manuscript_variable_keys
 
 
 def substitute(text: str, flat: dict[str, str]) -> str:

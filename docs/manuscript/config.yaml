@@ -5,7 +5,7 @@
 paper:
   title: "Lean Scripture"
   subtitle: "A Five-Layer, Axiom-Audited Lean 4 Formalization of Scriptural and Philosophical-Logical Traditions"
-  version: "0.3.0"
+  version: "2026.12.30"
   date: ""
   cover:
     image: "output/figures/cover.png"
@@ -23,12 +23,14 @@ authors:
     corresponding: true
 
 publication:
-  release_status: "published"
-  intended_version: "0.3.0"
+  release_status: "unreleased"
+  intended_version: "2026.12.30"
   last_published_version: "0.3.0"
-  doi: "10.5281/zenodo.25168404"  # concept DOI: every archived release; the cover prints it
-  version_doi: "10.5281/zenodo.25168405"
-  version_record: "https://zenodo.org/records/25168405"
+  # Historical references for the release table and citation, separate from this draft.
+  last_published:
+    doi: "10.5281/zenodo.25168404"  # concept DOI
+    version_doi: "10.5281/zenodo.25168405"
+    version_record: "https://zenodo.org/records/25168405"
   github_repository: "docxology/Lean_Scripture"
   repository_url: "https://github.com/docxology/Lean_Scripture"
   repository_label: "docxology/Lean_Scripture"

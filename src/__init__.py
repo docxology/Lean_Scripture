@@ -1,3 +1,3 @@
 """Python orchestration for the Lean_Scripture Lake package (no theorem content lives here)."""
 
-__version__ = "0.3.0"
+__version__ = "2026.12.30"
