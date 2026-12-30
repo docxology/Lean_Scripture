@@ -56,6 +56,6 @@ This index lists every Markdown document tracked under `docs/` in this repositor
 | [manuscript/hydrated/S01_premise_ledger.md](manuscript/hydrated/S01_premise_ledger.md) | Supplement S01 — Premise registry and axiom ledger {#sec:s01} |
 | [manuscript/hydrated/S02_citation_audit.md](manuscript/hydrated/S02_citation_audit.md) | Supplement S02 — Citation audit of the design brief {#sec:s02} |
 | [manuscript/preamble.md](manuscript/preamble.md) | LaTeX preamble |
-| [releases/v0.3.0.md](releases/v0.3.0.md) | v0.3.0 — 2026-12-26 |
+| [releases/v0.3.0.md](releases/v0.3.0.md) | v0.3.0 — 2026-12-13 |
 | [repository-standard.md](repository-standard.md) | docxology public-repository standard (v0.1.0) |
 | [verification.md](verification.md) | Verification — Lean_Scripture |

@@ -10,7 +10,7 @@ For anyone, human or agent, who will clone the repository and carry the work on.
 | Item | Value |
 |---|---|
 | Repository | <{{release.repository}}> |
-| Release | {{release.version}} · concept DOI [{{release.concept_doi}}](https://doi.org/{{release.concept_doi}}) · version DOI [{{release.version_doi}}](https://doi.org/{{release.version_doi}}) |
+| Last published release | {{release.version}} · concept DOI [{{release.concept_doi}}](https://doi.org/{{release.concept_doi}}) · version DOI [{{release.version_doi}}](https://doi.org/{{release.version_doi}}) |
 | Lean | `leanprover/lean4:{{toolchain.lean}}`. No Mathlib and no dependencies. |
 | Registered modules | {{lean.modules.n}} (L0 {{lean.per_layer.l0.modules}} · L1 {{lean.per_layer.l1.modules}} · L2 {{lean.per_layer.l2.modules}} · L3 {{lean.per_layer.l3.modules}} · L4 {{lean.per_layer.l4.modules}}) in `lean/Scripture/Audit/Layers.lean` |
 | Gate output | `Gate 0 ok: {{lean.modules.n}} registered modules` · `Gates 2–3 ok: {{lean.declarations_raw}} declarations audited; no sorryAx` |
@@ -24,7 +24,7 @@ For anyone, human or agent, who will clone the repository and carry the work on.
 | Item | Value |
 |---|---|
 | Repository | <https://github.com/docxology/Lean_Scripture> |
-| Release | 0.3.0 · concept DOI [10.5281/zenodo.25168404](https://doi.org/10.5281/zenodo.25168404) · version DOI [10.5281/zenodo.25168405](https://doi.org/10.5281/zenodo.25168405) |
+| Last published release | 0.3.0 · concept DOI [10.5281/zenodo.25168404](https://doi.org/10.5281/zenodo.25168404) · version DOI [10.5281/zenodo.25168405](https://doi.org/10.5281/zenodo.25168405) |
 | Lean | `leanprover/lean4:v4.35.0`. No Mathlib and no dependencies. |
 | Registered modules | 193 (L0 9 · L1 22 · L2 9 · L3 85 · L4 68) in `lean/Scripture/Audit/Layers.lean` |
 | Gate output | `Gate 0 ok: 193 registered modules` · `Gates 2–3 ok: 22298 declarations audited; no sorryAx` |

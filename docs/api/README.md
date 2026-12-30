@@ -2,6 +2,7 @@
 
 This directory documents the public Python API surface of Lean_Scripture.
 
+- [Manuscript variable lookup and compatibility](../guides/manuscript-rendering.md#manuscript-variable-lookup)
 - [index.md](index.md) — generated module, class, and function reference with signatures and docstrings.
 
 `index.md` is generated from the source by `scripts/build_api_docs.py` (AST-based, no imports or network required). Do not hand-edit it; regenerate after changing public modules or docstrings:

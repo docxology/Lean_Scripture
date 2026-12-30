@@ -531,7 +531,7 @@ wheels = [
 
 [[package]]
 name = "lean-scripture"
-version = "0.3.0"
+version = "2026.12.30"
 source = { editable = "." }
 
 [package.optional-dependencies]

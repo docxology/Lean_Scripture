@@ -1,9 +1,15 @@
 # Changelog
 
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and uses [calendar versions](docs/guides/versioning-and-releases.md) for new development.
 
 ## [Unreleased]
+
+## [2026.12.30] (planned)
+
+- Document the manuscript variable reader as `manuscript_variable_keys` and retain `placeholders` as an alias.
+- Separate the development version from the archived paper and software citation for v0.3.0.
+- Require setuptools 77.0.3 or later for the SPDX license string in the build metadata.
 
 - Compare paired readings on identical inputs. Show minimal counterexamples, prove all-atom preservation by clause validation, and visualize the distribution of disagreements.
 - Add the numbered Laws of Hammurabi in Johns’s edition, Japjī cleansing analogies and Tattvārthasūtra origin readings. Extend the manuscript, citation trails and reproducibility audit.

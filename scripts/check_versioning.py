@@ -3,24 +3,33 @@
 
 Checks pyproject.toml (or package.json for Node repositories),
 package ``__version__`` when a package is present, CITATION.cff, and the
-newest released heading in CHANGELOG.md.
+first numbered heading in CHANGELOG.md.
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import re
 from pathlib import Path
 
 import tomllib
 
-VERSION_PATTERN = re.compile(
-    r"^(?:\d{4}\.\d{1,2}\.\d{1,2}(?:\.\d+)?|\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$"
-)
+VERSION_PATTERN = re.compile(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}")
 _CITATION_VERSION = re.compile(r'^version:\s*["\']?([^"\'\s#]+)', re.MULTILINE)
 _PACKAGE_VERSION = re.compile(r'^__version__\s*=\s*["\']([^"\']+)["\']', re.MULTILINE)
 _CHANGELOG_HEADING = re.compile(r"^##\s+\[?([^\]\s]+)\]?", re.MULTILINE)
+
+
+def is_calver(version: str) -> bool:
+    if not VERSION_PATTERN.fullmatch(version):
+        return False
+    try:
+        datetime.date.fromisoformat(version.replace(".", "-"))
+    except ValueError:
+        return False
+    return True
 
 
 def _read(path: Path) -> str:
@@ -143,8 +152,8 @@ def main(argv: list[str] | None = None) -> int:
         (
             "versioning.format",
             "required",
-            bool(recorded and VERSION_PATTERN.match(recorded)),
-            f"version {recorded!r} should be SemVer (X.Y.Z) or CalVer (YYYY.MM.DD[.N])",
+            bool(recorded and is_calver(recorded)),
+            f"version {recorded!r} should be a valid CalVer date (YYYY.MM.DD)",
         )
     )
     if json_version is not None:
@@ -198,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
             "versioning.changelog.latest",
             "required",
             newest == recorded,
-            f"newest CHANGELOG release {newest!r} vs {recorded!r}",
+            f"newest CHANGELOG version {newest!r} vs {recorded!r}",
         )
     )
     changelog_text = _read(root / "CHANGELOG.md")
