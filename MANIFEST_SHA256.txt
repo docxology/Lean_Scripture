@@ -1,3 +1,5 @@
+a8bd0fca36f5a685a6d3128017674f8fb8b6abddf32467b128cac12680a74d71  ./.docxology/.sidecar-lock.toml
+9b7e089899784c18334ea31f6a0518087284bfdc51107f7d9220d774bba5a650  ./.docxology/manifest.toml
 33ccb082dcc5363e745cbe633e8b5021bc48dd425738d540586c184c625d7c75  ./.github/ISSUE_TEMPLATE/bug_report.md
 8986f7a2247c6bb508abd5e330bf3a44786900680913a973cfbd9e73d016c959  ./.github/ISSUE_TEMPLATE/config.yml
 a81dcc6ba9435113468332e84ec677a905cc7c3eb06601f05c84894291cd2083  ./.github/ISSUE_TEMPLATE/feature_request.md
