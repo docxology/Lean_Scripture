@@ -521,7 +521,7 @@ notes:
   theorems: '294'
 python:
   coverage: 96.3%
-  tests: '407'
+  tests: '411'
 release:
   concept_doi: 10.5281/zenodo.25168404
   repository: https://github.com/docxology/Lean_Scripture

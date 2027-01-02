@@ -63,4 +63,4 @@ docs/                  PREMISES, AXIOM_LEDGER, FORMALIZATION_MAP, CITATION_AUDIT
 docs/manuscript/       this paper (rendered by the docxology template)
 ```
 
-The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 407 tests reach 96.3% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.
+The Python layer only orchestrates Lake, ingests corpora, regenerates the ledger, the formalization map and the statistics, draws the figures, and checks proposed formalizations. Its 411 tests reach 96.3% branch coverage of `src/` without mocks. Wherever a test can, it calls the real `lake`.

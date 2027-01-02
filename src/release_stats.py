@@ -9,10 +9,10 @@ committed to ``data/stats/releases.json`` and drawn by ``fig:release-ladder``.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,9 +131,17 @@ def measure(root: Path) -> list[dict]:
 
 def main(argv: list[str] | None = None) -> int:
     """Write the report, or with ``--check`` fail when the committed file is stale."""
-    args = sys.argv[1:] if argv is None else list(argv)
+    parser = argparse.ArgumentParser(
+        description="Regenerate the release statistics report from Git tags.",
+        allow_abbrev=False,
+    )
+    parser.add_argument(
+        "--check", action="store_true", help="fail if the existing report is stale"
+    )
+    args = parser.parse_args(argv)
+
     report = build_report(measure(ROOT))
-    if args == ["--check"]:
+    if args.check:
         committed = TARGET.read_text(encoding="utf-8") if TARGET.exists() else None
         if is_stale(committed, report):
             print("release statistics stale: run scripts/release_stats.py")

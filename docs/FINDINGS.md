@@ -31,7 +31,7 @@ A structured synthesis of what is formally established, by tradition. The number
 | [Interactive readings](READINGS.md) | 22 readings, 912 full closure trials and 156 bounded rounds |
 | Formalization-map claims | 795 |
 | Bibliography entries | 63 |
-| Python test suite | 407 passing, 96.3% branch coverage of `src/` |
+| Python test suite | 411 passing, 96.3% branch coverage of `src/` |
 <!-- /facts -->
 
 ## Findings by tradition

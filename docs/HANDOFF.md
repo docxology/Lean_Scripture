@@ -31,7 +31,7 @@ For anyone, human or agent, who will clone the repository and carry the work on.
 | Lean size | 197 files, 91,559 lines, 4,287 named theorems, 81 examples |
 | Trusted extras | One registered axiom (`Scripture.Biblical.Theology.Creation.fiat_creation`) and no `sorry`. The eschaton is carried as an explicit hypothesis (`Promise.witnessed`). Nothing else is allowed. |
 | Corpora | 26 pinned shards, 96,596 stored rows, 96,593 distinct addresses (97,783 source units) |
-| Python | 407 tests, 96.3% branch coverage of `src/` (floor 90%) |
+| Python | 411 tests, 96.3% branch coverage of `src/` (floor 90%) |
 | Formalization map | 795 claims (`docs/FORMALIZATION_MAP.md`) |
 | Agda bridge | `agda/` (`--cubical --safe`), Agda 2.8.0, cubical `v0.9` |
 <!-- /facts -->
