@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+from shutil import copyfile
+import subprocess
+import sys
+
+import pytest
+
 from src.release_stats import build_report, is_stale, render
 
 
@@ -42,8 +49,42 @@ def test_check_comparison_detects_stale_content() -> None:
     assert is_stale(committed, build_report(measurements))
 
 
+@pytest.mark.parametrize(
+    ("options", "status", "diagnostic"),
+    [
+        (("--help",), 0, "usage:"),
+        (("--chek",), 2, "unrecognized arguments"),
+        (("--che",), 2, "unrecognized arguments"),
+        (("--check", "--unknown"), 2, "unrecognized arguments"),
+    ],
+)
+def test_help_and_invalid_options_preserve_release_report(
+    tmp_path: Path, options: tuple[str, ...], status: int, diagnostic: str
+) -> None:
+    root = Path(__file__).resolve().parents[1]
+    for name in ("scripts/release_stats.py", "src/release_stats.py"):
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(root / name, target)
+    report = tmp_path / "data" / "stats" / "releases.json"
+    report.parent.mkdir(parents=True)
+    before = b'{"schema": 1, "releases": []}\n'
+    report.write_bytes(before)
+
+    result = subprocess.run(
+        [sys.executable, str(tmp_path / "scripts" / "release_stats.py"), *options],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == status
+    assert diagnostic in result.stdout + result.stderr
+    assert report.read_bytes() == before
+
+
 def _git(repo, *args: str) -> str:
-    import subprocess
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True,
                           stdin=subprocess.DEVNULL).stdout
 
